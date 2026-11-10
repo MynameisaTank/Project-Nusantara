@@ -62,7 +62,6 @@ export default function App() {
     setYear(Math.max(era.mulai, Math.min(era.akhir, Math.round(y))));
   };
 
-  /** Pilih peristiwa; jika belum aktif di tahun ini, linimasa ikut pindah ke awal peristiwa. */
   const pickEvent = (id: string) => {
     const ev = events.find((item) => item.id === id);
     if (ev && !isActive(ev, year)) { setPlaying(false); setYear(ev.mulai); }
