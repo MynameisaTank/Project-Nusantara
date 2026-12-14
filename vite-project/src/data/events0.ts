@@ -357,7 +357,7 @@ export const EVENTS0: SejarahEvent[] = [
     kategori: "politik",
     moda: "kuda",
     penting: false,
-    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Wonoboyo_Hoard.jpg/960px-Wonoboyo_Hoard.jpg", alt: "Replika harta karun Wonoboyo, temuan emas dan perak dari masa Medang", sumber: "Wikimedia Commons · CC BY-SA 3.0" },
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Prasasti_Mantyasih.jpg", alt: "Prasasti Mantyasih, dikeluarkan Balitung pada 907", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Raja Balitung memberi hadiah kepada lima patih penjaga jalan dan mencantumkan daftar raja-raja sebelumnya.",
     cerita: {
       L1: "Rakai Watukura Dyah Balitung memerintah Medang sekitar tahun 898 sampai 910. Pada 11 April 907 ia mengeluarkan Prasasti Mantyasih pada lempeng tembaga. Isinya memberi hadiah tanah kepada lima patih yang berjasa menjaga keamanan jalan. Prasasti itu juga memuat daftar raja sejak Sanjaya. Daftar ini sangat membantu ahli sejarah menyusun urutan raja Medang.",
@@ -686,5 +686,919 @@ export const EVENTS0: SejarahEvent[] = [
       { id: "b", teks: "Serang seluruh daerah timur sebagai balas dendam.", konsekuensi: "Skenario alternatif: musuh mungkin takut, tetapi perang panjang menguras kerajaan." },
       { id: "c", teks: "Beri hak istimewa kepada desa setia dan tanah bagi tempat suci.", konsekuensi: "Dukungan desa dan pendeta dikukuhkan, walaupun ketegangan di timur belum hilang.", historis: true }
     ], hasilHistoris: "Kertajaya mengeluarkan Prasasti Kamulan (1194) dan Prasasti Palah (1197). Pada 1222 ia dikalahkan Ken Arok di Ganter." }
-  }
+  },
+  {
+    id: "evt0-024",
+    judul: "Harta emas dan perak Wonoboyo ditemukan di sawah Klaten",
+    tahun: "abad ke-9",
+    mulai: 860,
+    akhir: 910,
+    lokasi: { nama: "Wonoboyo, Klaten, Jawa Tengah", lat: -7.7, lng: 110.6, presisi: "kawasan" },
+    kategori: "budaya",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Wonoboyo_Hoard.jpg/960px-Wonoboyo_Hoard.jpg", alt: "Replika harta karun Wonoboyo di Museum Prambanan", sumber: "Wikimedia Commons · CC BY-SA 3.0" },
+    ringkas: "Pada 1990 pekerja proyek irigasi menemukan tiga tempayan berisi emas, perak, dan ribuan koin dari masa Medang.",
+    cerita: {
+      L1: "Pada 17 Oktober 1990 pekerja yang menggali sawah untuk proyek irigasi di Dusun Plosokuning, Desa Wonoboyo, Klaten, menemukan tiga tempayan tanah liat. Di dalamnya tersimpan emas, perak, dan lebih dari enam ribu koin. Harta ini diperkirakan disimpan pada abad ke-9, ketika Medang masih berpusat di Jawa Tengah.  Harta itu kini dikenal sebagai salah satu temuan terpenting dari masa Medang.",
+      L2: "Isi tempayan itu sangat beragam. Ada mangkuk emas dengan adegan Ramayana, tutup emas, gayung air, gelang, cincin, anting, dan sebuah tas tangan dari emas. Benda-benda seperti ini biasanya hanya dimiliki kalangan atas, sehingga para ahli menduga pemiliknya adalah bangsawan atau anggota keluarga istana. Salah satu benda diduga memuat nama pemiliknya, yaitu Saragi Diah Bunga, meskipun pembacaannya masih perlu dipastikan. Adegan Ramayana pada mangkuk itu menarik perhatian karena kisah yang sama dipahatkan di relief Prambanan. Dengan demikian, harta ini memperlihatkan bahwa cerita India sudah sangat akrab di lingkungan istana Jawa pada abad ke-9. Koin-koin yang ditemukan bersama emas menunjukkan bahwa pemilik harta mengumpulkan kekayaan dalam bentuk yang mudah dibawa dan ditukar. Penemuan ini kini menjadi salah satu koleksi penting Museum Nasional Indonesia di Jakarta, sementara replikanya dipamerkan di Museum Prambanan.  Tidak semua benda dalam tempayan itu bernilai sama, sehingga para peneliti menduga pemiliknya menyimpan barang upacara sekaligus barang berharga untuk dipakai atau ditukar. Fungsi setiap benda itu masih terus diteliti.",
+      L3: "Angka-angka tentang harta ini belum sepenuhnya disepakati. Sumber yang berbeda menyebutkan berat yang berlainan, sehingga angka pastinya perlu diperiksa dari laporan penemuan asli. Penanggalan abad ke-9 juga bergantung pada gaya tulisan dan bentuk benda, bukan pada tanggal tertulis di dalam tempayan. Sebagian peneliti menghubungkan penyimpanan harta dengan masa Balitung, sekitar awal abad ke-10, tetapi hubungan itu belum terbukti. Pertanyaan yang lebih sulit adalah mengapa harta sebesar ini disembunyikan di sawah. Dugaan yang sering diajukan adalah perang, bencana, atau pemilik yang meninggal sebelum sempat mengambilnya. Dugaan-dugaan itu wajar, tetapi tidak ada bukti yang dapat memastikan salah satunya. Ada pula pertanyaan tentang kepemilikan. Harta yang ditemukan di wilayah Klaten dapat berasal dari pusat Medang di sekitarnya, tetapi juga bisa dibawa dari tempat lain sebagai hadiah atau barang dagangan. Karena penemuan itu berasal dari proyek irigasi, banyak informasi tentang posisi awal tempayan dan lapisan tanah tidak tercatat dengan lengkap. Keadaan ini menjadi pelajaran tentang pentingnya pencatatan penggalian yang rapi. Tanpa data lapisan tanah, para peneliti kehilangan petunjuk tentang kapan harta itu dikubur dan siapa yang menguburnya.  Pembacaan tulisan pada benda, termasuk nama yang diduga pemiliknya, sebaiknya diperiksa ulang oleh ahli epigrafi sebelum dijadikan dasar kesimpulan. Pemeriksaan semacam itu sering mengubah pembacaan awal yang tampak meyakinkan."
+    },
+    catatan: "Tanggal abad ke-9 dan kaitannya dengan Medang masih perkiraan. Berat harta berbeda antarsumber.",
+    sumber: ["Laporan penemuan harta Wonoboyo (1990)", "Timbul Haryono, Berkala Arkeologi (1993)", "Koleksi Museum Nasional Indonesia"],
+    kuis: {
+      tanya: "Di mana harta Wonoboyo ditemukan pada 1990?",
+      pilihan: ["Di lereng Gunung Merapi", "Di sawah Desa Wonoboyo, Klaten", "Di pelabuhan Palembang"],
+      benar: 1,
+      penjelasan: "Pekerja yang menggali sawah untuk proyek irigasi menemukan tiga tempayan berisi emas, perak, dan koin di Desa Wonoboyo, Klaten."
+    },
+    keputusan: {
+      peran: "Pemilik sawah tempat harta ditemukan",
+      situasi: "Pekerja menemukan tiga tempayan berisi emas dan koin di sawahmu. Harta itu bernilai besar, dan kamu harus memutuskan apa yang dilakukan selanjutnya.",
+      pilihan: [
+        { id: "a", teks: "Simpan diam-diam dan jual sedikit demi sedikit.", konsekuensi: "Skenario alternatif: kamu memperoleh keuntungan, tetapi harta sejarah itu hilang dan tidak dapat diteliti." },
+        { id: "b", teks: "Laporkan kepada pihak berwenang agar harta dicatat dan diamankan.", konsekuensi: "Harta itu terselamatkan dan dapat diteliti, meskipun kamu tidak memperoleh kekayaan darinya.", historis: true },
+        { id: "c", teks: "Bagikan kepada para pekerja tanpa mencatat apa pun.", konsekuensi: "Skenario alternatif: pekerja senang, tetapi asal-usul dan konteks harta tidak tercatat." }
+      ],
+      hasilHistoris: "Harta itu dilaporkan dan kini sebagian besar tersimpan di Museum Nasional Indonesia di Jakarta, sementara replikanya dipamerkan di Museum Prambanan."
+    }
+  },
+  {
+    id: "evt0-025",
+    judul: "Candi Sewu, kompleks Buddha raksasa di utara Prambanan",
+    tahun: "abad ke-8–9",
+    mulai: 800,
+    akhir: 880,
+    lokasi: { nama: "Bugisan, Prambanan, Klaten, Jawa Tengah", lat: -7.7055, lng: 110.4976, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Candi_Sewu_viewed_from_the_south%2C_23_November_2013.jpg/960px-Candi_Sewu_viewed_from_the_south%2C_23_November_2013.jpg", alt: "Candi Sewu dilihat dari selatan", sumber: "Wikimedia Commons · CC BY-SA 3.0" },
+    ringkas: "Kompleks candi Buddha yang diperkirakan dibangun pada abad ke-8 dan ke-9, sekitar 800 meter dari Prambanan.",
+    cerita: {
+      L1: "Sekitar 800 meter di utara Prambanan berdiri Candi Sewu, kompleks candi Buddha yang sangat besar. Namanya berarti seribu, tetapi jumlah bangunannya sekitar 249. Para ahli menduga nama asli kompleks ini adalah Manjusrigrha, dan pembangunannya diperkirakan didukung penguasa yang kuat.  Kompleks ini kini menjadi bagian penting dari kawasan candi di Klaten dan Sleman dan sering dikunjungi wisatawan.",
+      L2: "Candi utama berdiri di tengah kompleks dan dikelilingi deretan candi kecil yang tersusun dalam beberapa lingkaran. Susunan ini membuat kompleks Sewu terlihat seperti kota kecil dari sisi bangunan suci. Pintu-pintu masuknya dijaga arca dvarapala, dan dindingnya dihiasi relief. Ciri-ciri itu menunjukkan bahwa kompleks ini mengikuti tradisi Buddha Mahayana. Para ahli sering menyebut Sewu sebagai kompleks Buddha terbesar di Indonesia setelah Borobudur. Pada masa Mataram Kuno, daerah Prambanan memang menjadi tempat berdirinya banyak candi, baik Buddha maupun Hindu. Sewu menjadi bukti bahwa kedua agama dapat berkembang berdampingan di lingkungan yang sama. Kerusakan terjadi kemudian. Gempa merobohkan sebagian bangunan, dan penjarahan membuatnya semakin rusak. Selama Perang Jawa (1825–1830), batu-batu candi juga diambil untuk membangun benteng. Gambar-gambar Sewu yang dibuat pada awal abad ke-19 menjadi catatan penting tentang keadaan candi sebelum banyak bagiannya hilang.  Batu-batunya disusun dengan presisi, dan pekerjaan sebesar ini tentu membutuhkan waktu bertahun-tahun serta banyak tenaga.  Kompleks ini juga menunjukkan bahwa penguasa pada masa itu mampu mengerahkan sumber daya dalam jumlah besar.",
+      L3: "Tanggal pembangunan Candi Sewu tidak tercatat dalam prasasti pendiri yang jelas. Karena itu, penanggalan abad ke-8 sampai ke-9 bergantung pada gaya arsitektur, perbandingan dengan candi lain, dan kesamaan bentuk relief. Setiap perbandingan ini memiliki batas, sehingga tahun pastinya tetap menjadi perkiraan. Nama Manjusrigrha diusulkan oleh para peneliti berdasarkan petunjuk dalam sumber yang tersedia, tetapi belum ada kepastian bahwa nama itulah yang digunakan pada masa pembangunannya. Sebagian peneliti menghubungkan Sewu dengan keluarga Syailendra yang dikenal sebagai pelindung agama Buddha. Hubungan ini masuk akal karena pengaruh Syailendra juga tampak pada Borobudur, tetapi bukti langsung yang menyebut Sewu sebagai karya mereka belum ditemukan. Sewu juga menimbulkan pertanyaan tentang organisasi kerja. Kompleks sebesar ini membutuhkan batu, tenaga pemahat, dan perencanaan panjang. Sumber tidak menjelaskan bagaimana semua itu diatur. Catatan kolonial dari awal abad ke-19 membantu para peneliti mengetahui bentuk Sewu sebelum rusak, tetapi gambar tersebut juga dibuat oleh orang luar yang tidak selalu memahami tradisi setempat. Karena itu, perbandingan antara gambar lama dan keadaan sekarang perlu dilakukan dengan hati-hati, dan keputusan pemugaran sering diperdebatkan oleh para arkeolog.  Gambar-gambar lama tidak selalu sama dengan keadaan sebenarnya, sehingga peneliti sering membandingkannya dengan denah dan bekas pondasi yang masih ada di lapangan.  Kesimpulan tentang pembangunan bertahap perlu ditinjau ulang setiap kali ditemukan bukti baru di lapangan."
+    },
+    catatan: "Tahun pembangunan abad ke-8 sampai ke-9 masih perkiraan. Nama Manjusrigrha adalah usulan para peneliti.",
+    sumber: ["Raffles, The History of Java (1817)", "Catatan penelitian Candi Sewu dan Prambanan", "Sejarah Nasional Indonesia II"],
+    kuis: {
+      tanya: "Apa arti nama Candi Sewu?",
+      pilihan: ["Seribu", "Gunung suci", "Rumah Siwa"],
+      benar: 0,
+      penjelasan: "Sewu berarti seribu, meskipun jumlah bangunan di kompleks itu sekitar 249."
+    },
+    keputusan: {
+      peran: "Pemimpin proyek pembangunan Candi Sewu",
+      situasi: "Batu dan tenaga kerja sudah dikumpulkan dari beberapa desa. Sebagian pejabat menginginkan satu candi besar saja, tetapi pengikut Buddha ingin kompleks yang lebih luas.",
+      pilihan: [
+        { id: "a", teks: "Bangun satu candi besar saja agar lebih cepat selesai.", konsekuensi: "Skenario alternatif: pekerjaan lebih cepat, tetapi kompleks yang luas dan ramai tidak terwujud." },
+        { id: "b", teks: "Bangun candi utama di tengah dikelilingi banyak candi kecil.", konsekuensi: "Kompleks yang besar tercipta, dan Sewu tercatat sebagai salah satu kompleks Buddha terbesar di Jawa.", historis: true },
+        { id: "c", teks: "Hentikan pembangunan dan pindah ke Jawa Timur.", konsekuensi: "Skenario alternatif: tenaga kerja tidak terbuang, tetapi kompleks ini tidak pernah selesai." }
+      ],
+      hasilHistoris: "Kompleks Sewu dibangun dengan candi utama dan banyak candi kecil, dan kini menjadi kompleks Buddha terbesar kedua di Indonesia setelah Borobudur."
+    }
+  },
+  {
+    id: "evt0-026",
+    judul: "Candi Plaosan dan para penyumbang prasasti pendek",
+    tahun: "825–850",
+    mulai: 825,
+    akhir: 860,
+    lokasi: { nama: "Bugisan, Prambanan, Klaten, Jawa Tengah", lat: -7.715, lng: 110.496, presisi: "kawasan" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Plaosan_temple.jpg/960px-Plaosan_temple.jpg", alt: "Candi Plaosan, Klaten", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
+    ringkas: "Dua candi Buddha bersaudara yang prasastinya memuat nama para penyumbang, termasuk Rakai Pikatan.",
+    cerita: {
+      L1: "Candi Plaosan terdiri atas dua bangunan utama, yaitu Plaosan Lor di utara dan Plaosan Kidul di selatan. Keduanya dipisahkan oleh jalan. Prasasti pendek dari sekitar tahun 825 sampai 850 mencatat para penyumbang yang membiayai pembangunannya. Rakai Pikatan disebut sebagai salah satu donatur.  Kedua candi itu dibangun dengan batu andesit, bahan yang umum dipakai pada candi-candi Jawa Tengah.",
+      L2: "Plaosan adalah candi Buddha, dan letaknya berdekatan dengan Prambanan dan Sewu. Pada abad ke-9 kawasan ini tampaknya menjadi tempat berdirinya beberapa bangunan suci. Prasasti pendek di Plaosan Lor memuat nama para penyumbang, dan menurut para peneliti sebagian sumbangan berasal dari kalangan pejabat dan bangsawan. Dengan demikian, pembangunan candi tidak hanya bergantung pada istana, tetapi juga pada jaringan orang-orang yang ikut berderma. Dalam beberapa prasasti, Pikatan disebut sebagai donatur. Hal ini menarik karena Prasasti Shivagrha menggambarkan Pikatan sebagai pemuja Siwa, sementara Pramodawardhani dikenal sebagai pemeluk Buddha. Kedua pasangan itu tampaknya dapat mendukung rumah ibadah yang berbeda dalam kawasan yang sama. Plaosan juga menunjukkan bahwa pembangunan candi berlangsung bertahap. Tidak semua bagian selesai dalam satu masa pemerintahan. Setiap sumbangan dan tambahan bangunan dicatat dengan cara yang berbeda, sehingga prasasti-prasasti kecil di candi ini menjadi sumber yang berharga untuk melihat siapa saja yang terlibat.  Bentuk kedua candi yang berpasangan juga menjadi bahan diskusi tentang tata letak kompleks Buddha di kawasan ini.",
+      L3: "Tahun 842 sering dikaitkan dengan Plaosan, tetapi tahun itu berasal dari Prasasti Tri Tepusan yang ditemukan di Dataran Kedu. Prasasti itu mencatat tanah bebas pajak yang diberikan Pramodawardhani untuk menopang sebuah lembaga Buddha. Perbedaan ini penting agar pembaca tidak keliru mengira Plaosan memiliki prasasti tahun 842. Hubungan Plaosan dengan Pramodawardhani juga bersifat penafsiran. Tidak ada satu prasasti pun yang menyatakan secara langsung bahwa dialah pendiri Plaosan. Penafsiran itu bergantung pada gabungan beberapa sumber, termasuk prasasti pendek yang dianalisis J.G. de Casparis dalam penelitian tahun 1958. Sumber-sumber modern juga berbeda dalam menentukan masa pemerintahan Pikatan. Sebagian mencantumkan tahun 838 sampai 850, sementara yang lain menempatkannya hingga setelah 856. Perbedaan itu membuat urutan peristiwa di sekitar Prambanan sulit dipastikan. Karena itu, Plaosan sebaiknya dibaca sebagai kompleks yang didukung banyak pihak dan dibangun dalam beberapa tahap. Pertanyaan tentang mengapa pasangan dengan agama berbeda mendukung candi di kawasan yang sama masih terbuka. Sebagian ahli melihatnya sebagai bentuk kerukunan, sedangkan yang lain menganggapnya hasil dari kepentingan politik. Keduanya masih mungkin, dan bukti yang tersedia belum cukup untuk memilih salah satu.  Pembacaan prasasti pendek memerlukan perbandingan dengan naskah lain yang sezaman, karena huruf pada batu kecil sering aus dan sulit dibaca utuh.  Setiap pembacaan baru juga perlu dicatat dengan jelas agar pembaca dapat membedakan bacaan lama dan bacaan yang sudah diperbaiki."
+    },
+    catatan: "Rentang tahun 825–850 berasal dari prasasti pendek di Plaosan. Kaitan dengan Pramodawardhani berdasarkan penafsiran.",
+    sumber: ["J.G. de Casparis, Short Inscriptions from Tjandi Plaosan-Lor (1958)", "Prasasti Shivagrha (856)", "Prasasti Tri Tepusan (842)"],
+    kuis: {
+      tanya: "Siapa yang sering dikaitkan dengan pendirian Candi Plaosan?",
+      pilihan: ["Rakai Pikatan dan Pramodawardhani", "Mpu Sindok dan Airlangga", "Dharmawangsa dan Sanggramawijaya"],
+      benar: 0,
+      penjelasan: "Rakai Pikatan disebut sebagai donatur dalam prasasti Plaosan, dan Pramodawardhani dikaitkan dengan candi itu lewat penafsiran."
+    },
+    keputusan: {
+      peran: "Pramodawardhani, pemeluk Buddha dari lingkungan istana",
+      situasi: "Suamimu memuja Siwa dan kamu ingin rumah ibadah Buddha tetap berdiri di kawasan istana. Para pejabat bertanya apakah pembangunan candi Buddha perlu dihentikan.",
+      pilihan: [
+        { id: "a", teks: "Hentikan pembangunan candi Buddha demi menjaga kedamaian istana.", konsekuensi: "Skenario alternatif: istana tetap tenang, tetapi kelompok Buddha kehilangan tempat ibadah." },
+        { id: "b", teks: "Teruskan pembangunan Plaosan dan terima sumbangan dari berbagai pihak.", konsekuensi: "Candi berdiri dengan banyak penyumbang yang tercatat dalam prasasti pendek.", historis: true },
+        { id: "c", teks: "Pindah ke Sumatra bersama para pengikut Buddha.", konsekuensi: "Skenario alternatif: kamu bebas beribadah, tetapi candi di Jawa tidak selesai." }
+      ],
+      hasilHistoris: "Pembangunan Plaosan berlanjut, dan prasasti pendek di candi itu mencatat para penyumbangnya."
+    }
+  },
+  {
+    id: "evt0-027",
+    judul: "Candi Sambisari, candi Siwa yang tertimbun abu Merapi",
+    tahun: "sekitar 812–838",
+    mulai: 812,
+    akhir: 900,
+    lokasi: { nama: "Sambisari, Sleman, Yogyakarta", lat: -7.7226, lng: 110.4808, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Candi_Sambisari%2C_Hindu_Temple_of_Java_Indonesia_2013_e.jpg/960px-Candi_Sambisari%2C_Hindu_Temple_of_Java_Indonesia_2013_e.jpg", alt: "Candi Sambisari, candi Siwa di Sleman", sumber: "Wikimedia Commons · CC BY-SA 3.0" },
+    ringkas: "Candi Siwa dari awal abad ke-9 yang tertimbun endapan Merapi hingga ditemukan kembali pada 1966.",
+    cerita: {
+      L1: "Candi Sambisari berdiri di Sleman untuk memuja Siwa, diperkirakan dibangun sekitar tahun 812 sampai 838. Selama berabad-abad candi ini tertimbun endapan vulkanik. Seorang petani tidak sengaja menemukannya pada Juli 1966, dan pemugaran selesai pada 1987.  Candi ini berada di desa pertanian, sehingga keberadaannya tidak banyak diketahui selama beberapa generasi.",
+      L2: "Candi Sambisari berukuran kecil, tetapi bentuknya lengkap dan tersusun dengan rapi. Candi utama berdiri di tengah halamannya, dengan bangunan-bangunan pendamping di sekitarnya. Ketika ditemukan, bagian bawah candi masih terpendam dalam endapan pasir dan abu. Estimasi kedalaman penimbunan berbeda antarsumber, sehingga para peneliti belum sepakat tentang tebal lapisan tersebut. Penemuan kebetulan ini membuat pemerintah melakukan penggalian. Batu-batu candi yang sebelumnya tercerai-berai kemudian disusun kembali. Sambisari menjadi contoh penting bahwa pada abad ke-9 di Jawa Tengah tidak hanya candi besar seperti Prambanan yang dibangun. Candi kecil juga berdiri di lingkungan pedesaan dan sawah. Kisah ini juga menunjukkan bagaimana bencana alam dapat menyembunyikan sebuah bangunan sampai berabad-abad. Keberadaannya membantu memahami kehidupan di kawasan kaki Merapi, tempat banyak desa bergantung pada tanah subur dan air sungai yang berasal dari gunung itu.  Para ahli menduga candi-candi kecil seperti Sambisari dibangun oleh kalangan yang lebih luas daripada raja, sehingga peta candi Jawa Tengah menjadi lebih lengkap.",
+      L3: "Tahun pembangunan Sambisari didasarkan pada gaya arsitektur dan perbandingan dengan candi-candi di sekitarnya. Karena tidak ada prasasti pendiri yang jelas, tanggal awal abad ke-9 tetap bersifat perkiraan. Pertanyaan yang lebih rumit adalah kapan candi itu tertimbun. Banyak tulisan populer menyebut abad ke-9 sebagai masa penimbunan, tetapi itu sebenarnya tanggal pembangunan. Sebuah studi tentang letusan Merapi menempatkan endapan abu di Sambisari dan Kedulan dalam rentang abad ke-12 sampai ke-14, tetapi penulisnya sendiri menyatakan hubungan itu masih dugaan. Dengan kata lain, candi bisa saja dipakai cukup lama sebelum tertimbun. Hal ini juga membuka kemungkinan bahwa candi ditinggalkan karena sebab lain, dan bencana datang kemudian. Ada juga perbedaan pendapat tentang apakah bencana tertentu harus dikaitkan dengan perpindahan pusat Medang. Pertanyaan itu sudah dibahas pada peristiwa Mpu Sindok, dan Sambisari tidak memberikan jawaban yang pasti. Sambisari juga memperlihatkan bahaya membaca sejarah dari bukti yang sedikit. Penemuan lapisan abu dapat menjadi petunjuk, tetapi harus dibandingkan dengan data geologi dan arkeologi lain agar tidak menghasilkan kesimpulan yang terlalu cepat.  Dalam menafsirkan lapisan abu, peneliti perlu membedakan endapan yang terjadi dalam satu peristiwa dari endapan yang terbentuk berulang kali selama beberapa abad. Perbedaan itu menentukan apakah candi tertimbun mendadak atau perlahan.  Perbandingan dengan candi lain yang juga tertimbun dapat memperjelas apakah peristiwa seperti ini umum di kawasan kaki Merapi."
+    },
+    catatan: "Tahun pembangunan awal abad ke-9 berdasarkan gaya. Tahun penimbunan oleh abu Merapi belum pasti dan mungkin jauh lebih muda.",
+    sumber: ["Laporan penggalian Candi Sambisari (1966–1987)", "USGS, 10,000 Years of explosive eruptions of Merapi Volcano, Central Java", "Balai pelestarian cagar budaya Yogyakarta"],
+    kuis: {
+      tanya: "Apa yang menimbun Candi Sambisari?",
+      pilihan: ["Endapan abu vulkanik dari Gunung Merapi", "Air laut yang naik", "Gempa yang meruntuhkan bukit"],
+      benar: 0,
+      penjelasan: "Sambisari diduga tertimbun endapan abu dari Merapi. Tahun penimbunannya masih diperdebatkan."
+    },
+    keputusan: {
+      peran: "Petani pemilik sawah tempat candi ditemukan",
+      situasi: "Batu-batu candi muncul di sawahmu. Pemerintah menawarkan penggalian, tetapi sawahmu akan terganggu dan panen tahun ini bisa gagal.",
+      pilihan: [
+        { id: "a", teks: "Tutup penemuan dan tanam padi seperti biasa.", konsekuensi: "Skenario alternatif: panen aman, tetapi candi yang tersembunyi tetap terpendam." },
+        { id: "b", teks: "Laporkan penemuan agar candi digali dan dipugar.", konsekuensi: "Candi kembali terlihat, dan penggalian serta pemugaran berlangsung hingga 1987.", historis: true },
+        { id: "c", teks: "Jual batu-batu candi kepada kolektor.", konsekuensi: "Skenario alternatif: kamu mendapat uang, tetapi bagian candi hilang dari konteksnya." }
+      ],
+      hasilHistoris: "Penemuan itu dilaporkan, dan Candi Sambisari digali serta dipugar hingga selesai pada 1987."
+    }
+  },
+  {
+    id: "evt0-028",
+    judul: "Kuil Arjuna di Dieng dan prasasti Saka 731",
+    tahun: "809",
+    mulai: 800,
+    akhir: 850,
+    lokasi: { nama: "Dataran Tinggi Dieng, Banjarnegara, Jawa Tengah", lat: -7.2056, lng: 109.9222, presisi: "kawasan" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Arjuna_Temple_Complex_in_the_Dieng_Plateau.jpg/960px-Arjuna_Temple_Complex_in_the_Dieng_Plateau.jpg", alt: "Kompleks candi Arjuna di dataran tinggi Dieng", sumber: "Wikimedia Commons · Domain publik" },
+    ringkas: "Kelompok candi Siwa di dataran tinggi, dengan prasasti Saka 731 yang sama dengan 809 Masehi.",
+    cerita: {
+      L1: "Di dataran tinggi Dieng, Banjarnegara, berdiri kelompok candi Hindu yang dipersembahkan terutama untuk Siwa. Candi Arjuna dianggap yang tertua dan diperkirakan dibangun pada abad ke-8. Di dekatnya ditemukan prasasti berangka 731 Saka, yang sama dengan 809 Masehi.  Kompleks ini mudah dijangkau dari kota-kota sekitarnya dan menjadi tujuan kunjungan sampai sekarang.",
+      L2: "Kelompok candi Dieng terdiri atas beberapa bangunan, yaitu Arjuna, Semar, Srikandi, Puntadewa, dan Sembadra. Nama-nama tokoh wayang itu kemungkinan diberikan kemudian oleh masyarakat setempat, bukan oleh pembangun aslinya. Candi-candi itu berdiri di daerah tinggi yang berkabut dan dikelilingi lanskap vulkanik. Prasasti berangka 731 Saka disimpan di Museum Nasional dengan nomor inventaris D.57, dan ditemukan di belakang Candi Arjuna. Prasasti lain dari abad ke-8 ditulis dalam bahasa Melayu Kuno dan memuat daftar barang persembahan untuk Siwa. Keberadaan dua prasasti itu menunjukkan bahwa tempat ini sudah dikenal sebagai lokasi pemujaan sejak awal abad ke-9. Dieng sering disebut sebagai contoh awal arsitektur Hindu di Jawa, sehingga para peneliti membandingkannya dengan candi-candi di dataran Prambanan. Pengaruh kawasan ini terhadap perkembangan candi di Jawa Tengah belum sepenuhnya dipahami. Yang jelas, tempat ini menjadi pusat ibadah yang berdiri jauh dari istana, di kawasan pegunungan yang sulit dijangkau.  Lanskap dataran tinggi yang dingin membuat tempat ini berbeda dari candi-candi di dataran rendah Prambanan.",
+      L3: "Penanggalan Dieng masih diperdebatkan. Sebagian ahli menempatkan kelompok candi ini pada abad ke-7, sementara yang lain menganggapnya dari abad ke-8 atau bahkan ke-9. Tahun 809 menjadi titik acuan karena berasal dari prasasti yang dapat dibaca, tetapi prasasti itu tidak menyebut siapa pembangun candi. Karena itu, tahun 809 menunjukkan bahwa tulisan dibuat di kawasan ini pada masa tersebut, bukan bahwa Arjuna selesai pada tahun itu. Perbedaan pembacaan aksara juga muncul. Sumber modern tidak sepakat apakah prasasti itu ditulis dengan aksara Brahmi atau aksara Jawa Kuno tertua, sehingga pembaca perlu memeriksa laporan penelitian aslinya. Nama-nama wayang pada kelompok candi juga perlu dibedakan dari sejarah awal. Nama itu hidup dalam tradisi masyarakat sekitar dan tidak menjelaskan siapa yang membangun candi. Penelitian Dieng juga menyinggung peran lingkungan. Daerah pegunungan dengan sumber air dan kawah vulkanik mungkin dianggap sakral, tetapi bukti langsung tentang upacara di sana sangat terbatas. Karena itu, Dieng adalah contoh bagus untuk membedakan antara apa yang dapat dibuktikan dari prasasti dan apa yang hanya tampak dari bentuk bangunan. Setiap kesimpulan tentang penguasa atau agama di balik candi harus didasarkan pada bukti tertulis yang kuat.  Setiap tahun dari prasasti kuno perlu dikaitkan dengan sistem kalender yang dipakai saat itu, karena tahun Saka dan Masehi berselisih sekitar 78 tahun."
+    },
+    catatan: "Penanggalan kelompok Dieng masih diperdebatkan, dari abad ke-7 sampai ke-9. Tahun 809 berasal dari satu prasasti.",
+    sumber: ["Prasasti Saka 731 (Museum Nasional, D.57)", "Laporan penelitian Dieng (NUS Press)", "Smithsonian, catatan candi Dieng"],
+    kuis: {
+      tanya: "Berapa tahun Masehi yang sama dengan prasasti Saka 731?",
+      pilihan: ["809", "856", "1016"],
+      benar: 0,
+      penjelasan: "Tahun Saka 731 sama dengan 809 Masehi. Prasasti itu ditemukan di kawasan candi Arjuna di Dieng."
+    },
+    keputusan: {
+      peran: "Brahmana penjaga kuil di dataran tinggi Dieng",
+      situasi: "Warga dari desa-desa sekitar datang untuk bersembahyang, tetapi persediaan persembahan terbatas dan kuil perlu dibersihkan.",
+      pilihan: [
+        { id: "a", teks: "Tutup kuil bagi pengunjung agar terhindar dari kerusakan.", konsekuensi: "Skenario alternatif: kuil terjaga, tetapi hubungan dengan warga desa renggang." },
+        { id: "b", teks: "Atur persembahan bersama warga dan catat setiap sumbangan.", konsekuensi: "Kuil tetap dirawat, dan catatan sumbangan menjadi bagian dari tradisi pemeliharaan.", historis: true },
+        { id: "c", teks: "Pindahkan arca ke istana di dataran rendah.", konsekuensi: "Skenario alternatif: arca lebih aman, tetapi kuil di pegunungan kehilangan fungsinya." }
+      ],
+      hasilHistoris: "Prasasti berangka 731 Saka dan prasasti Melayu Kuno tentang persembahan untuk Siwa menunjukkan bahwa kuil ini dirawat dengan sumbangan dan pencatatan."
+    }
+  },
+  {
+    id: "evt0-029",
+    judul: "Wihara Abhayagiri di Ratu Boko dan kelompok Siwa di dekatnya",
+    tahun: "792–856",
+    mulai: 792,
+    akhir: 860,
+    lokasi: { nama: "Ratu Boko, Sleman, Yogyakarta", lat: -7.771, lng: 110.492, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ratu_Boko_front_gate_2014-03-31.jpg/960px-Ratu_Boko_front_gate_2014-03-31.jpg", alt: "Gerbang Ratu Boko", sumber: "Wikimedia Commons · CC BY-SA 3.0" },
+    ringkas: "Prasasti berangka 792 menyebut biksu Sinhala di wihara di atas bukit. Sekitar 856 seorang bangsawan Siwa membangun di dekatnya.",
+    cerita: {
+      L1: "Di atas bukit Ratu Boko, sekitar tiga kilometer di selatan Prambanan, pernah berdiri sebuah wihara Buddha. Sebuah prasasti berangka 792 menyebut biksu Sinhala dari komunitas Abhayagiri yang tinggal di sana. Sekitar tahun 856, seorang bangsawan Siwa bernama Kumbhayoni membangun bangunan di dekat dinding wihara itu.  Kawasan ini juga berada di jalur yang menghubungkan Prambanan dengan pusat-pusat ibadah lain di Jawa Tengah.",
+      L2: "Wihara Abhayagiri dibangun di tempat yang tinggi, sehingga pengunjung dapat melihat ke dataran Prambanan. Keberadaan biksu dari Sri Lanka di Jawa menunjukkan bahwa jaringan belajar agama Buddha pada masa itu sangat luas. Para biksu tidak hanya datang dari India, tetapi juga dari pusat-pusat lain di Asia Selatan. Sekitar enam puluh tahun kemudian, Kumbhayoni membangun bangunan Siwa yang letaknya hampir menempel dengan tembok wihara. Sundberg menyebutkan bahwa bangunan dan prasastinya berada dalam jarak kurang dari satu meter dari tembok Abhayagiri. Letak yang begitu dekat menimbulkan pertanyaan tentang maksudnya. Sebagian peneliti melihat hal itu sebagai kehadiran yang disengaja untuk menyaingi kelompok Buddha, bukan dukungan bagi mereka. Nama Ratu Boko sendiri berasal dari cerita rakyat tentang Raja Boko dalam kisah Roro Jonggrang, sehingga nama itu tidak berasal dari masa pembangunannya. Dengan demikian, Ratu Boko menjadi contoh bagaimana satu kawasan bisa menyimpan lapisan sejarah dari dua agama dan dua masa yang berbeda.  Tempat ini memperlihatkan bahwa kompleks keagamaan di bukit dapat berbeda dari candi-candi di dataran.",
+      L3: "Tahun 792 dan 856 berasal dari prasasti yang dibaca para ahli, tetapi pembacaannya tidak seragam. Sebagian sumber menyebut tahun 792 sampai 793, dan jenis aksaranya juga berbeda antarpenelitian, sehingga pembaca perlu memeriksa publikasi akademis. Jumlah prasasti Kumbhayoni yang masih ada juga dilaporkan berbeda oleh sumber yang berbeda. Penelitian Jordaan dan Colless pada 2004 membahas wihara ini sebagai bagian dari sejarah pendeta Buddha di Jawa. Sementara itu, bab buku tentang Buddha esoterik di Asia maritim memandang bangunan Kumbhayoni sebagai langkah yang memperlihatkan persaingan kelompok keagamaan. Kedua tafsir itu tidak sepenuhnya bertentangan. Keduanya menunjukkan bahwa para penguasa dan pejabat pada abad ke-9 dapat membangun tempat ibadah dekat dengan kelompok lain. Pertanyaan yang belum terjawab adalah apakah kelompok Siwa dan Buddha di Ratu Boko benar-benar bersaing, atau hanya hidup berdampingan. Sumber tidak menyebut apakah para biksu menanggapi kehadiran bangunan itu. Keheningan sumber ini penting karena banyak buku sejarah menggambarkan konflik agama dengan lebih pasti daripada bukti yang tersedia. Karena itu, kisah Ratu Boko sebaiknya diajarkan sebagai contoh kehidupan berdampingan yang masih diteliti, bukan sebagai pertikaian yang sudah pasti.  Pengajaran tentang kawasan ini sebaiknya menjelaskan apa yang diketahui dari prasasti, apa yang masih dugaan, dan apa yang berasal dari cerita rakyat.  Cerita rakyat tetap penting untuk memahami ingatan masyarakat, tetapi tidak boleh dipakai sebagai bukti peristiwa sejarah."
+    },
+    catatan: "Tahun 792 dan 856 berasal dari prasasti yang pembacaannya masih diperdebatkan. Sikap biksu terhadap bangunan Siwa tidak tercatat.",
+    sumber: ["Sundberg, SHIN IBS (tulisan tentang Abhayagiri)", "Jordaan dan Colless, Berkala Arkeologi (2004)", "Bab buku Esoteric Buddhism in Mediaeval Maritime Asia (Cambridge)"],
+    kuis: {
+      tanya: "Siapa Kumbhayoni menurut peristiwa ini?",
+      pilihan: ["Bangsawan Siwa yang membangun di dekat wihara Abhayagiri", "Biksu Sinhala dari komunitas Abhayagiri", "Raja Sriwijaya yang membangun Ratu Boko"],
+      benar: 0,
+      penjelasan: "Kumbhayoni adalah bangsawan Siwa yang membangun bangunan di dekat wihara Abhayagiri sekitar tahun 856."
+    },
+    keputusan: {
+      peran: "Biksu kepala wihara Abhayagiri di Ratu Boko",
+      situasi: "Seorang bangsawan Siwa membangun bangunan persis di dekat dinding wihara. Murid-muridmu merasa terganggu dan bertanya apa yang harus dilakukan.",
+      pilihan: [
+        { id: "a", teks: "Usir bangsawan itu dari kawasan wihara.", konsekuensi: "Skenario alternatif: wihara terlindungi, tetapi hubungan dengan penguasa bisa rusak." },
+        { id: "b", teks: "Biarkan bangunan itu berdiri dan teruskan kegiatan belajar di wihara.", konsekuensi: "Dua kelompok keagamaan hidup berdampingan di bukit yang sama.", historis: true },
+        { id: "c", teks: "Pindahkan seluruh wihara ke tempat lain.", konsekuensi: "Skenario alternatif: wihara aman dari gangguan, tetapi kawasan yang sudah dibangun ditinggalkan." }
+      ],
+      hasilHistoris: "Bangunan Siwa dan wihara Buddha berdiri berdekatan, sementara sikap para biksu terhadap bangunan itu tidak tercatat dalam sumber."
+    }
+  },
+  {
+    id: "evt0-030",
+    judul: "Kompleks Buddha Muara Takus di tepi Sungai Kampar",
+    tahun: "abad ke-11–12",
+    mulai: 1000,
+    akhir: 1150,
+    lokasi: { nama: "Muara Takus, Kampar, Riau", lat: 0.37, lng: 100.65, presisi: "kawasan" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Candi_Muara_Takus_%281%29.jpg/960px-Candi_Muara_Takus_%281%29.jpg", alt: "Candi Muara Takus, Riau", sumber: "Wikimedia Commons · CC BY 4.0" },
+    ringkas: "Kompleks candi Buddha Mahayana di Riau yang biasanya dikaitkan dengan Sriwijaya. Tanggalnya belum disepakati.",
+    cerita: {
+      L1: "Di tepi Sungai Kampar, Riau, berdiri kompleks candi Buddha yang biasanya dikaitkan dengan Sriwijaya. Sisa bangunannya umumnya dianggap berasal dari abad ke-11 dan ke-12. Namun, beberapa peneliti mengusulkan situs ini lebih tua, bahkan sejak abad ke-7.  Letaknya jauh dari Pulau Jawa, sehingga kompleks ini menunjukkan luasnya jaringan Buddha di Sumatra.",
+      L2: "Arsitektur kompleks ini menunjukkan ciri Buddha Mahayana. Pada batu pasirnya terdapat ukiran suku kata Buddha dan motif vajra, yaitu lambang kilat yang dipakai dalam tradisi Buddha tertentu. Sebuah prasasti di situs ini secara tentatif dikaitkan dengan raja Sriwijaya bernama Sri Cudamaniwarmadewa pada abad ke-11. Letaknya di tepi Sungai Kampar memperlihatkan bahwa Sriwijaya tidak hanya bergantung pada Palembang. Sungai-sungai di pedalaman Sumatra juga menjadi jalur penting untuk mengangkut hasil hutan dan emas ke pesisir. Soekmono mengusulkan bahwa sistem Sungai Kampar, tempat Muara Takus berada, mungkin merupakan Minanga Tamwan, sebuah nama yang disebut dalam prasasti Sriwijaya. Usulan ini belum diterima semua peneliti, tetapi menunjukkan bahwa pusat kekuasaan Sriwijaya mungkin tidak tunggal. Situs ini juga dilindungi sebagai cagar budaya nasional. Para pengunjung dapat melihat sisa candi di tengah hutan dan lapangan terbuka yang menjadi saksi kehidupan Buddha di pedalaman Riau.  Pada masa itu sungai menjadi jalan utama bagi pedagang dan pejabat yang bergerak antara pedalaman dan pesisir.",
+      L3: "Tanggal Muara Takus adalah masalah utama. Ensiklopedia umum menempatkan sisa bangunannya pada abad ke-11 dan ke-12, sedangkan usulan dari UNESCO menyebut kemungkinan awal abad ke-7 dengan mengaitkannya pada catatan biksu I-tsing tentang Sriwijaya. Usulan itu belum memiliki bukti langsung dari lapisan tanah yang dipublikasikan, sehingga harus dibaca sebagai kemungkinan. Perbedaan tanggal ini berpengaruh besar pada cara kita memahami Sriwijaya. Jika kompleks ini sudah ada sejak abad ke-7, ia menunjukkan bahwa jaringan Buddha di Sumatra jauh lebih tua daripada yang biasa diajarkan. Jika baru berkembang pada abad ke-11, ia mungkin mencerminkan perubahan pusat kekuasaan setelah serangan Chola. Usulan lokasi Minanga Tamwan juga bergantung pada pembacaan nama tempat yang masih diperdebatkan. Prasasti Kedukan Bukit tahun 683 biasanya dikaitkan dengan Palembang, sehingga usulan Kampar memerlukan bukti tambahan. Penelitian lapangan yang lebih rinci, termasuk penanggalan lapisan tanah dan analisis prasasti, akan sangat membantu. Sampai saat itu, Muara Takus paling tepat dibaca sebagai kompleks Buddha pedalaman yang penting tetapi asal-usul dan tanggalnya belum tuntas.  Perbandingan dengan situs lain di Sumatra, seperti Muaro Jambi, bisa membantu peneliti menyusun kronologi Buddha di pulau ini. Namun setiap perbandingan harus memperhitungkan perbedaan bahan bangunan dan sumber yang tersedia.  Penelitian lapangan yang lebih banyak akan membantu menjelaskan apakah kompleks ini berkembang bertahap atau dibangun dalam satu masa."
+    },
+    catatan: "Tanggal abad ke-11–12 dan kemungkinan abad ke-7 belum dipastikan. Hubungan dengan Sriwijaya bersifat dugaan.",
+    sumber: ["Entri ensiklopedia tentang Muara Takus (rujukan awal)", "UNESCO Silk Roads, Traces of Buddhism in Sumatra", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2"],
+    kuis: {
+      tanya: "Di tepi sungai apa kompleks Muara Takus berdiri?",
+      pilihan: ["Sungai Kampar", "Sungai Musi", "Sungai Brantas"],
+      benar: 0,
+      penjelasan: "Muara Takus berada di Kabupaten Kampar, Riau, dan dekat dengan Sungai Kampar."
+    },
+    keputusan: {
+      peran: "Pejabat pelabuhan di muara Sungai Kampar",
+      situasi: "Pedagang dan biksu dari hulu dan hilir sering singgah di tempatmu. Kamu harus memutuskan apakah membangun kompleks wihara untuk menampung dan menarik mereka.",
+      pilihan: [
+        { id: "a", teks: "Biarkan mereka singgah tanpa bangunan khusus.", konsekuensi: "Skenario alternatif: biaya rendah, tetapi tidak ada pusat ibadah yang menarik peziarah." },
+        { id: "b", teks: "Bangun kompleks wihara besar dengan candi-candi di tepi sungai.", konsekuensi: "Wihara menarik para peziarah, dan tanda kehadiran Buddha tetap terlihat di pedalaman Riau.", historis: true },
+        { id: "c", teks: "Tutup sungai bagi pedagang asing.", konsekuensi: "Skenario alternatif: kendali atas sungai terjaga, tetapi perdagangan dan sumbangan ikut terhenti." }
+      ],
+      hasilHistoris: "Kompleks candi Buddha Muara Takus berdiri di tepi Sungai Kampar, dan sisanya masih dapat dilihat hingga sekarang."
+    }
+  },
+  {
+    id: "evt0-031",
+    judul: "Wihara Cudamani di Nagapattinam dan hibah desa dari Chola",
+    tahun: "1005–1006",
+    mulai: 1005,
+    akhir: 1090,
+    lokasi: { nama: "Nagapattinam, Tamil Nadu, India", lat: 10.7656, lng: 79.8424, presisi: "kota" },
+    kategori: "diplomasi",
+    moda: "jong",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Brihadisvara_Temple_-_Thanjavur_peruvudaiyar_kovil_ttkcvrvb122k23iph_%28395%29.jpg/960px-Brihadisvara_Temple_-_Thanjavur_peruvudaiyar_kovil_ttkcvrvb122k23iph_%28395%29.jpg", alt: "Kuil Brihadisvara di Thanjavur, kuil Chola yang dibangun Rajaraja I", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
+    ringkas: "Raja Sriwijaya mendirikan wihara di pelabuhan Chola, dan Rajaraja I memberi hasil sebuah desa untuk merawatnya.",
+    cerita: {
+      L1: "Sekitar tahun 1005 atau 1006, raja Sriwijaya bernama Marawijayottunggawarman membangun wihara di Nagapattinam, pelabuhan utama Chola di India Selatan. Raja Chola, Rajaraja I, memberikan hasil sebuah desa bernama Anaimangalam untuk membiayai perawatan wihara itu.  Piagam itu termasuk bukti tertulis penting tentang hubungan langsung antara Chola dan wihara asing.",
+      L2: "Nagapattinam adalah pelabuhan yang ramai dengan pedagang dari berbagai negeri. Bagi Sriwijaya, membangun wihara di sana berarti menempatkan pusat ibadah Buddha di tengah jaringan dagang India Selatan. Wihara itu dinamai Cudamani, yang sejalan dengan nama raja pada masa pembangunannya. Dalam piagam tembaga Rajaraja I disebutkan sebuah ruang suci Buddha yang tinggi di dalam wihara. Hal ini memberi gambaran bahwa bangunan itu cukup megah dan dikenal oleh orang-orang yang datang ke pelabuhan. Pada tahun 1090, Kulottunga I mengeluarkan piagam lain yang memberi wihara itu nama tambahan, yaitu Rajarajap-perumpalli. Perubahan nama ini menunjukkan bahwa penguasa Chola ikut menjaga kedudukan wihara sebagai bagian dari kebijakan mereka terhadap pedagang asing. Hubungan seperti ini memperlihatkan bahwa kerja sama keagamaan antara Sriwijaya dan Chola tidak selalu berakhir dengan permusuhan. Seperti wihara Nalanda pada abad sebelumnya, Cudamani menunjukkan bahwa sumbangan keagamaan dapat menjadi bentuk diplomasi antarnegara di laut Asia.  Hubungan ini juga tampaknya menunjukkan bahwa pedagang Sriwijaya dikenal dan dihormati di pelabuhan-pelabuhan India Selatan.",
+      L3: "Tanggal pemberian desa menjadi bahan perdebatan. Penanggalan piagam Rajaraja I bergantung pada tahun pemerintahan ke-21 sang raja, dan sumber berbeda menerjemahkannya menjadi 1005 atau 1006. Perbedaan satu tahun ini tidak mengubah isi hubungan kedua kerajaan, tetapi perlu dicatat dalam buku pelajaran. Nama raja Sriwijaya juga memiliki beberapa bentuk. Sumber Tamil dan Sanskerta memakai nama yang berbeda untuk raja yang sama, sehingga para ahli harus menyesuaikan ejaan dari setiap sumber. Nasib bangunan setelah piagam itu juga tidak jelas. Beberapa ringkasan modern menyebut bangunan itu rusak atau dihancurkan kemudian, tetapi sumber-sumber tersebut sering berupa salinan tanpa rujukan yang kuat, sehingga harus dicek dengan terbitan ilmiah. Para sejarawan seperti Karashima dan Subbarayalu membaca piagam-piagam Chola dengan teliti dan menunjukkan bahwa hibah kepada wihara asing termasuk strategi diplomasi. Pola itu sejalan dengan pemberian sumbangan kepada Nalanda pada abad ke-9. Namun, karena hubungan ini berubah menjadi perang pada 1025, para peneliti perlu berhati-hati agar tidak menganggap semua hubungan antara Chola dan Sriwijaya bersifat damai. Piagam ini merekam satu fase dari hubungan yang panjang, bukan keseluruhan ceritanya.  Ringkasan modern yang tidak merujuk pada piagam asli sebaiknya tidak dipakai sebagai dasar pengajaran, karena detail seperti nama desa dan tahun dapat berubah ketika disalin ulang.  Pembaca juga perlu membedakan antara hibah yang tercatat dan pelaksanaannya di lapangan, karena piagam tidak selalu menjelaskan apa yang terjadi kemudian."
+    },
+    catatan: "Tahun 1005 atau 1006 bergantung pada penafsiran tahun pemerintahan Rajaraja I. Nasib wihara setelah itu tidak jelas.",
+    sumber: ["Piagam tembaga Leiden yang lebih besar (Rajaraja I, tahun ke-21)", "Piagam tembaga Leiden yang lebih kecil (Kulottunga I, 1090)", "Karashima dan Subbarayalu, studi piagam Chola"],
+    kuis: {
+      tanya: "Apa nama wihara di Nagapattinam yang menerima hibah dari Rajaraja I?",
+      pilihan: ["Wihara Cudamani", "Kuil Brihadisvara", "Wihara Nalanda"],
+      benar: 0,
+      penjelasan: "Wihara Cudamani dibangun dengan bantuan Rajaraja I dan menerima hasil desa Anaimangalam untuk perawatannya."
+    },
+    keputusan: {
+      peran: "Penguasa Nagapattinam",
+      situasi: "Utusan Sriwijaya meminta tanah untuk membangun wihara bagi pedagangnya. Sebagian pedagang lokal keberatan karena ruang di pelabuhan terbatas.",
+      pilihan: [
+        { id: "a", teks: "Tolak permintaan itu agar pelabuhan tidak penuh.", konsekuensi: "Skenario alternatif: pelabuhan lega, tetapi hubungan dengan Sriwijaya memburuk." },
+        { id: "b", teks: "Beri sebuah desa dan izin membangun wihara, dengan hasilnya untuk perawatan.", konsekuensi: "Wihara berdiri dan hubungan keagamaan dengan Sriwijaya terjalin.", historis: true },
+        { id: "c", teks: "Minta bayaran besar dari utusan itu sebagai imbalan.", konsekuensi: "Skenario alternatif: kas pelabuhan bertambah, tetapi kerja sama diplomatik menjadi renggang." }
+      ],
+      hasilHistoris: "Rajaraja I memberikan hasil desa Anaimangalam untuk wihara Cudamani, dan piagam tembaga mencatat hibah itu."
+    }
+  },
+  {
+    id: "evt0-032",
+    judul: "Kapal bercadik di relief Borobudur",
+    tahun: "sekitar abad ke-9",
+    mulai: 830,
+    akhir: 900,
+    lokasi: { nama: "Borobudur, Magelang, Jawa Tengah", lat: -7.6079, lng: 110.2038, presisi: "situs" },
+    kategori: "perdagangan",
+    moda: "jong",
+    gambar: { url: "/menu/borobudur-ship-304e2f-500.jpg", alt: "Relief kapal bercadik di Borobudur", sumber: "Wikimedia Commons · lihat SUMBER.txt" },
+    ringkas: "Relief di lorong Borobudur memperlihatkan kapal bercadik yang menjadi gambaran pelayaran Jawa pada abad ke-9.",
+    cerita: {
+      L1: "Di salah satu lorong Borobudur terpahat relief kapal besar dengan layar, tiang, dan cadik di sisi lambung. Kapal semacam ini dipakai untuk pelayaran antarpulau. Relief itu menjadi salah satu bukti paling jelas tentang pelayaran Jawa pada abad ke-9.  Kapal itu menjadi gambaran penting tentang pelaut yang bekerja di perairan antara Jawa dan pulau-pulau lain.",
+      L2: "Kapal dalam relief Borobudur memiliki cadik, yaitu bambu atau kayu yang dipasang di sisi lambung untuk menjaga kapal tetap stabil di laut. Bentuk seperti ini memungkinkan kapal membawa muatan berat dan berlayar cukup jauh dari pantai. Para ahli menduga kapal-kapal tersebut membawa barang seperti beras, garam, hasil hutan, dan rempah antara pelabuhan di Jawa dan pulau-pulau lain. Relief kapal tidak hanya menunjukkan bentuk perahu, tetapi juga awak yang sedang bekerja, sehingga pemahat tampaknya ingin menggambarkan kehidupan pelaut. Dalam relief itu juga terlihat tiang dan layar yang diikat dengan tali, yang memberi gambaran tentang teknologi pelayaran lokal sebelum kapal-kapal besar dari luar negeri datang lebih sering. Karena Borobudur dibangun dan dipahat dalam waktu lama, relief kapal ini menjadi catatan visual yang berharga bagi peneliti pelayaran Nusantara.  Pelaut yang mengendalikan kapal seperti itu harus memahami arah angin musim dan letak karang, karena pelayaran jauh bergantung pada pengetahuan lokal yang diwariskan turun-temurun. Pengetahuan itu sering tidak tertulis, sehingga relief menjadi salah satu cara yang tersisa untuk memahaminya.",
+      L3: "Para sejarawan membaca relief kapal Borobudur dengan hati-hati, karena pahatan itu tidak selalu menggambarkan kenyataan secara harfiah. Bentuk kapal bisa dipengaruhi oleh konvensi seni dan simbol keagamaan, sehingga detailnya tidak bisa langsung dijadikan gambar teknis perahu. Namun pahatan tersebut tetap penting karena memperlihatkan bahwa pelayaran sudah dikenal luas di kalangan masyarakat Jawa pada masa itu. Sebagian peneliti mengaitkan relief kapal dengan jalur perdagangan antara Jawa, Sumatra, dan pelabuhan di Asia Selatan. Hubungan ini masih bersifat dugaan, karena relief itu tidak menyebut tujuan pelayaran atau nama pelabuhan. Pertanyaan lain menyangkut siapa yang mengoperasikan kapal. Apakah pelaut lokal, pedagang asing, atau keduanya, tidak dapat dipastikan dari relief saja. Sumber tertulis dari masa itu sangat sedikit tentang kapal Jawa, sehingga relief Borobudur menjadi salah satu sumber utama yang tersisa. Perbandingan dengan temuan kapal karam seperti di perairan Belitung dapat membantu melengkapi gambaran, tetapi setiap perbandingan tetap perlu memperhatikan perbedaan waktu dan tempat. Dengan demikian, relief kapal mengajarkan bahwa pelayaran Nusantara harus dipelajari dari berbagai jenis bukti yang saling melengkapi.  Perbandingan dengan kapal dalam sumber lain, seperti catatan pedagang Arab dan Tiongkok, dapat membantu melihat jenis kapal yang berlayar di kawasan ini, meskipun setiap sumber memiliki sudut pandangnya sendiri.  Relief semacam ini juga perlu dibaca bersama teks dan benda lain dari masa yang sama agar gambarannya lebih utuh."
+    },
+    catatan: "Relief kapal menggambarkan jenis perahu, tetapi detailnya dapat dipengaruhi konvensi seni. Tujuan pelayarannya tidak tercatat.",
+    sumber: ["Sejarah Nasional Indonesia II", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2", "Dokumentasi relief Borobudur (Wikimedia Commons)"],
+    kuis: {
+      tanya: "Apa fungsi cadik pada kapal dalam relief Borobudur?",
+      pilihan: ["Menjaga kapal tetap stabil di laut", "Menjadi tempat menyimpan air minum", "Menjadi hiasan tanpa fungsi"],
+      benar: 0,
+      penjelasan: "Cadik dipasang di sisi lambung untuk menjaga kestabilan kapal saat berlayar di laut."
+    },
+    keputusan: {
+      peran: "Nakhoda kapal dagang di pelabuhan Jawa Tengah",
+      situasi: "Kamu ingin membawa beras dan garam ke pulau seberang. Angin musim sedang tidak menentu dan kapalmu masih sederhana.",
+      pilihan: [
+        { id: "a", teks: "Berlayar sekarang juga tanpa menunggu angin yang stabil.", konsekuensi: "Skenario alternatif: perjalanan lebih cepat, tetapi risiko karam sangat besar." },
+        { id: "b", teks: "Tunggu musim yang tenang dan lengkapi kapal dengan cadik.", konsekuensi: "Kapal lebih stabil dan barang sampai dengan selamat.", historis: true },
+        { id: "c", teks: "Jual barang di pelabuhan terdekat dan batalkan pelayaran.", konsekuensi: "Skenario alternatif: aman, tetapi keuntungan dagang hilang." }
+      ],
+      hasilHistoris: "Relief Borobudur menunjukkan kapal bercadik sebagai bagian dari kehidupan pelaut Jawa pada abad ke-9."
+    }
+  },
+  {
+    id: "evt0-033",
+    judul: "Candi Mendut dan arca di dalamnya",
+    tahun: "sekitar abad ke-9",
+    mulai: 830,
+    akhir: 900,
+    lokasi: { nama: "Mendut, Magelang, Jawa Tengah", lat: -7.6, lng: 110.2274, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mendut_Java_Indonesia_Candi-Mendut-02.jpg/960px-Mendut_Java_Indonesia_Candi-Mendut-02.jpg", alt: "Candi Mendut dilihat dari depan", sumber: "Wikimedia Commons · CC BY-SA 3.0" },
+    ringkas: "Candi Buddha yang berdiri segaris dengan Borobudur dan Pawon, dengan tiga arca besar di dalam ruangnya.",
+    cerita: {
+      L1: "Candi Mendut berdiri tidak jauh dari Borobudur, dan letaknya hampir segaris dengan Pawon serta Borobudur. Di dalam ruang utamanya terdapat tiga arca batu besar yang menggambarkan tokoh-tokoh Buddha. Candi ini diperkirakan dibangun sekitar abad ke-9.  Candi ini juga sering disebut sebagai bagian dari kawasan ziarah yang luas di sekitar Borobudur.",
+      L2: "Arca di dalam Candi Mendut berjajar di ruang utama, dan tokoh di tengahnya dianggap sebagai Buddha. Dua arca lain diduga menggambarkan Avalokiteshvara dan Vajrapani, dua bodhisattwa yang sering dipuja dalam tradisi Buddha Mahayana. Penempatan arca dalam satu ruang seperti ini memperlihatkan bagaimana umat dapat memberi penghormatan kepada beberapa tokoh sekaligus. Dinding luar candi dihiasi relief dan pahatan yang menunjukkan keterampilan pemahat Jawa Tengah pada masa itu. Mendut sering dikunjungi peziarah yang ingin melihat rangkaian candi Buddha di sekitar Borobudur. Keberadaannya membantu menjelaskan bahwa Borobudur bukan satu-satunya bangunan suci di kawasan itu. Candi-candi di sekitarnya membentuk jaringan tempat ibadah yang saling berhubungan dalam satu kawasan. Hal ini memperlihatkan bahwa penguasa dan masyarakat Jawa Tengah pada abad ke-9 membangun kawasan suci yang luas, bukan hanya satu candi besar.  Candi ini kecil dibandingkan Borobudur, tetapi tetap menjadi tempat penghormatan yang penting bagi umat Buddha pada masanya. Ruangnya yang tertutup membuat suasana ibadah lebih intim daripada candi besar yang terbuka di puncaknya.",
+      L3: "Tahun pembangunan Mendut bersumber dari perkiraan gaya dan perbandingan dengan candi lain, karena tidak ada prasasti pendiri yang jelas. Karena itu penanggalan abad ke-9 perlu dipahami sebagai perkiraan, bukan tahun yang pasti. Identifikasi ketiga arca juga bersifat tafsiran. Nama Avalokiteshvara dan Vajrapani sering dipakai berdasarkan atribut yang tampak pada arca, tetapi tidak ada tulisan di candi yang menyebut nama tokoh-tokoh tersebut secara langsung. Para peneliti juga memperdebatkan hubungan Mendut dengan Borobudur. Sebagian melihat keduanya sebagai bagian dari satu rencana kawasan, sedangkan yang lain menganggap Mendut dibangun terpisah lalu masuk dalam jaringan ziarah yang sama. Keduanya masih mungkin benar, dan bukti yang tersedia belum cukup untuk memilih salah satunya. Pertanyaan tentang siapa yang mendanai Mendut juga belum terjawab. Keberadaan raja Syailendra sering dikaitkan dengan candi-candi Buddha di kawasan itu, tetapi bukti langsung untuk Mendut masih terbatas. Catatan kolonial dan pemugaran berulang juga membuat sebagian bentuk asli candi sulit dipastikan. Karena itu, Mendut sebaiknya dibaca sebagai bagian dari kawasan Borobudur yang lebih luas, dengan kesimpulan yang tetap terbuka.  Bagian atap yang kini terlihat juga merupakan hasil pemugaran, sehingga para pengunjung sebaiknya membedakan bagian asli dari bagian yang diperbarui.  Perbedaan tanggal dan fungsi antara Mendut dan candi lain di sekitarnya sering menjadi bahan diskusi dalam pembelajaran."
+    },
+    catatan: "Tahun pembangunan dan identifikasi arca masih perkiraan. Hubungan dengan Borobudur diperdebatkan.",
+    sumber: ["J.G. de Casparis, Prasasti Indonesia I (1950)", "Sejarah Nasional Indonesia II", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2"],
+    kuis: {
+      tanya: "Candi Mendut berdiri di kawasan mana?",
+      pilihan: ["Dekat Borobudur di Magelang", "Di tepi Sungai Brantas", "Di dataran tinggi Dieng"],
+      benar: 0,
+      penjelasan: "Mendut berada tidak jauh dari Borobudur di Magelang, dan letaknya hampir segaris dengan Pawon serta Borobudur."
+    },
+    keputusan: {
+      peran: "Pemahat yang ditugasi menghias ruang utama Mendut",
+      situasi: "Pemimpin proyek ingin tiga arca besar diletakkan di ruang utama. Ada yang menyarankan hanya satu arca Buddha saja.",
+      pilihan: [
+        { id: "a", teks: "Pasang satu arca Buddha saja agar ruang lebih lapang.", konsekuensi: "Skenario alternatif: pekerjaan cepat, tetapi penghormatan kepada tokoh lain tidak terwakili." },
+        { id: "b", teks: "Pasang tiga arca yang menggambarkan Buddha dan dua bodhisattwa.", konsekuensi: "Ruang utama menjadi lengkap sebagai tempat penghormatan bersama.", historis: true },
+        { id: "c", teks: "Tunda pemasangan arca sampai ada keputusan dari raja.", konsekuensi: "Skenario alternatif: pekerjaan tertunda lama tanpa kepastian." }
+      ],
+      hasilHistoris: "Candi Mendut berdiri dengan tiga arca besar di ruang utamanya, sesuai dengan tradisi penghormatan Buddha Mahayana."
+    }
+  },
+  {
+    id: "evt0-034",
+    judul: "Candi Pawon di antara Mendut dan Borobudur",
+    tahun: "sekitar abad ke-9",
+    mulai: 830,
+    akhir: 900,
+    lokasi: { nama: "Pawon, Borobudur, Magelang, Jawa Tengah", lat: -7.605, lng: 110.218, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Candi_Pawon_-_019_Pavon_%288612044832%29.jpg/960px-Candi_Pawon_-_019_Pavon_%288612044832%29.jpg", alt: "Candi Pawon di Magelang", sumber: "Wikimedia Commons · CC BY 2.0" },
+    ringkas: "Candi kecil yang berdiri di antara Mendut dan Borobudur, diduga bagian dari satu rangkaian upacara ziarah.",
+    cerita: {
+      L1: "Candi Pawon berdiri di antara Mendut dan Borobudur, dan ketiganya diduga berada pada satu garis. Candi ini lebih kecil daripada Borobudur, tetapi memiliki bentuk yang rapi. Pawon diperkirakan dibangun sekitar abad ke-9.  Candi ini memiliki bentuk yang lebih ringkas dibanding Borobudur dan Mendut, sehingga sering dianggap sebagai pelengkap dalam rangkaian ziarah.",
+      L2: "Pawon adalah candi kecil yang dibangun dengan batu andesit seperti candi-candi lain di kawasan Borobudur. Bentuk dasarnya sederhana, tetapi ruangnya dapat dimasuki peziarah. Para peneliti menduga Pawon dan Mendut menjadi bagian dari rangkaian kunjungan sebelum peziarah mencapai Borobudur. Perjalanan dari satu candi ke candi lain dapat dibaca sebagai bentuk ziarah yang bertahap. Dengan demikian, kawasan ini tidak hanya berisi satu bangunan besar, tetapi juga beberapa tempat yang dipakai untuk persiapan dan penghormatan. Hubungan antara Pawon dan Borobudur juga memperlihatkan bahwa para pembangun menata lingkungan suci dengan perhitungan letak yang cermat. Hal ini membuat kawasan Borobudur menjadi contoh perencanaan ruang keagamaan yang luas pada abad ke-9.  Pada masa ketika kawasan ini ramai dikunjungi, peziarah kemungkinan membawa persembahan kecil dan berdoa di setiap candi. Kebiasaan semacam itu membuat setiap bangunan memiliki peran tersendiri dalam perjalanan ziarah. Arsitektur yang sederhana membuat Pawon mudah dipahami sebagai bagian dari sistem yang lebih besar. Pengunjung masa kini dapat membandingkan langsung ketiga candi ini dengan berjalan kaki di kawasan yang sama.",
+      L3: "Penamaan Pawon berasal dari tradisi setempat dan tidak menunjukkan fungsi asli candi. Nama itu kemudian dipakai untuk menyebut candi kecil tersebut, sehingga pembaca tidak boleh mengira nama itu berasal dari masa pembangunannya. Tahun pembangunan Pawon juga bersifat perkiraan karena tidak ada prasasti pendiri yang jelas. Para peneliti membandingkan gaya pahatan dan bentuk candi untuk menentukan urutannya. Sebagian menganggap Pawon dibangun bersamaan dengan Mendut, sedangkan yang lain menempatkannya sedikit lebih awal atau lebih akhir. Pertanyaan tentang fungsi ritual juga terbuka. Kemungkinan candi ini dipakai untuk persiapan sebelum ziarah, tempat penghormatan, atau bagian dari rangkaian upacara yang lebih besar. Dugaan itu masuk akal, tetapi bukti langsungnya belum ada. Hubungan garis lurus antara Pawon, Mendut, dan Borobudur sering dibahas, tetapi pengukuran semacam itu juga perlu diperiksa ulang oleh peneliti yang meneliti denah kawasan. Karena itu, Pawon dapat dipelajari sebagai bagian dari perencanaan kawasan suci, sambil tetap mengakui bahwa rincian fungsi dan tanggalnya masih belum sepenuhnya terjawab.  Sebagian peneliti menilai penataan candi di sekitar Borobudur mengikuti gagasan arsitektur dan kepercayaan yang berkembang di Jawa pada abad ke-9, tetapi bukti langsungnya masih terbatas. Karena itu pembahasan tentang penataan kawasan ini perlu disertai catatan bahwa banyak hal masih berupa dugaan.  Karena itu tidak semua penjelasan tentang fungsi Pawon dapat dianggap sebagai pengetahuan yang sudah pasti."
+    },
+    catatan: "Tahun pembangunan Pawon bersifat perkiraan. Fungsi ritualnya masih dugaan.",
+    sumber: ["J.G. de Casparis, Prasasti Indonesia I (1950)", "Sejarah Nasional Indonesia II", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2"],
+    kuis: {
+      tanya: "Candi Pawon terletak di antara candi apa?",
+      pilihan: ["Mendut dan Borobudur", "Prambanan dan Sewu", "Gedong Songo dan Dieng"],
+      benar: 0,
+      penjelasan: "Pawon diduga berada pada satu garis dengan Mendut dan Borobudur."
+    },
+    keputusan: {
+      peran: "Pemimpin rombongan peziarah dari desa sekitar",
+      situasi: "Rombongan ingin berziarah ke Borobudur. Sebagian ingin langsung ke candi utama, sebagian ingin singgah di candi-candi kecil terlebih dahulu.",
+      pilihan: [
+        { id: "a", teks: "Langsung ke Borobudur tanpa singgah.", konsekuensi: "Skenario alternatif: perjalanan lebih singkat, tetapi tahapan ziarah dilewatkan." },
+        { id: "b", teks: "Singgah di Mendut dan Pawon sebelum mencapai Borobudur.", konsekuensi: "Ziarah dilakukan bertahap melalui kawasan candi.", historis: true },
+        { id: "c", teks: "Pulang saja karena perjalanan dianggap terlalu jauh.", konsekuensi: "Skenario alternatif: rombongan tidak menjalankan ziarah sama sekali." }
+      ],
+      hasilHistoris: "Pawon diduga menjadi bagian dari rangkaian candi yang dilewati peziarah menuju Borobudur."
+    }
+  },
+  {
+    id: "evt0-035",
+    judul: "Goa Gajah, pertapaan di Bedulu, Bali",
+    tahun: "abad ke-11",
+    mulai: 1000,
+    akhir: 1100,
+    lokasi: { nama: "Bedulu, Gianyar, Bali", lat: -8.5245, lng: 115.2906, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Goa_Gajah%2C_Bedulu%2C_Bali%2C_20220824_0926_0536.jpg/960px-Goa_Gajah%2C_Bedulu%2C_Bali%2C_20220824_0926_0536.jpg", alt: "Goa Gajah di Bedulu, Bali", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
+    ringkas: "Pertapaan yang dipahat di tebing batu di Bali, dengan relief dan ceruk untuk bertapa.",
+    cerita: {
+      L1: "Goa Gajah di Bedulu, Gianyar, Bali, adalah pertapaan yang dipahat di tebing batu. Di pintu masuknya terdapat relief yang menggambarkan tokoh-tokoh agama. Pertapaan ini diperkirakan dibangun pada abad ke-11, pada masa pemerintahan raja-raja Bali.  Gua ini sering dikunjungi sebagai bagian dari perjalanan mengenal sejarah Bali.",
+      L2: "Goa Gajah memiliki ceruk-ceruk kecil yang dipakai untuk bertapa, dan beberapa ruang kecil yang diduga digunakan oleh pendeta. Di sekitar gua terdapat kolam dan pancuran air yang dipahat dari batu. Air dari kolam itu dianggap suci dan dipakai dalam upacara keagamaan. Relief di pintu gua menggambarkan figur yang dihormati, dan bentuknya menunjukkan pengaruh seni dari tradisi Hindu dan Buddha. Pertapaan seperti ini memperlihatkan bahwa kehidupan spiritual di Bali sudah berkembang sebelum abad ke-13. Lokasinya dekat jalur yang menghubungkan pusat-pusat kerajaan di Bali bagian tengah. Karena itu, pertapaan ini sering dibaca sebagai bagian dari jaringan tempat suci Bali pada masa itu. Gua dan kolamnya juga masih dikunjungi dan dihormati oleh masyarakat sekitar sampai sekarang.  Tebing tempat gua ini dipahat juga merupakan bagian dari lanskap Bedulu, yang pada masa lampau menjadi pusat kegiatan di wilayah tengah Bali. Dengan pengaruh seni yang bercampur, Goa Gajah menunjukkan bahwa Bali menerima gagasan keagamaan dari luar dan mengolahnya sesuai tradisinya sendiri. Pengunjung masa kini dapat melihat bagaimana ceruk dan pintu gua disusun dengan rapi.",
+      L3: "Tahun pembangunan Goa Gajah berasal dari perkiraan gaya dan perbandingan dengan situs lain di Bali, karena prasasti langsung tentang gua ini terbatas. Karena itu, abad ke-11 harus dibaca sebagai perkiraan. Penghubungan Goa Gajah dengan masa pemerintahan Udayana sering disebut dalam tulisan populer, tetapi hubungan itu perlu ditinjau ulang. Sumber yang tersedia tidak memastikan siapa pendiri pertapaan dan siapa yang dipuja di sana. Identifikasi relief juga beragam. Sebagian peneliti menafsirkan figur di pintu sebagai tokoh Hindu, sedangkan yang lain melihat unsur Buddha. Perpaduan kedua tradisi ini dapat terjadi karena di Bali pada masa itu banyak tempat suci dipakai bersama. Fungsi kolam dan pancuran juga diperdebatkan, karena penggunaan ritual dapat berubah dari satu generasi ke generasi lain. Pemugaran dan penggalian di kawasan itu menemukan benda-benda kecil, tetapi belum cukup untuk menyusun kronologi yang lengkap. Karena itu, Goa Gajah dapat dipelajari sebagai contoh kehidupan keagamaan Bali abad ke-11, dengan catatan bahwa banyak rinciannya masih terbuka untuk penelitian lebih lanjut.  Nama Goa Gajah sendiri diperkirakan berasal dari tradisi setempat dan tidak selalu menggambarkan fungsi aslinya. Penamaan seperti itu sering berubah dari waktu ke waktu, sehingga pembaca perlu memisahkan nama modern dari bukti yang tersisa.  Penelitian lanjutan di kawasan Bedulu dapat membantu menjelaskan kronologi tempat suci ini secara lebih utuh."
+    },
+    catatan: "Tahun pembangunan abad ke-11 dan hubungan dengan Udayana masih perkiraan. Identitas figur relief diperdebatkan.",
+    sumber: ["Goris, Prasasti Bali (1954)", "Sejarah Nasional Indonesia II", "Bernet Kempers, Monumental Bali"],
+    kuis: {
+      tanya: "Di mana Goa Gajah berada?",
+      pilihan: ["Bedulu, Gianyar, Bali", "Dieng, Jawa Tengah", "Tanjore, India Selatan"],
+      benar: 0,
+      penjelasan: "Goa Gajah adalah pertapaan yang dipahat di tebing batu di Bedulu, Gianyar, Bali."
+    },
+    keputusan: {
+      peran: "Pendeta yang menjaga pertapaan di tebing Bedulu",
+      situasi: "Warga desa ingin menggunakan kolam pertapaan untuk mengairi sawah. Namun air itu dipakai dalam upacara keagamaan.",
+      pilihan: [
+        { id: "a", teks: "Izinkan warga mengambil air untuk sawah tanpa batas.", konsekuensi: "Skenario alternatif: sawah terairi, tetapi kolam suci berkurang dan upacara terganggu." },
+        { id: "b", teks: "Atur pembagian air dan sisihkan untuk upacara keagamaan.", konsekuensi: "Kolam tetap dipakai untuk upacara dan warga memperoleh air secukupnya.", historis: true },
+        { id: "c", teks: "Tutup kolam dan larang semua orang mendekatinya.", konsekuensi: "Skenario alternatif: kolam aman, tetapi warga kehilangan sumber air." }
+      ],
+      hasilHistoris: "Pertapaan Goa Gajah tetap dihormati sebagai tempat suci, dan kolamnya dipakai dalam upacara keagamaan."
+    }
+  },
+  {
+    id: "evt0-036",
+    judul: "Candi Gedong Songo di lereng Ungaran",
+    tahun: "sekitar abad ke-8–9",
+    mulai: 800,
+    akhir: 880,
+    lokasi: { nama: "Bandungan, Semarang, Jawa Tengah", lat: -7.2, lng: 110.4, presisi: "kawasan" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Larger_Shiva_Temple%2C_Gedong_Songo_III%2C_1210.jpg/960px-Larger_Shiva_Temple%2C_Gedong_Songo_III%2C_1210.jpg", alt: "Candi Siwa besar di Gedong Songo", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
+    ringkas: "Kelompok candi Siwa di lereng Gunung Ungaran, yang namanya berarti sembilan bangunan.",
+    cerita: {
+      L1: "Gedong Songo adalah kelompok candi Siwa yang berdiri di lereng Gunung Ungaran, dekat Bandungan, Semarang. Namanya berarti sembilan bangunan, meskipun sisa yang masih terlihat lebih sedikit. Candi-candi ini diperkirakan dibangun sekitar abad ke-8 sampai ke-9.  Sisa candi yang tersebar di lereng ini menjadi daya tarik bagi pengunjung dari berbagai kota di Jawa Tengah.",
+      L2: "Candi-candi Gedong Songo tersebar di beberapa teras pada lereng gunung, sehingga pengunjung harus mendaki untuk melihat setiap bangunan. Bangunan utama di kelompok ini didedikasikan untuk Siwa, dan beberapa bangunan lain diduga memuat arca pendamping. Pemilihan lokasi di lereng gunung memperlihatkan bahwa tempat tinggi dianggap sakral oleh pembangunnya. Udara sejuk dan pemandangan luas juga membuat kawasan ini cocok untuk tempat bertapa. Di sekitar candi terdapat sisa-sisa sumber air yang dipakai dalam kehidupan sehari-hari dan mungkin dalam upacara. Gedong Songo menjadi bukti bahwa pembangunan candi di Jawa Tengah tidak hanya terjadi di dataran rendah, tetapi juga di kawasan pegunungan yang sulit dijangkau.  Setiap teras memiliki bangunan dengan ukuran yang berbeda, dan susunan ini memperlihatkan bahwa pembangun memilih letak satu per satu sesuai bentuk lereng. Udara pegunungan yang sejuk dan pemandangan ke arah dataran membuat tempat ini terasa jauh dari keramaian kota. Dalam kebudayaan Jawa, tempat yang tinggi sering dianggap dekat dengan dunia para dewa, sehingga letak candi di pegunungan juga mengandung makna keagamaan. Bangunan-bangunan kecil di sekitarnya mungkin dipakai untuk ritual yang berbeda, meskipun fungsi masing-masing belum sepenuhnya diketahui. Pengunjung yang mendaki dapat merasakan bagaimana letak candi menyesuaikan diri dengan medan.",
+      L3: "Tanggal Gedong Songo bergantung pada perbandingan gaya dengan candi-candi lain di Jawa Tengah. Karena tidak ada prasasti pendiri yang jelas, abad ke-8 sampai ke-9 sebaiknya dipandang sebagai perkiraan. Beberapa tulisan populer menyebut tahun tertentu dengan yakin, tetapi sumber yang dapat diverifikasi lebih berhati-hati. Pertanyaan tentang pendanaan dan pembangunan juga belum terjawab. Kelompok candi di pegunungan membutuhkan tenaga dan bahan yang sulit diangkut, sehingga pembangunannya kemungkinan melibatkan banyak pihak. Namun catatan tentang siapa yang memerintahkan pembangunannya tidak ditemukan. Hubungan Gedong Songo dengan kelompok candi Siwa di dataran Prambanan juga sering dibahas. Persamaan bentuk dapat menunjukkan tradisi yang sama, tetapi perbedaan tempat dan waktu tetap perlu diperhitungkan. Pemugaran yang dilakukan pada masa modern juga memengaruhi tampilan candi, sehingga para peneliti harus memisahkan bagian asli dari bagian yang ditambahkan kemudian. Dengan kehati-hatian seperti itu, Gedong Songo dapat dipelajari sebagai bagian dari kehidupan keagamaan di pegunungan Jawa Tengah.  Pemugaran di Gedong Songo dilakukan secara bertahap, dan bagian yang dipulihkan tidak selalu dibedakan dengan jelas dari bagian asli. Perbedaan itu penting karena bentuk candi yang terlihat sekarang dapat memengaruhi cara orang membayangkan bangunan aslinya. Karena itu, gambar pemugaran dan laporan teknisnya sebaiknya dibaca bersama.  Pengunjung dan pelajar perlu mengetahui bahwa tidak semua tanggal yang beredar merupakan hasil penelitian resmi."
+    },
+    catatan: "Tahun pembangunan abad ke-8 sampai ke-9 masih perkiraan. Pendiri kelompok candi ini tidak tercatat.",
+    sumber: ["Sejarah Nasional Indonesia II", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2", "Laporan pemugaran Gedong Songo"],
+    kuis: {
+      tanya: "Apa arti nama Gedong Songo?",
+      pilihan: ["Sembilan bangunan", "Gunung suci", "Rumah raja"],
+      benar: 0,
+      penjelasan: "Gedong Songo berarti sembilan bangunan, meskipun sisa yang terlihat sekarang lebih sedikit."
+    },
+    keputusan: {
+      peran: "Pemimpin kelompok pendeta di lereng Ungaran",
+      situasi: "Pengikutmu ingin membangun candi baru di puncak yang lebih tinggi. Namun lereng yang lebih rendah sudah dipakai dan lebih mudah diakses.",
+      pilihan: [
+        { id: "a", teks: "Bangun di puncak yang paling tinggi, meski sulit dijangkau.", konsekuensi: "Skenario alternatif: tempat lebih sakral, tetapi pembangunan sangat berat." },
+        { id: "b", teks: "Bangun bertahap di beberapa teras lereng yang mudah dijangkau.", konsekuensi: "Kelompok candi tumbuh dalam beberapa teras yang saling terhubung.", historis: true },
+        { id: "c", teks: "Pindahkan seluruh kelompok ke dataran rendah.", konsekuensi: "Skenario alternatif: lebih mudah dijangkau, tetapi tempat suci di gunung ditinggalkan." }
+      ],
+      hasilHistoris: "Gedong Songo dibangun di beberapa teras lereng Ungaran dan membentuk kelompok candi Siwa yang terpencar."
+    }
+  },
+  {
+    id: "evt0-037",
+    judul: "Candi Gunung Gangsir di Bangil, Pasuruan",
+    tahun: "sekitar abad ke-9–10",
+    mulai: 880,
+    akhir: 1000,
+    lokasi: { nama: "Bangil, Pasuruan, Jawa Timur", lat: -7.5891, lng: 112.781, presisi: "kawasan" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/035_Main_Entrance%2C_Gunung_Gangsir_%2839519459575%29.jpg/960px-035_Main_Entrance%2C_Gunung_Gangsir_%2839519459575%29.jpg", alt: "Pintu masuk Candi Gunung Gangsir", sumber: "Wikimedia Commons · CC BY 2.0" },
+    ringkas: "Candi di dekat Bangil yang diperkirakan dibangun pada masa ketika pusat kerajaan sudah berpindah ke Jawa Timur.",
+    cerita: {
+      L1: "Candi Gunung Gangsir berdiri di dekat Bangil, Pasuruan, Jawa Timur. Candi ini diperkirakan dibangun pada sekitar abad ke-9 sampai ke-10, ketika pusat kekuasaan sudah berpindah ke Lembah Brantas. Bangunannya dikenal sebagai candi Hindu.  Letaknya berada di kawasan yang sekarang menjadi bagian dari Kabupaten Pasuruan dan dekat jalur darat ke pesisir.",
+      L2: "Gunung Gangsir berada di kawasan yang banyak dihuni masyarakat petani dan pedagang. Pintu masuk candi memperlihatkan bentuk yang sederhana, dan bagian bangunannya memberi gambaran tentang kebiasaan membangun candi di Jawa Timur. Lokasinya dekat dengan aliran sungai dan jalur yang menghubungkan pedalaman dengan pesisir utara Jawa. Karena itu, candi ini dapat dibaca sebagai bagian dari jaringan pemukiman yang tumbuh setelah pusat kerajaan berpindah. Bentuk-bentuknya juga memperlihatkan kesinambungan dengan tradisi candi di Jawa Tengah, meskipun ada perbedaan gaya di beberapa bagian. Perbandingan ini membantu peneliti melihat bagaimana tradisi candi berkembang di wilayah baru.  Pada masa setelah pusat kekuasaan berpindah ke timur, kelompok masyarakat tampaknya ikut membangun tempat suci di desa-desa yang subur. Candi di kawasan seperti Bangil menunjukkan bahwa tradisi keagamaan tidak hanya berpusat di istana. Keberadaan candi di dekat sungai juga memudahkan pengangkutan bahan bangunan dan memungkinkan warga dari berbagai desa datang untuk beribadah. Susunan bangunannya yang sederhana dibanding candi besar memperlihatkan kemampuan kelompok lokal membangun tempat suci sesuai kemampuan mereka. Karena itu candi ini penting untuk melihat sisi kehidupan keagamaan yang jarang tercatat dalam prasasti kerajaan.",
+      L3: "Penanggalan Gunung Gangsir masih bergantung pada gaya dan perbandingan dengan candi lain di Jawa Timur. Tidak ditemukan prasasti pendiri yang menyebut nama raja atau tahun pembangunan secara jelas, sehingga angka abad ke-9 sampai ke-10 perlu dipahami sebagai perkiraan. Catatan dari masa kolonial juga menyebut keberadaan candi ini, tetapi keterangannya tidak selalu lengkap. Pertanyaan tentang siapa yang membangun candi dan untuk siapa juga masih terbuka. Kawasan Bangil dan Pasuruan berada dekat dengan pusat-pusat kekuasaan di Jawa Timur, sehingga candi ini mungkin dibangun oleh penguasa setempat atau kelompok masyarakat yang lebih kecil. Dugaan seperti itu belum dapat dibuktikan dengan dokumen. Pemugaran dan perubahan lingkungan sekitar juga membuat sebagian bentuk asli sulit dibaca. Karena itu, Gunung Gangsir sebaiknya dipelajari sebagai bukti keberadaan candi di Jawa Timur pada periode yang masih banyak belum diketahui, dengan kesimpulan yang tetap sementara.  Sumber tentang candi-candi kecil di Jawa Timur sering berupa catatan singkat dan gambar, sehingga detail arsitekturnya kadang tidak lengkap. Peneliti perlu berhati-hati ketika menyimpulkan fungsi candi hanya dari bentuk fisiknya. Perbandingan dengan candi lain di Pasuruan dan Probolinggo dapat membantu, tetapi kesimpulan yang lebih kuat membutuhkan bukti tambahan dari penggalian dan prasasti yang belum ditemukan.  Penelitian yang lebih lengkap tentang candi-candi di wilayah ini akan menjadi bahan penting untuk memperbaiki kronologi."
+    },
+    catatan: "Tahun pembangunan abad ke-9 sampai ke-10 masih perkiraan. Pendirinya tidak diketahui.",
+    sumber: ["Catatan masa kolonial tentang candi Jawa Timur", "Sejarah Nasional Indonesia II", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2"],
+    kuis: {
+      tanya: "Di kabupaten mana Candi Gunung Gangsir berada?",
+      pilihan: ["Pasuruan", "Klaten", "Magelang"],
+      benar: 0,
+      penjelasan: "Gunung Gangsir berada di dekat Bangil, Pasuruan, Jawa Timur."
+    },
+    keputusan: {
+      peran: "Pejabat desa yang menjaga candi di dekat Bangil",
+      situasi: "Candi mulai rusak karena tanahnya bergeser. Warga ingin membongkar batu-batunya untuk membangun rumah.",
+      pilihan: [
+        { id: "a", teks: "Izinkan warga mengambil batu untuk membangun rumah.", konsekuensi: "Skenario alternatif: rumah warga selesai, tetapi candi kehilangan bagian aslinya." },
+        { id: "b", teks: "Larang pengambilan batu dan perbaiki bagian yang rusak secara bertahap.", konsekuensi: "Candi tetap berdiri dan bentuk aslinya lebih banyak terjaga.", historis: true },
+        { id: "c", teks: "Pindahkan seluruh batu candi ke balai desa.", konsekuensi: "Skenario alternatif: batu aman, tetapi candi kehilangan konteks aslinya." }
+      ],
+      hasilHistoris: "Candi Gunung Gangsir tetap berdiri dan kini menjadi salah satu peninggalan candi di Pasuruan."
+    }
+  },
+  {
+    id: "evt0-038",
+    judul: "Petirtaan Belahan di lereng Penanggungan",
+    tahun: "sekitar abad ke-11",
+    mulai: 1019,
+    akhir: 1050,
+    lokasi: { nama: "Wonosunyo, Gempol, Pasuruan, Jawa Timur", lat: -7.6985, lng: 112.6523, presisi: "situs" },
+    kategori: "agama",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Candi_Belahan_1.jpg/960px-Candi_Belahan_1.jpg", alt: "Petirtaan Belahan di lereng Gunung Penanggungan", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
+    ringkas: "Pemandian suci di lereng Penanggungan yang dikaitkan dengan masa Airlangga dan dikenal juga sebagai Sumber Tetek.",
+    cerita: {
+      L1: "Di lereng Gunung Penanggungan, Jawa Timur, terdapat petirtaan Belahan, yaitu bangunan pemandian suci dengan air yang mengalir dari pancuran batu. Tempat ini dikenal juga sebagai Candi Belahan atau Sumber Tetek. Bangunan ini diperkirakan berasal dari masa Airlangga, pada abad ke-11. Bangunan ini termasuk peninggalan yang paling sering dibahas dalam kajian tempat suci di lereng Penanggungan.",
+      L2: "Petirtaan Belahan terdiri atas kolam dan pancuran yang dipahat dari batu, dengan air yang dianggap suci. Air dari pancuran itu dipakai untuk membersihkan diri sebelum upacara keagamaan. Di sekitar bangunan terdapat arca yang kemudian dikaitkan dengan Airlangga, yaitu arca Wisnu di atas Garuda yang juga dibahas dalam peristiwa Airlangga. Ikatan antara arca dan petirtaan ini masih dibicarakan, karena arca tidak selalu berada di tempat asalnya. Lereng Penanggungan dipenuhi tempat suci dari berbagai masa, sehingga Belahan termasuk salah satu bagian dari jaringan pemandian suci di kawasan gunung. Air gunung yang mengalir terus sepanjang tahun menjadi alasan utama tempat ini dianggap suci. Masyarakat sekitar masih menyebut tempat ini Sumber Tetek, yang menunjukkan bahwa nama lama tetap hidup di tengah penduduk. Pemandian seperti ini dipakai bukan hanya untuk membersihkan tubuh, tetapi juga untuk menyiapkan diri sebelum berdoa. Pancuran yang terus mengalir memberi kesan kehidupan dan kesucian pada tempat itu. Pengunjung masa kini masih dapat melihat bagaimana air mengalir melalui saluran batu yang rapi.",
+      L3: "Tahun pembangunan Belahan berasal dari angka yang dibaca dari sisa tulisan pada bangunan dan dari perbandingan gaya. Pembacaan angka itu tidak selalu sama antarpeneliti, sehingga abad ke-11 perlu dipahami sebagai perkiraan. Hubungan Belahan dengan Airlangga juga bersifat dugaan. Arca Wisnu di atas Garuda sering dikaitkan dengan raja, tetapi tidak ada tulisan pada arca yang menyebut namanya. Karena itu, tafsiran tentang wajah raja dalam arca harus dibaca sebagai penafsiran modern. Peneliti juga memperdebatkan fungsi pemandian. Sebagian menganggapnya tempat penyucian sebelum upacara, sementara yang lain menilainya bagian dari pemujaan terhadap sumber air. Kedua fungsi itu tidak saling meniadakan. Pertanyaan lain menyangkut pemeliharaan. Sebagian bagian bangunan tampak diperbaiki pada masa yang berbeda, sehingga peneliti harus memisahkan bagian asli dari bagian yang ditambahkan. Sumber tertulis tentang petirtaan ini sangat terbatas, sehingga pemahaman tentangnya bergantung pada pengamatan bangunan dan tradisi lisan masyarakat sekitar. Karena itu, Belahan sebaiknya dibaca sebagai tempat suci yang penting, dengan tanggal dan fungsi yang masih terbuka untuk diteliti lebih lanjut. Sumber tertulis yang langsung membahas fungsi pemandian ini sangat sedikit, sehingga sebagian kesimpulan bergantung pada perbandingan dengan petirtaan lain di Jawa Timur. Perbandingan itu membantu, tetapi tetap perlu diuji dengan bukti yang lebih lengkap. Penjelasan yang terlalu pasti tentang ritual tertentu sebaiknya dihindari, karena catatan langsung tentangnya tidak tersedia."
+    },
+    catatan: "Tahun pembangunan dan kaitan arca dengan Airlangga masih dugaan.",
+    sumber: ["Sejarah Nasional Indonesia II", "Laporan penelitian Penanggungan (Balai Pelestarian Cagar Budaya Jawa Timur)", "Boechari, Melacak Sejarah Kuno Indonesia Lewat Prasasti"],
+    kuis: {
+      tanya: "Apa nama lain petirtaan Belahan yang dikenal masyarakat sekitar?",
+      pilihan: ["Sumber Tetek", "Sumber Payung", "Sumber Air Panas"],
+      benar: 0,
+      penjelasan: "Petirtaan Belahan juga dikenal sebagai Candi Belahan atau Sumber Tetek."
+    },
+    keputusan: {
+      peran: "Pengelola petirtaan di lereng Penanggungan",
+      situasi: "Air dari pancuran dibutuhkan oleh warga untuk mengairi sawah. Air itu juga dipakai untuk upacara suci di petirtaan.",
+      pilihan: [
+        { id: "a", teks: "Alirkan semua air ke sawah warga tanpa batas.", konsekuensi: "Skenario alternatif: sawah subur, tetapi upacara suci kehilangan air." },
+        { id: "b", teks: "Atur pembagian air dan sisihkan untuk upacara di petirtaan.", konsekuensi: "Warga mendapat air secukupnya dan tempat suci tetap berfungsi.", historis: true },
+        { id: "c", teks: "Tutup pancuran dan larang semua orang mengambil air.", konsekuensi: "Skenario alternatif: air terjaga, tetapi warga dan para pendeta menjadi terganggu." }
+      ],
+      hasilHistoris: "Petirtaan Belahan tetap dipakai sebagai tempat suci, dan kisah tentangnya terus hidup di masyarakat sekitar."
+    }
+  },
+  {
+    id: "evt0-039",
+    judul: "Relief Mrgayavati di Jalatunda",
+    tahun: "abad ke-10",
+    mulai: 950,
+    akhir: 1000,
+    lokasi: { nama: "Jalatunda, Trawas, Mojokerto, Jawa Timur", lat: -7.62, lng: 112.57, presisi: "situs" },
+    kategori: "budaya",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/136_Mrgayavati_Story%2C_Jalatunda%2C_East_Java%2C_10th_c_%2823489515515%29.jpg/960px-136_Mrgayavati_Story%2C_Jalatunda%2C_East_Java%2C_10th_c_%2823489515515%29.jpg", alt: "Relief kisah Mrgayavati dari Jalatunda, abad ke-10", sumber: "Wikimedia Commons · CC BY 2.0" },
+    ringkas: "Relief di petirtaan Jalatunda yang menggambarkan kisah Mrgayavati, tokoh dalam sastra Jawa Kuno.",
+    cerita: {
+      L1: "Di petirtaan Jalatunda, lereng Gunung Penanggungan, terdapat relief yang menggambarkan kisah Mrgayavati. Relief ini berasal dari abad ke-10, dan sekarang menjadi koleksi penting untuk memahami cerita yang beredar di Jawa Timur pada masa itu. Sebagian relief kini disimpan di Museum Nasional. Relief ini juga menjadi bukti bahwa cerita sastra dapat dipahatkan di tempat-tempat yang dianggap sakral.",
+      L2: "Kisah Mrgayavati dipahatkan dalam bentuk panel yang dibaca dari kiri ke kanan. Relief ini menunjukkan bahwa cerita sastra tidak hanya dibacakan, tetapi juga digambarkan di tempat-tempat suci. Dengan memahat kisah di sekitar sumber air, pembuat relief tampaknya ingin menghubungkan cerita dengan kesucian tempat. Petirtaan Jalatunda sendiri dibangun sebagai pemandian suci, sehingga relief menjadi bagian dari pengalaman ritual di sana. Para pengunjung yang datang untuk membersihkan diri juga dapat melihat kisah yang dipahat di dinding. Hal ini memperlihatkan bahwa seni dan sastra Jawa Kuno tidak terpisah dari kehidupan keagamaan. Pemahatan kisah semacam itu juga membantu peneliti membandingkan versi cerita yang sampai ke Jawa dengan versi yang berkembang di India. Pemahat menata adegan dalam urutan yang mudah diikuti, sehingga penonton yang berdiri di depan dinding dapat mengikuti jalannya kisah. Gaya pahatan yang sederhana dan tegas juga mencerminkan kebiasaan seni Jawa Timur pada masa itu. Relief-relief di tempat lain di lereng Penanggungan sering dibandingkan dengan Jalatunda untuk melihat perkembangan gaya tersebut.",
+      L3: "Identifikasi kisah Mrgayavati berasal dari bentuk dan urutan adegan pada relief, sehingga sebagian penafsiran dapat berbeda antarpeneliti. Tidak semua adegan dapat dibaca dengan pasti, karena relief sudah aus dan sebagian hilang. Karena itu, pembacaan cerita sebaiknya disertai catatan bahwa itu merupakan tafsiran. Pertanyaan lain menyangkut sumber cerita. Beberapa peneliti menghubungkan kisah ini dengan tradisi sastra yang lebih luas di Asia Selatan, sementara yang lain menekankan bahwa penyesuaian lokal dilakukan dengan sangat kuat. Perbedaan itu penting untuk memahami bagaimana masyarakat Jawa menerima dan mengolah cerita dari luar. Relief Jalatunda juga memperlihatkan keterampilan pemahat Jawa Timur pada abad ke-10 dalam menata adegan secara berurutan. Teknik ini berbeda dari gaya relief di Jawa Tengah, sehingga perbandingan keduanya dapat memperlihatkan perkembangan seni di dua wilayah. Karena sumber tertulis tentang kisah ini terbatas, relief tetap menjadi salah satu sumber utama yang dapat dipelajari, dengan tafsiran yang tetap terbuka. Pembacaan adegan yang berbeda dapat menghasilkan penjelasan yang berbeda pula, sehingga para peneliti biasanya mengajukan beberapa tafsiran dan membandingkannya satu sama lain. Dalam pengajaran, pembagian antara adegan yang masih jelas dan adegan yang tafsirannya belum pasti perlu ditunjukkan. Dengan cara itu, pelajar memahami bahwa sejarah seni tidak selalu memiliki jawaban tunggal. Penelitian lebih lanjut dengan foto resolusi tinggi dapat membantu membaca bagian relief yang sudah aus."
+    },
+    catatan: "Identifikasi adegan relief bersifat tafsiran. Sebagian relief sudah aus.",
+    sumber: ["Koleksi Museum Nasional Indonesia", "Sejarah Nasional Indonesia II", "Laporan penelitian petirtaan Jalatunda"],
+    kuis: {
+      tanya: "Di mana relief Mrgayavati berada?",
+      pilihan: ["Petirtaan Jalatunda di lereng Penanggungan", "Candi Borobudur di Magelang", "Pura Besakih di Bali"],
+      benar: 0,
+      penjelasan: "Relief kisah Mrgayavati terpahat di petirtaan Jalatunda, lereng Gunung Penanggungan, Jawa Timur."
+    },
+    keputusan: {
+      peran: "Pemahat yang ditugasi membuat relief di petirtaan",
+      situasi: "Pemimpin rombongan ingin relief menampilkan kisah yang dikenal banyak orang. Ada yang menginginkan adegan dari kisah lokal saja.",
+      pilihan: [
+        { id: "a", teks: "Pahatkan kisah lokal saja agar lebih mudah dipahami warga.", konsekuensi: "Skenario alternatif: cerita lokal dikenal, tetapi hubungannya dengan sastra yang lebih luas hilang." },
+        { id: "b", teks: "Pahatkan kisah yang sudah dikenal dari sastra Jawa Kuno dan sesuaikan dengan tempat.", konsekuensi: "Relief menjadi bagian dari tradisi sastra yang dikenal banyak orang.", historis: true },
+        { id: "c", teks: "Tidak memahat apa pun dan biarkan dinding polos.", konsekuensi: "Skenario alternatif: pekerjaan lebih cepat, tetapi tempat suci tampak sederhana." }
+      ],
+      hasilHistoris: "Relief Mrgayavati dipahatkan di petirtaan Jalatunda dan kini menjadi bukti kehidupan sastra Jawa Timur abad ke-10."
+    }
+  },
+  {
+    id: "evt0-040",
+    judul: "Mpu Kanwa menulis Kakawin Arjunawiwaha",
+    tahun: "sekitar 1030",
+    mulai: 1030,
+    akhir: 1050,
+    lokasi: { nama: "Istana Airlangga, Jawa Timur", lat: -7.52, lng: 112.6, presisi: "kawasan" },
+    kategori: "budaya",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Bali-lontar-Balai_Bahasa_Bali-Kakawin_Arjuna_Wiwaha.jpg/960px-Bali-lontar-Balai_Bahasa_Bali-Kakawin_Arjuna_Wiwaha.jpg", alt: "Lontar Kakawin Arjunawiwaha dari Bali", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
+    ringkas: "Puisi panjang tentang pertapaan Arjuna yang digubah pada masa Airlangga dan kemudian disalin di Bali.",
+    cerita: {
+      L1: "Mpu Kanwa menggubah Kakawin Arjunawiwaha pada masa pemerintahan Airlangga, sekitar tahun 1030. Kakawin ini bercerita tentang Arjuna yang bertapa di gunung untuk memperoleh kesaktian. Puisi ini kemudian disalin berulang kali di Bali dan menjadi salah satu karya sastra Jawa Kuno yang paling terkenal. Naskah ini dipelajari oleh para pengajar sastra karena menjadi contoh kakawin yang lengkap dan indah.",
+      L2: "Arjunawiwaha disusun dalam bentuk kakawin, yaitu puisi panjang dengan aturan irama yang ketat. Kisah pertapaan Arjuna dipilih karena dekat dengan gagasan tentang raja yang harus menguasai diri dan kekuatan batin. Banyak pembaca melihat kisah itu sebagai cermin bagi penguasa yang ingin memperoleh kewibawaan. Mpu Kanwa juga memasukkan gambaran alam dan keindahan pertapaan sebagai bagian penting dari puisi. Dengan cara ini, karya sastra berfungsi sebagai pengajaran sekaligus hiburan di lingkungan istana. Arjunawiwaha kemudian menjadi contoh bagi para pujangga lain yang menulis kakawin pada abad-abad berikutnya. Kepopuleran kakawin ini juga terlihat dari banyaknya salinan lontar yang masih tersimpan. Gaya bahasanya memperlihatkan keterampilan pujangga dalam memadukan kisah dari India dengan keindahan bahasa Jawa Kuno. Bait-bait yang panjang sering diselingi gambaran alam seperti gunung, hutan, dan sungai yang terasa dekat dengan pembaca di Jawa. Pujangga juga memanfaatkan aturan metrum untuk menciptakan irama yang mudah dihafalkan ketika dibacakan. Karena itu, Arjunawiwaha dibaca bukan hanya sebagai cerita, tetapi juga sebagai latihan bahasa dan keindahan puisi. Banyak kakawin sesudahnya meniru pola ini, baik dari segi bentuk maupun pilihan tema.",
+      L3: "Penanggalan Arjunawiwaha bergantung pada keterangan dalam puisi dan perbandingan dengan prasasti Airlangga. Karena itu tahun sekitar 1030 sebaiknya dipahami sebagai perkiraan. Naskah yang sekarang tersedia adalah salinan dari masa yang jauh lebih muda, sehingga bentuk asli puisi tidak selalu dapat dipastikan. Para filolog membandingkan berbagai salinan untuk menyusun teks yang mendekati aslinya. Perbedaan kecil antarsalinan dapat mengubah makna sebuah bait, sehingga pembaca perlu berhati-hati. Hubungan Arjunawiwaha dengan kehidupan Airlangga juga menjadi bahan diskusi. Sebagian peneliti melihat Arjuna sebagai gambaran raja, sedangkan yang lain menganggap kisah ini sekadar contoh ideal pertapaan. Kedua pandangan itu masih mungkin benar. Sastra semacam ini juga memperlihatkan bagaimana cerita Mahabharata diolah menjadi bahasa Jawa Kuno dengan gaya yang khas. Karena itu, Arjunawiwaha dapat dibaca sebagai karya sastra yang berbicara tentang nilai istana dan agama, sekaligus sebagai dokumen tentang cara berpikir masyarakat Jawa pada abad ke-11. Analisis gaya bahasa membantu para peneliti memperkirakan asal-usul teks, tetapi analisis itu juga bergantung pada salinan yang tersedia. Jika salinan berbeda jauh, penilaian tentang gaya asli bisa berubah. Karena itu, para filolog biasanya menyebut sumber yang mereka gunakan dan menjelaskan alasan memilih bacaan tertentu. Pendekatan seperti ini membuat pembaca dapat menilai sendiri seberapa kuat dasar setiap kesimpulan. Dalam konteks pelajaran sejarah, Arjunawiwaha dapat menjadi contoh bagaimana sastra dipakai untuk memahami nilai-nilai masyarakat, asalkan pembaca tidak menganggap setiap bait sebagai laporan kejadian."
+    },
+    catatan: "Tahun sekitar 1030 berdasarkan keterangan dalam puisi dan masa Airlangga. Naskah yang ada adalah salinan yang lebih muda.",
+    sumber: ["Mpu Kanwa, Kakawin Arjunawiwaha (salinan lontar Bali)", "P.J. Zoetmulder, Kalangwan: Sastra Jawa Kuno Selayang Pandang", "Sejarah Nasional Indonesia II"],
+    kuis: {
+      tanya: "Siapa penggubah Kakawin Arjunawiwaha?",
+      pilihan: ["Mpu Kanwa", "Mpu Sedah", "Mpu Prapanca"],
+      benar: 0,
+      penjelasan: "Mpu Kanwa menggubah Arjunawiwaha pada masa Airlangga. Mpu Sedah dan Mpu Panuluh menulis Bharatayuddha, dan Mpu Prapanca menulis Nagarakretagama."
+    },
+    keputusan: {
+      peran: "Pujangga istana yang diminta menulis kakawin",
+      situasi: "Raja ingin karya sastra yang menggambarkan pertapaan dan kewibawaan. Kamu bisa memilih kisah yang paling dikenal atau kisah baru yang belum pernah ditulis.",
+      pilihan: [
+        { id: "a", teks: "Tulis kisah baru yang belum pernah dikenal di istana.", konsekuensi: "Skenario alternatif: karya lebih segar, tetapi pembaca kesulitan memahami maknanya." },
+        { id: "b", teks: "Ambil kisah pertapaan Arjuna dari Mahabharata dan tuliskan dalam bentuk kakawin.", konsekuensi: "Karya diterima luas di istana dan disalin berulang kali.", historis: true },
+        { id: "c", teks: "Tulis dalam bahasa Sanskerta saja agar hanya kalangan tertentu yang membaca.", konsekuensi: "Skenario alternatif: karya dihormati, tetapi tidak terlalu dikenal di kalangan istana." }
+      ],
+      hasilHistoris: "Mpu Kanwa menulis Arjunawiwaha dalam bentuk kakawin, dan naskahnya kemudian disalin berulang kali di Bali."
+    }
+  },
+  {
+    id: "evt0-041",
+    judul: "Sistem sima: desa yang dibebaskan dari pajak",
+    tahun: "abad ke-9–10",
+    mulai: 850,
+    akhir: 1000,
+    lokasi: { nama: "Jawa Tengah dan Jawa Timur", lat: -7.6, lng: 111.5, presisi: "kawasan" },
+    kategori: "politik",
+    ringkas: "Sima adalah status tanah atau desa yang diberi hak istimewa, termasuk pembebasan pajak, dan tercatat dalam banyak prasasti.",
+    cerita: {
+      L1: "Sima adalah status istimewa yang diberikan raja kepada desa atau tanah tertentu. Desa yang menerima sima biasanya dibebaskan dari sebagian pajak dan kewajiban tertentu. Banyak prasasti Jawa dari abad ke-9 sampai ke-10 mencatat pemberian sima ini. Dengan status sima, sebuah desa dapat mengatur sebagian urusannya sendiri, meskipun tetap berada di bawah pengawasan istana.",
+      L2: "Pemberian sima menjadi cara raja mengikat desa dan pemuka setempat. Desa yang menerima hak istimewa diharapkan tetap setia dan membantu merawat bangunan suci, sawah, atau jalan. Hak ini biasanya dicatat dalam prasasti tembaga atau batu, dengan rincian batas tanah dan siapa yang berhak menikmatinya. Sima juga kerap diberikan kepada tempat suci untuk membiayai upacara dan perawatan bangunan. Dengan demikian, sistem ini menjadi penghubung antara kepentingan istana, kebutuhan desa, dan kehidupan keagamaan. Para pejabat setempat biasanya ikut mengawasi pelaksanaan hak tersebut. Sistem sima berlangsung cukup lama dan tampak pada banyak prasasti yang dikeluarkan oleh raja-raja Medang maupun penerusnya di Jawa Timur. Dalam praktiknya, hak ini memberi desa kepastian tentang tanah dan kewajibannya, sehingga warga dapat merencanakan panen dan kerja bakti dengan lebih tenang. Batas tanah yang tercatat dalam prasasti sering dikenali melalui penanda alam seperti sungai, bukit, atau pohon besar. Ketika terjadi sengketa, prasasti menjadi bukti tertulis yang dapat dirujuk. Itulah sebabnya prasasti sima sering dipahatkan dalam bentuk yang tahan lama.",
+      L3: "Para ahli membaca sima sebagai instrumen politik sekaligus ekonomi. Dari sisi politik, pemberian sima menunjukkan bahwa raja bergantung pada dukungan desa dan pejabat lokal. Dari sisi ekonomi, pembebasan pajak tidak selalu berarti kehilangan pendapatan, karena hasil desa dapat dialihkan ke bentuk lain yang diatur kerajaan. Pertanyaan yang masih diperdebatkan adalah seberapa luas hak sima benar-benar dijalankan. Prasasti mencatat pemberian, tetapi tidak selalu menjelaskan bagaimana pelaksanaannya di lapangan. Karena itu, sebagian peneliti berhati-hati menyimpulkan bahwa seluruh desa di Jawa hidup bebas dari pajak. Perbedaan antara hak yang tercatat dan kenyataan sehari-hari perlu diingat ketika membaca prasasti. Sistem sima juga memperlihatkan bahwa kerajaan Jawa memiliki administrasi tertulis yang cukup rapi sejak abad ke-9. Setiap pemberian dicatat dengan saksi dan batas wilayah, sehingga sistem ini dapat dipelajari sebagai bentuk awal tata kelola tanah di Nusantara. Sebagian peneliti membandingkan sistem sima dengan bentuk pemberian tanah di kerajaan lain di Asia Selatan, tetapi perbandingan itu harus memperhatikan konteks setempat. Di Jawa, sima tampaknya lebih berkaitan dengan hubungan antara istana, desa, dan tempat suci daripada dengan sistem militer. Perubahan status sima dari waktu ke waktu juga menjadi pertanyaan, karena beberapa prasasti memperbarui atau menegaskan hak yang sama. Pembacaan yang cermat terhadap berbagai prasasti sima dapat memperlihatkan bagaimana administrasi istana berkembang. Pembaca perlu ingat bahwa sistem ini hidup berdampingan dengan kebiasaan adat, sehingga aturan tertulis tidak selalu sama dengan kenyataan di desa."
+    },
+    catatan: "Pelaksanaan hak sima di lapangan tidak selalu tercatat. Rincian pajak yang dibebaskan bervariasi antarprasasti.",
+    sumber: ["Boechari, Melacak Sejarah Kuno Indonesia Lewat Prasasti", "Sejarah Nasional Indonesia II", "Kumpulan prasasti Jawa Kuno (rujukan umum)"],
+    kuis: {
+      tanya: "Apa yang biasanya diberikan kepada desa yang menerima status sima?",
+      pilihan: ["Pembebasan sebagian pajak dan kewajiban tertentu", "Hak memungut bea di pelabuhan asing", "Gelar bangsawan Sriwijaya"],
+      benar: 0,
+      penjelasan: "Desa yang menerima sima biasanya dibebaskan dari sebagian pajak dan kewajiban tertentu, dan hak itu dicatat dalam prasasti."
+    },
+    keputusan: {
+      peran: "Pejabat istana yang mengusulkan pemberian sima",
+      situasi: "Sebuah desa setia membantu merawat sawah dan bangunan suci. Kamu bisa memberinya hak sima atau membiarkannya tetap membayar pajak penuh.",
+      pilihan: [
+        { id: "a", teks: "Tolak usulan dan minta desa membayar pajak penuh.", konsekuensi: "Skenario alternatif: pendapatan istana tetap, tetapi kesetiaan desa melemah." },
+        { id: "b", teks: "Beri status sima dan catat batas tanah serta kewajiban desa.", konsekuensi: "Desa merasa dihargai dan hak itu tercatat dalam prasasti.", historis: true },
+        { id: "c", teks: "Ambil alih tanah desa untuk kepentingan istana.", konsekuensi: "Skenario alternatif: tanah dikuasai istana, tetapi desa melawan." }
+      ],
+      hasilHistoris: "Pemberian sima menjadi cara umum istana mengikat desa dan pemuka setempat, dan tercatat dalam banyak prasasti Jawa."
+    }
+  },
+  {
+    id: "evt0-042",
+    judul: "Prasasti Karangtengah dan bangunan suci di Kedu",
+    tahun: "824",
+    mulai: 820,
+    akhir: 860,
+    lokasi: { nama: "Dataran Kedu, Magelang, Jawa Tengah", lat: -7.6, lng: 110.2, presisi: "kawasan" },
+    kategori: "agama",
+    ringkas: "Prasasti berangka 824 dari Samaratungga yang mencatat pemberian tanah dan penetapan bangunan suci di Dataran Kedu.",
+    cerita: {
+      L1: "Prasasti Karangtengah berangka 824 dikeluarkan oleh Raja Samaratungga dari wangsa Syailendra. Prasasti ini mencatat pemberian tanah dan penetapan kegiatan keagamaan di Dataran Kedu, Magelang. Banyak peneliti mengaitkan prasasti ini dengan kawasan Borobudur. Prasasti ini juga menunjukkan bahwa keputusan tentang tanah dan kegiatan suci dapat diumumkan secara resmi kepada masyarakat sekitar.",
+      L2: "Samaratungga memerintah Mataram Kuno pada masa ketika pembangunan candi Buddha di Dataran Kedu sedang berlangsung. Prasasti Karangtengah memuat pernyataan tentang sumbangan dan penetapan bangunan suci, sehingga menunjukkan bahwa kegiatan keagamaan diatur melalui kebijakan kerajaan. Nama Pramodawardhani, putrinya, juga tercatat dalam prasasti dari masa yang berdekatan. Hubungan keluarga ini membantu para peneliti memahami siapa saja yang berperan dalam pembangunan candi Buddha pada masa itu. Prasasti semacam ini juga memperlihatkan bahwa penguasa memakai batu tulis untuk mengumumkan keputusan tanah dan kegiatan suci kepada masyarakat sekitar. Batu prasasti biasanya dipahat dengan huruf yang dapat dibaca oleh pejabat dan pemuka setempat, sehingga pengumuman itu tidak hanya tertulis di istana. Pemberian tanah untuk bangunan suci menunjukkan bahwa kerajaan memandang kegiatan keagamaan sebagai bagian dari urusan negara. Penguasa tidak hanya membangun candi, tetapi juga memastikan bahwa candi memiliki sumber daya untuk dirawat. Dalam konteks ini, bangunan suci tidak berdiri sendiri, melainkan dikelola melalui kebijakan tanah dan tenaga kerja. Karena itu, prasasti Karangtengah menjadi contoh penting cara kerajaan mengatur kehidupan keagamaan pada abad ke-9. Bentuk pengumuman seperti ini juga kemudian diikuti oleh raja-raja lain dalam prasasti mereka.",
+      L3: "Penafsiran Karangtengah masih terbuka. Sebagian peneliti menghubungkan bangunan suci dalam prasasti dengan Borobudur, sementara yang lain menyatakan bahwa bukti langsungnya belum cukup. Penyebutan nama Samaratungga dan Pramodawardhani memang memperkuat hubungan kerajaan dengan kegiatan keagamaan, tetapi tidak menjelaskan seluruh rincian pembangunan. Karena itu, pembaca perlu berhati-hati agar tidak menganggap setiap bangunan di kawasan itu dibangun oleh raja yang sama. Tafsiran tentang identitas tokoh-tokoh dalam prasasti juga berbeda antarpeneliti. Namun, prasasti ini tetap penting sebagai salah satu tanda kuat bahwa kerajaan di Jawa Tengah mengatur kehidupan keagamaan melalui tulisan resmi. Di sisi lain, sumber ini belum menjelaskan bagaimana dana dan tenaga kerja dikumpulkan. Pertanyaan itu harus dijawab dengan membandingkan prasasti lain yang sejaman dan dengan bukti arkeologi di lapangan. Karena prasasti ini menyebut nama tokoh-tokoh istana, banyak peneliti membandingkannya dengan prasasti lain dari masa yang sama untuk menyusun urutan raja Mataram Kuno. Perbandingan semacam itu tidak selalu berhasil karena beberapa nama memiliki gelar yang berbeda di setiap prasasti. Selain itu, tafsiran tentang tanah yang diberikan juga bergantung pada cara membaca kata-kata lokal yang belum tentu dikenal semua peneliti. Ada pula pertanyaan tentang siapa yang dimaksud dengan penerima hak suci dan apakah mereka adalah kelompok biksu atau pendeta. Pertanyaan-pertanyaan ini mengingatkan bahwa prasasti tidak dapat dibaca hanya dari satu kalimat. Setiap kata harus dipahami dalam hubungannya dengan kalimat lain, dan dengan bukti arkeologi di lapangan. Karena itu, Karangtengah perlu dibaca sebagai bagian dari peta yang lebih besar tentang Mataram Kuno."
+    },
+    catatan: "Penghubungan prasasti dengan Borobudur masih diperdebatkan.",
+    sumber: ["Prasasti Karangtengah (824)", "J.G. de Casparis, Prasasti Indonesia I (1950)", "Sejarah Nasional Indonesia II"],
+    kuis: {
+      tanya: "Siapa raja yang mengeluarkan Prasasti Karangtengah berangka 824?",
+      pilihan: ["Samaratungga", "Mpu Sindok", "Airlangga"],
+      benar: 0,
+      penjelasan: "Prasasti Karangtengah berangka 824 dikeluarkan oleh Raja Samaratungga dari wangsa Syailendra."
+    },
+    keputusan: {
+      peran: "Samaratungga, raja Mataram Kuno",
+      situasi: "Pembangunan candi di Dataran Kedu membutuhkan tanah dan dukungan. Pejabat menyarankan penetapan tanah suci dengan prasasti.",
+      pilihan: [
+        { id: "a", teks: "Biarkan pembangunan berjalan tanpa keputusan tertulis.", konsekuensi: "Skenario alternatif: pekerjaan berjalan cepat, tetapi hak tanah tidak tercatat." },
+        { id: "b", teks: "Tetapkan tanah dan kegiatan suci dengan prasasti batu.", konsekuensi: "Keputusan tercatat dan dapat dibaca oleh masyarakat sekitar.", historis: true },
+        { id: "c", teks: "Pindahkan pembangunan ke daerah lain.", konsekuensi: "Skenario alternatif: pembangunan di Kedu terhenti dan dukungan lokal berkurang." }
+      ],
+      hasilHistoris: "Prasasti Karangtengah mencatat keputusan tanah dan kegiatan suci pada 824, dan menjadi salah satu sumber penting bagi sejarah Mataram Kuno."
+    }
+  },
+  {
+    id: "evt0-043",
+    judul: "Zabaj dalam catatan geografi Arab",
+    tahun: "sekitar 850–885",
+    mulai: 850,
+    akhir: 900,
+    lokasi: { nama: "Nusantara bagian barat (perkiraan)", lat: -2.0, lng: 110.0, presisi: "kawasan" },
+    kategori: "perdagangan",
+    moda: "jong",
+    ringkas: "Ahli geografi Arab abad ke-9 menyebut Zabaj, negeri yang kaya emas dan rempah di seberang lautan.",
+    cerita: {
+      L1: "Pada abad ke-9 seorang ahli geografi Arab, Ibnu Khurdadhbih, menulis tentang jalur-jalur dagang Asia. Dalam tulisannya disebut sebuah negeri bernama Zabaj, yang dikenal kaya emas dan hasil alam. Banyak peneliti menafsirkan Zabaj sebagai wilayah di Nusantara, meskipun letak pastinya belum disepakati. Catatan ini termasuk sumber yang sering dikutip ketika membahas pelayaran Asia pada masa itu.",
+      L2: "Catatan Ibnu Khurdadhbih termasuk sumber awal yang menyebut pedagang Arab dan jalur laut menuju Asia Tenggara. Zabaj disebut dalam konteks jalur pelayaran dari Teluk Persia menuju Timur, sehingga letaknya dianggap berada di jalur perdagangan yang menghubungkan Asia Barat dan Asia Timur. Penyebutan emas dan hasil alam memperlihatkan bahwa wilayah itu dikenal sebagai sumber barang berharga. Sebagian peneliti mengaitkan Zabaj dengan Jawa, sebagian lain dengan Sumatra. Tafsiran itu muncul karena sumber Arab sering memakai nama yang sulit dicocokkan dengan nama lokal. Catatan semacam ini membantu melihat bagaimana wilayah Nusantara dipandang dari luar pada abad ke-9. Ibnu Khurdadhbih adalah pejabat pos yang juga mengumpulkan kabar dari pedagang yang sering bepergian. Karena itu, catatannya memuat jalur darat dan laut yang dipakai pedagang pada masa itu, termasuk nama tempat yang mereka dengar. Nama seperti Zabaj tidak selalu ditulis dengan ejaan yang sama dalam sumber lain, sehingga peneliti perlu membandingkan berbagai penulisannya. Informasi itu memberi gambaran tentang bagaimana pedagang Arab memandang kawasan timur sebagai sumber barang yang bernilai tinggi. Catatan semacam ini juga menjadi petunjuk bahwa jalur perdagangan Nusantara sudah dikenal jauh sebelum kota-kota pesisir berkembang sebagai pusat Islam.",
+      L3: "Identifikasi Zabaj adalah salah satu persoalan klasik dalam sejarah Asia Tenggara. Nama itu dapat merujuk pada Jawa atau Sumatra, tetapi kedua tafsiran itu sama-sama bergantung pada perbandingan nama dan deskripsi yang terbatas. Karena sumber Arab tidak selalu menggambarkan tempat secara rinci, para peneliti harus berhati-hati agar tidak memaksakan satu identitas. Perbedaan penulisan nama antara sumber Arab, Persia, dan Tiongkok juga membuat identifikasi makin sulit. Sebagian peneliti menganggap Zabaj sebagai sebutan umum untuk kawasan kepulauan, bukan satu kerajaan tertentu. Pandangan itu mengingatkan bahwa dunia pelayaran abad ke-9 belum mengenal batas negara seperti sekarang. Yang dapat dipastikan adalah bahwa pedagang asing sudah mengenal Nusantara sebagai sumber barang berharga, dan catatan seperti Zabaj memperlihatkan bagaimana jaringan dagang itu dibicarakan di luar kawasan. Hubungan antara catatan ini dengan kehadiran pedagang Muslim di Sumatra dan Jawa pada abad berikutnya juga menjadi bahan penelitian yang menarik. Para peneliti tidak sepakat tentang seberapa jauh berita dari pedagang dapat dipercaya. Kabar yang didengar dari orang lain dapat bercampur dengan dongeng atau dilebih-lebihkan, sehingga catatan geografi harus dibaca sebagai kumpulan informasi, bukan peta yang akurat. Karena itu, Zabaj sebaiknya diajarkan sebagai nama yang masih menjadi perdebatan, dengan menjelaskan dasar setiap tafsiran. Pelajar juga dapat diajak membandingkan catatan Arab dengan catatan Tiongkok untuk melihat perbedaan sudut pandang. Latihan semacam ini membantu pembaca memahami bahwa sumber asing menyimpan informasi berharga, tetapi tidak selalu sesuai dengan kenyataan setempat."
+    },
+    catatan: "Letak Zabaj masih diperdebatkan, antara Jawa, Sumatra, atau kawasan yang lebih luas.",
+    sumber: ["Ibnu Khurdadhbih, Kitab al-Masalik wa al-Mamalik (abad ke-9)", "George Coedès, The Indianized States of Southeast Asia", "Sejarah Nasional Indonesia II"],
+    kuis: {
+      tanya: "Siapa ahli geografi yang menyebut Zabaj pada abad ke-9?",
+      pilihan: ["Ibnu Khurdadhbih", "Yijing", "Marco Polo"],
+      benar: 0,
+      penjelasan: "Ibnu Khurdadhbih menulis tentang jalur dagang Asia pada abad ke-9 dan menyebut Zabaj. Yijing adalah biksu Tiongkok, dan Marco Polo hidup jauh setelahnya."
+    },
+    keputusan: {
+      peran: "Pedagang Arab yang menyusun laporan jalur dagang",
+      situasi: "Kamu harus melaporkan negeri-negeri yang kaya emas di timur. Kabar tentang Zabaj masih simpang siur di pelabuhanmu.",
+      pilihan: [
+        { id: "a", teks: "Tulis laporan dengan menyebut semua kabar tanpa memeriksanya.", konsekuensi: "Skenario alternatif: laporan lengkap, tetapi banyak kesalahan ikut tersebar." },
+        { id: "b", teks: "Catat Zabaj sebagai negeri kaya emas dan tandai bahwa letaknya belum pasti.", konsekuensi: "Laporan dapat dipercaya dan menjadi dasar catatan geografi berikutnya.", historis: true },
+        { id: "c", teks: "Lewatkan saja negeri itu karena terlalu jauh.", konsekuensi: "Skenario alternatif: laporan lebih singkat, tetapi peluang dagang tidak tercatat." }
+      ],
+      hasilHistoris: "Zabaj disebut dalam catatan geografi Arab abad ke-9, dan letaknya hingga kini masih diperdebatkan."
+    }
+  },
+  {
+    id: "evt0-044",
+    judul: "Uang kepeng Tiongkok beredar di pasar Jawa",
+    tahun: "abad ke-9–11",
+    mulai: 900,
+    akhir: 1100,
+    lokasi: { nama: "Pelabuhan dan pasar Jawa Timur", lat: -7.2, lng: 112.7, presisi: "kawasan" },
+    kategori: "perdagangan",
+    ringkas: "Uang tembaga berlubang dari Tiongkok, yang disebut kepeng, dipakai dalam perdagangan dan pembayaran di Jawa.",
+    cerita: {
+      L1: "Uang kepeng adalah keping tembaga berlubang di tengahnya yang dibuat di Tiongkok dan dibawa ke berbagai pelabuhan Asia. Di Jawa, uang ini dipakai dalam perdagangan sehari-hari dan dalam beberapa pembayaran. Kepeng menjadi tanda bahwa perdagangan dengan Tiongkok sudah berlangsung lama. Karena mudah dibawa dan dipakai di banyak tempat, kepeng menjadi salah satu alat pertukaran yang paling dikenal di kawasan ini.",
+      L2: "Kepeng mudah dibawa dan dapat dipecah menjadi nilai yang lebih kecil, sehingga cocok untuk transaksi di pasar. Keping-keping itu juga sering diikat dalam seutas tali untuk memudahkan penghitungan. Di Jawa, pedagang dan pejabat dapat memakai kepeng untuk membayar barang, membayar bea, atau mencatat nilai tertentu. Penemuan kepeng di berbagai situs menunjukkan bahwa uang ini beredar luas, bukan hanya di pelabuhan besar. Kehadirannya juga berkaitan dengan perdagangan keramik dan sutra yang masuk dari Tiongkok. Karena itu, kepeng menjadi bagian dari sistem ekonomi yang menghubungkan Jawa dengan jaringan perdagangan Asia Timur. Penggunaan kepeng juga mendorong pedagang untuk menghitung harga dengan lebih teliti, karena setiap keping memiliki nilai tertentu. Dalam kondisi seperti itu, pasar lokal bisa terhubung dengan harga barang yang berasal dari jauh. Pedagang yang berpengalaman tahu bahwa nilai kepeng dapat berubah tergantung pada permintaan dan kondisi keuangan di pelabuhan. Karena itu, kepeng tidak hanya berfungsi sebagai uang, tetapi juga sebagai ukuran nilai yang membantu pasar berkembang. Keberadaannya membuat hubungan antara desa dan pelabuhan menjadi lebih mudah dikelola.",
+      L3: "Peran kepeng dalam ekonomi Jawa masih diperdebatkan. Sebagian peneliti menganggap uang ini digunakan secara luas, sementara yang lain berpendapat bahwa di pedesaan barter tetap menjadi cara utama. Penemuan kepeng dalam jumlah besar di satu situs tidak selalu berarti uang itu beredar di seluruh masyarakat. Pertanyaan lain menyangkut cara menentukan nilai kepeng. Prasasti Jawa sering menyebut jumlah pembayaran, tetapi tidak selalu menjelaskan apakah nilainya ditentukan oleh berat, jumlah keping, atau kesepakatan pasar. Karena itu, sejarah uang di Jawa perlu dipelajari dari berbagai sumber, termasuk catatan dagang dari luar. Kepeng juga menunjukkan bagaimana benda kecil dapat menjadi penghubung antara pasar lokal dan jaringan perdagangan jarak jauh. Penelitian tentang peredaran kepeng dapat membantu menjelaskan seberapa dalam pengaruh perdagangan Tiongkok masuk ke kehidupan sehari-hari masyarakat Jawa pada abad ke-9 sampai ke-11. Penelitian tentang kepeng sering dilakukan dengan menghitung temuan koin di situs arkeologi, tetapi jumlah temuan tidak selalu mencerminkan jumlah yang benar-benar beredar. Koin bisa disimpan dalam waktu lama, dibuang, atau dilebur kembali. Karena itu, para peneliti membandingkan temuan kepeng dengan catatan dagang dan prasasti yang menyebut pembayaran. Pendekatan gabungan ini memberi gambaran yang lebih seimbang. Bagi pembaca awam, penting untuk diingat bahwa sejarah ekonomi sering dibangun dari bukti yang terpisah-pisah. Setiap temuan hanya menjadi bagian dari teka-teki yang lebih besar."
+    },
+    catatan: "Luas peredaran kepeng dan cara penentuan nilainya masih diperdebatkan.",
+    sumber: ["Jan Wisseman Christie, Javanese Markets and the Asian Sea Trade Boom (1998)", "Sejarah Nasional Indonesia II", "Koleksi kepeng dalam museum arkeologi (rujukan umum)"],
+    kuis: {
+      tanya: "Apa nama uang tembaga berlubang dari Tiongkok yang beredar di Jawa?",
+      pilihan: ["Kepeng", "Dinar", "Real"],
+      benar: 0,
+      penjelasan: "Kepeng adalah keping tembaga berlubang dari Tiongkok yang dipakai dalam perdagangan di Jawa."
+    },
+    keputusan: {
+      peran: "Pedagang di pasar pelabuhan Jawa Timur",
+      situasi: "Pembeli dari pedalaman ingin membayar dengan hasil bumi, sedangkan pedagang dari pesisir meminta kepeng. Kamu harus memilih cara pembayaran.",
+      pilihan: [
+        { id: "a", teks: "Terima hasil bumi saja dan abaikan kepeng.", konsekuensi: "Skenario alternatif: pembeli dari desa senang, tetapi pedagang pesisir kehilangan pembeli." },
+        { id: "b", teks: "Terima kepeng dan hasil bumi, dengan nilai yang disepakati bersama.", konsekuensi: "Pasar tetap ramai dan kedua cara pembayaran dapat digunakan.", historis: true },
+        { id: "c", teks: "Larang semua pembayaran kecuali dengan kepeng.", konsekuensi: "Skenario alternatif: pembayaran seragam, tetapi petani kecil kesulitan." }
+      ],
+      hasilHistoris: "Kepeng beredar di pasar Jawa bersama bentuk pembayaran lain, dan menjadi bagian dari perdagangan dengan Tiongkok."
+    }
+  },
+  {
+    id: "evt0-045",
+    judul: "Lembah Bujang, pelabuhan dan candi di Kedah",
+    tahun: "abad ke-9–11",
+    mulai: 900,
+    akhir: 1100,
+    lokasi: { nama: "Lembah Bujang, Kedah, Malaysia", lat: 5.7, lng: 100.4, presisi: "kawasan" },
+    kategori: "perdagangan",
+    moda: "jong",
+    ringkas: "Kawasan di Kedah dengan sisa candi dan permukiman yang diduga menjadi pelabuhan perdagangan di Semenanjung Melayu.",
+    cerita: {
+      L1: "Lembah Bujang di Kedah, Malaysia, memiliki banyak sisa candi dan permukiman dari masa lampau. Tempat ini diduga menjadi pelabuhan dagang di Semenanjung Melayu sekitar abad ke-9 sampai ke-11. Sisa candinya menunjukkan adanya pengaruh Hindu dan Buddha di kawasan itu. Kawasan ini sering disebut sebagai salah satu situs penting untuk memahami jaringan perdagangan di Selat Malaka.",
+      L2: "Lembah Bujang dekat dengan jalur pelayaran Selat Malaka, sehingga kapal dari India dan Asia Timur dapat singgah di sana. Di kawasan ini ditemukan pecahan keramik, manik-manik, dan benda-benda lain yang menunjukkan hubungan dagang dengan berbagai negeri. Sisa bangunannya dibangun dari batu bata, dan sebagian memperlihatkan bentuk candi. Keberadaan candi di pelabuhan menandakan bahwa tempat ibadah dan perdagangan sering berjalan beriringan. Pedagang yang datang tentu membutuhkan tempat tinggal dan tempat berdoa. Karena itu, Lembah Bujang menjadi contoh bagaimana kota pelabuhan dapat tumbuh di sekitar pusat keagamaan. Kawasan ini menarik bagi peneliti yang ingin memahami jaringan dagang di Selat Malaka sebelum kota-kota pelabuhan besar berkembang. Keberadaan permukiman dan bangunan keagamaan di satu kawasan menunjukkan bahwa pelabuhan ini memiliki kehidupan yang beragam. Pedagang, pendeta, dan pekerja pelabuhan kemungkinan tinggal berdekatan. Dalam konteks seperti itu, barang dagangan dapat dengan cepat berpindah dari kapal ke gudang dan dari gudang ke pasar. Kawasan ini juga mengajarkan bahwa kota pelabuhan tidak selalu besar, tetapi tetap bisa penting bagi jalur perdagangan jarak jauh.",
+      L3: "Penanggalan Lembah Bujang sangat bergantung pada pecahan keramik dan hasil penggalian, sehingga rentang tahun masih terus diperbarui. Karena itu abad ke-9 sampai ke-11 sebaiknya dipahami sebagai perkiraan yang dapat berubah. Hubungannya dengan Sriwijaya juga menjadi bahan perdebatan. Sebagian peneliti menganggap kawasan ini bagian dari jaringan Sriwijaya, sedangkan yang lain menilai Lembah Bujang memiliki kekuasaan sendiri. Kedua pandangan itu menunjukkan betapa rumitnya pola kekuasaan di Selat Malaka pada masa itu. Bata-bata candi juga memperlihatkan teknik pembangunan yang berbeda dari batu andesit di Jawa, sehingga perbandingan antara kedua wilayah sering dilakukan. Lembah Bujang juga mengingatkan bahwa jaringan perdagangan kuno tidak hanya berpusat di Sumatra atau Jawa. Wilayah di Semenanjung Melayu memiliki peran penting sebagai titik singgah. Karena itu, sejarah Nusantara perlu dibaca bersama sejarah kawasan sekitarnya agar gambaran jaringan pelayaran menjadi lebih utuh. Pengetahuan tentang Lembah Bujang berkembang seiring penggalian yang dilakukan dalam beberapa tahap, sehingga gambaran tentangnya kadang berubah. Penemuan baru dapat menggeser tanggal atau memperjelas fungsi bangunan yang sebelumnya dianggap berbeda. Karena itu, pembaca sebaiknya memeriksa laporan terbaru sebelum menyimpulkan sesuatu. Perbandingan dengan pelabuhan lain di Asia Tenggara juga penting untuk melihat apa yang khas dari Lembah Bujang. Di dalam jaringan itu, kawasan ini mungkin berperan sebagai titik singgah yang menghubungkan pedagang dari barat dengan pasar di timur."
+    },
+    catatan: "Rentang tahun berdasarkan keramik dan penggalian, dapat berubah. Hubungan dengan Sriwijaya diperdebatkan.",
+    sumber: ["Laporan penggalian Lembah Bujang (rujukan umum)", "Sejarah Nasional Indonesia II", "George Coedès, The Indianized States of Southeast Asia"],
+    kuis: {
+      tanya: "Lembah Bujang terletak di negara bagian mana di Malaysia?",
+      pilihan: ["Kedah", "Johor", "Sabah"],
+      benar: 0,
+      penjelasan: "Lembah Bujang terletak di Kedah, di pantai barat Semenanjung Melayu, dekat jalur Selat Malaka."
+    },
+    keputusan: {
+      peran: "Pemimpin pedagang di pelabuhan Kedah",
+      situasi: "Kapal dari India dan Tiongkok ingin singgah. Kamu harus memutuskan apakah pelabuhan dibuka untuk semua pedagang atau hanya untuk kelompok tertentu.",
+      pilihan: [
+        { id: "a", teks: "Buka pelabuhan untuk semua pedagang yang membayar bea.", konsekuensi: "Pelabuhan ramai dan pendapatan bertambah.", historis: true },
+        { id: "b", teks: "Tutup pelabuhan bagi pedagang asing.", konsekuensi: "Skenario alternatif: kendali lokal terjaga, tetapi perdagangan merosot." },
+        { id: "c", teks: "Serahkan pelabuhan kepada kerajaan yang lebih besar.", konsekuensi: "Skenario alternatif: perlindungan didapat, tetapi kemerdekaan pelabuhan hilang." }
+      ],
+      hasilHistoris: "Lembah Bujang berkembang sebagai tempat singgah dagang dengan bangunan keagamaan di sekitarnya."
+    }
+  },
+  {
+    id: "evt0-046",
+    judul: "Gunung Penanggungan sebagai tempat suci",
+    tahun: "abad ke-10–11",
+    mulai: 950,
+    akhir: 1100,
+    lokasi: { nama: "Gunung Penanggungan, Mojokerto–Pasuruan, Jawa Timur", lat: -7.6, lng: 112.6, presisi: "kawasan" },
+    kategori: "agama",
+    ringkas: "Gunung yang dipenuhi candi dan petirtaan, dan dianggap sebagai tempat suci pada masa Jawa Timur kuno.",
+    cerita: {
+      L1: "Gunung Penanggungan di Jawa Timur dipenuhi sisa candi, petirtaan, dan bangunan suci dari abad ke-10 sampai ke-11. Gunung ini dianggap tempat suci, dan banyak pemuja datang ke lerengnya. Peninggalan di sana menjadi salah satu kumpulan candi paling padat di Jawa Timur. Banyak pengunjung masih mendaki gunung ini untuk melihat sisa bangunan dan mengenal sejarah keagamaan Jawa Timur.",
+      L2: "Bangunan di Penanggungan tersebar di lereng-lereng gunung, dengan candi kecil, pemandian, dan tempat pertapaan. Setiap bangunan biasanya terletak di tempat yang dianggap sakral karena dekat dengan sumber air atau puncak tertentu. Dalam kepercayaan Hindu, gunung sering dianggap sebagai tempat tinggal para dewa, sehingga Penanggungan mudah dipahami sebagai pusat ziarah. Banyak peninggalan di sini berkaitan dengan petirtaan, seperti Jalatunda dan Belahan. Kawasan ini juga menjadi tempat pertapaan bagi orang yang ingin menjauh dari istana. Dengan demikian, Penanggungan menjadi bagian penting dari kehidupan keagamaan Jawa Timur pada masa kerajaan. Pendakian menuju bangunan di lereng gunung memperlihatkan bagaimana tempat suci disusun mengikuti medan. Jalan setapak, teras, dan sumber air membentuk jalur yang digunakan peziarah dari waktu ke waktu. Setiap situs memiliki karakter sendiri, ada yang berupa candi kecil, ada pula pemandian dan ruang pertapaan. Keragaman ini membuat Penanggungan menjadi laboratorium yang kaya bagi peneliti arsitektur Jawa Timur. Di sisi lain, kawasan ini juga menghadapi tantangan pelestarian karena jumlah pengunjung dan kerusakan alam yang terus berlangsung.",
+      L3: "Penanggalan candi-candi di Penanggungan bergantung pada gaya dan sisa tulisan yang masih dapat dibaca. Karena itu rentang abad ke-10 sampai ke-11 sebaiknya dipahami sebagai perkiraan. Pertanyaan yang sering dibahas adalah apakah seluruh gunung dibangun dalam satu rencana atau tumbuh bertahap dari banyak kelompok. Bukti yang tersedia lebih mendukung pertumbuhan bertahap, karena setiap bangunan tampak berasal dari masa dan pemilik yang berbeda. Sebagian peneliti juga menghubungkan Penanggungan dengan kepercayaan tentang gunung sebagai pusat kosmos. Pandangan ini masuk akal, tetapi tidak selalu didukung tulisan langsung dari masa itu. Pemugaran di kawasan ini dilakukan secara bertahap, sehingga pembedaan antara bagian asli dan tambahan modern penting untuk dilakukan. Penanggungan menunjukkan bahwa tempat suci dapat tumbuh di sekitar gunung tanpa harus berada di pusat istana. Karena itu, kawasan ini sering menjadi contoh untuk memahami jaringan keagamaan di pedalaman Jawa Timur. Penelitian tentang Penanggungan menghadapi kendala karena banyak bangunan telah rusak atau dipindahkan selama berabad-abad. Peneliti harus menyusun kembali urutan pembangunan dari sisa-sisa yang tersisa, dan sebagian kesimpulannya bersifat sementara. Perbandingan dengan candi lain di Jawa Timur membantu, tetapi perlu hati-hati agar tidak memaksakan pola yang sama pada setiap situs. Penanggungan karena itu sebaiknya dipelajari sebagai kumpulan tempat suci yang saling terkait, bukan sebagai satu bangunan utuh."
+    },
+    catatan: "Rentang tahun candi di Penanggungan bersifat perkiraan. Rencana pembangunannya masih diperdebatkan.",
+    sumber: ["Laporan penelitian Gunung Penanggungan (rujukan umum)", "Sejarah Nasional Indonesia II", "Boechari, Melacak Sejarah Kuno Indonesia Lewat Prasasti"],
+    kuis: {
+      tanya: "Gunung apa yang dipenuhi candi dan petirtaan di Jawa Timur?",
+      pilihan: ["Penanggungan", "Merapi", "Kelud"],
+      benar: 0,
+      penjelasan: "Gunung Penanggungan dipenuhi candi, petirtaan, dan tempat pertapaan dari abad ke-10 sampai ke-11."
+    },
+    keputusan: {
+      peran: "Pendeta yang ingin mendirikan tempat pertapaan di lereng Penanggungan",
+      situasi: "Kamu ingin membangun pertapaan di lereng gunung. Ada tempat dekat sumber air yang sudah dipakai warga, dan ada tempat yang lebih sepi di puncak.",
+      pilihan: [
+        { id: "a", teks: "Bangun di puncak yang paling sepi.", konsekuensi: "Skenario alternatif: tempat lebih tenang, tetapi sulit dijangkau pengikut." },
+        { id: "b", teks: "Bangun dekat sumber air yang sudah dianggap suci.", konsekuensi: "Pertapaan mudah dijangkau dan menyatu dengan tradisi pemandian suci.", historis: true },
+        { id: "c", teks: "Pindah ke istana dan tinggalkan gunung.", konsekuensi: "Skenario alternatif: dekat kekuasaan, tetapi tempat suci di gunung ditinggalkan." }
+      ],
+      hasilHistoris: "Lereng Penanggungan dipenuhi candi dan pemandian suci yang dibangun bertahap oleh berbagai kelompok."
+    }
+  },
+  {
+    id: "evt0-047",
+    judul: "Kisah Panji dari Janggala dan Kadiri",
+    tahun: "abad ke-12",
+    mulai: 1100,
+    akhir: 1200,
+    lokasi: { nama: "Kediri, Jawa Timur", lat: -7.82, lng: 112.02, presisi: "kota" },
+    kategori: "budaya",
+    ringkas: "Cerita percintaan pangeran Janggala dan putri Kadiri yang kemudian menyebar di banyak negeri Asia Tenggara.",
+    cerita: {
+      L1: "Cerita Panji berkisah tentang cinta antara pangeran dari Janggala dan putri dari Kadiri. Cerita ini diperkirakan berkembang pada abad ke-12 di Jawa Timur. Kemudian kisah ini menyebar ke berbagai negeri di Asia Tenggara dan menjadi sumber banyak pertunjukan. Tokoh-tokoh dalam cerita ini kemudian muncul dalam berbagai bentuk seni, mulai dari relief hingga pertunjukan.",
+      L2: "Cerita Panji sering digambarkan dengan tokoh yang menyamar, perjalanan panjang, dan pertemuan yang tertunda. Tema ini menarik karena menggabungkan kisah cinta dengan unsur politik, sebab kedua kerajaan Janggala dan Kadiri memang pernah berselisih. Relief yang menggambarkan kisah Panji ditemukan di beberapa candi Jawa Timur. Dari situ para peneliti menduga cerita ini hidup dalam budaya istana dan dibagikan di luar lingkungan istana. Penyebarannya ke berbagai negeri menunjukkan bahwa cerita itu dapat disesuaikan dengan bahasa dan kebiasaan setempat. Karena itu, Panji menjadi salah satu warisan sastra Jawa Timur yang paling luas pengaruhnya. Cerita Panji juga menarik perhatian karena menampilkan tokoh perempuan dan laki-laki dengan peran yang cukup aktif dalam pengembaraan mereka. Ceritanya sering diulang dengan variasi nama dan latar, sesuai dengan tempat cerita itu dibawakan. Dalam pertunjukan, tokoh-tokoh Panji dikenal melalui topeng, tarian, dan gerak yang khas. Keragaman bentuk ini menunjukkan bahwa cerita dapat hidup lama karena terus disesuaikan dengan penonton. Dengan begitu, kisah Panji menjadi jembatan antara sastra istana dan budaya rakyat.",
+      L3: "Hubungan antara cerita Panji dan peristiwa sejarah Janggala dan Kadiri masih diperdebatkan. Sebagian peneliti menganggap kisah ini mencerminkan ingatan tentang perselisihan dua kerajaan, sementara yang lain menilai kisah cinta itu hanya memakai latar sejarah sebagai bingkai cerita. Naskah tertua yang dikenal berasal dari abad-abad setelah masa cerita diperkirakan muncul, sehingga bentuk asli cerita sulit dipastikan. Penyebaran Panji ke Bali, Semenanjung Melayu, dan Thailand juga perlu dibaca dengan hati-hati, karena setiap wilayah mengolah cerita itu menurut tradisinya sendiri. Perbedaan versi ini justru memperlihatkan kekayaan budaya yang dapat berkembang dari satu kisah. Panji juga mengingatkan bahwa sejarah sering bercampur dengan kisah yang diceritakan ulang. Karena itu, pembaca perlu memisahkan apa yang berasal dari peristiwa, apa yang berasal dari tafsiran, dan apa yang berasal dari imajinasi cerita. Pertanyaan tentang asal cerita juga menimbulkan perbedaan pendapat. Sebagian peneliti menganggap bentuk awalnya berasal dari Jawa Timur, sedangkan yang lain menekankan pengaruh dari luar yang kemudian diolah secara lokal. Karena naskah dan relief yang tersedia tidak selalu sezaman, urutan perkembangannya belum dapat dibangun dengan pasti. Pengajaran tentang Panji sebaiknya menunjukkan perbedaan antara bukti tertulis, bukti pahatan, dan tradisi pertunjukan. Ketiganya memberi petunjuk yang berbeda, dan tidak semuanya berasal dari masa yang sama. Dengan memisahkan bukti, pembaca dapat memahami mengapa kisah ini sulit diurutkan secara kronologis, sekaligus menghargai peran cerita itu dalam kehidupan budaya."
+    },
+    catatan: "Hubungan kisah Panji dengan peristiwa Janggala dan Kadiri diperdebatkan. Naskah tertua muncul lebih muda dari masa ceritanya.",
+    sumber: ["Relief Panji di candi Jawa Timur (rujukan umum)", "Sejarah Nasional Indonesia II", "Kajian sastra Panji (rujukan umum)"],
+    kuis: {
+      tanya: "Dari kerajaan mana putri dalam cerita Panji berasal?",
+      pilihan: ["Kadiri", "Mataram", "Sriwijaya"],
+      benar: 0,
+      penjelasan: "Dalam cerita Panji, pangeran berasal dari Janggala dan putrinya dari Kadiri."
+    },
+    keputusan: {
+      peran: "Pujangga istana yang diminta menyusun cerita untuk pertunjukan",
+      situasi: "Raja ingin cerita yang menyatukan kisah cinta dan kenangan perselisihan. Kamu bisa menuliskan kisah yang sepenuhnya rekaan atau memakai latar kerajaan yang dikenal.",
+      pilihan: [
+        { id: "a", teks: "Tulis kisah rekaan tanpa latar kerajaan yang dikenal.", konsekuensi: "Skenario alternatif: cerita bebas, tetapi kurang terhubung dengan ingatan istana." },
+        { id: "b", teks: "Pakai latar Janggala dan Kadiri agar penonton mengenali kerajaan mereka.", konsekuensi: "Cerita dikenal luas dan menyebar sebagai warisan sastra.", historis: true },
+        { id: "c", teks: "Batalkan cerita karena tidak sesuai dengan sejarah resmi.", konsekuensi: "Skenario alternatif: sejarah resmi terjaga, tetapi karya budaya hilang." }
+      ],
+      hasilHistoris: "Cerita Panji dengan latar Janggala dan Kadiri berkembang dan menyebar ke berbagai negeri Asia Tenggara."
+    }
+  },
+  {
+    id: "evt0-048",
+    judul: "Pedagang Gujarat dan Persia di pelabuhan Jawa",
+    tahun: "abad ke-10–11",
+    mulai: 950,
+    akhir: 1100,
+    lokasi: { nama: "Gresik, Jawa Timur", lat: -7.16, lng: 112.65, presisi: "kota" },
+    kategori: "perdagangan",
+    moda: "jong",
+    ringkas: "Pedagang dari Gujarat dan Persia singgah di pelabuhan Jawa dan ikut membawa barang serta gagasan baru.",
+    cerita: {
+      L1: "Pada abad ke-10 dan ke-11, pedagang dari Gujarat dan Persia singgah di pelabuhan-pelabuhan Jawa. Mereka membawa barang seperti kain, manik-manik, dan barang logam, lalu membeli hasil bumi serta rempah. Kehadiran mereka menjadi bagian penting dari perdagangan lintas samudra. Kehadiran mereka menjadikan pelabuhan tempat bertemunya berbagai pedagang, dengan kebiasaan dan bahasa yang berbeda.",
+      L2: "Pedagang asing biasanya datang dengan musim angin tertentu, sehingga mereka perlu menunggu di pelabuhan sampai angin berbalik. Selama menunggu, mereka berinteraksi dengan penduduk setempat, membeli kebutuhan, dan kadang tinggal beberapa bulan. Dalam kondisi seperti itu, pertukaran barang juga disertai pertukaran kebiasaan dan gagasan. Gresik dan Tuban menjadi tempat yang sering disebut sebagai pelabuhan penting di pesisir utara Jawa. Keberadaan pedagang asing membuat pelabuhan menjadi tempat bertemunya berbagai bahasa dan kepercayaan. Hubungan ini membantu menjelaskan mengapa kemudian banyak kota pesisir berkembang sebagai pusat perdagangan Islam. Pedagang asing biasanya membangun hubungan dengan syahbandar atau penguasa pelabuhan untuk memastikan barang mereka aman dan bea dapat dibayar dengan jelas. Pertemuan ini menuntut kesepakatan tentang harga, cara penimbangan, dan perlakuan terhadap kapal yang datang dari jauh. Selain barang, pedagang juga membawa cerita tentang negeri asal mereka, dan cerita itu dapat memperkaya pengetahuan penduduk pelabuhan. Hubungan yang baik membuat pelabuhan tetap menarik bagi kapal yang mencari tempat singgah. Karena itu, aturan pelabuhan menjadi bagian penting dalam menjaga perdagangan tetap berjalan.",
+      L3: "Sumber tentang pedagang Gujarat dan Persia di Jawa pada abad ke-10 dan ke-11 relatif terbatas, sehingga sebagian gambaran harus dibangun dari berita dagang dan jejak barang. Peneliti perlu berhati-hati agar tidak membesar-besarkan peran satu kelompok pedagang. Kehadiran pedagang asing tidak selalu berarti mereka menetap atau memegang kekuasaan di pelabuhan. Sebagian mungkin hanya singgah dan pergi mengikuti angin. Penelitian tentang hubungan ini sering dikaitkan dengan perkembangan Islam di pesisir, tetapi hubungan langsung antara perdagangan dan penyebaran agama perlu dibuktikan dengan lebih banyak bukti. Perbandingan dengan Barus dan Lobu Tua di Sumatra juga menunjukkan bahwa pedagang asing sering membangun jaringan yang berpusat di beberapa titik. Karena itu, pelabuhan Jawa perlu dilihat sebagai bagian dari jaringan laut yang lebih luas, bukan sebagai tempat yang berdiri sendiri. Sumber yang mencatat pedagang asing sering berasal dari pihak yang berkepentingan, sehingga gambaran tentang mereka dapat dipengaruhi oleh sudut pandang penulis. Catatan dagang biasanya menekankan barang dan keuntungan, bukan kehidupan sehari-hari pedagang. Oleh karena itu, peneliti perlu menggabungkan catatan asing dengan temuan barang seperti pecahan keramik dan manik-manik. Gabungan itu membantu melihat siapa yang benar-benar hadir di pelabuhan dan barang apa yang berpindah tangan. Pembaca juga perlu menyadari bahwa tidak semua pedagang asing menetap, sehingga jejak kehadiran mereka sering tampak singkat dan tersebar. Dengan kehati-hatian seperti itu, peran pedagang Gujarat dan Persia dapat digambarkan secara lebih seimbang."
+    },
+    catatan: "Peran pedagang asing dan kaitannya dengan penyebaran agama masih perlu bukti lebih banyak.",
+    sumber: ["Jan Wisseman Christie, Javanese Markets and the Asian Sea Trade Boom (1998)", "M.C. Ricklefs, Sejarah Indonesia Modern", "Sejarah Nasional Indonesia III"],
+    kuis: {
+      tanya: "Dari mana pedagang yang singgah di pelabuhan Jawa pada abad ke-10 dan ke-11?",
+      pilihan: ["Gujarat dan Persia", "Mesir dan Yunani", "Jepang dan Korea"],
+      benar: 0,
+      penjelasan: "Pedagang dari Gujarat dan Persia termasuk yang singgah di pelabuhan Jawa dalam perdagangan lintas samudra."
+    },
+    keputusan: {
+      peran: "Syahbandar pelabuhan Gresik",
+      situasi: "Pedagang Gujarat meminta tempat tinggal sementara sampai angin berubah. Penduduk setempat khawatir kehadiran mereka akan mengganggu kehidupan desa.",
+      pilihan: [
+        { id: "a", teks: "Larang pedagang asing tinggal di pelabuhan.", konsekuensi: "Skenario alternatif: desa tenang, tetapi pelabuhan kehilangan pembeli." },
+        { id: "b", teks: "Sediakan tempat tinggal sementara dengan aturan yang jelas.", konsekuensi: "Pedagang nyaman, dan pelabuhan tetap ramai.", historis: true },
+        { id: "c", teks: "Usir semua pedagang yang menunggu angin.", konsekuensi: "Skenario alternatif: pelabuhan aman, tetapi jaringan dagang terputus." }
+      ],
+      hasilHistoris: "Pedagang asing dari Gujarat dan Persia singgah di pelabuhan Jawa dan ikut membentuk jaringan perdagangan pesisir."
+    }
+  },
+  {
+    id: "evt0-049",
+    judul: "Utusan Sanfoqi datang ke istana Song",
+    tahun: "abad ke-10–11",
+    mulai: 960,
+    akhir: 1080,
+    lokasi: { nama: "Kaifeng, ibu kota Dinasti Song (Tiongkok)", lat: 34.8, lng: 114.3, presisi: "kota" },
+    kategori: "diplomasi",
+    moda: "jong",
+    ringkas: "Utusan Sanfoqi, nama Tiongkok untuk Sriwijaya, beberapa kali datang ke istana Song untuk menjalin hubungan dagang dan diplomatik.",
+    cerita: {
+      L1: "Dalam catatan Dinasti Song, utusan dari Sanfoqi beberapa kali datang ke ibu kota Tiongkok pada abad ke-10 dan ke-11. Sanfoqi adalah nama yang dipakai orang Tiongkok untuk Sriwijaya. Kunjungan itu membawa hadiah dan permintaan untuk mempertahankan hubungan dagang. Setiap kunjungan dicatat dengan cermat dalam sejarah dinasti, sehingga catatan itu menjadi salah satu sumber penting untuk hubungan Nusantara dan Tiongkok.",
+      L2: "Setiap kunjungan utusan biasanya disertai hadiah seperti barang-barang berharga dari Nusantara, lalu dibalas dengan hadiah dari kaisar. Hubungan ini penting bagi kedua pihak. Sanfoqi mendapat pengakuan resmi yang membantu kapalnya berdagang di pelabuhan Tiongkok, sementara Tiongkok memperoleh barang-barang langka. Dalam tata hubungan kerajaan Tiongkok, kedatangan utusan dicatat sebagai bentuk pengakuan terhadap kedudukan negeri tersebut. Karena itu, catatan utusan juga menjadi sumber penting untuk mengetahui siapa yang memegang kekuasaan di Sriwijaya pada masa tertentu. Hubungan ini berlangsung cukup lama, meskipun frekuensinya berubah sesuai situasi politik di kedua negeri. Kedatangan utusan juga menjadi kesempatan untuk memperdagangkan barang yang tidak mudah diperoleh di Tiongkok, seperti rempah, kayu harum, dan barang-barang langka dari selatan. Pertukaran itu memperkuat jaringan dagang yang tidak hanya bergantung pada pelayaran pedagang biasa. Sebagian hadiah diberikan dalam bentuk barang berharga, sementara balasan dari kaisar sering berupa kain, uang, atau gelar kehormatan. Dengan demikian, hubungan diplomatik dan ekonomi berjalan bersama, dan sering sulit dipisahkan.",
+      L3: "Catatan Dinasti Song adalah sumber penting, tetapi perlu dibaca dengan cara yang hati-hati. Catatan itu ditulis dari sudut pandang istana Tiongkok, sehingga kedatangan utusan kadang digambarkan sebagai bentuk tunduk, padahal hubungan sebenarnya bisa lebih seimbang. Nama Sanfoqi juga tidak selalu merujuk pada satu kerajaan secara tetap, karena dalam sumber Tiongkok nama itu dapat mencakup pusat-pusat pelabuhan di sekitar selat. Karena itu, peneliti harus memeriksa setiap catatan dan membandingkannya dengan sumber lain. Perbedaan jumlah dan tanggal kunjungan antara berbagai terbitan juga perlu diperhatikan. Hubungan diplomatik semacam ini memperlihatkan bahwa perdagangan laut bergantung pada pengakuan politik. Pelabuhan yang mendapat pengakuan dapat menjalankan perdagangan dengan lebih mudah, sehingga kunjungan utusan memiliki arti ekonomi yang nyata. Namun semua itu harus dipahami sebagai gambaran dari satu pihak yang mencatat, bukan seluruh kenyataan hubungan kedua negeri. Pembacaan catatan Tiongkok perlu memperhatikan pola bahasa yang dipakai istana, karena istilah seperti upeti sering digunakan untuk menggambarkan hubungan yang sebenarnya lebih bersifat perdagangan. Peneliti yang membandingkan catatan Tiongkok dengan sumber Arab dan Nusantara dapat melihat bagian mana yang saling mendukung dan bagian mana yang berbeda. Perbedaan itu bukan kesalahan, melainkan petunjuk tentang kepentingan masing-masing pihak. Dalam pengajaran, pelajar sebaiknya diajak memahami bahwa satu jenis catatan tidak cukup untuk menggambarkan seluruh hubungan antarnegara pada masa itu."
+    },
+    catatan: "Nama Sanfoqi dalam sumber Tiongkok dapat merujuk pada kawasan pelabuhan yang lebih luas. Tanggal kunjungan bervariasi antarterbitan.",
+    sumber: ["Sejarah Dinasti Song (Song Shi)", "George Coedès, The Indianized States of Southeast Asia", "Sejarah Nasional Indonesia II"],
+    kuis: {
+      tanya: "Nama apa yang dipakai orang Tiongkok untuk Sriwijaya?",
+      pilihan: ["Sanfoqi", "Shepo", "Chenla"],
+      benar: 0,
+      penjelasan: "Sanfoqi adalah nama yang dipakai orang Tiongkok untuk Sriwijaya. Shepo adalah nama yang dipakai untuk Jawa."
+    },
+    keputusan: {
+      peran: "Utusan Sanfoqi yang akan berangkat ke ibu kota Tiongkok",
+      situasi: "Kamu membawa hadiah dan surat untuk kaisar. Perjalanan panjang dan biayanya besar, sementara pelabuhan di rumah sedang menghadapi persaingan.",
+      pilihan: [
+        { id: "a", teks: "Batalkan perjalanan agar biaya bisa dipakai untuk pelabuhan.", konsekuensi: "Skenario alternatif: biaya hemat, tetapi pengakuan resmi tidak diperoleh." },
+        { id: "b", teks: "Berangkat dengan hadiah dan surat resmi untuk menjaga hubungan dagang.", konsekuensi: "Hubungan diplomatik terjaga dan kapal dagang mendapat kemudahan di Tiongkok.", historis: true },
+        { id: "c", teks: "Kirim hadiah saja tanpa membawa surat resmi.", konsekuensi: "Skenario alternatif: beban lebih ringan, tetapi kedudukan resmi tidak tercatat." }
+      ],
+      hasilHistoris: "Utusan Sanfoqi beberapa kali datang ke istana Song dan kunjungannya dicatat dalam sejarah Tiongkok."
+    }
+  },
+  {
+    id: "evt0-050",
+    judul: "Kakawin Ramayana dalam bahasa Jawa Kuno",
+    tahun: "diperkirakan abad ke-9–10",
+    mulai: 850,
+    akhir: 1000,
+    lokasi: { nama: "Jawa Tengah dan Jawa Timur (perkiraan)", lat: -7.6, lng: 111.5, presisi: "kawasan" },
+    kategori: "budaya",
+    ringkas: "Kisah Ramayana digubah dalam bentuk kakawin Jawa Kuno dan menjadi salah satu karya sastra awal di Jawa.",
+    cerita: {
+      L1: "Kakawin Ramayana adalah versi Jawa Kuno dari kisah Ramayana yang berasal dari India. Karya ini diperkirakan digubah pada abad ke-9 atau ke-10. Ia menjadi salah satu bukti bahwa cerita India sudah dikenal dan diolah oleh pujangga Jawa sejak lama. Versi Jawa ini menunjukkan bagaimana cerita dari luar diolah sesuai kebiasaan dan bahasa masyarakat setempat.",
+      L2: "Kakawin Ramayana disusun dalam bentuk puisi panjang dengan aturan irama yang ketat. Pujangga Jawa tidak hanya menerjemahkan kisah itu, tetapi juga menambahkan gambaran alam dan kehidupan di Jawa. Kisah Rama, Sita, dan Rahwana dihadirkan dengan cara yang dekat dengan pembaca lokal. Karya seperti ini biasanya dibacakan di lingkungan istana dan pertemuan keagamaan. Pengaruhnya tampak dalam relief candi yang juga menggambarkan kisah Ramayana. Dengan demikian, kakawin menjadi bagian dari tradisi sastra dan seni yang saling melengkapi. Bentuk puisi ini kemudian menjadi model bagi karya-karya Jawa Kuno lainnya. Penyadur juga kemungkinan memilih bagian tertentu dari Ramayana yang sesuai dengan kebutuhan istana atau pertunjukan. Adegan pengasingan, perjalanan, dan pertempuran sering menjadi pusat cerita karena mudah dibawakan di depan banyak penonton. Dalam bentuk kakawin, kisah itu juga dapat dibaca perlahan oleh pejabat dan pendeta yang ingin memahami nilai moral di dalamnya. Pilihan semacam ini membuat kakawin tidak sekadar salinan, tetapi karya yang menunjukkan selera dan kepentingan penyadurnya. Karena itu, Ramayana Jawa sering dipelajari sebagai bagian dari sejarah selera budaya.",
+      L3: "Penanggalan Kakawin Ramayana masih diperdebatkan karena naskah yang tersedia berasal dari salinan yang lebih muda. Para filolog membandingkan berbagai salinan untuk menyusun teks yang dianggap paling mendekati aslinya. Perbedaan bacaan kecil dapat memengaruhi pemahaman terhadap bait tertentu. Hubungan kakawin ini dengan Ramayana versi India juga perlu dibaca dengan hati-hati, karena penyadur Jawa sering mengubah urutan adegan dan menambahkan detail lokal. Dengan demikian, kakawin bukan sekadar terjemahan, melainkan karya baru yang berakar pada cerita asli. Karya ini juga memperlihatkan bagaimana bahasa Jawa Kuno dapat mengungkapkan gagasan yang rumit tentang kewajiban, cinta, dan kesetiaan. Banyak peneliti menilai bahwa kakawin Ramayana penting untuk memahami perkembangan sastra Jawa sebelum masa Kadiri dan Singhasari. Namun tanggal dan asal penyusunannya tetap menjadi perkiraan, sehingga pembaca perlu membedakan antara bukti langsung dan penafsiran. Hubungan antara kakawin Ramayana dan relief Ramayana di candi tidak selalu jelas, karena tidak setiap relief mengikuti teks yang sama. Pemahat dapat memakai cerita lisan, gambaran dari pertunjukan, atau versi lain yang tidak lagi tersedia. Karena itu peneliti harus berhati-hati ketika menyamakan adegan di relief dengan bait tertentu dalam kakawin. Penelitian lebih lanjut terhadap naskah dan relief dapat membantu menjelaskan keterkaitan ini. Sampai saat itu, Ramayana Jawa dapat dipelajari sebagai contoh bagaimana satu kisah hidup dalam bentuk yang berbeda-beda sekaligus."
+    },
+    catatan: "Tanggal penyusunan dan naskah tertua belum pasti. Teks yang ada adalah salinan yang lebih muda.",
+    sumber: ["Kakawin Ramayana (salinan naskah Jawa Kuno)", "P.J. Zoetmulder, Kalangwan: Sastra Jawa Kuno Selayang Pandang", "Sheldon Pollock, The Language of the Gods in the World of Men"],
+    kuis: {
+      tanya: "Dalam bentuk apa Ramayana disusun di Jawa?",
+      pilihan: ["Kakawin Jawa Kuno", "Syair Melayu", "Hikayat Aceh"],
+      benar: 0,
+      penjelasan: "Ramayana di Jawa disusun dalam bentuk kakawin, yaitu puisi panjang bahasa Jawa Kuno."
+    },
+    keputusan: {
+      peran: "Pujangga istana yang diminta menyadur Ramayana",
+      situasi: "Raja ingin kisah Ramayana dapat dipahami oleh pejabat dan pendeta di istana. Naskah asli berbahasa Sanskerta dianggap terlalu panjang.",
+      pilihan: [
+        { id: "a", teks: "Salin naskah Sanskerta apa adanya tanpa perubahan.", konsekuensi: "Skenario alternatif: kesetiaan pada teks terjaga, tetapi hanya sedikit yang memahaminya." },
+        { id: "b", teks: "Sadur ke dalam kakawin Jawa Kuno dengan menambahkan gambaran lokal.", konsekuensi: "Kisah dikenal luas di istana dan menjadi model sastra Jawa Kuno.", historis: true },
+        { id: "c", teks: "Ganti tokoh-tokohnya dengan nama raja Jawa.", konsekuensi: "Skenario alternatif: terasa dekat, tetapi hubungan dengan kisah asli terputus." }
+      ],
+      hasilHistoris: "Ramayana disadur dalam bentuk kakawin Jawa Kuno dan kisahnya juga dipahatkan di relief candi."
+    }
+  },
 ];
