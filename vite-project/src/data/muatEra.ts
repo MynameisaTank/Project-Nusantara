@@ -9,6 +9,10 @@ export interface DataEra {
 }
 
 const PEMUAT: Record<string, () => Promise<DataEra>> = {
+  "era-0": async () => {
+    const [{ ERA0, EVENTS0 }, { WILAYAH_ERA0 }] = await Promise.all([import("./events0"), import("./wilayahEra0")]);
+    return { era: ERA0, events: EVENTS0, wilayah: WILAYAH_ERA0 };
+  },
   "era-1": async () => {
     const [{ ERA }, { EVENTS }, { KERAJAAN_ERA1, KOLONIAL_ERA1 }, { KERAJAAN_BARU }] = await Promise.all([
       import("./era"),

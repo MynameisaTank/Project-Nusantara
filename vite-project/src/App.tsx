@@ -11,6 +11,7 @@ import "./styles/overlay-peta.css";
 import { LevelDock } from "./components/LevelDock";
 import { LegendaEropa } from "./components/LegendaEropa";
 import { PembaruanVersi } from "./components/PembaruanVersi";
+import { PemutarMusik } from "./components/PemutarMusik";
 
 const ERA_MIN_LOADING_MS = 4000;
 import { MainMenu } from "./components/MainMenu";
@@ -37,12 +38,10 @@ const TANPA_WILAYAH: Kerajaan[] = [];
 const DATA_KOSONG: DataEra = { era: ERA, events: [], wilayah: TANPA_WILAYAH };
 import { useAutoplay } from "./hooks/useAutoplay";
 import { useProgress } from "./hooks/useProgress";
-import { useMusic } from "./hooks/useMusic";
 import { isActive } from "./lib/events";
 
 export default function App() {
   const { screen, goTo, cut, curtainPhase, curtainVariant } = useScreenTransition("menu");
-  const { muted, toggleMute } = useMusic(`${import.meta.env.BASE_URL}musik/latar.mp3`);
   // musik peta saat peta tampil, musik menu di layar lain (menu, pilih era, kuis, materi)
   useEffect(() => {
     aturSuasana(screen === "game" ? "peta" : "menu");
@@ -262,7 +261,7 @@ export default function App() {
 
       <main className={"stage" + (panelEvent || kingdom ? " stage--panel" : "")}>
         <LevelDock level={level} onLevel={setLevel} />
-        <LegendaEropa wilayah={wilayah} />
+        {wilayah.some((k) => k.jenis === "kolonial") && <LegendaEropa wilayah={wilayah} />}
         {mapLoading && <LoadingScreen />}
         {showClouds && <CloudTransition ready onDone={() => setShowClouds(false)} />}
         <Suspense fallback={<LoadingScreen />}>
@@ -351,9 +350,7 @@ export default function App() {
     <GrafisHematContext.Provider value={hemat}>
       <ScreenCurtain phase={curtainPhase} variant={curtainVariant} />
       <PembaruanVersi />
-      <button type="button" onClick={toggleMute} aria-label="Musik" className="music-toggle">
-        {muted ? "🔇" : "🔊"}
-      </button>
+      <PemutarMusik layar={screen} />
       {klip && <QuizClipTransition asal={klip.asal} kata={klip.kata} onCover={() => cut(klip.tujuan)} onDone={() => setKlip(null)} />}
       {screen === "eras" && !(eraReady && eraMinDone) && <LoadingScreen />}
       <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#050606" }} />}>

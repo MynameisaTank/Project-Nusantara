@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { gambarResponsif } from "../lib/gambar";
 import type { KategoriId, SejarahEvent } from "../types";
+import { EVENTS0 } from "../data/events0";
 import { EVENTS } from "../data/events";
 import { EVENTS2 } from "../data/events2";
 import { EVENTS3 } from "../data/events3";
@@ -16,7 +17,8 @@ interface Props {
   onBack: () => void;
 }
 
-type EraFilter = "semua" | 1 | 2 | 3;
+type NomorEra = 0 | 1 | 2 | 3;
+type EraFilter = "semua" | NomorEra;
 type KategoriFilter = "semua" | KategoriId;
 type LevelBahasa = 1 | 2 | 3;
 type FacetJenis = "ringkasan" | "sebab" | "akibat" | "detail";
@@ -24,7 +26,7 @@ type KartuJenis = "sebab" | "ringkasan" | "akibat";
 
 interface Node {
   ev: SejarahEvent;
-  era: 1 | 2 | 3;
+  era: NomorEra;
 }
 
 interface Titik {
@@ -63,7 +65,7 @@ const KATEGORI_WARNA: Record<KategoriId, string> = {
   diplomasi: "#6fa8e0",
 };
 
-const WARNA_ERA = { 1: "#7fc4bf", 2: "#e8803a" } as const;
+const WARNA_ERA = { 0: "#d8b45c", 1: "#7fc4bf", 2: "#e8803a" } as const;
 const LEVEL_LABEL: Record<LevelBahasa, string> = { 1: "Dasar", 2: "Menengah", 3: "Lanjut" };
 const FACET_LABEL: Record<FacetJenis, string> = { ringkasan: "Ringkasan", sebab: "Penyebab", akibat: "Akibat", detail: "Detail" };
 const URUT_KARTU: KartuJenis[] = ["sebab", "ringkasan", "akibat"];
@@ -83,7 +85,7 @@ const ZOOM_AWAL_KECIL = 0.5;
 
 
 function tahunNilai(ev: SejarahEvent): number {
-  const m = ev.tahun.match(/\d{4}/);
+  const m = ev.tahun.match(/\d{3,4}/);
   return m ? Number(m[0]) : ev.mulai;
 }
 
@@ -320,6 +322,7 @@ export function ExamReview({ onBack }: Props) {
 
   const semua = useMemo(() => {
     const peta = new Map<string, Node>();
+    for (const ev of EVENTS0) peta.set(ev.id, { ev, era: 0 });
     for (const ev of EVENTS) peta.set(ev.id, { ev, era: 1 });
     for (const ev of EVENTS2) peta.set(ev.id, { ev, era: 2 });
     for (const ev of EVENTS3) peta.set(ev.id, { ev, era: 3 });
@@ -929,7 +932,7 @@ export function ExamReview({ onBack }: Props) {
 
       <section className="exam-controls" aria-label="Filter materi">
         <div className="exam-chip-row" role="group" aria-label="Era">
-          {([["semua", "Gabungan"], [1, "Era 1 (1200–1617)"], [2, "Era 2 (1600–1800)"], [3, "Era 3 (1800–2026)"]] as [EraFilter, string][]).map(([nilai, label]) => (
+          {([["semua", "Gabungan"], [0, "Era Awal (800–1200)"], [1, "Era 1 (1200–1617)"], [2, "Era 2 (1600–1800)"], [3, "Era 3 (1800–2026)"]] as [EraFilter, string][]).map(([nilai, label]) => (
             <button
               key={String(nilai)}
               type="button"
@@ -1026,7 +1029,7 @@ export function ExamReview({ onBack }: Props) {
           <div className={"exam-stage" + (edgeTampil.length > 10 ? " exam-stage--banyak" : "") + (sorot ? " exam-stage--sorot" : "")} style={{ width: batas.lebar, height: batas.tinggi, transform: `scale(${zoom})` }}>
             <svg className="exam-lines" width={batas.lebar} height={batas.tinggi} viewBox={`0 0 ${batas.lebar} ${batas.tinggi}`} aria-hidden="true">
               <defs>
-                {([1, 2] as const).map((era) => (
+                {([0, 1, 2] as const).map((era) => (
                   <marker key={era} id={`exam-arrow-${era}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill={WARNA_ERA[era]} />
                   </marker>
@@ -1257,7 +1260,7 @@ function Detail({ node, level, onLevel, sebab, akibat, onPick, onClose }: Detail
       <button type="button" className="exam-detail-close" onClick={onClose} aria-label="Tutup">×</button>
 
       <div className="exam-detail-tags">
-        <span className={`exam-tag exam-tag--era${node.era}`}>Era {node.era}</span>
+        <span className={`exam-tag exam-tag--era${node.era}`}>Era {node.era === 0 ? "Awal" : node.era}</span>
         <span className="exam-tag" style={{ borderColor: KATEGORI_WARNA[ev.kategori], color: KATEGORI_WARNA[ev.kategori] }}>
           {KATEGORI_LABEL[ev.kategori]}
         </span>

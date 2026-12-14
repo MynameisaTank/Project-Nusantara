@@ -116,6 +116,9 @@ self.addEventListener("fetch", (event) => {
   /* skrip analitik Vercel dibiarkan lewat jaringan */
   if (url.pathname.startsWith("/_vercel/")) return;
 
+  /* musik diputar langsung dari jaringan: berkasnya besar dan diminta per potongan (206), yang tidak bisa disimpan */
+  if (/\\.(ogg|mp3|m4a|wav)$/.test(url.pathname)) return;
+
   /* navigasi: jaringan dulu (maks. 4 detik), lalu cache */
   if (req.mode === "navigate") {
     event.respondWith(

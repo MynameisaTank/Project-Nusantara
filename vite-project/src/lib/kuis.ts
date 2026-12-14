@@ -2,12 +2,15 @@ import { useEffect, useSyncExternalStore } from "react";
 import type { SejarahEvent } from "../types";
 import { isUtama } from "./jenis";
 
-export type EraKuis = "semua" | 1 | 2 | 3;
+/** 0 = era awal (800–1200) */
+export type NomorEra = 0 | 1 | 2 | 3;
+export type EraKuis = "semua" | NomorEra;
+export const NAMA_ERA: Record<NomorEra, string> = { 0: "Era Awal", 1: "Era I", 2: "Era II", 3: "Era III" };
 export type Kesulitan = "mudah" | "campur" | "sulit";
 
 export interface Soal {
   id: string;
-  era: 1 | 2 | 3;
+  era: NomorEra;
   /** Data soal belum punya tingkat kesulitan, jadi peristiwa utama dianggap sulit. */
   tingkat: "mudah" | "sulit";
   judul: string;
@@ -20,7 +23,7 @@ export interface Soal {
   gambar?: string;
 }
 
-function dariEvent(ev: SejarahEvent, era: 1 | 2 | 3): Soal {
+function dariEvent(ev: SejarahEvent, era: NomorEra): Soal {
   return {
     id: ev.id,
     era,
@@ -43,9 +46,10 @@ let janjiBank: Promise<void> | null = null;
 const pendengarBank = new Set<() => void>();
 
 export function muatBankSoal(): Promise<void> {
-  janjiBank ??= Promise.all([import("../data/events"), import("../data/events2"), import("../data/events3")])
-    .then(([satu, dua, tiga]) => {
+  janjiBank ??= Promise.all([import("../data/events0"), import("../data/events"), import("../data/events2"), import("../data/events3")])
+    .then(([awal, satu, dua, tiga]) => {
       bank = [
+        ...awal.EVENTS0.map((ev) => dariEvent(ev, 0)),
         ...satu.EVENTS.map((ev) => dariEvent(ev, 1)),
         ...dua.EVENTS2.map((ev) => dariEvent(ev, 2)),
         ...tiga.EVENTS3.map((ev) => dariEvent(ev, 3)),

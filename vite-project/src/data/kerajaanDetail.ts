@@ -1,3 +1,5 @@
+import { DETAIL_KERAJAAN_AWAL } from "./penguasaAwal";
+
 export interface Penguasa {
   nama: string;
   mulai: number;
@@ -17,6 +19,7 @@ export interface DetailKerajaan {
 
 /** Detail kerajaan untuk panel. Penguasa hanya diisi kalau tanggalnya cukup dikenal; bendera hanya kalau ada sumbernya. */
 export const DETAIL_KERAJAAN: Record<string, DetailKerajaan> = {
+  ...DETAIL_KERAJAAN_AWAL,
   singhasari: {
     tahunDidirikan: "1222",
     ringkasan: "Didirikan Ken Arok setelah mengalahkan Kertajaya dari Kadiri. Mencapai puncak kekuasaannya di bawah Kertanagara yang memperluas pengaruh hingga Sumatra dan Bali, sebelum runtuh pada 1292-1293.",
@@ -599,6 +602,8 @@ isiPenguasa("blambangan", [
 
 // Kadiri
 isiPenguasa("kadiri", [
+  ["Samarawijaya", 1042, 1051, true],
+  ["Bameswara", 1117, 1134, true],
   ["Sri Jayabhaya", 1135, 1157, true],
   ["Sarweswara", 1159, 1169, true],
   ["Aryeswara", 1169, 1181, true],

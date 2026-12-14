@@ -10,6 +10,7 @@
 }
 
 .exam-page {
+  --era0: #d8b45c;
   --era1: #7fc4bf;
   --era2: #e8803a;
   min-height: 100vh;
@@ -102,6 +103,7 @@
   overflow: visible;
 }
 .exam-edge { --edge: var(--era1); }
+.exam-edge--era0 { --edge: var(--era0); }
 .exam-edge--era2 { --edge: var(--era2); }
 
 .exam-edge-base {
@@ -154,6 +156,7 @@
   animation-delay: calc(var(--i, 0) * 45ms);
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
+.exam-node--era0 { border-top-color: var(--era0); }
 .exam-node--era2 { border-top-color: var(--era2); }
 .exam-node:hover { transform: translateY(-3px); border-color: #3b4a47; }
 .exam-node.is-active {
@@ -220,6 +223,7 @@
   font: 600 11px var(--sans, system-ui, sans-serif);
   color: #d9d4c6;
 }
+.exam-tag--era0 { border-color: var(--era0); color: var(--era0); }
 .exam-tag--era1 { border-color: var(--era1); color: var(--era1); }
 .exam-tag--era2 { border-color: var(--era2); color: var(--era2); }
 
@@ -347,6 +351,7 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
+.exam-node--era0 .exam-node-circle { border-color: var(--era0); }
 .exam-node--era2 .exam-node-circle { border-color: var(--era2); }
 .exam-node:hover .exam-node-circle { transform: scale(1.1); }
 .exam-node.is-active .exam-node-circle {
@@ -462,6 +467,7 @@
   font: 400 13px/1.25 var(--serif, "IM Fell English", Georgia, serif);
   letter-spacing: 0.03em;
 }
+.exam-node--era0 .exam-node-year { border-color: var(--era0); }
 .exam-node--era2 .exam-node-year { border-color: var(--era2); }
 .exam-node.is-active .exam-node-year { background: #f4eddd; color: #0a0e0e; border-color: #f4eddd; }
 .exam-node-title {

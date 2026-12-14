@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cadanganGambar, gambarResponsif } from "../lib/gambar";
-import { ambilSoal, jumlahTersedia, useBankSoalSiap, type EraKuis, type Kesulitan, type Soal } from "../lib/kuis";
+import { ambilSoal, jumlahTersedia, NAMA_ERA, useBankSoalSiap, type EraKuis, type Kesulitan, type Soal } from "../lib/kuis";
 import { QuizCover, ERA_OPSI } from "./QuizCover";
 import { PergantianSoal, type Arah, type PergantianHandle } from "./QuizPageTransition";
 import "../styles/quiz-mode.css";
@@ -16,7 +16,6 @@ const HURUF = ["A", "B", "C", "D"];
 const ARAH_SOAL: Arah[] = ["kanan", "bawah", "kiri", "atas"];
 const arahUntuk = (i: number): Arah => ARAH_SOAL[i % ARAH_SOAL.length] ?? "kanan";
 
-const ERA_ROMAWI: Record<number, string> = { 1: "I", 2: "II", 3: "III" };
 
 // Overlay transisi dirender di luar semua layar supaya animasinya tidak terputus saat layar berganti.
 export function QuizMode({ onBack }: Props) {
@@ -206,7 +205,7 @@ function QuizKuis({ onBack, pergantian }: PropsKuis) {
       <div className="qz-stage">
         <article className="qz-question-card">
           <div className="qz-question-meta">
-            <span>Era {ERA_ROMAWI[aktif.era] ?? aktif.era} · {aktif.tahun}</span>
+            <span>{NAMA_ERA[aktif.era]} · {aktif.tahun}</span>
             <span>{aktif.lokasi}</span>
             {waktu > 0 && (
               <span className={"qz-clock" + (detikSisa <= 5 && !sudahJawab ? " is-kritis" : "")} role="timer" aria-label={`Sisa ${detikSisa} detik`}>

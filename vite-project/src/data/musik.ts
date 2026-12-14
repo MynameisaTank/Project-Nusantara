@@ -1,19 +1,40 @@
 /**
- * Musik latar, dibaca otomatis dari folder lokal saat build:
- *   src/audio-lokal/menu/  menu utama, pilih era, mode kuis, dan materi ujian
- *   src/audio-lokal/peta/  saat peta tampil
- * Taruh berkas .ogg, .mp3, atau .m4a di sana; diputar urut nama berkas, lalu diulang.
- * Folder audio-lokal ada di .gitignore, jadi musiknya tidak pernah ikut ke repo.
+ * Musik latar, dibaca otomatis dari folder saat build:
+ *   src/musik/{menu,peta}/        ikut ke repo; judul dan lisensinya ada di src/musik/kredit.json
+ *   src/audio-lokal/{menu,peta}/  hanya di komputer ini (ada di .gitignore)
+ * "menu" untuk menu utama, pilih era, mode kuis, dan materi ujian; "peta" saat peta tampil.
+ * Berkas .ogg, .mp3, atau .m4a diputar urut nama berkas, lalu diulang.
  */
+import kredit from "../musik/kredit.json";
+
 export type Suasana = "menu" | "peta";
 
-const urut = (berkas: Record<string, string>): string[] =>
-  Object.keys(berkas).sort().map((k) => berkas[k]!);
+export interface Lagu {
+  url: string;
+  judul: string;
+  penulis?: string;
+  lisensi?: string;
+  halaman?: string;
+}
 
-const MENU = import.meta.glob<string>("../audio-lokal/menu/*.{ogg,mp3,m4a}", { eager: true, query: "?url", import: "default" });
-const PETA = import.meta.glob<string>("../audio-lokal/peta/*.{ogg,mp3,m4a}", { eager: true, query: "?url", import: "default" });
+function keLagu(jalur: string, url: string): Lagu {
+  const k = kredit.find((item) => jalur.endsWith(`/musik/${item.berkas}`));
+  if (k) {
+    const penulis = k.penulis.startsWith("Unknown author") ? "Pencipta tidak diketahui" : k.penulis.replace(/\n/g, ", ");
+    return { url, judul: k.judul, penulis, lisensi: k.lisensi, halaman: k.halaman };
+  }
+  // tanpa kredit: judul diambil dari nama berkas
+  const nama = jalur.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ");
+  return { url, judul: nama.charAt(0).toUpperCase() + nama.slice(1) };
+}
 
-export const MUSIK: Record<Suasana, string[]> = {
+const urut = (berkas: Record<string, string>): Lagu[] =>
+  Object.keys(berkas).sort().map((k) => keLagu(k, berkas[k]!));
+
+const MENU = import.meta.glob<string>(["../musik/menu/*.{ogg,mp3,m4a}", "../audio-lokal/menu/*.{ogg,mp3,m4a}"], { eager: true, query: "?url", import: "default" });
+const PETA = import.meta.glob<string>(["../musik/peta/*.{ogg,mp3,m4a}", "../audio-lokal/peta/*.{ogg,mp3,m4a}"], { eager: true, query: "?url", import: "default" });
+
+export const MUSIK: Record<Suasana, Lagu[]> = {
   menu: urut(MENU),
   peta: urut(PETA),
 };

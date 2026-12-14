@@ -20,9 +20,16 @@ export const ERA_OPSI: { nilai: EraKuis; judul: string; rentang: string; deskrip
   {
     nilai: "semua",
     judul: "Semua era",
-    rentang: "1200–2026",
-    deskripsi: "Seluruh periode dalam peta, dari Singhasari sampai Reformasi.",
+    rentang: "800–2026",
+    deskripsi: "Seluruh periode dalam peta, dari Borobudur sampai Reformasi.",
     gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mendut_Java_Indonesia_Candi-Mendut-02.jpg/1280px-Mendut_Java_Indonesia_Candi-Mendut-02.jpg",
+  },
+  {
+    nilai: 0,
+    judul: "Era Awal",
+    rentang: "800–1200",
+    deskripsi: "Dari Borobudur ke Kadiri: Medang, Sriwijaya, Bali Kuno, dan Airlangga.",
+    gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg/1280px-Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg",
   },
   {
     nilai: 1,
