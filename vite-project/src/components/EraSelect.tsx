@@ -93,6 +93,8 @@ function EraGridFallback({ items, onItemClick, onReady }: { items: ItemEra[]; on
 export function EraSelect({ onBack, onSelectEra, onReady, tingkat = "tinggi" }: Props) {
   const menuRef = useRef<SphereGalleryHandle>(null);
   const ringan = tingkat === "ringan";
+  // grafik rendah: tombol kembali tanpa bingkai animasi, dan tanpa tulisan merek di header
+  const hemat = ringan || tingkat === "dasar";
   const kecil = useLayarKecil();
   const items = useMemo(
     () => (kecil ? MENU_ITEMS.map((item) => ({ ...item, src: item.src.replace("/960px-", "/500px-") })) : MENU_ITEMS),
@@ -105,7 +107,7 @@ export function EraSelect({ onBack, onSelectEra, onReady, tingkat = "tinggi" }: 
   };
 
   return (
-    <main className="era-select-screen era-select-screen--tunnel">
+    <main className={"era-select-screen era-select-screen--tunnel" + (hemat ? " era-select-screen--hemat" : "")}>
       {/* di ponsel shader ASCII layar penuh terlalu berat, jadi pakai latar gradien */}
       {(tingkat === "dasar" || ringan || kecil) && <div className="era-grafis-fallback" aria-hidden="true" />}
       {(tingkat === "sedang" || tingkat === "tinggi") && !kecil && <div className="era-ascii-bg" aria-hidden="true">
@@ -113,8 +115,14 @@ export function EraSelect({ onBack, onSelectEra, onReady, tingkat = "tinggi" }: 
       </div>}
       <div className="landing-grain" aria-hidden="true" />
       <header className="era-select-nav">
-        <NoiseBackground containerClassName={ERA_FRAME_NAV} gradientColors={ERA_GLOW} glow={2.6}><button className="back-link era-noise-pill" onClick={onBack}><span>←</span> Menu utama</button></NoiseBackground>
-        <div className="landing-brand-copy"><strong><SplitText>NUSANTARA</SplitText></strong></div>
+        {hemat ? (
+          <button type="button" className="back-link era-noise-pill era-back-ringan" onClick={onBack}><span>←</span> Menu utama</button>
+        ) : (
+          <>
+            <NoiseBackground containerClassName={ERA_FRAME_NAV} gradientColors={ERA_GLOW} glow={2.6}><button className="back-link era-noise-pill" onClick={onBack}><span>←</span> Menu utama</button></NoiseBackground>
+            <div className="landing-brand-copy"><strong><SplitText>NUSANTARA</SplitText></strong></div>
+          </>
+        )}
       </header>
       <section className="era-select-content era-select-content--gallery">
         {tingkat === "dasar" ? (

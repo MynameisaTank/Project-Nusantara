@@ -54,3 +54,8 @@
   outline: 2px solid #7fc4bf;
   outline-offset: 3px;
 }
+
+/* Grafik rendah: judul dan tombol Masuk dinaikkan supaya tidak terlalu dekat tepi bawah. */
+.era-select-screen--hemat .era-carousel .sphere-gallery__info {
+  bottom: 12%;
+}

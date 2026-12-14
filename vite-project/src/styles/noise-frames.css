@@ -35,3 +35,12 @@
 }
 
 .menu-noise-frame .jelly-button { position: relative; }
+
+/* Grafik rendah: tombol kembali memakai cincin warna solid, bukan bingkai gradien yang tidak rata. */
+.era-select-nav .era-back-ringan {
+  margin: 6px 16px 6px 6px;
+  box-shadow: 0 0 0 6px #2a2219;
+}
+@media (max-width: 700px) {
+  .era-select-nav .era-back-ringan { margin: 6px 0 6px 6px; }
+}
