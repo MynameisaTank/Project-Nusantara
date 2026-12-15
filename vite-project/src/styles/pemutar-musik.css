@@ -298,3 +298,42 @@
 :root:has(.qz--main) .pemutar__buka { display: none; }
 :root:has(.qz--main) .pemutar { right: max(12px, env(safe-area-inset-right, 0px)); }
 .qz--main .qz-bar--main { padding-right: 52px; }
+
+/* Peta terang (mode gelap peta mati): pemutar memakai warna terang agar serasi dengan peta. */
+:root:not(.ui-dark) .pemutar[data-layar="game"] { color: #1d2928; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__pil {
+  background: #fbf8f1;
+  box-shadow: 0 2px 10px rgba(29, 41, 40, 0.16);
+}
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__pil button:hover { background: rgba(83, 125, 138, 0.14); color: #1d2928; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__eq i { background: #537d8a; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__panel {
+  background: #fbf8f1;
+  border-color: #cbd5cf;
+  box-shadow: 0 18px 50px rgba(29, 41, 40, 0.18);
+}
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__info strong { color: #f6f0e2; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__info { color: #e8dfca; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__waktu,
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__volume { color: #5b6b68; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] input[type="range"] {
+  background: linear-gradient(to right, #537d8a var(--isi), rgba(29, 41, 40, 0.14) var(--isi)) center / 100% 4px no-repeat;
+}
+:root:not(.ui-dark) .pemutar[data-layar="game"] input[type="range"]::-webkit-slider-thumb { background: #1d2928; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] input[type="range"]::-moz-range-thumb { background: #1d2928; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__kontrol button {
+  border-color: #cbd5cf;
+  background: #ffffff;
+  color: #1d2928;
+}
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__kontrol .pemutar__putar {
+  background: #537d8a;
+  color: #ffffff;
+  border-color: transparent;
+}
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__kontrol .pemutar__putar:hover { background: #466a75; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__daftar { border-top-color: #e1e7e3; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__daftar button { color: #40514f; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__daftar button[aria-current] { background: rgba(83, 125, 138, 0.16); color: #1d2928; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__daftar button:hover { background: rgba(83, 125, 138, 0.1); color: #1d2928; }
+:root:not(.ui-dark) .pemutar[data-layar="game"] .pemutar__nomor { color: #74817e; }

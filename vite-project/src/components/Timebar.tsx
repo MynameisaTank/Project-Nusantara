@@ -18,12 +18,13 @@ interface Props {
   onToggleWilayah?: () => void;
   darkMap?: boolean;
   onToggleDark?: () => void;
+  onBumi?: () => void;
 }
 
 
 export function Timebar({
   era, events, year, playing, progress, speed, onYear, onTogglePlay, onSpeed,
-  wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark
+  wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark, onBumi
 }: Props) {
   const span = era.akhir - era.mulai;
   const marks = useMemo(
@@ -78,6 +79,15 @@ export function Timebar({
             title="Wilayah kerajaan"
             onClick={onToggleWilayah}
           >Wilayah</button>
+        )}
+        {onBumi && (
+          <button
+            type="button"
+            className="transport-button bumi-toggle"
+            aria-label="Lihat bumi 3D"
+            title="Lihat bumi 3D"
+            onClick={onBumi}
+          >Bumi</button>
         )}
         {onToggleDark && (
           <button

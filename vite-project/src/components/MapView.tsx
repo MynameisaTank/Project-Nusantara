@@ -143,25 +143,6 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    // Tombol bumi 3D di bawah kontrol zoom.
-    const KontrolBumi = L.Control.extend({
-      onAdd: () => {
-      const wadah = L.DomUtil.create("div", "leaflet-bar bumi-kontrol");
-      const tombol = L.DomUtil.create("a", "bumi-kontrol__tombol", wadah);
-      tombol.setAttribute("href", "#");
-      tombol.setAttribute("role", "button");
-      tombol.setAttribute("title", "Lihat bumi 3D");
-      tombol.setAttribute("aria-label", "Lihat bumi 3D");
-      tombol.textContent = "🌍";
-      L.DomEvent.on(tombol, "click", (e) => {
-        L.DomEvent.stop(e);
-        onBumiRef.current?.();
-      });
-      L.DomEvent.disableClickPropagation(wadah);
-      return wadah;
-      },
-    });
-    new KontrolBumi({ position: "bottomright" }).addTo(map);
     map.fitBounds([[-10.5, 95], [6, 141]]);
 
     // World_Topo_Map sudah punya label, jadi tidak perlu lapisan referensi lagi.

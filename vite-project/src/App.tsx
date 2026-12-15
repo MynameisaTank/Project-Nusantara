@@ -348,6 +348,7 @@ export default function App() {
         onToggleWilayah={() => setTampilkanWilayah((v) => !v)}
         darkMap={darkMap}
         onToggleDark={() => setDarkMap((v) => !v)}
+        onBumi={() => setBumiTerbuka(true)}
       />
     </>
     );
