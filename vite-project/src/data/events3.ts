@@ -3290,4 +3290,1003 @@ export const EVENTS3: SejarahEvent[] = [
       hasilHistoris: "Pemerintah turun tangan menyelamatkan Pertamina dan mengambil alih sebagian beban utang. Ibnu Sutowo kemudian diberhentikan, dan krisis ini menjadi contoh risiko pengelolaan perusahaan negara yang tidak diawasi."
     },
   },
+  {
+    id: "evt3-112",
+    judul: "Pemilu 1977 dengan tiga partai peserta",
+    tahun: "1977",
+    mulai: 1977,
+    akhir: 1982,
+    lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    ringkas: "Pemilu kedua masa Orde Baru tetap diikuti tiga partai, dan Golkar kembali memenangkan sebagian besar kursi.",
+    cerita: {
+      L1: "Pada Mei 1977 Indonesia kembali menyelenggarakan pemilihan umum. Peserta pemilu tetap tiga kelompok, yaitu Golkar, Partai Persatuan Pembangunan, dan Partai Demokrasi Indonesia. Golkar kembali menjadi pemenang dengan selisih yang besar. Pemilu ini menjadi bagian dari pola pemilihan umum yang berulang setiap lima tahun pada masa itu.",
+      L2: "Pemilu 1977 berlangsung dalam kerangka aturan yang sama dengan pemilu 1971. Setelah fusi partai pada 1973, peserta pemilu hanya tiga, sehingga ruang persaingan terbatas sejak awal. Golkar memanfaatkan jaringan birokrasi, organisasi fungsional, dan dukungan aparat keamanan. PPP mengumpulkan pemilih dari kalangan Islam, sementara PDI berusaha menarik pemilih nasionalis dan Kristen, meskipun partai ini belum berakar kuat di banyak daerah. Kampanye sering dibatasi pada pertemuan yang diatur pemerintah, dan pembatasan semacam itu membuat perbedaan program antarpartai sulit terlihat oleh pemilih. Hasil pemilu memperkuat posisi presiden dan DPR yang didominasi Golkar. Pemilu ini menjadi bagian dari pola yang diulang pada pemilu berikutnya, yaitu kemenangan Golkar yang dibangun di atas struktur kekuasaan yang sudah ada sebelumnya. Kampanye dilakukan di lapangan terbuka, balai desa, dan kantor-kantor, dengan pengawasan aparat yang cukup ketat. Para calon anggota legislatif juga harus mendapat restu dari struktur partai dan birokrasi setempat.  Sejumlah pengamat menilai pola kampanye ini membuat pemilih lebih sulit membandingkan program partai secara langsung.",
+      L3: "Sejarawan menilai pemilu 1977 sebagai contoh bagaimana pemilu di masa Orde Baru berfungsi sebagai alat legitimasi. Pemilu dilaksanakan secara rutin dan tertib, sehingga pemerintah dapat menyebutnya sebagai bukti demokrasi. Namun kebebasan memilih tidak sepenuhnya terjamin ketika peserta dibatasi dan kampanye diawasi. Para peneliti juga memperdebatkan seberapa besar pengaruh birokrasi terhadap suara rakyat, karena data pemilu sering tidak dapat diverifikasi secara terbuka. Angka perolehan suara yang berbeda antarsumber membuat gambaran pasti sulit dipastikan. Karena itu, catatan pemilu sebaiknya dibaca bersama kebijakan politik yang berlaku pada saat itu. Dari situ tampak bahwa pemilu bukan hanya mekanisme memilih wakil, tetapi juga cara negara menegaskan kedudukan partainya sendiri. Pembaca juga perlu membedakan antara pemilu yang tertib secara prosedur dan pemilu yang bebas dalam arti sesungguhnya. Pengalaman pemilu 1977 juga memperlihatkan bahwa pemilih menghadapi pilihan yang sangat terbatas dalam arti sebenarnya. Partai yang tampil memiliki ruang gerak terbatas, sehingga perubahan politik sulit terjadi dari dalam pemilu. Dalam pengajaran, pemilu ini dapat dibandingkan dengan pemilu di negara yang menerapkan sistem multipartai bebas untuk melihat perbedaannya. Keputusan teknis, seperti penetapan daerah pemilihan dan jadwal kampanye, juga dapat memengaruhi hasil akhir. Karena itu, penilaian terhadap pemilu harus mencakup aturan main, bukan hanya perolehan suara yang diumumkan. Dengan cara itu, pembaca dapat melihat bagaimana sistem pemilu dibentuk untuk menjaga stabilitas kekuasaan."
+    },
+    catatan: "Angka perolehan suara bervariasi antarsumber. Gunakan persentase sebagai perkiraan.",
+    sumber: ["M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Harold Crouch, The Army and Politics in Indonesia"],
+    kuis: {
+      tanya: "Berapa jumlah partai peserta pemilu 1977?",
+      pilihan: ["Tiga", "Dua puluh", "Satu"],
+      benar: 0,
+      penjelasan: "Setelah fusi 1973, peserta pemilu masa Orde Baru hanya tiga: Golkar, PPP, dan PDI."
+    },
+    keputusan: {
+      peran: "Kepala desa di Jawa Tengah, 1977",
+      situasi: "Panitia kecamatan meminta kepala desa mengumpulkan warga untuk kampanye Golkar. Sebagian warga meminta pertemuan yang sama juga diberikan kepada PPP.",
+      pilihan: [
+        { id: "a", teks: "Mengumpulkan warga untuk kampanye Golkar sesuai arahan.", konsekuensi: "Pilihan ini sesuai dengan yang banyak terjadi. Pemerintah desa dianggap mendukung kebijakan kecamatan.", historis: true },
+        { id: "b", teks: "Mengatur pertemuan yang sama untuk semua partai.", konsekuensi: "Ini skenario alternatif. Sikap adil bisa dihargai warga, tetapi berisiko ditegur atasan." },
+        { id: "c", teks: "Menolak kampanye dan membiarkan warga memilih tanpa pertemuan.", konsekuensi: "Ini skenario alternatif. Warga bebas, tetapi kepala desa berisiko kehilangan jabatan." }
+      ],
+      hasilHistoris: "Golkar kembali memenangkan mayoritas kursi DPR, sementara PPP dan PDI mendapat bagian yang jauh lebih kecil."
+    }
+  },
+  {
+    id: "evt3-113",
+    judul: "Pemilu 1982 dan kembalinya Golkar",
+    tahun: "1982",
+    mulai: 1982,
+    akhir: 1987,
+    lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    ringkas: "Pemilu ketiga masa Orde Baru berlangsung dengan pola yang sama dan Golkar kembali memegang mayoritas.",
+    cerita: {
+      L1: "Pada Mei 1982 pemilihan umum ketiga masa Orde Baru digelar. Seperti pemilu sebelumnya, pesertanya Golkar, PPP, dan PDI. Golkar kembali menjadi partai dengan jumlah kursi terbanyak di DPR. Pemilu ini diikuti kelompok pemilih baru yang lahir setelah pemilu 1971 dan 1977.",
+      L2: "Pemilu 1982 menunjukkan bahwa pola persaingan sudah relatif mapan. Pemerintah menjaga agar hasil pemilu tidak mengubah keseimbangan kekuasaan yang sudah ada. Golkar bertumpu pada jaringan pegawai negeri, organisasi massa, dan kelompok fungsional yang sudah lama terbentuk. PPP dan PDI menghadapi batas kampanye yang ketat, sehingga pesan mereka sering kalah dibandingkan dengan jaringan Golkar. Di sisi lain, sebagian pemilih mulai menganggap pemilu sebagai ritual yang rutin, bukan pertarungan gagasan. Keadaan ini membuat partisipasi tetap tinggi secara angka, tetapi ruang perubahan politik tetap sempit. Pemilu 1982 karena itu sering dibaca sebagai penegasan stabilitas politik yang dibangun pemerintah sejak awal 1970-an. Partai yang berkompetisi tetap harus menyesuaikan diri dengan aturan kampanye yang dibuat pemerintah. Organisasi buruh, petani, dan pemuda juga dilibatkan dalam jaringan dukungan yang sudah terbentuk sejak lama.  Penentuan calon legislatif di tingkat daerah sering ditentukan oleh kedekatan dengan pimpinan lokal, bukan semata-mata oleh pengalaman politik. Peneliti menilai hal ini membuat hubungan antara wakil rakyat dan pemilihnya tidak selalu erat.",
+      L3: "Para sejarawan membandingkan pemilu 1982 dengan pemilu 1977 untuk melihat perubahan kecil dalam pola pemilih. Perbedaan besar antarpemilu jarang terjadi, sehingga pertanyaan utamanya adalah apa arti stabilitas itu bagi masyarakat. Bagi pemerintah, stabilitas menjadi dasar pembangunan ekonomi. Bagi kelompok yang tidak diberi ruang, stabilitas dapat berarti pembatasan suara. Data pemilu juga tidak selalu lengkap dan sering diumumkan dalam bentuk ringkasan, sehingga analisis detail sulit dilakukan. Beberapa peneliti menekankan bahwa pemilih di desa memiliki pengalaman yang berbeda dari pemilih di kota. Di desa, pengaruh kepala desa dan jaringan keluarga sering lebih kuat daripada program partai. Di kota, mahasiswa dan kelompok menengah lebih kritis, meskipun ruang untuk menyuarakan kritik tetap terbatas. Perbedaan ini menunjukkan bahwa pemilu harus dibaca dari berbagai lapisan masyarakat. Pemilu 1982 juga menarik perhatian karena banyak pemilih muda mulai terbiasa dengan rutinitas pemilu. Bagi sebagian dari mereka, pemilu menjadi kegiatan administratif, bukan arena yang memperjuangkan perubahan besar. Peneliti pemilu sering membandingkan kenaikan dan penurunan suara setiap partai untuk melihat siapa yang kehilangan dan siapa yang mempertahankan dukungan. Namun, perbandingan itu harus hati-hati karena aturan daerah pemilihan dan pembatasan kampanye tidak selalu sama. Data resmi juga sering disederhanakan dalam ringkasan, sehingga pola kecil di tingkat desa sulit diketahui. Bagi pembaca, pemilu 1982 dapat dipakai untuk membahas hubungan antara rutinitas demokrasi dan kebebasan memilih yang sesungguhnya."
+    },
+    catatan: "Perolehan suara dan kursi dapat berbeda antarsumber. Analisis detail per daerah sulit dilakukan karena data terbatas.",
+    sumber: ["Robert Elson, Suharto: A Political Biography", "M.C. Ricklefs, A History of Modern Indonesia since c.1200"],
+    kuis: {
+      tanya: "Pemilu 1982 menjadi pemilu ke berapa di masa Orde Baru?",
+      pilihan: ["Ketiga", "Pertama", "Kelima"],
+      benar: 0,
+      penjelasan: "Pemilu 1971, 1977, dan 1982 adalah tiga pemilu pertama masa Orde Baru."
+    },
+    keputusan: {
+      peran: "Pengurus PPP di tingkat kabupaten, 1982",
+      situasi: "Kampanye PPP dibatasi dan beberapa pertemuan dibubarkan. Kamu harus memilih apakah tetap berkampanye atau memusatkan tenaga pada pendataan pemilih.",
+      pilihan: [
+        { id: "a", teks: "Tetap menggelar kampanye meski berisiko dibubarkan.", konsekuensi: "Ini skenario alternatif. Suara pendukung terjaga, tetapi pengurus berisiko ditangkap." },
+        { id: "b", teks: "Fokus pada pendataan dan kerja sosial yang tidak tampak mencolok.", konsekuensi: "Pilihan ini banyak diambil partai saat itu. Kerja di lapangan tetap berjalan dengan risiko lebih kecil.", historis: true },
+        { id: "c", teks: "Keluar dari partai dan bergabung dengan Golkar.", konsekuensi: "Ini skenario alternatif. Keamanan pribadi terjaga, tetapi kepercayaan pendukung hilang." }
+      ],
+      hasilHistoris: "Golkar kembali memegang mayoritas kursi, sementara PPP dan PDI bertahan dengan kerja organisasi yang terbatas."
+    }
+  },
+  {
+    id: "evt3-114",
+    judul: "Pemilu 1987 dengan suara Golkar yang melonjak",
+    tahun: "1987",
+    mulai: 1987,
+    akhir: 1992,
+    lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    ringkas: "Pemilu keempat masa Orde Baru mencatat perolehan Golkar yang sangat besar, dan partai lain semakin tertinggal.",
+    cerita: {
+      L1: "Pada April 1987 Indonesia menyelenggarakan pemilu keempat masa Orde Baru. Golkar memperoleh suara yang jauh lebih besar dibanding pemilu sebelumnya. PPP dan PDI tetap menjadi peserta, tetapi bagian mereka semakin kecil. Pemilu keempat ini berlangsung pada masa ketika pemerintah sedang menata ulang kebijakan ekonomi.",
+      L2: "Kemenangan besar Golkar pada 1987 berkaitan dengan beberapa faktor. Pemerintah memperkuat mesin kampanye melalui birokrasi, sekolah, dan organisasi keagamaan yang dekat dengan kekuasaan. Di beberapa daerah, aparat desa diminta memastikan pemilih mendukung Golkar. PPP menghadapi kesulitan dari dalam karena perbedaan pandangan antarkelompok, sementara PDI masih berjuang membangun kepengurusan di banyak kabupaten. Akibatnya, kompetisi antarpartai terasa semakin timpang. Hasil pemilu memberi Golkar dasar yang kuat untuk mendukung kebijakan pembangunan yang sedang berjalan. Kemenangan itu juga mengukuhkan citra bahwa pemerintahan Orde Baru memiliki dukungan luas, sehingga kritik publik semakin sulit disampaikan lewat jalur pemilu. Kampanye menekankan keberhasilan pembangunan, terutama pembangunan desa, jalan, dan layanan kesehatan. Pesan semacam ini mudah diterima masyarakat yang merasakan perbaikan langsung.  Penyelenggara pemilu di daerah menghadapi tekanan untuk menunjukkan partisipasi yang tinggi, sehingga angka yang dilaporkan perlu dibaca dengan hati-hati. Data partisipasi dan perolehan suara juga tidak selalu tersedia dalam bentuk yang mudah diperiksa ulang.  Hasilnya juga dipakai sebagai bahan kampanye selanjutnya.",
+      L3: "Peneliti sering mengaitkan pemilu 1987 dengan penguatan kekuasaan eksekutif. Ketika mayoritas suara dikuasai satu partai, peran DPR sebagai pengawas pemerintah menjadi lemah. Sebagian sejarawan menilai bahwa kemenangan ini bukan hanya soal popularitas Golkar, tetapi juga soal struktur politik yang dirancang sejak awal masa Orde Baru. Dalam struktur itu, partai oposisi tidak memiliki kesempatan yang setara. Ada juga perdebatan tentang sejauh mana pemilih benar-benar bebas memilih. Sumber lokal sering mencatat tekanan halus di tingkat desa, sementara pemerintah menganggap pemilu sebagai proses yang tertib. Perbedaan penilaian itu penting untuk dipahami. Pemilu 1987 dapat dibaca sebagai bukti keberhasilan pemerintah membangun dukungan, sekaligus sebagai tanda menyempitnya ruang perbedaan pendapat di masyarakat. Para peneliti juga membahas bagaimana pemilu 1987 diposisikan sebagai legitimasi bagi kebijakan pembangunan jangka panjang. Dalam pengajaran, pembaca dapat membandingkan pemilu ini dengan pemilu lain yang berlangsung dengan persaingan partai yang lebih seimbang. Perbedaannya terlihat pada cara kampanye, aturan penyelenggaraan, dan akses media. Ada pula perdebatan tentang seberapa besar peran pegawai negeri dan organisasi massa dalam menentukan hasil. Penilaian yang adil memerlukan data tambahan dari tingkat daerah, karena kenyataan di kota dan desa sering berbeda. Pemilu 1987 karena itu bukan hanya peristiwa hitung suara, tetapi juga cermin dari struktur kekuasaan yang lebih luas."
+    },
+    catatan: "Perolehan suara Golkar dan tekanan di tingkat desa diperdebatkan. Angka pasti sebaiknya diperiksa dari sumber resmi.",
+    sumber: ["Adam Schwarz, A Nation in Waiting", "Robert Elson, Suharto: A Political Biography"],
+    kuis: {
+      tanya: "Apa ciri utama pemilu 1987 di masa Orde Baru?",
+      pilihan: ["Golkar memperoleh suara yang jauh lebih besar", "Semua partai mendapat kursi yang sama", "Pemilu dibatalkan di seluruh Jawa"],
+      benar: 0,
+      penjelasan: "Pemilu 1987 mencatat perolehan Golkar yang besar, sementara PPP dan PDI semakin tertinggal."
+    },
+    keputusan: {
+      peran: "Ketua RT di pinggiran kota, 1987",
+      situasi: "Aparat kelurahan meminta warga mendukung partai tertentu. Sebagian warga bertanya apakah mereka bebas memilih.",
+      pilihan: [
+        { id: "a", teks: "Menyampaikan arahan kelurahan kepada warga tanpa komentar.", konsekuensi: "Pilihan ini banyak diambil di tingkat RT saat itu. Kegiatan berjalan lancar tanpa gangguan.", historis: true },
+        { id: "b", teks: "Menjelaskan kepada warga bahwa pilihan tetap bebas.", konsekuensi: "Ini skenario alternatif. Warga merasa terlindungi, tetapi ketua RT berisiko ditegur." },
+        { id: "c", teks: "Menolak menyampaikan arahan dan mengundurkan diri.", konsekuensi: "Ini skenario alternatif. Integritas terjaga, tetapi posisi di lingkungan hilang." }
+      ],
+      hasilHistoris: "Golkar memperoleh mayoritas suara yang sangat besar, dan partai lain semakin sulit bersaing."
+    }
+  },
+  {
+    id: "evt3-115",
+    judul: "Fusi partai 1973 dan lahirnya PPP serta PDI",
+    tahun: "1973",
+    mulai: 1973,
+    akhir: 1977,
+    lokasi: { nama: "Jakarta (kantor partai)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    penting: true,
+    ringkas: "Partai-partai yang sebelumnya banyak dilebur menjadi dua partai, yaitu PPP dan PDI, bersama Golkar sebagai peserta pemilu.",
+    cerita: {
+      L1: "Pada 1973 pemerintah Orde Baru meminta partai-partai politik yang sudah ada digabung. Partai-partai Islam dilebur menjadi Partai Persatuan Pembangunan, sedangkan partai nasionalis dan Kristen dilebur menjadi Partai Demokrasi Indonesia. Golkar tidak ikut difusi dan tetap menjadi kekuatan utama di pemerintahan. Fusi ini dilakukan di tengah upaya pemerintah menata ulang kekuatan politik setelah pemilu 1971.",
+      L2: "Fusi partai dilakukan setelah pemilu 1971 dan dianggap sebagai bagian dari penyederhanaan sistem kepartaian. Pemerintah menyebut langkah ini diperlukan agar politik lebih stabil dan pembangunan dapat berjalan. Partai-partai yang dilebur memiliki sejarah panjang, dengan basis massa, tokoh, dan jaringan di daerah masing-masing. Penggabungan memaksa mereka menyesuaikan dasar organisasi, nama, dan kepengurusan. Di dalam PPP, perbedaan antara kelompok yang berasal dari NU dan kelompok dari partai Islam lain sering menimbulkan ketegangan. Di dalam PDI, perbedaan antara kelompok nasionalis dan kelompok Kristen juga tidak mudah disatukan. Fusi ini membuat struktur kepartaian lebih sederhana, tetapi juga membuat partai-partai baru bergantung pada izin dan pengawasan pemerintah. Hasilnya, pemilu berikutnya hanya diikuti tiga peserta. Kelompok di dalam partai hasil fusi harus berbagi kursi, jabatan, dan sumber dana yang terbatas. Pengurus dari berbagai latar belakang perlu membangun kesepakatan tentang program dan arah perjuangan.  Dalam praktiknya, fusi juga memengaruhi cara partai menyusun daftar calon legislatif dan membagi kursi di tingkat provinsi serta kabupaten. Pengurus harus menyeimbangkan kepentingan kelompok yang sebelumnya berdiri sendiri. Ketika kesepakatan sulit dicapai, konflik internal muncul dalam bentuk perebutan jabatan dan perbedaan sikap terhadap pemerintah. Sebagian pengurus memilih bertahan dengan identitas lama di tingkat lokal, sementara pusat menuntut kesatuan sikap. Ketegangan seperti ini membuat partai sulit menjadi kekuatan oposisi yang utuh. Di sisi lain, fusi membuat pemerintah lebih mudah mengawasi jumlah partai yang berkompetisi. Akibatnya, arena politik formal semakin sempit dan kritik lebih sering disampaikan melalui jalur di luar partai.  Di tingkat provinsi, pengurus harus berhadapan dengan birokrasi yang sudah lama memiliki hubungan dekat dengan pemerintah daerah. Ketika kepentingan partai bertabrakan dengan keinginan aparat, keputusan sering diambil di tingkat pusat dan diterima dengan terpaksa. Kelompok yang tersisih kadang membentuk jaringan informal untuk tetap menjaga pengaruh mereka. Kader muda yang baru masuk partai juga harus belajar memahami aturan baru dan sistem kampanye yang berbeda.  Partai yang tetap bertahan mencoba menjaga kader lama.",
+      L3: "Para peneliti sering membaca fusi partai sebagai langkah politik yang menyimpan dua tujuan. Di satu sisi, pemerintah ingin mengurangi jumlah partai yang dianggap menghambat stabilitas. Di sisi lain, penyederhanaan itu juga memperlemah kemampuan partai untuk menyuarakan kepentingan kelompok tertentu. Sejarawan berbeda pendapat tentang seberapa besar peran tekanan pemerintah dalam proses fusi. Sebagian menilai fusi berjalan atas kesepakatan internal, sementara yang lain menganggapnya dipaksakan dari atas. Pertanyaan ini penting karena menentukan bagaimana pembaca memahami hubungan antara partai dan negara. Dampak jangka panjangnya juga beragam. PPP dan PDI tetap ada sampai era reformasi, tetapi ruang geraknya selama Orde Baru terbatas. Karena itu, fusi partai menjadi salah satu fondasi bagi sistem politik yang didominasi Golkar. Pembaca dapat menggunakan contoh ini untuk membahas bagaimana aturan kepartaian dapat membentuk arah demokrasi dalam jangka panjang. Peneliti juga mencatat bahwa fusi partai menimbulkan perubahan dalam pola kampanye. Partai yang digabung tidak lagi dapat tampil dengan identitas lama secara terbuka, sehingga pesannya menjadi lebih umum. Dalam banyak kasus, basis massa lama tetap bertahan, tetapi hubungan dengan pimpinan pusat menjadi lebih rumit. Para pengajar sejarah sering memakai fusi ini untuk menjelaskan bagaimana aturan kepartaian dapat membentuk arah politik nasional tanpa perlu menghapus partai secara langsung. Pembahasan itu juga membantu pembaca memahami mengapa partai-partai pada masa Orde Baru sering dianggap sebagai pelengkap sistem, bukan kekuatan yang sepenuhnya mandiri.  Pembaca dapat menilai pengalaman fusi ini dengan membandingkannya pada negara lain yang juga menyederhanakan sistem kepartaian. Hasil yang berbeda biasanya terlihat ketika partai memiliki basis massa yang kuat dan ketika aturan kompetisi berlaku adil. Di Indonesia, persoalan utama bukan sekadar jumlah partai, melainkan kebebasan partai untuk menentukan sikapnya sendiri. Karena itu, sejarah fusi 1973 membantu menjelaskan mengapa perdebatan tentang sistem kepartaian selalu kembali muncul setiap kali Indonesia memasuki masa transisi politik. Dengan membaca kembali peristiwa ini, pelajar dapat mengenali hubungan antara desain institusi dan hasil demokrasi yang dihasilkan.  Peneliti sejarah politik sering menilai fusi 1973 sebagai peristiwa yang membentuk watak sistem kepartaian Indonesia hingga awal reformasi. Partai yang lahir dari fusi tetap mewarisi perbedaan internal yang tidak sepenuhnya hilang. Dalam pengajaran, peristiwa ini dapat dipakai untuk membahas hubungan antara pembatasan partai, legitimasi pemilu, dan kualitas representasi politik. Pembaca juga dapat membandingkan pola fusi dengan penyederhanaan partai di negara lain yang dilakukan dengan dialog terbuka. Perbedaan prosesnya memperlihatkan bahwa cara sebuah kebijakan dijalankan sama pentingnya dengan isi kebijakan itu sendiri.  Penelitian tentang kepengurusan partai pada periode itu masih terus dilakukan oleh para sejarawan."
+    },
+    catatan: "Proses fusi dan kadar tekanan pemerintah diperdebatkan. Nama lengkap partai dan tanggal resmi perlu dicek dari dokumen peraturan.",
+    sumber: ["M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Harold Crouch, The Army and Politics in Indonesia", "Robert Elson, Suharto: A Political Biography"],
+    kuis: {
+      tanya: "Partai Islam mana yang dibentuk dari hasil fusi 1973?",
+      pilihan: ["Partai Persatuan Pembangunan", "Partai Golkar", "Partai Demokrasi Indonesia"],
+      benar: 0,
+      penjelasan: "Partai-partai Islam digabung menjadi PPP, sedangkan partai nasionalis dan Kristen digabung menjadi PDI. Golkar tidak ikut difusi."
+    },
+    keputusan: {
+      peran: "Pimpinan partai Islam di daerah, 1973",
+      situasi: "Pemerintah meminta partai digabung ke dalam PPP. Sebagian pengurus menolak karena merasa kehilangan identitas partai asal.",
+      pilihan: [
+        { id: "a", teks: "Menolak fusi dan tetap mempertahankan partai lama.", konsekuensi: "Ini skenario alternatif. Identitas tetap terjaga, tetapi partai berisiko tidak diakui dalam pemilu.", },
+        { id: "b", teks: "Ikut fusi dan membawa pendukung ke dalam PPP.", konsekuensi: "Pilihan ini banyak diambil saat itu. Partai bergabung dalam satu wadah dengan struktur baru.", historis: true },
+        { id: "c", teks: "Bubarkan partai dan membentuk organisasi sosial saja.", konsekuensi: "Ini skenario alternatif. Kegiatan sosial tetap berjalan, tetapi suara politik hilang dari panggung nasional." }
+      ],
+      hasilHistoris: "Partai Islam bergabung ke PPP dan partai nasionalis serta Kristen bergabung ke PDI pada 1973."
+    }
+  },
+  {
+    id: "evt3-116",
+    judul: "Undang-Undang Perkawinan 1974 dan perdebatan hukum keluarga",
+    tahun: "1974",
+    mulai: 1974,
+    akhir: 1980,
+    lokasi: { nama: "Jakarta (DPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    penting: true,
+    ringkas: "Undang-undang perkawinan nasional disahkan setelah perdebatan panjang tentang hukum agama, adat, dan hak perempuan.",
+    cerita: {
+      L1: "Pada 1974 pemerintah Indonesia mengesahkan Undang-Undang Perkawinan yang berlaku secara nasional. Sebelumnya, perkawinan diatur oleh berbagai hukum agama dan adat yang berbeda. Undang-undang ini menyatukan sebagian aturan dasar, sehingga hukum keluarga memiliki landasan yang sama. Rancangan undang-undang ini dibahas di tengah beragam pendapat tentang cara menata hukum keluarga.",
+      L2: "Pembahasan undang-undang perkawinan berlangsung lama. Kelompok Islam mempersoalkan beberapa ketentuan yang dianggap menyimpang dari hukum agama, terutama tentang perceraian dan pencatatan nikah. Kelompok lain menilai undang-undang ini perlu untuk memberi kepastian hukum bagi warga yang hidup di berbagai daerah. Perempuan dan organisasi perempuan juga ikut memberi masukan tentang hak dalam perkawinan dan perceraian. Akhirnya undang-undang disahkan dengan kompromi, misalnya dengan mengakui bahwa perkawinan sah apabila dilakukan menurut hukum agama masing-masing. Kompromi itu membuat undang-undang diterima luas, tetapi juga menyisakan perdebatan tentang batas antara hukum negara dan hukum agama. Undang-undang ini kemudian menjadi dasar bagi banyak aturan turunan dan praktik pengadilan agama. Pembahasan melibatkan ahli hukum, tokoh agama, dan perwakilan organisasi perempuan. Setiap kelompok membawa kepentingan dan pengalaman yang berbeda tentang kehidupan keluarga di daerah masing-masing.  Dalam pembahasan, perdebatan juga menyentuh tata cara perkawinan campuran antaragama dan posisi anak yang lahir dari perkawinan tersebut. Setiap kelompok mencari formula yang dapat diterima oleh pendukungnya. Perdebatan yang panjang membuat rancangan undang-undang mengalami beberapa kali perubahan sebelum akhirnya disahkan. Pengalaman ini memperlihatkan bahwa pembuatan hukum nasional tidak pernah sepenuhnya netral, karena setiap pasal menyentuh keyakinan, kebiasaan, dan kepentingan tertentu. Setelah undang-undang berlaku, perangkat pengadilan dan pejabat pencatatan sipil harus menafsirkan ketentuannya dalam kasus nyata. Di sinilah kompromi itu diuji, dan sebagian pasal menimbulkan perbedaan tafsir yang masih dibahas hingga kini.  Sejumlah ulama dan cendekiawan Muslim menilai bahwa pasal tertentu perlu dijelaskan dalam peraturan pelaksana agar tidak menimbulkan kebingungan di masyarakat. Organisasi perempuan menyambut ketentuan yang memberi kepastian bagi istri dan anak, tetapi tetap menyoroti ketentuan yang dianggap belum sepenuhnya setara. Pembahasan di DPR juga diwarnai pertanyaan tentang bagaimana pengadilan akan menilai perkara yang melibatkan perbedaan agama dan adat. Karena itu, sebagian pasal dibahas ulang berkali-kali sebelum mencapai rumusan yang dianggap dapat diterima oleh banyak pihak.  Pembahasan yang panjang menunjukkan betapa kompleksnya persoalan keluarga di Indonesia.",
+      L3: "Sejarawan dan ahli hukum sering menyoroti undang-undang perkawinan sebagai salah satu hasil perdebatan terpenting tentang identitas negara di awal Orde Baru. Di satu sisi, undang-undang ini menunjukkan keinginan negara untuk memiliki hukum nasional yang seragam. Di sisi lain, kompromi dengan hukum agama menunjukkan bahwa negara tidak sepenuhnya dapat mengabaikan kepercayaan masyarakat. Penilaian terhadap perlindungan perempuan juga berbeda antarpeneliti. Sebagian menganggap undang-undang ini memberi pijakan yang lebih jelas bagi istri dan anak. Yang lain menilai beberapa ketentuan masih memberi posisi lebih kuat kepada suami. Perbedaan itu muncul karena undang-undang harus menyeimbangkan banyak kepentingan. Dalam pengajaran, undang-undang perkawinan dapat dipakai untuk membahas bagaimana hukum modern dibentuk melalui negosiasi antara negara, agama, dan masyarakat. Contoh ini juga memperlihatkan bahwa kebijakan publik sering lahir dari kompromi yang tidak selalu memuaskan semua pihak. Peneliti juga mencatat bahwa undang-undang ini meninggalkan persoalan yang harus diselesaikan melalui peraturan turunan dan praktik pengadilan. Dalam pengajaran, undang-undang perkawinan dapat dibandingkan dengan aturan keluarga di negara lain untuk melihat bagaimana negara memilih antara hukum tunggal dan pluralisme hukum. Pertanyaan tentang perlindungan anak, hak waris, dan status perkawinan siri masih sering dibahas sampai sekarang. Karena itu, undang-undang ini tidak dapat dibaca sebagai akhir perdebatan, melainkan sebagai titik awal yang terus diuji oleh kenyataan masyarakat. Pembaca dapat melihat bagaimana kebijakan semacam ini berkembang sesuai dengan perubahan sosial dan tuntutan keadilan.  Peneliti hukum keluarga sering membandingkan Indonesia dengan negara mayoritas Muslim lain yang juga menyusun undang-undang perkawinan nasional. Setiap negara memilih titik keseimbangan yang berbeda antara hukum negara dan syariat, sehingga hasilnya tidak seragam. Di Indonesia, keseimbangan itu tampak dari pengakuan terhadap hukum agama yang disertai kewajiban pencatatan negara. Pembaca dapat melihat bahwa pencatatan menjadi jembatan antara keyakinan pribadi dan kepastian hukum. Namun, banyak pasangan yang menikah secara agama tanpa pencatatan, sehingga persoalan perlindungan hak keluarga muncul kembali. Dengan demikian, undang-undang 1974 perlu dibaca sebagai awal dari proses panjang, bukan jawaban final terhadap pertanyaan tentang bagaimana hukum keluarga seharusnya bekerja.  Sejarawan hukum juga mencatat bahwa undang-undang perkawinan menjadi salah satu bukti awal bahwa negara Indonesia memilih jalan kompromi dalam urusan keyakinan. Kompromi itu tidak menghapus perbedaan pandangan, tetapi memberi kerangka bersama yang bisa dipakai di pengadilan dan kantor catatan sipil. Pembaca dapat membandingkannya dengan hukum keluarga di negara sekuler maupun negara yang berbasis agama untuk melihat pilihan yang berbeda. Dalam pelajaran kewarganegaraan, pembahasan ini membantu siswa memahami bahwa hukum yang adil sering lahir dari proses panjang yang menghormati perbedaan. Sejarah undang-undang ini juga mengingatkan bahwa perlindungan hak perempuan memerlukan pengawasan terus-menerus, bukan hanya rumusan pasal yang tertulis."
+    },
+    catatan: "Ketentuan tentang poligami dan peran perempuan diperdebatkan. Tanggal pengesahan dan mulai berlaku perlu dicek dari dokumen resmi.",
+    sumber: ["Undang-Undang Nomor 1 Tahun 1974 tentang Perkawinan", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa salah satu isi kompromi dalam Undang-Undang Perkawinan 1974?",
+      pilihan: ["Perkawinan sah apabila dilakukan menurut hukum agama masing-masing", "Perkawinan hanya boleh dilakukan di kantor catatan sipil", "Perkawinan dilarang bagi semua warga negara"],
+      benar: 0,
+      penjelasan: "Undang-undang menggabungkan aturan negara dengan hukum agama, sehingga sahnya perkawinan dikaitkan dengan agama masing-masing."
+    },
+    keputusan: {
+      peran: "Anggota DPR yang diminta menilai rancangan undang-undang perkawinan",
+      situasi: "Rancangan menimbulkan keberatan dari kelompok Islam dan dukungan dari organisasi perempuan. Kamu harus memilih bagaimana menyikapi pasal perceraian.",
+      pilihan: [
+        { id: "a", teks: "Menolak rancangan karena dianggap bertentangan dengan hukum agama.", konsekuensi: "Ini skenario alternatif. Suara kelompok agama didengar, tetapi kepastian hukum nasional tertunda." },
+        { id: "b", teks: "Menerima rancangan dengan kompromi yang menghormati hukum agama.", konsekuensi: "Pilihan ini sesuai dengan jalan yang akhirnya diambil. Undang-undang disahkan dengan kompromi.", historis: true },
+        { id: "c", teks: "Menghapus semua aturan agama dari rancangan.", konsekuensi: "Ini skenario alternatif. Kesatuan hukum tercapai, tetapi penolakan dari kelompok agama akan meluas." }
+      ],
+      hasilHistoris: "Undang-Undang Perkawinan 1974 disahkan dengan kompromi antara hukum negara dan hukum agama."
+    }
+  },
+  {
+    id: "evt3-117",
+    judul: "Program Inpres Sekolah Dasar 1973",
+    tahun: "1973",
+    mulai: 1973,
+    akhir: 1983,
+    lokasi: { nama: "Seluruh Indonesia (kebijakan nasional)", lat: -2.5, lng: 118.0, presisi: "pulau" },
+    kategori: "budaya",
+    ringkas: "Instruksi Presiden membangun sekolah dasar di seluruh Indonesia dengan dana dari pemerintah pusat.",
+    cerita: {
+      L1: "Pada 1973 pemerintah meluncurkan program pembangunan sekolah dasar melalui instruksi presiden. Program ini dikenal sebagai Inpres SD dan membangun sekolah di banyak desa yang sebelumnya belum memiliki gedung sekolah. Program berlanjut selama beberapa tahun dan mengubah wajah pendidikan dasar. Program ini dimulai di tengah kebutuhan besar akan sekolah di daerah yang jauh dari pusat kota.",
+      L2: "Sebelum program ini, banyak anak di desa harus berjalan jauh untuk mencapai sekolah, atau tidak bersekolah sama sekali karena tidak ada gedung. Inpres SD memberi dana kepada daerah untuk membangun gedung, melengkapi ruang kelas, dan menambah guru. Pembangunan dilakukan dengan pola yang relatif seragam, sehingga sekolah dasar baru tersebar di berbagai kabupaten. Program ini juga dikaitkan dengan peningkatan jumlah murid sekolah dasar secara nasional. Banyak keluarga petani dan buruh melihat sekolah sebagai peluang bagi anak mereka. Namun, kualitas sekolah tidak selalu sama antara satu daerah dan daerah lain. Ketersediaan guru yang terlatih dan perawatan gedung sering menjadi masalah. Karena itu, program ini membuka akses, tetapi pekerjaan memperbaiki mutu masih terus berlangsung. Kepala sekolah dan guru di desa sering harus bekerja dengan fasilitas yang terbatas. Dukungan warga, seperti penyediaan tenaga dan bahan bangunan, membantu sekolah berdiri lebih cepat.  Pengawasan pembangunan dilakukan oleh dinas pendidikan dan panitia desa, sehingga kualitas pengawasan sangat bergantung pada kemampuan masing-masing daerah.",
+      L3: "Para peneliti pendidikan menilai Inpres SD sebagai salah satu kebijakan sosial terpenting masa Orde Baru. Program ini memperluas akses pendidikan dasar dengan cepat dan menjangkau desa yang sebelumnya terpencil. Namun penilaian terhadap dampaknya beragam. Sebagian peneliti menekankan peningkatan melek huruf dan kesempatan kerja yang lebih baik bagi generasi berikutnya. Yang lain menyoroti kualitas pengajaran, kekurangan guru, dan perbedaan mutu antardaerah. Ada pula pertanyaan tentang bagaimana pembangunan gedung diawasi dan dananya dikelola. Di tingkat lokal, pengelolaan sering bergantung pada kepala desa dan dinas pendidikan setempat. Karena itu, pengalaman tiap daerah tidak selalu sama. Bagi pembaca, Inpres SD dapat menjadi contoh bagaimana program nasional yang terpusat tetap perlu dilihat dari hasil di lapangan, bukan hanya dari jumlah gedung yang dibangun. Para pengajar sejarah pendidikan sering menggunakan Inpres SD untuk membahas hubungan antara kebijakan pusat dan kenyataan di daerah. Program ini menunjukkan bahwa perencanaan nasional dapat menghasilkan perubahan besar, tetapi juga memperlihatkan keterbatasan dalam pelaksanaan. Sebagian sekolah berdiri dengan mutu yang cukup baik, sementara sebagian lain kekurangan buku, guru, dan fasilitas pendukung. Perbedaan ini mendorong peneliti untuk membandingkan indikator yang lebih luas, seperti kehadiran siswa dan kelanjutan ke sekolah menengah. Dengan pendekatan itu, Inpres SD dapat dinilai tidak hanya dari jumlah sekolah, tetapi juga dari pengalaman belajar yang dirasakan murid."
+    },
+    catatan: "Jumlah sekolah dan murid yang dibangun berbeda antarsumber. Rincian kualitas per daerah perlu dicek dari data pendidikan.",
+    sumber: ["Instruksi Presiden tentang pembangunan Sekolah Dasar (1973)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Program apa yang dimulai pada 1973 untuk membangun sekolah dasar di banyak desa?",
+      pilihan: ["Inpres SD", "Program Bimas", "Transmigrasi besar-besaran"],
+      benar: 0,
+      penjelasan: "Inpres SD memberi dana pemerintah pusat kepada daerah untuk membangun sekolah dasar di seluruh Indonesia."
+    },
+    keputusan: {
+      peran: "Kepala desa di daerah terpencil, 1974",
+      situasi: "Dana Inpres SD tersedia, tetapi warga ingin gedung sekolah dibangun di tanah yang sekarang dipakai untuk sawah.",
+      pilihan: [
+        { id: "a", teks: "Bangun sekolah di tanah warga yang sudah disepakati bersama.", konsekuensi: "Pilihan ini sesuai dengan yang banyak terjadi. Sekolah berdiri dan anak-anak mendapat tempat belajar.", historis: true },
+        { id: "b", teks: "Tolak dana dan tetap tanpa sekolah.", konsekuensi: "Ini skenario alternatif. Sawah tidak terganggu, tetapi anak-anak kehilangan kesempatan belajar." },
+        { id: "c", teks: "Bangun sekolah di lahan milik pribadi kepala desa.", konsekuensi: "Ini skenario alternatif. Pembangunan cepat, tetapi menimbulkan kecurigaan warga." }
+      ],
+      hasilHistoris: "Program Inpres SD membangun banyak sekolah dasar di desa-desa dan meningkatkan akses pendidikan dasar."
+    }
+  },
+  {
+    id: "evt3-118",
+    judul: "Program Keluarga Berencana dan lahirnya BKKBN",
+    tahun: "1970",
+    mulai: 1970,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta (kantor pusat BKKBN)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "budaya",
+    ringkas: "Program keluarga berencana dikembangkan melalui lembaga nasional dan menjadi bagian penting kebijakan kependudukan.",
+    cerita: {
+      L1: "Pada 1970 pemerintah membentuk lembaga untuk mengelola program keluarga berencana. Lembaga ini kemudian dikenal sebagai BKKBN. Program KB dikembangkan untuk menekan laju pertumbuhan penduduk yang dianggap menghambat pembangunan dan kesejahteraan. Program KB tumbuh bersama perubahan pola hidup keluarga di kota dan desa.",
+      L2: "Program KB dijalankan melalui klinik, petugas lapangan, dan kader di desa. Alat kontrasepsi dibagikan dengan cara yang semakin mudah dijangkau, dan penyuluhan dilakukan lewat pertemuan warga, sekolah, dan media. Pemerintah juga memanfaatkan organisasi perempuan dan tokoh agama untuk membantu menjelaskan program. Sebagian keluarga menyambut program karena merasa beban ekonomi berkurang, sementara sebagian lain menghadapi keberatan dari sisi agama dan budaya. Di tingkat desa, kader sering menjadi jembatan antara warga dan program pemerintah. Keberhasilan program tidak hanya diukur dari jumlah peserta, tetapi juga dari perubahan pola pikir tentang jumlah dan jarak kelahiran anak. Karena itu, KB menjadi salah satu kebijakan yang paling luas menjangkau kehidupan keluarga Indonesia. Penyuluhan dilakukan melalui pertemuan rutin, pemutaran film, dan materi cetak yang dibagikan kepada warga. Kader dan petugas berusaha menyesuaikan pesan dengan kebiasaan setiap daerah.  Penyuluhan juga memanfaatkan tokoh masyarakat dan kegiatan pengajian, sehingga pesan keluarga kecil dikemas dalam bahasa yang akrab bagi warga desa.",
+      L3: "Sejarawan kependudukan menilai program KB sebagai contoh kebijakan yang berhasil menurunkan laju pertumbuhan penduduk, tetapi juga sebagai kebijakan yang mengatur kehidupan pribadi dengan cara yang kontroversial. Sebagian peneliti menekankan peran program dalam meningkatkan kesehatan ibu dan anak. Yang lain mempertanyakan cara penyuluhan dan target yang kadang mendorong petugas bertindak berlebihan. Perdebatan juga muncul tentang hak perempuan atas tubuhnya sendiri, karena beban kontrasepsi sering jatuh pada perempuan. Faktor agama dan budaya membuat penerimaan program berbeda di tiap daerah. Di Jawa, misalnya, jaringan kader dan posyandu lebih kuat, sedangkan di daerah lain akses layanan masih terbatas. Karena itu, penilaian terhadap KB harus memperhatikan tujuan kesehatan, hak individu, dan kenyataan di lapangan. Pembaca juga dapat membandingkannya dengan kebijakan kependudukan di negara lain untuk melihat pilihan yang berbeda. Peneliti juga membandingkan program KB dengan kebijakan kependudukan di negara lain yang memiliki tujuan serupa. Beberapa negara memilih insentif ekonomi, sementara yang lain menekankan layanan kesehatan reproduksi. Di Indonesia, pendekatan yang dipakai lebih banyak berupa penyuluhan dan layanan klinik yang tersebar. Perbedaan pendekatan ini memengaruhi bagaimana warga memandang program, apakah sebagai pilihan keluarga atau sebagai target yang harus dipenuhi. Bagi pembaca, KB menjadi contoh bagaimana kebijakan publik yang menyentuh kehidupan pribadi perlu dirancang dengan memperhatikan hak, pilihan, dan kebutuhan kesehatan."
+    },
+    catatan: "Dampak program terhadap angka kelahiran dan cara pelaksanaannya diperdebatkan. Angka pasti perlu dicek dari data resmi.",
+    sumber: ["Dokumen BKKBN (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "M.C. Ricklefs, A History of Modern Indonesia since c.1200"],
+    kuis: {
+      tanya: "Lembaga apa yang mengelola program keluarga berencana sejak 1970?",
+      pilihan: ["BKKBN", "BULOG", "Bappenas"],
+      benar: 0,
+      penjelasan: "BKKBN menangani program keluarga berencana. BULOG mengurus beras, dan Bappenas merencanakan pembangunan."
+    },
+    keputusan: {
+      peran: "Kader posyandu di desa, 1980",
+      situasi: "Program KB menargetkan jumlah peserta tertentu. Beberapa warga menolak memakai alat kontrasepsi karena keberatan agama.",
+      pilihan: [
+        { id: "a", teks: "Memenuhi target dengan membujuk warga secara terus-menerus.", konsekuensi: "Skenario alternatif. Target tercapai, tetapi warga merasa tertekan.", },
+        { id: "b", teks: "Menjelaskan manfaat KB dan menghormati pilihan keluarga.", konsekuensi: "Pilihan ini sejalan dengan penyuluhan yang banyak dianjurkan. Kepercayaan warga terjaga, meski target bisa tertinggal.", historis: true },
+        { id: "c", teks: "Melaporkan warga yang menolak kepada atasan.", konsekuensi: "Skenario alternatif. Target dicapai secara administratif, tetapi hubungan dengan warga rusak." }
+      ],
+      hasilHistoris: "Program KB berkembang melalui klinik, kader, dan penyuluhan, dan menjadi bagian penting kebijakan kependudukan."
+    }
+  },
+  {
+    id: "evt3-119",
+    judul: "Pemugaran Borobudur dengan bantuan UNESCO",
+    tahun: "1973–1983",
+    mulai: 1973,
+    akhir: 1983,
+    lokasi: { nama: "Borobudur, Magelang, Jawa Tengah", lat: -7.6079, lng: 110.2038, presisi: "situs" },
+    kategori: "budaya",
+    ringkas: "Candi Borobudur dibongkar, dibersihkan, dan dipasang kembali dengan bantuan internasional dalam kurun sepuluh tahun.",
+    cerita: {
+      L1: "Antara 1973 dan 1983 Borobudur dipugar dengan bantuan UNESCO dan pemerintah Indonesia. Ribuan batu dibongkar, dibersihkan, lalu dipasang kembali dengan susunan yang diperbaiki. Pemugaran ini menjadi salah satu proyek konservasi terbesar di Asia Tenggara pada masa itu. Pemugaran ini melibatkan tenaga ahli dari berbagai negara dengan pengalaman konservasi yang berbeda.",
+      L2: "Pemugaran Borobudur menghadapi masalah serius. Batu-batu candi telah rusak akibat hujan, akar tanaman, dan getaran, sementara sebagian bagian bangunan sudah miring. Para ahli bekerja dengan memisahkan batu satu per satu, memberi nomor, mencatatnya, dan mencari pola susunan asli. Sebagian batu yang hilang diganti dengan batu baru yang dibuat menyerupai batu asli. Selama pemugaran, pengunjung tetap datang, sehingga pengaturan area kerja juga menjadi tantangan. Di sisi lain, proyek ini membangun kesadaran nasional dan internasional tentang pentingnya melindungi warisan budaya. Borobudur kemudian dikenal sebagai salah satu situs warisan dunia, dan pemugaran menjadi contoh kerja sama lintas negara di bidang konservasi. Setiap blok batu dicatat posisinya sebelum dibongkar, lalu dibersihkan dan diberi tanda agar dapat dipasang kembali dengan benar. Pekerjaan ini membutuhkan ketelitian dan kesabaran yang besar.  Pengerjaan di lapangan juga harus memperhitungkan cuaca, getaran dari lalu lintas, dan keselamatan pekerja yang bekerja di ketinggian. Setiap tahap perlu disetujui sebelum tahap berikutnya dimulai, sehingga jadwal pemugaran berjalan lebih lama dari yang direncanakan.",
+      L3: "Pemugaran Borobudur sering dibaca sebagai kisah keberhasilan konservasi, tetapi para ahli juga mencatat keputusan yang diperdebatkan. Penggantian batu tertentu dan penataan ulang susunan bangunan menimbulkan pertanyaan tentang seberapa dekat hasil akhir dengan bentuk aslinya. Sebagian peneliti menilai pemugaran memberi pengetahuan baru tentang struktur candi, terutama tentang sistem air dan pondasi. Yang lain mengingatkan bahwa setiap intervensi dapat mengubah bukti sejarah jika dilakukan tanpa catatan yang cukup. Pemugaran juga menunjukkan bagaimana proyek warisan budaya dapat menjadi bagian dari politik nasional dan citra negara. Bagi pembaca, Borobudur menjadi contoh bahwa konservasi bukan hanya soal memperbaiki batu, tetapi juga soal memutuskan bagian mana dari sejarah yang harus dipertahankan dan bagaimana menjelaskannya kepada publik. Peneliti konservasi sering memakai pemugaran Borobudur sebagai contoh metode dokumentasi yang rinci. Catatan lapangan dan foto yang dihasilkan menjadi sumber penting untuk penelitian berikutnya. Namun, para pengajar juga mengingatkan bahwa dokumentasi harus dapat diakses dan dipahami oleh publik. Dalam kasus Borobudur, pertanyaan tentang bagian yang diganti dan bagian yang dipertahankan tetap menjadi bahan diskusi. Karena itu, pemugaran tidak hanya berhubungan dengan teknik, tetapi juga dengan etika dalam menentukan apa yang dianggap asli dan apa yang dianggap tambahan modern.  Pembaca dapat membandingkan pemugaran ini dengan konservasi candi lain untuk melihat bagaimana standar dokumentasi berkembang dari waktu ke waktu."
+    },
+    catatan: "Rincian keputusan pemugaran dan jumlah batu yang diganti diperdebatkan. Angka pasti perlu dicek dari laporan UNESCO.",
+    sumber: ["Laporan pemugaran Borobudur (UNESCO dan pemerintah Indonesia)", "Sejarah Nasional Indonesia VI", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2"],
+    kuis: {
+      tanya: "Dengan bantuan lembaga apa Borobudur dipugar pada 1973–1983?",
+      pilihan: ["UNESCO", "Bank Dunia", "Perserikatan Bangsa-Bangsa untuk pertanian"],
+      benar: 0,
+      penjelasan: "Pemugaran Borobudur dilakukan dengan bantuan UNESCO bersama pemerintah Indonesia dalam kurun 1973 sampai 1983."
+    },
+    keputusan: {
+      peran: "Kepala tim pemugaran di lapangan, 1975",
+      situasi: "Beberapa batu candi tidak lagi ditemukan lengkap. Tim harus memutuskan apakah batu pengganti dibuat atau bagian itu dibiarkan kosong.",
+      pilihan: [
+        { id: "a", teks: "Biarkan bagian kosong agar tidak ada dugaan yang salah.", konsekuensi: "Skenario alternatif. Keaslian terjaga, tetapi struktur candi menjadi tidak stabil." },
+        { id: "b", teks: "Buat batu pengganti yang diberi tanda dan dicatat dengan rapi.", konsekuensi: "Pilihan ini sesuai dengan pendekatan pemugaran yang banyak diambil. Struktur kembali kokoh dan catatan tersimpan.", historis: true },
+        { id: "c", teks: "Pindahkan seluruh bangunan ke tempat baru.", konsekuensi: "Skenario alternatif. Bangunan lebih aman dari air, tetapi konteks asli hilang." }
+      ],
+      hasilHistoris: "Borobudur dipugar dari 1973 sampai 1983, dengan bantuan UNESCO, dan kemudian dikenal sebagai warisan dunia."
+    }
+  },
+  {
+    id: "evt3-120",
+    judul: "Taman Mini Indonesia Indah dibuka di Jakarta",
+    tahun: "1975",
+    mulai: 1975,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta Timur (TMII)", lat: -6.3025, lng: 106.8951, presisi: "kawasan" },
+    kategori: "budaya",
+    ringkas: "Taman budaya yang menampilkan anjungan dari berbagai provinsi dan dibuka sebagai etalase keragaman Indonesia.",
+    cerita: {
+      L1: "Pada 1975 Taman Mini Indonesia Indah dibuka di Jakarta Timur. Taman ini menampilkan rumah adat dan budaya dari berbagai provinsi dalam bentuk anjungan. Gagasan utamanya adalah memperlihatkan keragaman Indonesia dalam satu tempat. Pembangunan taman ini berjalan bersamaan dengan rencana pembangunan nasional yang lebih besar.",
+      L2: "TMII mulai dibangun pada awal 1970-an dan dikembangkan dengan dukungan Ibu Tien Soeharto. Setiap provinsi diberi kesempatan membangun anjungan dengan arsitektur dan koleksi budayanya. Anjungan-anjungan itu menjadi tempat pameran kerajinan, pertunjukan tari, dan pengenalan adat setempat. Taman ini juga memuat museum, taman, dan fasilitas rekreasi yang dapat dikunjungi keluarga. Bagi banyak warga kota, TMII menjadi tempat pertama mereka melihat budaya daerah lain secara langsung. Namun, taman ini juga menjadi simbol bagaimana budaya dikemas dalam bentuk yang rapi dan terpusat. Keragaman yang tampil di sana adalah pilihan yang disusun pemerintah, bukan cerminan lengkap kehidupan masyarakat di setiap daerah. Karena itu, TMII dapat dibaca sebagai proyek kebudayaan sekaligus proyek politik tentang persatuan nasional. Penataan kawasan melibatkan arsitek, seniman, dan pengrajin dari berbagai daerah. Pembangunan anjungan juga menarik perhatian pemerintah daerah yang ingin tampil dengan wajah terbaik di Jakarta.  Pengelola juga harus mengatur perawatan jangka panjang agar anjungan tetap terjaga setelah peresmian.  Peresmian dihadiri pejabat tinggi dan tokoh budaya dari berbagai daerah.",
+      L3: "Sejarawan dan antropolog sering mengkaji TMII sebagai contoh bagaimana negara membentuk gambaran tentang bangsa. Anjungan provinsi menampilkan budaya dalam bentuk yang mudah dikenali, tetapi sering menyederhanakan perbedaan di dalam setiap daerah. Sebagian peneliti menilai taman ini membantu menumbuhkan rasa kebersamaan dan kebanggaan akan keragaman. Yang lain mempertanyakan siapa yang menentukan apa yang layak dipamerkan. Pilihan simbol, pakaian, dan rumah adat dapat memperkuat citra tertentu dan menghilangkan kelompok lain. Perdebatan itu penting karena TMII menjadi tempat banyak generasi mengenal Indonesia pertama kali. Pengelolaannya juga berubah dari waktu ke waktu, dan sebagian anjungan mengalami perawatan yang tidak merata. Bagi pembaca, TMII mengajarkan bahwa identitas nasional dibentuk dari pilihan-pilihan budaya yang sering diatur oleh kekuasaan. Membacanya secara kritis membantu memahami bagaimana bangsa membayangkan dirinya sendiri. Sejarawan kebudayaan sering membandingkan TMII dengan museum dan taman tematik di negara lain yang juga menampilkan identitas nasional. Perbedaannya terletak pada cara setiap negara memilih simbol dan menampilkan kelompok etnis. Di Indonesia, anjungan dibuat dalam kerangka persatuan, sehingga konflik dan perbedaan pendapat dalam masyarakat jarang tampak. Pembaca dapat menggunakan TMII untuk membahas bagaimana museum dan taman budaya membentuk ingatan kolektif. Dari sini terlihat bahwa budaya yang ditampilkan di ruang publik selalu merupakan hasil seleksi dan representasi.  Perbandingan dengan pameran budaya di negara lain menunjukkan bahwa setiap pilihan visual mengandung pesan tentang siapa yang dianggap mewakili bangsa."
+    },
+    catatan: "Pemilihan simbol budaya untuk tiap anjungan diperdebatkan. Tanggal peresmian dan rincian pembangunan perlu dicek dari sumber pengelola.",
+    sumber: ["Dokumen pengelola TMII (rujukan umum)", "Benedict Anderson, Imagined Communities (edisi Indonesia)", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Siapa tokoh yang dikaitkan dengan dukungan pembangunan TMII?",
+      pilihan: ["Ibu Tien Soeharto", "Ibu Kartini", "Ibu Megawati"],
+      benar: 0,
+      penjelasan: "Ibu Tien Soeharto dikaitkan dengan pembangunan TMII yang dibuka pada 1975."
+    },
+    keputusan: {
+      peran: "Pemimpin paguyuban daerah yang diminta membuat anjungan",
+      situasi: "Panitia meminta anjungan menampilkan rumah adat yang sudah dianggap resmi. Sebagian anggota ingin menampilkan budaya lokal yang lebih beragam.",
+      pilihan: [
+        { id: "a", teks: "Ikuti bentuk rumah adat yang sudah ditetapkan panitia.", konsekuensi: "Pilihan ini sesuai dengan yang banyak dilakukan. Anjungan cepat selesai dan mudah diterima panitia.", historis: true },
+        { id: "b", teks: "Tampilkan keragaman budaya lokal yang tidak ada dalam rancangan.", konsekuensi: "Ini skenario alternatif. Gambaran daerah menjadi lebih kaya, tetapi berisiko ditolak panitia." },
+        { id: "c", teks: "Tolak ikut serta dalam pembangunan anjungan.", konsekuensi: "Ini skenario alternatif. Paguyuban tidak tampil di taman, dan suara daerah hilang dari etalase nasional." }
+      ],
+      hasilHistoris: "TMII dibuka pada 1975 dengan anjungan provinsi yang dirancang menurut bentuk rumah adat yang disepakati panitia."
+    }
+  },
+  {
+    id: "evt3-121",
+    judul: "Satelit Palapa dan sambungan telepon antarpulau",
+    tahun: "1976",
+    mulai: 1976,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta (stasiun bumi)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "perdagangan",
+    ringkas: "Satelit Palapa pertama membuka jalur telekomunikasi bagi kota dan pulau-pulau yang sebelumnya sulit dihubungkan.",
+    cerita: {
+      L1: "Pada Juli 1976 Indonesia meluncurkan Satelit Palapa pertama untuk keperluan telekomunikasi nasional. Satelit ini membantu menghubungkan telepon, telegraf, dan siaran televisi di seluruh kepulauan. Bagi negara yang terdiri atas ribuan pulau, peluncuran ini dianggap sebagai lompatan besar. Pembangunan satelit ini didukung oleh rencana pemerataan informasi bagi seluruh daerah.",
+      L2: "Sebelum Palapa, komunikasi antarpulau bergantung pada kabel laut, gelombang radio, dan jaringan terbatas. Banyak daerah terpencil sulit dihubungi dalam waktu singkat. Palapa menyediakan jalur satelit yang memungkinkan sambungan telepon dan siaran ke banyak stasiun bumi. Pemerintah menjadikan proyek ini sebagai bagian dari pembangunan nasional, termasuk untuk memperkuat koordinasi administrasi dan informasi. Siaran televisi nasional juga menjadi lebih mudah dijangkau di daerah yang sebelumnya hanya menerima sinyal terbatas. Dampaknya terasa dalam perdagangan, pendidikan, dan pelayanan publik. Kantor-kantor pemerintah dan perusahaan dapat berkomunikasi lebih cepat dengan daerah. Karena itu, Palapa menjadi simbol modernisasi telekomunikasi masa Orde Baru. Stasiun bumi dibangun di berbagai lokasi, dan teknisi harus dilatih untuk mengoperasikan peralatan yang masih baru. Biaya perawatan dan pengelolaan jaringan menjadi tantangan tersendiri bagi perusahaan telekomunikasi.  Pemerintah juga perlu melatih teknisi dan menyiapkan biaya operasional tahunan agar jaringan tetap aktif di pulau-pulau terpencil.  Sejumlah pengamat juga mencatat peran penting telekomunikasi dalam menghubungkan daerah dengan pusat administrasi.",
+      L3: "Sejarawan teknologi menilai Palapa sebagai contoh bagaimana proyek teknologi tinggi dapat dipakai untuk memperkuat negara. Satelit ini memperkuat jaringan informasi yang menghubungkan pusat dan daerah. Namun, kemampuan menjangkau pulau-pulau juga membawa pertanyaan tentang siapa yang diuntungkan. Akses telepon dan televisi di kota besar berkembang lebih cepat dibanding daerah terpencil, sehingga kesenjangan tetap terasa. Biaya pembangunan dan pengelolaan satelit juga menjadi bahan perdebatan, terutama ketika kebutuhan dasar masyarakat masih besar. Pemerintah menekankan bahwa telekomunikasi adalah dasar pembangunan dan persatuan. Pembaca dapat melihat Palapa sebagai bukti bahwa teknologi tidak pernah netral: ia dipilih, dibiayai, dan diarahkan sesuai prioritas pada masanya. Sejarah satelit ini juga membuka jalan bagi perkembangan telekomunikasi di dekade berikutnya. Pengajar sejarah teknologi sering membandingkan Palapa dengan proyek satelit negara lain yang juga bertujuan menjangkau wilayah terpencil. Di banyak negara, satelit menjadi sarana penting untuk mengurangi jarak antara pusat dan pinggiran. Namun, keberhasilannya bergantung pada kebijakan tarif, pelatihan, dan keterlibatan masyarakat. Palapa menunjukkan bahwa teknologi dapat menjadi alat pemerataan, tetapi hasilnya tidak selalu otomatis. Pembaca dapat menggunakan contoh ini untuk membahas hubungan antara inovasi, biaya, dan keadilan akses informasi.  Peneliti menilai proyek seperti Palapa menjadi titik awal pembangunan infrastruktur digital yang berkembang lebih jauh pada dekade berikutnya, meskipun jalan menuju pemerataan masih panjang."
+    },
+    catatan: "Tanggal peluncuran dan jumlah stasiun bumi perlu dicek dari sumber resmi. Dampak ekonomi sulit diukur secara pasti.",
+    sumber: ["Dokumen Perumtel dan Telkom (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa fungsi utama Satelit Palapa pertama?",
+      pilihan: ["Telekomunikasi dan siaran nasional", "Pengamatan cuaca di Antartika", "Pemetaan tambang emas"],
+      benar: 0,
+      penjelasan: "Satelit Palapa membantu telekomunikasi telepon, telegraf, dan siaran televisi antarpulau."
+    },
+    keputusan: {
+      peran: "Insinyur telekomunikasi di kantor pusat, 1976",
+      situasi: "Satelit baru tersedia, tetapi biaya stasiun bumi di daerah sangat mahal. Ada usulan agar prioritas diberikan ke kota besar saja.",
+      pilihan: [
+        { id: "a", teks: "Prioritaskan kota besar agar biaya cepat kembali.", konsekuensi: "Skenario alternatif. Pengembalian biaya cepat, tetapi daerah terpencil tertinggal lebih lama." },
+        { id: "b", teks: "Bangun jaringan secara bertahap untuk menjangkau pulau-pulau.", konsekuensi: "Pilihan ini sejalan dengan tujuan persatuan nasional. Daerah terpencil ikut terhubung walau lebih lambat.", historis: true },
+        { id: "c", teks: "Tunda pembangunan sampai biaya stasiun bumi turun.", konsekuensi: "Skenario alternatif. Biaya lebih ringan nanti, tetapi manfaat ditunda lama." }
+      ],
+      hasilHistoris: "Satelit Palapa pertama diluncurkan pada 1976 dan membuka jalur komunikasi yang lebih luas bagi kepulauan Indonesia."
+    }
+  },
+  {
+    id: "evt3-122",
+    judul: "Jalan tol Jagorawi, jalan tol pertama di Indonesia",
+    tahun: "1978",
+    mulai: 1978,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta–Bogor (Jagorawi)", lat: -6.4, lng: 106.85, presisi: "kawasan" },
+    kategori: "perdagangan",
+    ringkas: "Jalan tol Jagorawi dibuka sebagai jalan tol pertama Indonesia dan menghubungkan Jakarta dengan Bogor.",
+    cerita: {
+      L1: "Pada Maret 1978 jalan tol Jagorawi dibuka untuk umum. Jalan ini menghubungkan Jakarta dengan Bogor dan Ciawi, dan menjadi jalan tol pertama di Indonesia. Bagi warga kota, perjalanan ke daerah Puncak dan Bogor menjadi jauh lebih cepat. Pembangunan jalan tol ini dilakukan ketika jalur lama antara Jakarta dan Bogor sudah sangat padat.",
+      L2: "Pembangunan Jagorawi menjadi uji coba bagi sistem jalan tol di Indonesia. Pemerintah ingin mengurangi kemacetan di jalur lama dan membuka akses ke kawasan wisata serta permukiman di sekitar Bogor. Pengelolaan jalan tol dilakukan dengan sistem pungutan yang diatur secara khusus. Keberadaan jalan tol juga mengubah pola pembangunan di sepanjang koridor, karena lahan di sekitarnya menjadi lebih bernilai. Permukiman, pasar, dan tempat usaha tumbuh di dekat pintu tol. Bagi perusahaan logistik, jalan ini memangkas waktu distribusi barang dari Jakarta ke daerah Jawa Barat. Namun, akses yang lebih cepat juga membawa tekanan bagi lingkungan dan lahan pertanian di pinggiran kota. Karena itu, Jagorawi menjadi contoh awal bagaimana infrastruktur mengubah wajah daerah sekitarnya. Pengelola jalan tol harus menentukan tarif, menyediakan gerbang, dan menjaga keamanan kendaraan. Sistem ini menjadi contoh pengelolaan infrastruktur berbayar yang baru bagi masyarakat.  Pembangunan jalan ini juga menuntut koordinasi antara pemerintah pusat, pemerintah daerah, dan pihak swasta yang menanamkan modal.",
+      L3: "Peneliti pembangunan kota menilai Jagorawi sebagai langkah awal pembentukan koridor pertumbuhan di sekitar Jakarta. Jalan tol mempercepat mobilitas, tetapi juga mendorong perubahan penggunaan lahan. Lahan yang semula sawah atau kebun dapat berubah menjadi kawasan permukiman dan usaha. Sebagian pakar menekankan bahwa keuntungan ekonomi jalan tol biasanya dinikmati pemilik lahan dan pengguna kendaraan pribadi. Warga yang tidak memiliki kendaraan sering tidak ikut merasakan manfaat langsung. Pertanyaan lain menyangkut pembiayaan dan keterbukaan informasi tentang tarif serta pembebasan tanah. Dalam konteks Orde Baru, proyek infrastruktur sering menjadi simbol keberhasilan pembangunan. Jagorawi memperlihatkan dua sisi cerita itu sekaligus, yaitu kemudahan bagi sebagian orang dan perubahan besar bagi masyarakat yang tinggal di sepanjang jalurnya. Peneliti transportasi menilai bahwa jalan tol sering menciptakan pola pembangunan baru di sepanjang koridornya. Pusat perbelanjaan, permukiman, dan kawasan wisata tumbuh di dekat pintu tol. Di sisi lain, jalan lama dapat kehilangan arus kendaraan dan kegiatan ekonomi yang bergantung padanya. Pembaca dapat membandingkan Jagorawi dengan jalan tol di kota lain untuk melihat perubahan pola kota. Pembahasan ini memperlihatkan bahwa infrastruktur bukan hanya menghubungkan dua tempat, tetapi juga mengubah siapa yang diuntungkan dan siapa yang tertinggal.  Pembaca dapat menilai apakah manfaat jalan tol benar-benar dirasakan oleh warga sekitar, misalnya lewat lapangan kerja, akses layanan, dan harga tanah yang berubah."
+    },
+    catatan: "Tanggal pembukaan dan panjang ruas perlu dicek dari sumber resmi. Dampak pembebasan lahan bervariasi antardaerah.",
+    sumber: ["Dokumen pengelola jalan tol Jagorawi (rujukan umum)", "Sejarah Nasional Indonesia VI", "Hal Hill, The Indonesian Economy since 1966"],
+    kuis: {
+      tanya: "Jalan tol Jagorawi menghubungkan Jakarta dengan kota apa?",
+      pilihan: ["Bogor", "Surabaya", "Bandung"],
+      benar: 0,
+      penjelasan: "Jagorawi menghubungkan Jakarta dengan Bogor dan Ciawi, dan menjadi jalan tol pertama di Indonesia."
+    },
+    keputusan: {
+      peran: "Petani pemilik sawah di pinggiran Bogor, 1976",
+      situasi: "Rencana pembangunan jalan tol melewati sawah keluarga. Tawaran ganti rugi dianggap terlalu rendah, tetapi penolakan bisa berarti lahan diambil paksa.",
+      pilihan: [
+        { id: "a", teks: "Menolak tawaran dan bertahan di lahan sampai ada kesepakatan yang adil.", konsekuensi: "Ini skenario alternatif. Hak atas tanah terjaga, tetapi proses pembebasan tertunda dan biaya hidup naik." },
+        { id: "b", teks: "Menerima tawaran ganti rugi dan pindah ke lahan lain.", konsekuensi: "Pilihan ini banyak diambil warga saat itu. Pembebasan berjalan lancar, tetapi mata pencaharian berubah.", historis: true },
+        { id: "c", teks: "Menjual lahan ke pengembang permukiman di sekitar pintu tol.", konsekuensi: "Ini skenario alternatif. Nilai lahan naik, tetapi pertanian keluarga hilang." }
+      ],
+      hasilHistoris: "Jagorawi dibuka pada 1978 dan menjadi jalan tol pertama Indonesia, dengan dampak besar bagi tata ruang sekitarnya."
+    }
+  },
+  {
+    id: "evt3-123",
+    judul: "Gerakan mahasiswa 1978 dan kebijakan NKK/BKK",
+    tahun: "1978",
+    mulai: 1978,
+    akhir: 1980,
+    lokasi: { nama: "Kampus-kampus di Jakarta dan Bandung", lat: -6.9, lng: 107.6, presisi: "kota" },
+    kategori: "politik",
+    penting: true,
+    ringkas: "Gerakan mahasiswa menolak kebijakan kampus yang membatasi kegiatan politik, dan pemerintah menjawabnya dengan NKK dan BKK.",
+    cerita: {
+      L1: "Sepanjang 1978 mahasiswa di Jakarta, Bandung, dan kota lain menggelar aksi menentang kebijakan pemerintah. Aksi itu dipicu oleh pembatasan kegiatan kampus dan rencana penataan organisasi mahasiswa. Pemerintah kemudian menerbitkan kebijakan Normalisasi Kehidupan Kampus atau NKK, disertai pembentukan Badan Koordinasi Kemahasiswaan atau BKK. Gerakan mahasiswa tahun 1978 berkembang di tengah ketegangan antara kampus dan pemerintah.",
+      L2: "Kebijakan NKK menjadi jawaban pemerintah atas meningkatnya kritik mahasiswa. Kampus diminta fokus pada kegiatan akademik, dan organisasi mahasiswa di tingkat universitas dibatasi ruang geraknya. Dewan Mahasiswa dan lembaga sejenis dihapus atau digantikan oleh struktur yang lebih mudah diawasi. Mahasiswa yang dianggap menggerakkan protes mengalami pemeriksaan dan tekanan. Di sisi lain, sebagian dosen dan rektor memandang kebijakan itu sebagai jalan untuk menjaga ketertiban kampus. Perdebatan muncul di kalangan mahasiswa mengenai hak berorganisasi dan kebebasan berpendapat. Protes yang berlangsung selama 1978 memperlihatkan bahwa kampus masih menjadi ruang kritik, meskipun pemerintah berusaha mempersempitnya. Sejak itu, hubungan antara mahasiswa dan negara sering diwarnai ketegangan yang berulang. Mahasiswa mengadakan diskusi, aksi, dan penerbitan kritik untuk menyuarakan keberatan terhadap kebijakan pemerintah. Tekanan dari aparat membuat sebagian gerakan bergerak secara sembunyi-sembunyi.  Dalam beberapa bulan setelah kebijakan diumumkan, sejumlah dewan mahasiswa dibubarkan atau diganti dengan struktur yang diawasi langsung oleh rektorat. Mahasiswa yang aktif sering dipanggil untuk klarifikasi, sementara sebagian dosen menilai kebijakan itu perlu untuk menjaga suasana belajar. Tekanan dari luar kampus juga datang dari pemberitaan yang dibatasi dan dari aparat yang memantau kegiatan mahasiswa. Dalam situasi itu, sebagian mahasiswa memilih membentuk kelompok studi, forum diskusi, dan kegiatan sosial di kampung. Kegiatan semacam ini tampak lebih aman, tetapi juga membuat kritik menjadi lebih halus dan tidak selalu terlihat dari luar. Perubahan bentuk gerakan ini kemudian menjadi pola yang berulang dalam sejarah mahasiswa Indonesia.  Di kampus-kampus besar, mahasiswa yang tetap ingin berdiskusi mencari tempat baru, seperti perpustakaan, rumah kontrakan, atau ruang ibadah. Diskusi di luar kampus memungkinkan mereka membicarakan isu politik dengan bahasa yang lebih santai, tetapi juga menimbulkan kecurigaan dari aparat. Dalam beberapa kasus, kegiatan semacam itu berujung pada pemeriksaan dan pengawasan yang lebih ketat. Namun, kegiatan kecil ini membentuk jaringan pertemanan yang kemudian bertahan lama. Banyak alumni dari jaringan tersebut kelak berperan dalam gerakan lain yang lebih terbuka.",
+      L3: "Sejarawan gerakan mahasiswa menilai NKK sebagai titik penting dalam penataan kampus pada masa Orde Baru. Kebijakan ini tidak hanya mengatur organisasi, tetapi juga mengubah cara mahasiswa memahami peran mereka dalam politik. Sebagian peneliti melihat NKK sebagai upaya menjauhkan mahasiswa dari politik praktis. Yang lain menilai bahwa kebijakan ini membuat kritik bergeser ke bentuk yang lebih halus, misalnya diskusi kelompok studi dan kegiatan sosial. Pertanyaan tentang efektivitas kebijakan juga muncul, karena semangat protes tidak sepenuhnya hilang. Perbedaan penilaian juga terlihat antara kampus di Jakarta dan daerah. Di beberapa tempat, pengawasan lebih longgar, sementara di pusat kota tekanan lebih kuat. Karena itu, NKK dapat dibaca sebagai bagian dari hubungan panjang antara kekuasaan dan kebebasan akademik. Pembaca dapat membandingkannya dengan gerakan mahasiswa lain di dunia untuk melihat pola yang sama dan perbedaannya. Peneliti gerakan sosial sering membandingkan gerakan mahasiswa 1978 dengan gerakan mahasiswa di negara lain pada dekade yang sama. Perbedaannya terletak pada tingkat kebebasan pers, dukungan publik, dan hubungan dengan partai politik. Di Indonesia, mahasiswa kerap menjadi suara kritis ketika ruang politik formal sempit. NKK menunjukkan bahwa negara menyadari peran kampus dalam membentuk opini publik. Karena itu, kebijakan ini tidak hanya mengatur organisasi, tetapi juga berusaha mengubah cara mahasiswa memandang keterlibatan politik. Pembahasan ini membantu pembaca melihat bagaimana kampus menjadi arena yang selalu diperebutkan.  Peneliti gerakan mahasiswa sering menghubungkan NKK dengan perubahan generasi aktivis pada akhir 1970-an dan awal 1980-an. Banyak tokoh yang kemudian menjadi pemimpin di bidang hukum, pers, dan politik berasal dari jaringan kelompok studi yang terbentuk dalam tekanan kebijakan tersebut. Pembaca dapat menilai bagaimana kebijakan yang bertujuan menertibkan kampus justru membentuk kreativitas baru dalam berorganisasi. Ada pula kritik bahwa pembatasan itu memutus tradisi dialog terbuka antara mahasiswa dan pimpinan universitas. Karena itu, NKK dapat dibaca sebagai kebijakan yang meninggalkan dua warisan sekaligus, yaitu disiplin kampus yang lebih ketat dan pencarian bentuk kritik yang baru. Pembahasan ini membantu pelajar memahami bahwa sejarah gerakan sering lahir dari kebijakan yang dimaksudkan untuk menekannya.  Peneliti pendidikan tinggi juga menilai bahwa kebijakan NKK mengubah cara kampus mengelola organisasi mahasiswa dalam jangka panjang. Struktur yang diawasi dari atas membuat mahasiswa harus berhati-hati dalam menyusun program dan memilih pembicara. Pembaca dapat membandingkan situasi itu dengan kebijakan kampus di negara lain yang memberi ruang lebih besar bagi kebebasan akademik. Pertanyaan tentang bagaimana menjaga ketertiban tanpa mematikan ruang kritik tetap relevan hingga kini. Karena itu, NKK menjadi bahan pembelajaran tentang batas antara pengaturan institusi dan pembatasan hak untuk berpendapat."
+    },
+    catatan: "Jumlah peserta aksi dan rincian pemeriksaan mahasiswa diperdebatkan. Isi resmi kebijakan perlu dicek dari dokumen peraturannya.",
+    sumber: ["Dokumen kebijakan NKK dan BKK (1978, rujukan umum)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa nama kebijakan yang diterbitkan pemerintah sebagai respons terhadap gerakan mahasiswa 1978?",
+      pilihan: ["Normalisasi Kehidupan Kampus", "Program Inpres SD", "Pemilu Daerah"],
+      benar: 0,
+      penjelasan: "Kebijakan Normalisasi Kehidupan Kampus (NKK) dan Badan Koordinasi Kemahasiswaan (BKK) muncul setelah protes mahasiswa 1978."
+    },
+    keputusan: {
+      peran: "Ketua dewan mahasiswa di sebuah universitas, 1978",
+      situasi: "Kebijakan NKK akan menghapus dewan mahasiswa dan menggantinya dengan struktur baru. Sebagian teman meminta agar aksi tetap dilanjutkan.",
+      pilihan: [
+        { id: "a", teks: "Terus menggelar aksi meski berisiko skorsing dan pemeriksaan.", konsekuensi: "Ini skenario alternatif. Suara mahasiswa tetap terdengar, tetapi kegiatan kampus dapat dibekukan." },
+        { id: "b", teks: "Mengikuti struktur baru sambil tetap menyuarakan kritik lewat diskusi.", konsekuensi: "Pilihan ini banyak diambil mahasiswa setelah NKK berlaku. Kegiatan tetap berjalan dengan ruang yang lebih sempit.", historis: true },
+        { id: "c", teks: "Membubarkan dewan dan menghentikan semua kegiatan.", konsekuensi: "Ini skenario alternatif. Risiko berkurang, tetapi mahasiswa kehilangan wadah organisasi." }
+      ],
+      hasilHistoris: "NKK dan BKK diterapkan di kampus, dan kegiatan politik mahasiswa bergeser ke diskusi serta kegiatan yang lebih terbatas."
+    }
+  },
+  {
+    id: "evt3-124",
+    judul: "P4 dan penetapan Pancasila sebagai pedoman tunggal",
+    tahun: "1978",
+    mulai: 1978,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta (MPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    ringkas: "MPR menetapkan Pedoman Penghayatan dan Pengamalan Pancasila, yang kemudian diajarkan di sekolah dan organisasi.",
+    cerita: {
+      L1: "Pada 1978 Majelis Permusyawaratan Rakyat menetapkan Pedoman Penghayatan dan Pengamalan Pancasila, yang dikenal sebagai P4. Pedoman ini diterapkan dalam pendidikan, pegawai negeri, dan berbagai organisasi. Tujuannya adalah menjadikan Pancasila sebagai pedoman hidup berbangsa. Penyusunan pedoman ini melibatkan pembahasan tentang cara menjelaskan Pancasila kepada warga yang beragam.",
+      L2: "P4 disusun sebagai panduan resmi tentang nilai-nilai Pancasila dalam kehidupan sehari-hari. Materi itu diajarkan dalam penataran, kursus, dan pelatihan yang diikuti pegawai, guru, mahasiswa, dan tokoh masyarakat. Pemerintah menilai pedoman ini penting untuk memperkuat persatuan setelah periode konflik politik. Meski begitu, penataran sering dilakukan dengan metode yang satu arah, sehingga peserta lebih banyak menghafal daripada berdiskusi. Pedoman ini juga memuat tafsir resmi tentang kewajiban warga negara, termasuk sikap terhadap perbedaan pendapat. Karena itu, P4 menjadi bagian dari pembentukan ideologi negara yang dikelola secara terpusat. Di sekolah dan kantor, pelajaran tentang P4 menjadi kegiatan rutin. Materi penataran disusun dalam bentuk modul yang dibagikan kepada peserta. Guru dan pegawai diminta menyampaikan pedoman tersebut dengan bahasa yang sederhana dan mudah dipahami.  Penataran biasanya berlangsung beberapa hari dengan peserta dari berbagai instansi. Setelah mengikuti penataran, peserta diminta menjelaskan kembali isi pedoman kepada lingkungannya masing-masing.  Kegiatan ini juga menjadi bagian dari agenda rutin lembaga pemerintahan pada masa tersebut.",
+      L3: "Sejarawan politik menilai P4 sebagai upaya menegaskan Pancasila sebagai satu-satunya rujukan ideologi, sekaligus cara negara mengatur tafsir atas nilai tersebut. Dalam kerangka itu, perbedaan pandangan dapat dianggap menyimpang dari pedoman resmi. Sebagian peneliti menyebut bahwa P4 membantu menyosialisasikan nilai-nilai kebangsaan kepada generasi muda. Yang lain menilai pendekatan penataran membuat Pancasila lebih terasa sebagai aturan daripada sebagai gagasan yang hidup. Pertanyaan tentang siapa yang berhak menafsirkan Pancasila juga menjadi pusat perdebatan. Pada masa itu, tafsir resmi dari pemerintah memiliki kedudukan yang sangat kuat. Ketika membahas P4, pembaca perlu memisahkan antara nilai Pancasila sebagai dasar negara dan cara sebuah rezim menafsirkan nilai tersebut. Perbedaan itu penting untuk memahami bagaimana ideologi dipakai dalam politik sehari-hari. Pengajar pendidikan kewarganegaraan sering membahas P4 sebagai contoh cara negara membentuk pemahaman ideologi melalui pendidikan. Pendekatan ini berbeda dengan pendidikan yang menekankan diskusi dan analisis kritis. Pembaca dapat membandingkannya dengan pendidikan kewarganegaraan di negara lain untuk melihat bagaimana nilai kebangsaan diajarkan. Pertanyaan penting yang tetap relevan adalah apakah nilai dasar negara dapat dipahami dengan baik tanpa ruang untuk mempertanyakan tafsirnya. Karena itu, P4 menjadi bahan refleksi tentang hubungan antara pendidikan, kekuasaan, dan kebebasan berpikir.  Perbandingan dengan pendidikan nilai di negara lain menunjukkan bahwa pedoman resmi dapat diterima dengan baik ketika peserta diberi ruang untuk menafsirkan nilai itu dalam kehidupan sehari-hari."
+    },
+    catatan: "Isi resmi dan cara pelaksanaan penataran P4 diperdebatkan. Nomor ketetapan MPR perlu dicek dari dokumen resmi.",
+    sumber: ["Ketetapan MPR tentang P4 (1978, rujukan umum)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa kepanjangan P4 yang ditetapkan MPR pada 1978?",
+      pilihan: ["Pedoman Penghayatan dan Pengamalan Pancasila", "Program Pembangunan Pertanian Pedesaan", "Peraturan Pemerintah Pengawasan Pers"],
+      benar: 0,
+      penjelasan: "P4 adalah Pedoman Penghayatan dan Pengamalan Pancasila yang ditetapkan MPR pada 1978."
+    },
+    keputusan: {
+      peran: "Guru sekolah dasar yang diminta mengajarkan P4",
+      situasi: "Sekolah mewajibkan penataran P4 dalam jam pelajaran. Kamu ingin siswa berdiskusi, tetapi kepala sekolah meminta materi disampaikan sesuai buku resmi.",
+      pilihan: [
+        { id: "a", teks: "Ajarkan sesuai buku resmi dengan metode ceramah.", konsekuensi: "Pilihan ini sesuai dengan yang banyak dilakukan. Materi tersampaikan, tetapi diskusi terbatas.", historis: true },
+        { id: "b", teks: "Ajarkan dengan diskusi dan membiarkan siswa mempertanyakan isinya.", konsekuensi: "Ini skenario alternatif. Siswa lebih aktif, tetapi guru berisiko ditegur." },
+        { id: "c", teks: "Hindari pelajaran P4 dan mengganti dengan kegiatan lain.", konsekuensi: "Ini skenario alternatif. Waktu bebas, tetapi pelanggaran aturan dapat berakibat pada sanksi." }
+      ],
+      hasilHistoris: "P4 diajarkan melalui penataran dan pelajaran sekolah, dan tafsir resminya menjadi rujukan utama pada masa itu."
+    }
+  },
+  {
+    id: "evt3-125",
+    judul: "Sidang Umum MPR 1978 dan pemilihan presiden ketiga",
+    tahun: "1978",
+    mulai: 1978,
+    akhir: 1983,
+    lokasi: { nama: "Jakarta (gedung MPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    ringkas: "Sidang Umum MPR memilih kembali Soeharto sebagai presiden untuk periode ketiga.",
+    cerita: {
+      L1: "Pada 1978 Sidang Umum MPR kembali memilih Soeharto sebagai presiden untuk periode ketiga. Pemilihan dilakukan oleh anggota MPR yang sebagian besar berasal dari DPR dan utusan daerah. Hasilnya sudah dapat diperkirakan sejak awal karena struktur politik didominasi satu partai. Sidang ini digelar ketika pemerintah sedang menyusun rencana pembangunan lima tahunan berikutnya.",
+      L2: "Sidang Umum MPR diadakan setiap lima tahun dan menjadi momen penting untuk menegaskan kedudukan presiden. Pada 1978 hanya ada satu calon yang diajukan, sehingga pemilihan berjalan tanpa persaingan terbuka. Anggota MPR membahas Garis-Garis Besar Haluan Negara dan rencana pembangunan lima tahun berikutnya. Pemerintah menekankan kesinambungan pembangunan sebagai alasan untuk mempertahankan kepemimpinan yang sama. Di sisi lain, kelompok yang kritis menilai proses ini tidak memberi ruang bagi alternatif lain. Sidang tersebut juga memperlihatkan bagaimana lembaga tertinggi negara bekerja dengan pola yang sangat terkoordinasi. Keputusan MPR menjadi dasar legitimasi bagi kebijakan pembangunan yang dijalankan kemudian. Pembahasan di MPR mencakup garis-garis besar haluan negara dan prioritas pembangunan. Anggota mendapat bahan dari pemerintah yang menjelaskan capaian dan rencana ke depan.  Sidang juga dihadiri pimpinan lembaga negara dan perwakilan dari berbagai kelompok, sehingga suasana sidang mencerminkan struktur kekuasaan yang berlaku pada saat itu.  Catatan sidang kemudian sering dipakai sebagai rujukan untuk memahami cara lembaga tertinggi itu bekerja.",
+      L3: "Sejarawan konstitusi menilai sidang umum 1978 sebagai contoh bagaimana mekanisme formal dapat dipakai untuk mengukuhkan kekuasaan yang sudah ada. Pemilihan dilakukan sesuai prosedur, tetapi pilihan yang tersedia sangat terbatas. Sebagian pakar menilai bahwa stabilitas politik pada masa itu memang menjadi kepentingan banyak pihak. Yang lain menekankan bahwa stabilitas tersebut dibayar dengan berkurangnya ruang kompetisi dan kritik. Pertanyaan penting lain adalah bagaimana anggota MPR memandang tanggung jawab mereka. Apakah mereka bertindak sebagai wakil rakyat, atau sebagai bagian dari sistem yang dikendalikan dari atas. Perdebatan ini tidak selalu terbuka pada masa itu, tetapi kemudian menjadi bahan kajian ketika sistem politik berubah. Bagi pembaca, sidang umum 1978 menjadi contoh bagaimana lembaga demokratis dapat berfungsi dalam pola yang tertutup. Peneliti hukum tata negara sering membandingkan sidang umum MPR dengan pemilihan presiden di negara lain yang memakai sistem langsung. Dalam sistem tidak langsung, peran lembaga perwakilan menjadi sangat penting, tetapi juga sangat bergantung pada struktur politik yang ada. Pada 1978, struktur itu membuat pilihan presiden hampir tidak mengalami persaingan. Pembaca dapat melihat bagaimana aturan formal, praktik politik, dan kepentingan kekuasaan saling bertemu dalam sidang tersebut. Analisis ini membantu memahami mengapa perubahan sistem pemilihan presiden menjadi tuntutan penting di kemudian hari.  Pertanyaan tentang apakah mekanisme ini memberi ruang bagi partisipasi publik yang luas tetap menjadi bahan diskusi dalam kajian politik Indonesia."
+    },
+    catatan: "Rincian suara dan dinamika sidang perlu dicek dari risalah resmi. Kesimpulan tentang pilihan terbatas bersifat interpretasi.",
+    sumber: ["Risalah Sidang Umum MPR 1978 (rujukan umum)", "Robert Elson, Suharto: A Political Biography", "M.C. Ricklefs, A History of Modern Indonesia since c.1200"],
+    kuis: {
+      tanya: "Lembaga apa yang memilih presiden pada masa Orde Baru?",
+      pilihan: ["MPR", "Mahkamah Agung", "Bank Indonesia"],
+      benar: 0,
+      penjelasan: "Presiden dipilih oleh MPR dalam Sidang Umum yang digelar setiap lima tahun."
+    },
+    keputusan: {
+      peran: "Anggota utusan daerah di MPR, 1978",
+      situasi: "Pemerintah pusat meminta utusan daerah mendukung calon tunggal. Sebagian utusan ingin mengajukan usulan lain dalam sidang.",
+      pilihan: [
+        { id: "a", teks: "Mendukung calon tunggal sesuai arahan dan memperjuangkan usulan daerah lewat jalur resmi.", konsekuensi: "Pilihan ini sesuai dengan yang banyak dilakukan. Usulan daerah tetap masuk, dan posisi di lembaga terjaga.", historis: true },
+        { id: "b", teks: "Mengajukan calon alternatif dalam sidang.", konsekuensi: "Ini skenario alternatif. Demokrasi terasa lebih hidup, tetapi risiko politik sangat besar." },
+        { id: "c", teks: "Tidak hadir dalam sidang sebagai bentuk protes.", konsekuensi: "Ini skenario alternatif. Pesan protes tersampaikan, tetapi daerah kehilangan suara dalam keputusan." }
+      ],
+      hasilHistoris: "Sidang Umum MPR 1978 memilih kembali Soeharto untuk periode ketiga tanpa persaingan terbuka."
+    }
+  },
+  {
+    id: "evt3-126",
+    judul: "Pembajakan pesawat Woyla dan operasi di Bangkok",
+    tahun: "1981",
+    mulai: 1981,
+    akhir: 1981,
+    lokasi: { nama: "Bangkok, Thailand (Bandara Don Mueang)", lat: 13.9126, lng: 100.6068, presisi: "situs" },
+    kategori: "perang",
+    ringkas: "Pesawat Garuda Woyla dibajak kelompok bersenjata dan dibebaskan oleh pasukan Indonesia di Bangkok.",
+    cerita: {
+      L1: "Pada Maret 1981 pesawat Garuda Woyla dibajak oleh sekelompok orang bersenjata saat terbang di wilayah Indonesia. Pesawat itu dibawa ke Thailand, dan pembajak menuntut pembebasan tahanan. Pemerintah Indonesia mengirim pasukan khusus untuk membebaskan para penumpang. Peristiwa ini menjadi perhatian dunia penerbangan karena terjadi di pesawat domestik dengan banyak penumpang.",
+      L2: "Pembajakan Woyla menjadi salah satu peristiwa keamanan udara yang paling diingat di Asia Tenggara. Pembajak menuntut pembebasan sejumlah orang yang dipenjara di Indonesia. Setelah pesawat mendarat di Bangkok, pemerintah Thailand memberi izin kepada Indonesia untuk mengirim tim khusus. Operasi dilakukan dengan cepat, dan para penumpang berhasil dibebaskan. Sebagian pembajak tewas dalam operasi, sementara yang lain ditangkap dan kemudian diadili. Peristiwa ini memperlihatkan kemampuan pasukan khusus Indonesia dan kerja sama keamanan dengan negara tetangga. Bagi dunia penerbangan, kejadian ini mendorong peningkatan pengamanan bandara dan pesawat. Kisah pembebasan itu juga menjadi bagian dari ingatan publik tentang keberanian pasukan khusus. Pembajak menuntut agar sejumlah tahanan dibebaskan, dan negosiasi dilakukan melalui jalur diplomatik. Pemerintah Thailand dan Indonesia bekerja sama dalam mengatur akses ke pesawat.  Peristiwa ini juga menjadi bahan pelatihan bagi aparat di berbagai negara, karena menggabungkan tekanan waktu, ancaman langsung, dan kebutuhan diplomasi.  Kejadian ini juga mencatat peran pilot dan awak pesawat yang menjaga situasi tetap terkendali selama penerbangan.",
+      L3: "Peneliti terorisme dan sejarah militer menilai peristiwa Woyla sebagai contoh penting kerja sama keamanan regional. Keberhasilan operasi sering dibanggakan, tetapi detail pelaksanaannya tidak selalu terbuka. Sebagian pakar mempertanyakan mengapa tuntutan pembajak dapat dikaitkan dengan kelompok politik tertentu dan bagaimana kelompok itu terbentuk. Pertanyaan lain menyangkut proses hukum bagi pelaku, karena kasus politik pada masa itu sering diselesaikan secara tertutup. Dalam sejarah Orde Baru, peristiwa seperti ini juga dimanfaatkan untuk memperkuat citra stabilitas dan kesiapan militer. Karena itu, penilaian terhadap Woyla perlu membedakan antara fakta operasi, tafsir politik, dan cerita yang berkembang di publik. Pembaca dapat menggunakan contoh ini untuk membahas hubungan antara keamanan negara, hak warga, dan transparansi. Peneliti keamanan penerbangan sering membahas Woyla sebagai contoh pentingnya prosedur tanggap darurat dan koordinasi lintas negara. Setelah peristiwa itu, banyak bandara dan maskapai memperbaiki sistem pemeriksaan serta pelatihan kru. Sejarah ini juga menunjukkan bahwa pembajakan dapat memiliki akar politik yang kompleks dan tidak selalu bisa dijelaskan hanya dengan tuntutan yang disampaikan saat kejadian. Pembaca dapat membandingkannya dengan kasus pembajakan lain untuk melihat pola dan perbedaan pendekatan keamanan. Pembahasan ini memperlihatkan pentingnya membaca peristiwa keamanan dari berbagai sumber.  Penilaian yang seimbang perlu mencakup keberanian petugas di lapangan sekaligus pertanyaan tentang bagaimana kasus semacam ini diproses di pengadilan."
+    },
+    catatan: "Jumlah korban dan detail operasi perlu dicek dari laporan resmi. Motif pembajak diperdebatkan.",
+    sumber: ["Laporan media 1981 (rujukan umum)", "Sejarah Nasional Indonesia VI", "Harold Crouch, The Army and Politics in Indonesia"],
+    kuis: {
+      tanya: "Di negara mana pesawat Woyla dibebaskan pada 1981?",
+      pilihan: ["Thailand", "Malaysia", "Filipina"],
+      benar: 0,
+      penjelasan: "Pesawat Woyla dibawa ke Bangkok, dan operasi pembebasan dilakukan di sana dengan izin pemerintah Thailand."
+    },
+    keputusan: {
+      peran: "Komandan tim pembebasan yang menunggu izin di Bangkok",
+      situasi: "Pembajak mengancam akan meledakkan pesawat jika tuntutan tidak dipenuhi. Kamu harus memutuskan kapan operasi dimulai.",
+      pilihan: [
+        { id: "a", teks: "Menunggu negosiasi yang panjang tanpa batas waktu.", konsekuensi: "Skenario alternatif. Risiko bagi penumpang tetap ada, dan situasi bisa memburuk." },
+        { id: "b", teks: "Memulai operasi cepat ketika kesempatan muncul.", konsekuensi: "Pilihan ini yang diambil dalam peristiwa nyata. Para penumpang berhasil dibebaskan dalam waktu singkat.", historis: true },
+        { id: "c", teks: "Meninggalkan pesawat dan kembali ke Jakarta.", konsekuensi: "Skenario alternatif. Risiko tidak terlihat, tetapi penumpang dibiarkan menghadapi pembajak." }
+      ],
+      hasilHistoris: "Pesawat Woyla dibebaskan di Bangkok pada 1981, dan operasi itu menjadi contoh kerja sama keamanan regional."
+    }
+  },
+  {
+    id: "evt3-127",
+    judul: "Kebakaran hutan 1982–1983 di Kalimantan dan Sumatra",
+    tahun: "1982–1983",
+    mulai: 1982,
+    akhir: 1983,
+    lokasi: { nama: "Kalimantan Timur dan Sumatra", lat: 0.5, lng: 116.5, presisi: "kawasan" },
+    kategori: "perdagangan",
+    ringkas: "Kebakaran hutan dan lahan yang dipicu kemarau panjang meluas di Kalimantan dan Sumatra.",
+    cerita: {
+      L1: "Pada 1982 dan 1983 kebakaran hutan dan lahan meluas di Kalimantan dan Sumatra. Kemarau panjang dan pembukaan lahan membuat api mudah menyebar. Asap menyelimuti wilayah yang luas dan mengganggu kesehatan serta transportasi. Kebakaran terjadi di kawasan yang kaya lahan gambut, sehingga api dapat bertahan lama di bawah permukaan.",
+      L2: "Kebakaran pada masa itu berkaitan dengan kondisi iklim yang sangat kering. Pembukaan lahan untuk perkebunan dan kayu, serta pembakaran lahan oleh warga, memperbesar risiko api. Asap menyebar hingga ke negara tetangga dan memengaruhi penerbangan. Pemerintah mengerahkan upaya pemadaman, tetapi lahan gambut dan hutan yang luas membuat api sulit dikendalikan. Ratusan ribu hektare hutan dilaporkan terbakar, dengan dampak besar bagi keanekaragaman hayati. Masyarakat di sekitar hutan kehilangan sumber penghidupan, dan kesehatan warga terganggu oleh asap. Peristiwa ini menjadi salah satu pengingat awal bahwa pengelolaan hutan dan lahan perlu diawasi dengan ketat. Asap dari kebakaran mengganggu lalu lintas udara dan laut, serta menimbulkan keluhan kesehatan di berbagai kota. Banyak sekolah dan layanan publik terpaksa mengubah jadwal atau menutup sementara.  Upaya pemadaman juga terhambat oleh jalan yang sulit dilalui dan minimnya peralatan. Para petugas sering harus bekerja berhari-hari di bawah asap tebal, sehingga risiko kesehatan mereka juga tinggi.  Asap tebal juga menutup bandara dan pelabuhan di beberapa daerah untuk waktu tertentu.",
+      L3: "Sejarawan lingkungan menilai kebakaran 1982 sampai 1983 sebagai peristiwa penting karena menunjukkan hubungan antara iklim, kebijakan pembangunan, dan kebiasaan membuka lahan. Sebagian peneliti mengaitkan kebakaran dengan fenomena iklim yang membuat kemarau lebih panjang. Yang lain menekankan bahwa izin pembukaan lahan dan pengawasan yang lemah ikut memperbesar kerusakan. Data luas kebakaran pada masa itu sering berbeda antarsumber, sehingga angka pastinya sulit dipastikan. Perdebatan juga menyangkut siapa yang harus bertanggung jawab. Perusahaan, pemerintah daerah, dan petani kecil sering disebut dalam laporan, dengan penilaian yang berbeda. Karena itu, peristiwa ini perlu dibaca sebagai kombinasi antara faktor alam dan keputusan manusia. Pelajarannya masih relevan untuk pengelolaan lahan di masa berikutnya. Peneliti lingkungan sering membandingkan kebakaran 1982 sampai 1983 dengan kebakaran besar yang terjadi kemudian di Sumatra dan Kalimantan. Pola yang berulang menunjukkan bahwa kebijakan pengelolaan lahan belum sepenuhnya mengatasi akar masalah. Perbedaan kondisi iklim, kepadatan penduduk, dan struktur kepemilikan lahan juga membuat setiap kebakaran memiliki ciri tersendiri. Dalam pengajaran, peristiwa ini dapat dipakai untuk membahas hubungan antara pembangunan ekonomi dan keberlanjutan lingkungan. Pembaca dapat melihat bahwa kebakaran hutan bukan hanya masalah alam, tetapi juga hasil dari keputusan manusia yang berulang.  Pembaca dapat membandingkan kebakaran ini dengan kebijakan perlindungan gambut di negara lain untuk melihat langkah apa yang dapat mengurangi risiko serupa."
+    },
+    catatan: "Luas area terbakar berbeda antarsumber. Tanggung jawab pihak tertentu diperdebatkan.",
+    sumber: ["Laporan lingkungan hidup 1980-an (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa yang memperbesar risiko kebakaran hutan pada 1982–1983?",
+      pilihan: ["Kemarau panjang dan pembukaan lahan", "Banjir besar di Jawa", "Gempa di Sumatra"],
+      benar: 0,
+      penjelasan: "Kemarau yang panjang, pembukaan lahan, dan pembakaran lahan membuat api menyebar luas di Kalimantan dan Sumatra."
+    },
+    keputusan: {
+      peran: "Pejabat dinas kehutanan di Kalimantan Timur, 1982",
+      situasi: "Api mulai menyebar ke area perkebunan dan permukiman. Tenaga pemadam terbatas dan sebagian perusahaan meminta izin membuka lahan baru.",
+      pilihan: [
+        { id: "a", teks: "Izinkan pembukaan lahan baru agar ekonomi tetap berjalan.", konsekuensi: "Skenario alternatif. Kegiatan ekonomi tetap berjalan, tetapi risiko kebakaran makin besar." },
+        { id: "b", teks: "Tunda izin baru dan kerahkan pemadam ke titik api terbesar.", konsekuensi: "Pilihan ini sejalan dengan langkah darurat yang banyak diambil. Kebakaran dapat dikendalikan sebagian.", historis: true },
+        { id: "c", teks: "Biarkan api padam sendiri karena musim hujan.", konsekuensi: "Skenario alternatif. Biaya pemadaman hemat, tetapi kerusakan hutan dan kesehatan warga makin parah." }
+      ],
+      hasilHistoris: "Kebakaran hutan 1982–1983 merusak luas hutan dan lahan, dan memperlihatkan perlunya pengawasan pembukaan lahan."
+    }
+  },
+  {
+    id: "evt3-128",
+    judul: "Devaluasi rupiah 1983 dan awal reformasi ekonomi",
+    tahun: "1983",
+    mulai: 1983,
+    akhir: 1988,
+    lokasi: { nama: "Jakarta (Bank Indonesia dan kementerian ekonomi)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "perdagangan",
+    penting: true,
+    ringkas: "Rupiah didevaluasi pada Maret 1983 setelah harga minyak turun, dan pemerintah mulai membuka ekonomi dengan kebijakan baru.",
+    cerita: {
+      L1: "Pada 30 Maret 1983 pemerintah Indonesia mendevaluasi rupiah. Nilai tukar rupiah terhadap dolar Amerika diturunkan karena penerimaan negara dari minyak merosot. Langkah ini menandai berakhirnya masa ekonomi yang sangat bergantung pada harga minyak yang tinggi. Keputusan devaluasi diambil ketika harga minyak dunia sudah lama menurun dan cadangan devisa makin tertekan.",
+      L2: "Devaluasi 1983 lahir dari kesulitan yang sudah terasa sejak awal dekade. Pendapatan minyak yang sebelumnya menopang anggaran negara menurun ketika harga dunia jatuh. Utang luar negeri yang besar membuat pemerintah harus mencari cara untuk memperbaiki neraca pembayaran. Devaluasi membuat barang ekspor Indonesia lebih murah di pasar dunia, dan membantu menahan impor yang berlebihan. Namun, kenaikan harga barang impor langsung dirasakan masyarakat kota. Pemerintah kemudian melanjutkan langkah-langkah lain, termasuk penyederhanaan aturan impor dan dorongan bagi sektor nonminyak. Perubahan ini menjadi awal dari serangkaian kebijakan yang sering disebut sebagai reformasi ekonomi. Di dalamnya, peran pasar mulai diperluas dan sektor swasta diberi ruang lebih besar, meskipun pengawasan negara tetap kuat. Devaluasi juga memperlihatkan bahwa kebijakan ekonomi Orde Baru dapat berubah ketika kondisi keuangan memburuk. Pemerintah juga menyiapkan langkah tambahan untuk mendorong ekspor dan mengendalikan impor. Kebijakan itu harus dikomunikasikan dengan hati-hati agar tidak menimbulkan kepanikan di pasar.  Setelah devaluasi diumumkan, harga bahan baku impor langsung naik, dan industri yang bergantung pada komponen luar negeri harus mengatur ulang biaya produksi. Pedagang kecil merasakan kenaikan harga barang kebutuhan sehari-hari dengan cepat, sementara daya beli keluarga berpenghasilan tetap menurun. Pemerintah berusaha menjaga stabilitas dengan mengendalikan anggaran dan memperketat pengeluaran. Di pasar keuangan, langkah ini sempat menimbulkan kekhawatiran, tetapi kemudian dipandang sebagai langkah yang diperlukan untuk memperbaiki keseimbangan pembayaran. Pengalaman ini memperlihatkan bahwa kebijakan nilai tukar selalu membawa biaya bagi sebagian kelompok masyarakat. Dampaknya tidak merata, karena pelaku ekspor sering lebih cepat beradaptasi dibanding pekerja dan pedagang kecil.  Bagi perusahaan yang berorientasi ekspor, devaluasi membuka peluang untuk merebut pasar luar negeri yang sebelumnya sulit dimasuki. Namun, keuntungan itu tidak langsung dirasakan oleh banyak pelaku usaha kecil yang tidak memiliki akses kredit dan teknologi. Sebagian pengusaha juga harus menunda rencana investasi karena biaya pinjaman dalam dolar menjadi lebih mahal. Dalam situasi tersebut, kebijakan pemerintah diuji oleh kemampuan menyeimbangkan kepentingan eksportir, importir, dan konsumen.",
+      L3: "Para ekonom menilai devaluasi 1983 sebagai titik balik penting dalam sejarah ekonomi Indonesia. Keputusan itu menunjukkan bahwa pemerintah bersedia menyesuaikan kebijakan ketika tekanan eksternal makin berat. Sebagian ahli menilai langkah ini menyelamatkan neraca pembayaran dan mendorong ekspor nonminyak. Yang lain menekankan bahwa beban penyesuaian jatuh kepada rakyat kecil, karena harga barang meningkat sementara upah tidak selalu mengikuti. Perdebatan juga muncul mengenai kedudukan konglomerat dan perusahaan negara. Sebagian kebijakan memberi keuntungan bagi kelompok yang memiliki akses ke izin impor dan kredit. Karena itu, penilaian terhadap reformasi ekonomi sering berbeda antara kelompok pengusaha dan kelompok buruh. Bagi pembaca, devaluasi 1983 mengajarkan bahwa kebijakan keuangan selalu membawa pilihan yang tidak netral, dan dampaknya dirasakan berbeda oleh setiap lapisan masyarakat. Sejarah ini juga membantu memahami akar krisis yang terjadi satu dekade kemudian. Para ekonom sering membandingkan devaluasi 1983 dengan devaluasi di negara lain yang juga menghadapi penurunan harga komoditas. Hasilnya beragam, tergantung pada kekuatan industri dan kesiapan kebijakan pendukung. Di Indonesia, devaluasi menjadi bagian dari rangkaian reformasi yang kemudian memperluas peran sektor swasta. Namun, perubahan yang cepat juga menimbulkan tekanan pada harga dan kemampuan daya beli. Pembaca dapat menggunakan devaluasi 1983 untuk membahas hubungan antara kebijakan nilai tukar, utang, dan kesejahteraan masyarakat. Pelajaran ini penting untuk memahami situasi ekonomi yang terjadi dalam dekade berikutnya.  Para pengamat ekonomi sering menilai devaluasi 1983 sebagai pelajaran tentang pentingnya diversifikasi ekonomi. Ketika penerimaan utama bergantung pada satu komoditas, guncangan harga dunia langsung mengguncang anggaran negara. Pembaca dapat menghubungkan peristiwa ini dengan kebijakan berikutnya yang mendorong ekspor manufaktur dan penyederhanaan perizinan. Namun, reformasi tersebut juga memperlihatkan bahwa pasar yang lebih terbuka membutuhkan lembaga pengawas yang kuat. Kebijakan yang sama dapat menghasilkan pertumbuhan atau kerentanan tergantung pada kesiapan institusi dan kedisiplinan pelaksanaannya. Karena itu, devaluasi 1983 dapat dibaca sebagai titik temu antara tekanan eksternal, pilihan politik, dan kemampuan lembaga negara dalam mengelola perubahan. Pemahaman ini penting untuk menilai berbagai krisis ekonomi yang terjadi kemudian.  Dalam perdebatan publik, devaluasi sering dibandingkan dengan pilihan lain yang tersedia saat itu, seperti pembatasan impor yang lebih keras atau penundaan pembayaran utang. Setiap pilihan memiliki konsekuensi politik dan sosial yang berbeda. Pembaca dapat membandingkan keputusan 1983 dengan kebijakan nilai tukar di negara berkembang lain untuk melihat pola yang berulang. Pelajaran terpenting dari kasus ini adalah bahwa kebijakan ekonomi selalu mengandung pertukaran antara stabilitas jangka pendek dan kesejahteraan jangka panjang. Dengan memahami pertukaran itu, pelajar dapat menilai keputusan ekonomi bukan hanya dari angka yang diumumkan, tetapi juga dari siapa yang menanggung biayanya."
+    },
+    catatan: "Besarnya nilai devaluasi dan dampaknya pada harga diperdebatkan. Angka nilai tukar perlu dicek dari data Bank Indonesia.",
+    sumber: ["Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI", "Dokumen kebijakan Bank Indonesia 1983 (rujukan umum)"],
+    kuis: {
+      tanya: "Apa penyebab utama devaluasi rupiah pada 1983?",
+      pilihan: ["Penerimaan minyak yang merosot", "Gempa besar di Jawa", "Pemilu yang gagal"],
+      benar: 0,
+      penjelasan: "Harga minyak dunia yang turun mengurangi penerimaan negara, dan utang luar negeri menekan neraca pembayaran. Devaluasi menjadi salah satu jawabannya."
+    },
+    keputusan: {
+      peran: "Pejabat Kementerian Keuangan, Maret 1983",
+      situasi: "Tekanan pada cadangan devisa makin berat. Ada dua usul: menurunkan nilai rupiah sekarang, atau menunggu dan menambah utang baru.",
+      pilihan: [
+        { id: "a", teks: "Tunggu dan tambah utang luar negeri untuk menjaga nilai rupiah.", konsekuensi: "Skenario alternatif. Nilai rupiah tampak aman sementara, tetapi beban utang makin besar.", },
+        { id: "b", teks: "Devaluasi rupiah sekarang dan perbaiki kebijakan ekspor serta impor.", konsekuensi: "Pilihan ini sesuai dengan langkah yang diambil. Ekspor nonminyak terdorong, tetapi harga barang impor naik.", historis: true },
+        { id: "c", teks: "Tutup semua impor dan batasi perdagangan sepenuhnya.", konsekuensi: "Skenario alternatif. Cadangan devisa terlindungi, tetapi produksi dan harga dalam negeri terganggu." }
+      ],
+      hasilHistoris: "Rupiah didevaluasi pada Maret 1983, dan kebijakan itu menjadi awal reformasi ekonomi yang berlanjut di dekade berikutnya."
+    }
+  },
+  {
+    id: "evt3-129",
+    judul: "Operasi penembakan misterius 1983–1985",
+    tahun: "1983–1985",
+    mulai: 1983,
+    akhir: 1985,
+    lokasi: { nama: "Jawa Tengah dan Jawa Timur (pelaksanaan)", lat: -7.5, lng: 111.5, presisi: "kawasan" },
+    kategori: "politik",
+    penting: true,
+    ringkas: "Serangkaian penembakan terhadap orang yang dicap kriminal terjadi dalam operasi rahasia yang kemudian menjadi perdebatan panjang.",
+    cerita: {
+      L1: "Antara 1983 dan 1985 banyak orang ditemukan tewas di jalan, di tepi sungai, atau di tempat sepi, dengan tubuh penuh luka tembak. Mereka umumnya dicap sebagai pelaku kejahatan. Peristiwa ini dikenal dengan sebutan penembakan misterius, atau Petrus. Operasi ini berlangsung di berbagai daerah dengan pola yang tampak serupa dari hari ke hari.",
+      L2: "Penembakan misterius bermula dari kekhawatiran terhadap kejahatan jalanan di kota-kota besar. Aparat melakukan operasi yang sebagian dilakukan tanpa proses pengadilan yang terbuka. Orang-orang yang dicurigai dibawa, ditembak, lalu jenazahnya dibiarkan di tempat umum sebagai peringatan. Pola ini menimbulkan ketakutan di kalangan masyarakat, karena tidak semua korban terbukti bersalah. Banyak keluarga tidak mendapat penjelasan tentang kematian anggota keluarganya. Media pada masa itu membatasi pemberitaan, sehingga cerita tentang operasi ini beredar lewat desas-desus. Setelah tekanan publik dan kritik dari berbagai pihak, operasi perlahan dihentikan. Namun, banyak persoalan hukum dan kemanusiaan tidak pernah dituntaskan secara terbuka. Keluarga korban sering tidak diberi tahu secara resmi tentang penyebab kematian. Banyak kasus dibiarkan tanpa penyelidikan terbuka, sehingga cerita yang beredar bergantung pada kesaksian warga.  Pola penembakan memicu ketakutan yang meluas di lingkungan permukiman padat. Warga menghindari keluar malam, dan sebagian keluarga memilih pindah karena merasa tidak aman. Pemberitaan yang terbatas membuat masyarakat sulit mengetahui batas antara kejahatan yang sebenarnya dan tindakan aparat yang tidak sah. Di sejumlah daerah, kasus yang sama dilaporkan terjadi berulang kali, sehingga warga mulai menghubungkan kematian tertentu dengan operasi tersebut. Kepercayaan terhadap aparat dan lembaga peradilan melemah. Keadaan ini kemudian menjadi salah satu pendorong tuntutan agar negara membuka informasi dan menjamin proses hukum yang adil.  Sejumlah keluarga korban mencoba mengadukan kasus ke aparat dan lembaga peradilan, tetapi sering menghadapi jawaban yang tidak jelas. Ada yang diminta menunggu, ada pula yang diminta menerima penjelasan tanpa dokumen tertulis. Di beberapa tempat, warga takut bersaksi karena khawatir menjadi sasaran berikutnya. Situasi seperti itu membuat keluarga harus memendam duka tanpa kepastian apakah pelaku akan dimintai pertanggungjawaban. Organisasi bantuan hukum dan media independen kemudian mencatat kesaksian satu per satu, meskipun dokumentasinya belum lengkap. Keadaan ini menjadi salah satu dasar bagi tuntutan agar negara membuka arsip dan menyelesaikan kasus secara adil.  Pemberitaan saat itu sering menghindari rincian peristiwa, sehingga kabar yang beredar bergantung pada percakapan warga.",
+      L3: "Peneliti hak asasi manusia menilai penembakan misterius sebagai pelanggaran serius terhadap hak untuk hidup dan hak atas proses hukum yang adil. Pemerintah pada masa itu menyebut operasi ditujukan untuk menekan kejahatan, sehingga perdebatan sering berkisar pada keabsahan cara yang dipakai. Data jumlah korban berbeda antarsumber, sebagian karena banyak kasus tidak tercatat secara resmi. Pertanyaan yang belum terjawab mencakup siapa yang memberi perintah, bagaimana garis komando bekerja, dan siapa yang bertanggung jawab. Keluarga korban dan lembaga HAM terus menuntut kejelasan, sementara akses terhadap dokumen masih sangat terbatas. Dalam sejarah Orde Baru, peristiwa ini sering dibaca sebagai contoh bagaimana negara memakai kekuatan tanpa mekanisme pengawasan yang memadai. Pembaca perlu membedakan antara keinginan menjaga ketertiban dan cara penegakan hukum yang melanggar hak warga. Peneliti hukum sering membandingkan penembakan misterius dengan kasus kekerasan negara di negara lain pada periode yang sama. Pola yang muncul adalah penggunaan kekuatan di luar proses peradilan dengan alasan menjaga ketertiban. Perbedaan kasus Indonesia terletak pada skala, tingkat kerahasiaan, dan cara negara menyampaikan penjelasan kepada publik. Pembelajaran dari peristiwa ini mencakup pentingnya mekanisme pengawasan, akses informasi, dan pemulihan hak korban. Pembaca dapat menggunakan contoh ini untuk memahami bagaimana penegakan hukum dapat menjadi kekerasan jika tidak diawasi.  Pembaca perlu memperhatikan bahwa peristiwa seperti ini meninggalkan luka yang tidak hanya dirasakan keluarga korban, tetapi juga masyarakat yang menyaksikan kekerasan tanpa perlindungan hukum. Peneliti sejarah kekerasan negara sering menilai bahwa tanpa pengakuan resmi, luka semacam ini sulit disembuhkan. Pertanyaan tentang kebenaran, keadilan, dan pemulihan tetap menjadi agenda penting dalam penyelesaian pelanggaran HAM di Indonesia. Dalam pengajaran, peristiwa ini dapat dipakai untuk membahas peran pers, lembaga HAM, dan pengadilan dalam mengawasi kekuasaan. Dengan mempelajari kasus ini, pembaca belajar bahwa keamanan yang dibangun dengan cara melanggar hak justru dapat merusak kepercayaan publik dalam jangka panjang.  Penilaian terhadap penembakan misterius juga harus memperhitungkan dimensi keadilan bagi korban yang tidak pernah dinyatakan bersalah di pengadilan. Dalam banyak negara yang pernah mengalami kekerasan negara, pengungkapan kebenaran sering menjadi langkah awal sebelum rekonsiliasi dapat dilakukan. Di Indonesia, tuntutan semacam itu terus disuarakan oleh keluarga korban dan lembaga masyarakat sipil. Peneliti juga mengkaji bagaimana aparat dan pejabat pada masa itu memahami kewenangan mereka, serta bagaimana pengawasan internal bekerja atau gagal bekerja. Pembaca dapat menggunakan peristiwa ini untuk membahas hubungan antara negara hukum, hak warga, dan tanggung jawab moral pejabat publik. Dengan memahami kasus ini, pelajar belajar bahwa menjaga ketertiban tidak boleh mengorbankan prinsip bahwa setiap orang berhak atas proses hukum yang adil."
+    },
+    catatan: "Jumlah korban dan perintah operasi belum terungkap secara resmi. Angka yang beredar berbeda antarsumber.",
+    sumber: ["Laporan Komnas HAM tentang peristiwa 1983–1985 (rujukan umum)", "Harold Crouch, The Army and Politics in Indonesia", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa nama yang dikenal untuk operasi penembakan misterius 1983–1985?",
+      pilihan: ["Petrus", "Malari", "Supersemar"],
+      benar: 0,
+      penjelasan: "Penembakan misterius yang terjadi pada 1983 sampai 1985 dikenal sebagai Petrus, singkatan dari penembak misterius."
+    },
+    keputusan: {
+      peran: "Warga kampung yang melihat jenazah di tepi jalan, 1984",
+      situasi: "Tetangga yang dicurigai kriminal ditemukan tewas. Keluarganya meminta kamu memberi kesaksian, tetapi ada ancaman bagi siapa pun yang bicara.",
+      pilihan: [
+        { id: "a", teks: "Memberi kesaksian terbuka kepada aparat dan lembaga hukum.", konsekuensi: "Ini skenario alternatif. Kebenaran bisa terungkap, tetapi keselamatan pribadi terancam.", },
+        { id: "b", teks: "Diam dan tidak memberi kesaksian karena takut.", konsekuensi: "Pilihan ini banyak diambil warga pada masa itu. Keluarga korban tidak mendapat kejelasan, dan kasus menjadi kabur.", historis: true },
+        { id: "c", teks: "Menyebarkan cerita ke media luar negeri.", konsekuensi: "Ini skenario alternatif. Perhatian publik meningkat, tetapi risiko terhadap keluarga bisa memburuk." }
+      ],
+      hasilHistoris: "Penembakan misterius dihentikan setelah tekanan publik, tetapi banyak kasus tidak pernah diungkap secara tuntas."
+    }
+  },
+  {
+    id: "evt3-130",
+    judul: "Asas tunggal Pancasila dan UU Keormasan 1985",
+    tahun: "1985",
+    mulai: 1985,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta (DPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "politik",
+    penting: true,
+    ringkas: "Semua organisasi massa dan partai diwajibkan menjadikan Pancasila sebagai asas tunggal.",
+    cerita: {
+      L1: "Pada 1985 pemerintah menetapkan undang-undang yang mewajibkan organisasi kemasyarakatan dan partai politik mencantumkan Pancasila sebagai satu-satunya asas. Kebijakan ini dikenal sebagai asas tunggal. Organisasi yang sebelumnya memakai dasar agama atau ideologi lain harus menyesuaikan diri. Penerapan asas tunggal berlangsung di tengah perdebatan tentang hubungan agama dan negara.",
+      L2: "Asas tunggal diperkenalkan setelah pembahasan panjang di parlemen dan di kalangan organisasi. Pemerintah menyatakan bahwa Pancasila adalah dasar bersama yang dapat menyatukan bangsa yang beragam. Organisasi keagamaan, serikat buruh, dan organisasi pemuda harus menyesuaikan anggaran dasar mereka. Sebagian organisasi menerima kebijakan itu dengan menegaskan bahwa nilai agama tetap menjadi pedoman anggota. Sebagian lain merasa identitasnya terancam karena harus mengganti asas yang sudah lama dipegang. Penyesuaian ini memengaruhi kegiatan, struktur kepengurusan, dan hubungan dengan pemerintah. Di kalangan Islam, perdebatan cukup tajam, sebagian ulama dan organisasi menilai kebijakan ini membatasi kebebasan berorganisasi. Dalam sejarah politik Orde Baru, asas tunggal menjadi salah satu kebijakan yang paling kuat membentuk peta organisasi masyarakat. Organisasi yang harus mengubah asas menggelar rapat anggota dan konsultasi dengan pengurus pusat. Dokumen anggaran dasar diubah, dan sebagian organisasi mengganti logo serta lambang yang sebelumnya memuat simbol keagamaan.  Di kalangan organisasi kepemudaan dan buruh, perdebatan tentang asas tunggal muncul karena organisasi tersebut selama ini membawa nilai keagamaan dan kebangsaan sekaligus. Sebagian pemimpin menilai Pancasila dapat menjadi payung bersama, sementara yang lain khawatir identitas keagamaan akan tersisih dari ruang publik. Proses penyesuaian juga membuat sejumlah organisasi kecil kesulitan memenuhi persyaratan administrasi yang baru. Pemerintah menjadikan pengakuan legal sebagai kunci, sehingga organisasi yang tidak mengubah asas dapat kehilangan hak untuk beroperasi secara resmi. Dalam situasi itu, pengurus harus memilih antara menjaga legalitas atau mempertahankan prinsip yang mereka anggap penting.  Di sejumlah daerah, aparat dan tokoh masyarakat mengadakan sosialisasi untuk menjelaskan maksud kebijakan. Penjelasan itu sering menekankan bahwa Pancasila memuat nilai ketuhanan sehingga tidak bertentangan dengan agama. Namun, bagi sebagian peserta, penjelasan semacam itu belum menghapus kekhawatiran bahwa identitas keagamaan akan dibatasi di ruang publik. Diskusi tentang masalah ini berlangsung lama di kampus, pesantren, dan gereja. Dalam suasana itu, perbedaan sikap menjadi lebih terlihat daripada kesepakatan yang dicapai.  Perubahan ini terasa berat bagi organisasi kecil di daerah.",
+      L3: "Sejarawan dan ahli hukum menilai asas tunggal sebagai bagian dari upaya negara menyederhanakan ruang politik dan organisasi. Dalam penjelasan pemerintah, asas tunggal bertujuan menjaga persatuan dan mencegah konflik berbasis ideologi. Kritik datang dari kalangan yang melihat kebijakan itu sebagai pembatasan kebebasan berserikat. Perdebatan juga menyangkut kedudukan agama dalam kehidupan publik. Sebagian pakar menilai asas tunggal menggeser agama ke ranah pribadi, sementara yang lain menganggap Pancasila memang menampung nilai ketuhanan. Penerapan kebijakan ini tidak seragam. Beberapa organisasi berhasil menyesuaikan diri tanpa banyak gesekan, sementara lainnya mengalami tekanan. Karena itu, asas tunggal perlu dibaca sebagai kebijakan yang diterima dengan cara berbeda oleh berbagai kelompok. Pembaca dapat membahas bagaimana sebuah negara mengatur hubungan antara ideologi, agama, dan kebebasan berorganisasi, serta bagaimana kebijakan semacam itu dipertahankan atau diperdebatkan dari waktu ke waktu. Peneliti politik membandingkan asas tunggal dengan kebijakan serupa di negara lain yang berusaha menyatukan warga melalui satu ideologi negara. Pola ini sering dipakai untuk menjaga stabilitas, tetapi juga membatasi pluralisme. Di Indonesia, perdebatan tentang asas tunggal terus muncul kembali dalam diskusi tentang kebebasan beragama dan berorganisasi. Pembaca dapat menggunakan contoh ini untuk membahas bagaimana negara mengelola perbedaan ideologi dan keyakinan. Pertanyaan utamanya adalah bagaimana menjaga persatuan tanpa menghapus identitas kelompok warga.  Peneliti politik sering menilai asas tunggal sebagai salah satu kebijakan yang paling kuat membentuk peta organisasi masyarakat pada masa Orde Baru. Kebijakan ini tidak hanya mengubah dokumen, tetapi juga pola kerja, cara rekrutmen, dan relasi dengan negara. Di sisi lain, sebagian organisasi justru menemukan cara baru untuk menyalurkan nilai keagamaan melalui kegiatan sosial dan pendidikan. Pembaca dapat melihat bahwa pembatasan ideologi tidak selalu menghapus identitas, tetapi dapat mengubah bentuk ekspresinya. Perdebatan asas tunggal juga relevan dengan pembahasan kebebasan beragama dan berserikat dalam demokrasi modern. Oleh sebab itu, kebijakan ini perlu dipahami sebagai pilihan politik yang memiliki konsekuensi sosial luas.  Pembaca dapat membandingkan asas tunggal dengan kebijakan serupa di negara lain yang juga pernah memaksakan satu ideologi negara. Pengalaman di banyak negara menunjukkan bahwa penyeragaman asas sering memicu perlawanan diam-diam atau bentuk baru ekspresi identitas. Di Indonesia, persoalan yang muncul bukan hanya tentang dokumen, tetapi juga tentang bagaimana warga merasa dilindungi atau dibatasi dalam kehidupan beragama dan berserikat. Peneliti juga menyoroti bahwa penjelasan resmi tidak selalu sama dengan pengalaman organisasi di lapangan. Dengan membaca kedua sisi, pelajar dapat memahami bahwa kebijakan publik perlu diuji dengan dialog, bukan hanya dengan aturan tertulis.  Sejarah kebijakan ini masih sering menjadi bahan diskusi di kalangan akademisi dan aktivis."
+    },
+    catatan: "Rincian keberatan organisasi dan dampaknya berbeda antarorganisasi. Tanggal berlaku undang-undang perlu dicek dari dokumen resmi.",
+    sumber: ["Undang-Undang tentang Organisasi Kemasyarakatan (1985, rujukan umum)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa asas tunggal yang diwajibkan bagi organisasi pada 1985?",
+      pilihan: ["Pancasila", "Demokrasi terpimpin", "Nasionalisme daerah"],
+      benar: 0,
+      penjelasan: "Undang-undang 1985 mewajibkan organisasi kemasyarakatan dan partai mencantumkan Pancasila sebagai satu-satunya asas."
+    },
+    keputusan: {
+      peran: "Ketua organisasi pemuda berbasis agama, 1985",
+      situasi: "Organisasi kamu harus mengubah asas dalam anggaran dasar. Sebagian anggota ingin mempertahankan asas agama, sementara pengurus pusat menuntut penyesuaian.",
+      pilihan: [
+        { id: "a", teks: "Pertahankan asas agama dan siap menghadapi pembubaran.", konsekuensi: "Ini skenario alternatif. Identitas organisasi terjaga, tetapi risiko kehilangan legalitas sangat besar." },
+        { id: "b", teks: "Ubah asas menjadi Pancasila dan tetap menjaga nilai keagamaan di kegiatan anggota.", konsekuensi: "Pilihan ini banyak diambil organisasi saat itu. Legalitas terjaga dengan penyesuaian pada dokumen resmi.", historis: true },
+        { id: "c", teks: "Bubarkan organisasi dan membentuk kelompok informal.", konsekuensi: "Ini skenario alternatif. Kegiatan tetap berjalan secara tidak resmi, tetapi perlindungan hukum hilang." }
+      ],
+      hasilHistoris: "Asas tunggal Pancasila diterapkan pada organisasi kemasyarakatan dan partai, dan mengubah peta organisasi di Indonesia."
+    }
+  },
+  {
+    id: "evt3-131",
+    judul: "Bom Borobudur 1985",
+    tahun: "1985",
+    mulai: 1985,
+    akhir: 1985,
+    lokasi: { nama: "Borobudur, Magelang, Jawa Tengah", lat: -7.6079, lng: 110.2038, presisi: "situs" },
+    kategori: "agama",
+    ringkas: "Ledakan bom merusak sejumlah stupa di Borobudur, dan peristiwa ini mengguncang kepercayaan publik terhadap keamanan situs warisan.",
+    cerita: {
+      L1: "Pada 21 Januari 1985 beberapa ledakan terjadi di kompleks Borobudur. Sejumlah stupa rusak, dan pemerintah segera menutup kawasan untuk penyelidikan. Peristiwa ini menjadi pukulan besar bagi perlindungan warisan budaya di Indonesia. Ledakan terjadi di kawasan candi yang setiap harinya didatangi banyak wisatawan dan peziarah.",
+      L2: "Borobudur adalah situs yang sangat penting bagi umat Buddha dan bagi bangsa Indonesia. Serangan bom di kawasan itu menimbulkan kekhawatiran luas, terutama karena situs tersebut dikenal dunia. Aparat keamanan menyelidiki pelaku dan jaringan yang mungkin terlibat. Penyelidikan menghubungkan peristiwa itu dengan kelompok yang menentang pemerintah. Perbaikan stupa yang rusak memerlukan waktu, dan pengunjung dibatasi selama proses pemeriksaan. Bagi umat Buddha, serangan itu menjadi luka yang sulit dilupakan. Peristiwa ini juga menimbulkan pertanyaan tentang bagaimana keamanan warisan budaya dapat ditingkatkan tanpa mengganggu akses publik. Borobudur kembali dibuka setelah pemulihan dan pengamanan diperketat. Petugas keamanan dan pemandu wisata langsung membantu evakuasi pengunjung. Kerusakan pada stupa dicatat untuk keperluan perbaikan dan penyelidikan.  Pemulihan stupa membutuhkan batu yang sesuai, tenaga ahli, dan proses dokumentasi yang rinci agar bentuk aslinya tetap terjaga. Pekerjaan ini berlangsung lama dan melibatkan banyak pihak.  Peristiwa ini kemudian mendorong pemasangan pengamanan tambahan dan pemeriksaan rutin di kawasan candi.  Peristiwa ini juga membuat pengunjung lebih berhati-hati.",
+      L3: "Peristiwa Bom Borobudur menjadi bahan kajian tentang hubungan antara keamanan, agama, dan politik pada pertengahan 1980-an. Sebagian analis mengaitkan serangan dengan kelompok yang menolak kebijakan pemerintah. Namun, penyelidikan dan proses hukum juga menghadapi kritik karena tidak semua tahapan terbuka untuk publik. Pertanyaan tentang siapa yang benar-benar bertanggung jawab masih menjadi perdebatan di kalangan peneliti. Ada pula yang menilai bahwa peristiwa ini dimanfaatkan untuk memperkuat pengawasan terhadap kelompok tertentu. Sementara itu, dari sisi konservasi, serangan ini menunjukkan kerentanan situs besar yang menerima banyak pengunjung. Pengalaman Borobudur menjadi pelajaran bahwa perlindungan warisan budaya harus mencakup keamanan fisik dan keterbukaan informasi. Pembaca dapat membandingkan peristiwa ini dengan pengamanan situs warisan di negara lain untuk melihat pendekatan yang berbeda. Peneliti warisan budaya sering membahas Bom Borobudur sebagai contoh kerentanan situs besar yang dikelola untuk wisata dan ibadah sekaligus. Banyak negara kemudian memperkuat pengamanan situs dengan tetap mempertahankan akses publik. Pertanyaan tentang keseimbangan antara keamanan dan keterbukaan menjadi bahan diskusi penting. Pembaca dapat membandingkan kasus ini dengan serangan terhadap situs keagamaan di negara lain untuk melihat pola yang muncul. Pembahasan itu membantu memahami bahwa perlindungan warisan budaya memerlukan kerja sama antara aparat, pengelola, dan masyarakat.  Kasus ini juga memperlihatkan bahwa situs warisan dunia dapat menjadi sasaran kekerasan politik atau ideologi, sehingga keamanannya perlu dibahas secara terbuka."
+    },
+    catatan: "Pelaku dan motif serangan diperdebatkan. Rincian penyelidikan perlu dicek dari sumber resmi dan pemberitaan saat itu.",
+    sumber: ["Pemberitaan media 1985 (rujukan umum)", "Soekmono, Pengantar Sejarah Kebudayaan Indonesia 2", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Kapan Bom Borobudur terjadi?",
+      pilihan: ["21 Januari 1985", "17 Agustus 1945", "30 September 1965"],
+      benar: 0,
+      penjelasan: "Ledakan di kompleks Borobudur terjadi pada 21 Januari 1985 dan merusak sejumlah stupa."
+    },
+    keputusan: {
+      peran: "Pengelola kawasan Borobudur, 1985",
+      situasi: "Setelah ledakan, pengunjung ingin tetap datang, tetapi aparat meminta kawasan ditutup sementara untuk penyelidikan. Kamu harus memutuskan kapan kawasan dibuka lagi.",
+      pilihan: [
+        { id: "a", teks: "Buka kembali kawasan secepat mungkin agar ekonomi warga tidak terpukul.", konsekuensi: "Ini skenario alternatif. Pendapatan warga terjaga, tetapi risiko keamanan dan penyelidikan terganggu." },
+        { id: "b", teks: "Tutup sementara dan buka kembali setelah pengamanan dan pemulihan selesai.", konsekuensi: "Pilihan ini sesuai dengan langkah yang diambil. Situs aman dan pemeriksaan berjalan, walau pengunjung kecewa.", historis: true },
+        { id: "c", teks: "Pindahkan kegiatan ibadah dan pengunjung ke tempat lain selamanya.", konsekuensi: "Ini skenario alternatif. Keamanan tercapai, tetapi makna dan fungsi situs terganggu." }
+      ],
+      hasilHistoris: "Setelah ledakan 1985, Borobudur ditutup sementara untuk penyelidikan, lalu dibuka kembali dengan pengamanan yang lebih ketat."
+    }
+  },
+  {
+    id: "evt3-132",
+    judul: "Waduk Kedung Ombo dan pemindahan warga 1985–1989",
+    tahun: "1985–1989",
+    mulai: 1985,
+    akhir: 1990,
+    lokasi: { nama: "Kedung Ombo, Jawa Tengah", lat: -7.3, lng: 110.8, presisi: "kawasan" },
+    kategori: "perdagangan",
+    ringkas: "Pembangunan waduk memindahkan ribuan keluarga dari desa-desa di Jawa Tengah dengan ganti rugi yang dipersoalkan.",
+    cerita: {
+      L1: "Pembangunan waduk Kedung Ombo di Jawa Tengah dilakukan pada 1985 sampai 1989. Waduk ini dibangun untuk mengairi sawah dan menyediakan air bagi kawasan sekitarnya. Pembangunan itu juga memindahkan warga dari desa-desa yang terendam. Keputusan membangun waduk diambil untuk menyediakan air dan mencegah banjir di daerah hilir.",
+      L2: "Waduk Kedung Ombo dibangun untuk mengendalikan air sungai dan menyediakan pengairan bagi lahan pertanian. Proyek ini membutuhkan lahan yang luas, sehingga sejumlah desa harus dikosongkan. Warga yang tinggal di daerah itu menerima ganti rugi, tetapi jumlah dan cara pembayarannya menjadi sumber protes. Sebagian keluarga merasa ganti rugi tidak cukup untuk membeli lahan dan rumah baru. Mereka juga kehilangan sawah dan sumber penghidupan yang sudah diwariskan. Proses pemindahan berlangsung dengan tekanan dari aparat, dan beberapa warga memilih bertahan di tepi waduk. Kasus ini kemudian menjadi perhatian lembaga swadaya masyarakat dan media. Kedung Ombo menjadi contoh bagaimana proyek pembangunan dapat membawa dampak besar bagi warga kecil. Sebagian desa berada di kawasan yang akan tergenang, sehingga rencana pemindahan harus disusun dengan cepat. Aparat desa dan petugas proyek bekerja untuk mendata rumah, lahan, dan sawah warga.  Lembaga pendamping dan pers ikut menyoroti proses pemindahan, sehingga kasus ini menjadi perhatian luas di luar Jawa Tengah.",
+      L3: "Kasus Kedung Ombo sering dikaji sebagai contoh konflik antara pembangunan dan hak warga atas tanah. Pemerintah menilai waduk penting bagi produksi pangan dan pengendalian banjir. Namun, warga dan pendukungnya mempersoalkan proses konsultasi dan besarnya ganti rugi. Peneliti pembangunan menilai bahwa proyek infrastruktur besar sering mengabaikan kehidupan sosial di sekitarnya. Hubungan keluarga, tempat ibadah, dan jaringan tetangga ikut hilang ketika desa dipindahkan. Data jumlah keluarga yang dipindahkan dan besarnya ganti rugi juga berbeda antarsumber. Karena itu, penilaian tentang keberhasilan proyek sangat bergantung pada sudut pandang yang digunakan. Bagi pembaca, Kedung Ombo mengajarkan bahwa pembangunan perlu dibaca bersama dampak sosial dan hak warga, bukan hanya dari manfaat ekonomi yang dijanjikan. Peneliti pembangunan membandingkan Kedung Ombo dengan proyek bendungan lain yang juga memindahkan penduduk. Sebagian proyek berhasil memberi kompensasi yang adil, sementara yang lain menimbulkan konflik panjang. Perbedaan terletak pada transparansi, keterlibatan warga, dan kesiapan lembaga pendamping. Di Kedung Ombo, keluhan warga menunjukkan bahwa perencanaan sosial sering kurang mendapat perhatian dibandingkan aspek teknis. Pembaca dapat menggunakan kasus ini untuk membahas bagaimana pembangunan dapat menghormati hak warga yang paling terdampak.  Pertanyaan tentang bagaimana pembangunan dapat menghormati hak warga yang paling terdampak membuat kasus Kedung Ombo sering dipakai sebagai bahan pembelajaran.  Kasus ini sering dipakai sebagai contoh konflik lahan."
+    },
+    catatan: "Jumlah keluarga yang dipindahkan dan rincian ganti rugi berbeda antarsumber. Angka pasti perlu dicek dari laporan proyek.",
+    sumber: ["Laporan lembaga swadaya masyarakat tentang Kedung Ombo (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Kedung Ombo adalah nama apa di Jawa Tengah?",
+      pilihan: ["Waduk", "Gunung", "Pelabuhan"],
+      benar: 0,
+      penjelasan: "Kedung Ombo adalah waduk di Jawa Tengah yang dibangun pada 1985 sampai 1989 dan memindahkan warga dari desa-desa sekitarnya."
+    },
+    keputusan: {
+      peran: "Kepala keluarga petani yang diminta pindah, 1986",
+      situasi: "Tawaran ganti rugi dianggap terlalu kecil untuk membeli sawah baru. Aparat meminta keluarga segera meninggalkan rumah sebelum air naik.",
+      pilihan: [
+        { id: "a", teks: "Pindah setelah menerima ganti rugi tanpa membantah.", konsekuensi: "Pilihan ini banyak diambil keluarga saat itu. Air tidak lagi mengancam, tetapi penghidupan berubah.", historis: true },
+        { id: "b", teks: "Bertahan di rumah dan menolak pindah.", konsekuensi: "Ini skenario alternatif. Hak atas rumah diperjuangkan, tetapi keluarga berisiko mendapat tekanan keras." },
+        { id: "c", teks: "Menggugat ganti rugi lewat jalur hukum dan menuntut penilaian ulang.", konsekuensi: "Ini skenario alternatif. Proses panjang bisa menghasilkan kompensasi lebih adil, tetapi biaya dan waktunya besar." }
+      ],
+      hasilHistoris: "Waduk Kedung Ombo selesai dibangun pada akhir 1980-an dan memindahkan ribuan keluarga, dengan protes yang berkepanjangan."
+    }
+  },
+  {
+    id: "evt3-133",
+    judul: "Transmigrasi besar-besaran pada Repelita III dan IV",
+    tahun: "1984–1989",
+    mulai: 1984,
+    akhir: 1989,
+    lokasi: { nama: "Lampung dan pulau-pulau luar Jawa", lat: -4.5, lng: 105.3, presisi: "kawasan" },
+    kategori: "perdagangan",
+    ringkas: "Pemerintah memindahkan keluarga dari Jawa ke luar Jawa sebagai bagian rencana pembangunan lima tahunan.",
+    cerita: {
+      L1: "Selama Repelita III dan IV, pemerintah memperluas program transmigrasi dari Jawa ke luar Jawa. Keluarga yang berpindah mendapat lahan, rumah, dan bantuan awal untuk memulai pertanian. Program ini bertujuan mengurangi kepadatan penduduk di Jawa dan memanfaatkan lahan yang belum banyak digarap. Program transmigrasi pada periode ini dirancang dengan target jumlah keluarga yang harus dipindahkan setiap tahun.",
+      L2: "Transmigrasi bukan program baru, tetapi pada 1980-an skalanya semakin besar. Pemerintah menyiapkan permukiman baru di Lampung, Sumatra, Kalimantan, dan wilayah lain. Keluarga transmigran menerima paket lahan dan bantuan hidup selama beberapa waktu. Di lapangan, pembukaan lahan sering menghadapi tantangan tanah yang kurang subur, akses jalan yang sulit, dan air yang terbatas. Interaksi dengan penduduk asli sering menimbulkan ketegangan, terutama ketika lahan yang dipakai dianggap milik masyarakat setempat. Meskipun begitu, sebagian transmigran berhasil membangun kehidupan baru dan menghasilkan panen yang mencukupi. Program ini memberi gambaran tentang upaya pemerataan penduduk, sekaligus tantangan sosial yang muncul dari perpindahan besar. Petugas transmigrasi mendata keluarga, memberi pelatihan singkat, dan mengatur perjalanan ke lokasi permukiman. Di lokasi, keluarga menerima lahan dan bantuan awal yang sering terbatas.  Keluarga yang berpindah harus meninggalkan kampung halaman, keluarga besar, dan jaringan sosial yang sudah lama terbentuk. Penyesuaian dengan lingkungan baru membutuhkan waktu bertahun-tahun.  Proses itu berlangsung dengan bantuan petugas lapangan yang bekerja di desa-desa baru.",
+      L3: "Peneliti kependudukan dan lingkungan menilai transmigrasi sebagai kebijakan dengan tujuan ganda: mengurangi tekanan penduduk di Jawa dan membuka wilayah baru. Namun penilaiannya beragam. Sebagian ekonom menekankan keberhasilan beberapa permukiman dalam menghasilkan pangan dan membangun desa. Yang lain menyoroti kerusakan hutan, konflik dengan masyarakat adat, dan rendahnya kesiapan infrastruktur. Hubungan antara transmigran dan penduduk setempat juga sering menjadi pusat perdebatan. Kebijakan yang dirancang dari pusat tidak selalu sesuai dengan kebutuhan lokal. Data jumlah transmigran dan keberhasilan permukiman berbeda antarsumber. Karena itu, pembaca perlu melihat transmigrasi sebagai program yang hasilnya sangat bergantung pada perencanaan, lokasi, dan keterlibatan masyarakat. Pengalaman ini masih relevan untuk membahas pemerataan pembangunan di Indonesia. Peneliti sosial membandingkan transmigrasi Indonesia dengan program pemukiman di negara lain yang memiliki tujuan serupa. Beberapa program menunjukkan keberhasilan ketika mendapat dukungan infrastruktur dan pasar yang jelas. Di Indonesia, sebagian permukiman tumbuh menjadi desa produktif, sementara yang lain menghadapi kesulitan akses dan pemasaran. Pengalaman ini memperlihatkan bahwa pemindahan penduduk harus dirancang bersama dengan pembangunan ekonomi setempat. Pembaca dapat membahas transmigrasi sebagai contoh kebijakan yang berhasil sebagian dan perlu dievaluasi terus-menerus.  Pengalaman transmigrasi juga memperlihatkan bahwa keberhasilan dapat ditentukan oleh hal kecil, seperti akses air bersih, sekolah, dan jalan yang bisa dilalui sepanjang tahun.  Pelajar dapat mengajukan pertanyaan tentang kelayakan lokasi transmigrasi."
+    },
+    catatan: "Jumlah transmigran dan keberhasilan permukiman berbeda antarsumber. Dampak lingkungan dan konflik lokal perlu dicek di lapangan.",
+    sumber: ["Dokumen Repelita III dan IV (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "M.C. Ricklefs, A History of Modern Indonesia since c.1200"],
+    kuis: {
+      tanya: "Apa tujuan utama program transmigrasi?",
+      pilihan: ["Mengurangi kepadatan penduduk di Jawa dan membuka wilayah baru", "Membangun jalan tol di Sumatra", "Menyiapkan pemilu di luar Jawa"],
+      benar: 0,
+      penjelasan: "Transmigrasi bertujuan memindahkan penduduk dari Jawa ke luar Jawa untuk mengurangi kepadatan dan memanfaatkan lahan baru."
+    },
+    keputusan: {
+      peran: "Kepala desa transmigran di Lampung, 1986",
+      situasi: "Lahan yang dibagikan ternyata sering tergenang saat hujan. Warga desa setempat juga mengklaim sebagian lahan itu sebagai milik mereka.",
+      pilihan: [
+        { id: "a", teks: "Pakai lahan yang tersedia tanpa membahas klaim warga setempat.", konsekuensi: "Ini skenario alternatif. Pembukaan lahan cepat, tetapi konflik dapat meruncing.", },
+        { id: "b", teks: "Ajak warga setempat berunding dan cari pembagian lahan yang disepakati.", konsekuensi: "Pilihan ini membutuhkan waktu, tetapi menjaga hubungan dengan penduduk sekitar.", historis: true },
+        { id: "c", teks: "Pindahkan keluarga kembali ke Jawa.", konsekuensi: "Ini skenario alternatif. Masalah lahan terhindari, tetapi keluarga kehilangan harapan hidup baru." }
+      ],
+      hasilHistoris: "Transmigrasi besar-besaran berlanjut selama Repelita III dan IV, dengan hasil yang beragam di berbagai daerah."
+    }
+  },
+  {
+    id: "evt3-134",
+    judul: "Bandara Soekarno–Hatta dibuka di Tangerang",
+    tahun: "1985",
+    mulai: 1985,
+    akhir: 1990,
+    lokasi: { nama: "Tangerang, Banten (Bandara Soekarno–Hatta)", lat: -6.1256, lng: 106.6559, presisi: "situs" },
+    kategori: "perdagangan",
+    ringkas: "Bandara internasional baru menggantikan Kemayoran sebagai pintu utama penerbangan ke Jakarta.",
+    cerita: {
+      L1: "Pada 1985 Bandara Internasional Soekarno–Hatta mulai digunakan di Tangerang. Bandara ini menggantikan Kemayoran sebagai pintu utama penerbangan internasional ke Jakarta. Namanya diambil dari dua proklamator kemerdekaan Indonesia. Pembangunan bandara baru juga berhubungan dengan rencana pengembangan kawasan industri dan permukiman di Tangerang.",
+      L2: "Bandara Kemayoran sudah tidak mampu menampung lalu lintas penerbangan yang terus bertambah. Landasan pacu yang terbatas dan kepadatan kota membuat pengembangan sulit dilakukan. Pemerintah memilih lokasi di Tangerang yang lebih luas dan memungkinkan pembangunan terminal modern. Pembangunan bandara ini juga menjadi bagian dari upaya memperbaiki citra Indonesia sebagai tujuan wisata dan bisnis. Akses ke bandara membutuhkan jalan dan transportasi yang baru, sehingga kawasan sekitarnya ikut berkembang. Perubahan ini membawa dampak bagi warga yang tinggal di sekitar lokasi, termasuk pergeseran penggunaan lahan dan lapangan kerja baru. Soekarno–Hatta menjadi simbol modernisasi transportasi di dekade 1980-an. Jalan akses, jalan tol, dan jaringan transportasi umum dibangun untuk menghubungkan bandara dengan pusat kota. Kawasan sekitar bandara kemudian berkembang menjadi pusat bisnis dan permukiman baru.  Pembangunan kawasan ini juga memunculkan kebutuhan akan layanan kesehatan, pendidikan, dan air bersih bagi pendatang baru. Pemerintah daerah harus menyesuaikan rencana tata ruang dengan cepat.  Perubahan ini juga memengaruhi pola perjalanan dan usaha jasa di sekitar kawasan bandara.",
+      L3: "Sejarawan dan perencana kota menilai pembangunan Soekarno–Hatta sebagai contoh bagaimana infrastruktur besar memindahkan pusat kegiatan. Kemayoran yang berada di tengah kota kehilangan fungsinya, sedangkan kawasan Tangerang berkembang cepat. Sebagian pakar menilai keputusan ini tepat karena menyediakan ruang untuk tumbuh. Yang lain mengingatkan bahwa pembangunan bandara juga mendorong spekulasi tanah dan perubahan permukiman. Pertanyaan tentang siapa yang mendapat manfaat dari kawasan baru ini juga sering diajukan. Nama bandara yang diambil dari proklamator juga memiliki makna politik, karena menghubungkan infrastruktur modern dengan sejarah kemerdekaan. Dalam konteks Orde Baru, pembangunan bandara menjadi bagian dari citra pembangunan yang ditampilkan kepada dunia. Pembaca dapat membandingkannya dengan perpindahan bandara di kota lain untuk melihat bagaimana infrastruktur membentuk arah perkembangan kota. Peneliti perencanaan kota membandingkan bandara Soekarno–Hatta dengan bandara besar di kota lain yang juga dipindahkan dari pusat kota. Pola yang sering muncul adalah berkembangnya kawasan baru di sekitar bandara dan perubahan harga tanah yang cepat. Di Tangerang, perubahan ini membawa peluang ekonomi sekaligus tekanan bagi warga lama. Pembaca dapat membahas bagaimana infrastruktur transportasi mengubah peta kota dan siapa yang mendapat manfaat dari perubahan itu.  Pembaca dapat membahas bagaimana kawasan bandara dapat tumbuh tanpa meninggalkan warga lama yang sudah tinggal di sekitarnya.  Kisah ini juga mengajarkan pentingnya perencanaan tata ruang yang melibatkan warga."
+    },
+    catatan: "Tanggal mulai operasi dan rincian pembangunan perlu dicek dari sumber pengelola bandara. Dampak lahan bervariasi.",
+    sumber: ["Dokumen pengelola bandara (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Bandara apa yang menggantikan Kemayoran sebagai pintu utama penerbangan Jakarta pada 1985?",
+      pilihan: ["Soekarno–Hatta", "Halim Perdanakusuma", "Juanda"],
+      benar: 0,
+      penjelasan: "Bandara Soekarno–Hatta di Tangerang mulai digunakan pada 1985 sebagai pengganti Kemayoran untuk penerbangan internasional."
+    },
+    keputusan: {
+      peran: "Pejabat perhubungan yang menentukan lokasi bandara baru, 1980",
+      situasi: "Kemayoran sudah padat. Ada dua pilihan lokasi: tanah yang luas tetapi jauh dari pusat kota, atau lahan dekat kota yang sulit diperluas.",
+      pilihan: [
+        { id: "a", teks: "Tetap di Kemayoran dan perluas dengan biaya tinggi.", konsekuensi: "Skenario alternatif. Akses lebih dekat, tetapi ruang tumbuh tetap terbatas." },
+        { id: "b", teks: "Pilih lokasi di Tangerang yang luas dan siapkan jalan akses.", konsekuensi: "Pilihan ini sesuai dengan keputusan yang diambil. Bandara baru tumbuh, walau akses membutuhkan waktu.", historis: true },
+        { id: "c", teks: "Batalkan pembangunan dan gunakan bandara kecil di luar Jawa.", konsekuensi: "Skenario alternatif. Biaya hemat, tetapi pintu utama penerbangan tidak berkembang." }
+      ],
+      hasilHistoris: "Bandara Soekarno–Hatta mulai digunakan pada 1985 di Tangerang sebagai pintu utama penerbangan Jakarta."
+    }
+  },
+  {
+    id: "evt3-135",
+    judul: "Posyandu dan layanan kesehatan desa 1986",
+    tahun: "1986",
+    mulai: 1986,
+    akhir: 1990,
+    lokasi: { nama: "Seluruh Indonesia (desa dan dusun)", lat: -2.5, lng: 118.0, presisi: "pulau" },
+    kategori: "budaya",
+    ringkas: "Pos pelayanan terpadu di desa melibatkan kader untuk memantau tumbuh kembang anak dan kesehatan ibu.",
+    cerita: {
+      L1: "Pada 1986 pemerintah mengembangkan pos pelayanan terpadu di desa yang dikenal sebagai posyandu. Kader warga membantu menimbang bayi, memantau tumbuh kembang anak, dan memberi penyuluhan kesehatan ibu. Posyandu menjadi bagian dari layanan kesehatan dasar di tingkat desa. Layanan posyandu dikembangkan sebagai bagian dari upaya menurunkan angka kematian bayi dan ibu.",
+      L2: "Posyandu dibangun dengan melibatkan warga sebagai kader. Kegiatan dilakukan secara rutin di balai desa, rumah warga, atau pos sederhana, dengan dukungan puskesmas. Setiap bulan anak ditimbang dan hasilnya dicatat, sehingga kekurangan gizi dapat terdeteksi lebih cepat. Ibu hamil mendapat pemeriksaan dasar dan penyuluhan tentang persalinan yang aman. Program ini juga menjadi sarana untuk membicarakan imunisasi dan keluarga berencana. Keberhasilan posyandu sangat bergantung pada kemauan kader, dukungan aparat desa, dan kesadaran ibu-ibu. Di berbagai daerah, posyandu menjadi tempat berkumpul yang memperkuat kebersamaan warga. Kader menerima pelatihan dasar tentang cara menimbang, mencatat, dan memberi penyuluhan. Pemeriksaan dilakukan dengan alat sederhana yang mudah dibawa dari rumah ke rumah.  Kader sering menjadi ujung tombak dalam pendataan keluarga, pemberian vitamin, dan pengingat jadwal imunisasi. Di banyak desa, peran mereka dihargai karena dekat dengan warga.  Pertemuan kader di desa juga menjadi tempat berbagi informasi tentang gizi, kebersihan, dan pengasuhan anak. Dukungan dari puskesmas menentukan apakah jadwal kegiatan dapat berjalan teratur setiap bulan.",
+      L3: "Peneliti kesehatan masyarakat menilai posyandu sebagai salah satu inovasi layanan dasar yang paling luas dan berkelanjutan di Indonesia. Keberhasilannya ditopang oleh partisipasi warga yang bekerja tanpa gaji besar. Namun, kualitas layanan berbeda antardaerah. Di sebagian desa, posyandu berjalan aktif dengan kader yang terlatih. Di desa lain, kegiatan sering terhenti karena kekurangan dana atau tenaga. Pertanyaan tentang beban kerja kader perempuan juga sering diajukan, karena tugas ini menambah pekerjaan di luar rumah. Data cakupan imunisasi dan penurunan gizi buruk sering menjadi bukti keberhasilan program, tetapi angkanya perlu dibaca bersama kondisi setempat. Bagi pembaca, posyandu menunjukkan bahwa kesehatan publik tidak hanya bergantung pada rumah sakit besar, tetapi juga pada jaringan warga yang bekerja di tingkat paling dasar. Peneliti kesehatan masyarakat membandingkan posyandu dengan model layanan dasar di negara lain yang juga mengandalkan kader warga. Keberhasilan model ini bergantung pada hubungan erat antara kader, puskesmas, dan keluarga. Di Indonesia, posyandu menjadi jaringan layanan yang sangat luas, tetapi kualitasnya tetap bergantung pada kondisi setiap desa. Pembaca dapat menggunakan contoh ini untuk membahas pentingnya layanan kesehatan yang dekat dengan warga dan dukungan berkelanjutan bagi kader.  Pembaca dapat mengkaji bagaimana layanan kesehatan dasar yang sederhana dapat berdampak besar, sekaligus perlunya dukungan yang berkelanjutan agar kader tidak bekerja sendiri."
+    },
+    catatan: "Cakupan dan dampak posyandu berbeda antardaerah. Angka perlu dicek dari data kesehatan resmi.",
+    sumber: ["Pedoman posyandu Kementerian Kesehatan (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Siapa yang banyak berperan sebagai pelaksana kegiatan posyandu di desa?",
+      pilihan: ["Kader warga", "Pilot pesawat", "Pedagang asing"],
+      benar: 0,
+      penjelasan: "Posyandu dijalankan oleh kader warga desa dengan dukungan puskesmas dan aparat desa."
+    },
+    keputusan: {
+      peran: "Ibu rumah tangga yang dipilih menjadi kader posyandu, 1986",
+      situasi: "Kamu diminta menjadi kader, tetapi harus meninggalkan pekerjaan rumah dan usaha kecil setiap bulan. Keluarga juga menanyakan apakah ada imbalan.",
+      pilihan: [
+        { id: "a", teks: "Menolak karena tidak ada imbalan yang pasti.", konsekuensi: "Ini skenario alternatif. Waktu keluarga terjaga, tetapi layanan desa kekurangan kader.", },
+        { id: "b", teks: "Menerima dan mengatur jadwal agar pekerjaan rumah tetap berjalan.", konsekuensi: "Pilihan ini banyak diambil ibu-ibu saat itu. Layanan desa berjalan dan kader mendapat dukungan warga.", historis: true },
+        { id: "c", teks: "Menjadi kader tetapi hanya datang saat ada pemeriksaan.", konsekuensi: "Ini skenario alternatif. Tugas formal terpenuhi, tetapi manfaat bagi anak dan ibu berkurang." }
+      ],
+      hasilHistoris: "Posyandu berkembang di banyak desa dengan kader warga, dan menjadi bagian penting layanan kesehatan dasar."
+    }
+  },
+  {
+    id: "evt3-136",
+    judul: "Paket Oktober 1988 dan deregulasi perbankan",
+    tahun: "1988",
+    mulai: 1988,
+    akhir: 1992,
+    lokasi: { nama: "Jakarta (Bank Indonesia)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "perdagangan",
+    penting: true,
+    ringkas: "Paket Oktober 1988 membuka perizinan bank dan mempermudah investasi, sehingga sektor keuangan tumbuh pesat.",
+    cerita: {
+      L1: "Pada 27 Oktober 1988 pemerintah mengumumkan paket deregulasi yang dikenal sebagai Pakto 88. Paket ini terutama memudahkan pendirian bank baru dan mengurangi aturan perizinan. Akibatnya jumlah bank meningkat tajam dalam beberapa tahun berikutnya. Paket ini diumumkan setelah pemerintah menilai ekonomi perlu dibuka lebih luas bagi investasi swasta.",
+      L2: "Pakto 88 lahir dari keinginan pemerintah untuk mengurangi ketergantungan pada minyak dan mendorong sektor swasta. Sebelumnya, pendirian bank membutuhkan izin yang rumit, dan dana masyarakat sebagian besar berada di bank milik negara. Setelah paket ini, bank swasta dapat didirikan dengan syarat yang lebih ringan. Bank-bank baru bermunculan, dan kredit mengalir ke sektor properti, perdagangan, dan industri. Pasar modal juga mendapat dorongan karena perusahaan lebih mudah mencari dana. Namun, pengawasan terhadap bank belum sepenuhnya mengikuti perkembangan. Banyak bank tumbuh dengan cepat tanpa manajemen risiko yang matang, dan hubungan dengan kelompok usaha tertentu sering menimbulkan kredit bermasalah. Di sisi lain, perubahan ini memperkenalkan generasi baru pelaku keuangan dan membuka lapangan kerja baru di kota. Deregulasi menjadi salah satu fondasi pertumbuhan ekonomi awal 1990-an. Persyaratan pendirian bank dipermudah, dan batas modal minimum disesuaikan agar lebih banyak pihak dapat masuk ke industri perbankan. Pemerintah juga mengurangi sejumlah aturan impor dan investasi.  Bank-bank kecil dan menengah mendapat kesempatan baru untuk tumbuh, sementara bank besar berusaha menyesuaikan strategi pemasarannya. Persaingan membuat tingkat bunga dan produk tabungan bervariasi lebih luas. Namun, pertumbuhan yang pesat juga membuat banyak bank memberi kredit tanpa analisis risiko yang memadai. Di beberapa kasus, kredit diberikan kepada perusahaan yang masih memiliki hubungan dengan pemilik bank. Pengawas keuangan mengakui bahwa jumlah pemeriksaan belum sebanding dengan jumlah bank baru yang berdiri. Keadaan ini menjadi pelajaran penting bahwa deregulasi memerlukan sistem pengawasan yang sama kuatnya.  Bank yang berdiri baru harus menyiapkan sistem teknologi dan pelatihan karyawan yang belum tentu siap pada waktu itu. Sebagian bank terpaksa mempekerjakan tenaga yang kurang berpengalaman karena permintaan tenaga keuangan meningkat tajam. Kondisi tersebut membuat kualitas layanan dan pengelolaan risiko menjadi tidak merata. Di sisi lain, nasabah kecil mulai mendapat akses ke tabungan dan produk keuangan yang sebelumnya terbatas. Perubahan ini membuka jalan bagi inklusi keuangan yang lebih luas, meskipun belum sepenuhnya merata.",
+      L3: "Para ekonom menilai Pakto 88 sebagai langkah penting dalam liberalisasi sistem keuangan Indonesia. Keputusan ini memperluas peran pasar dan mengurangi dominasi negara, sekaligus memberi kesempatan bagi kelompok usaha baru. Namun, kritik muncul karena deregulasi tidak diikuti penguatan pengawasan yang sepadan. Pertumbuhan bank yang cepat membuat sistem rentan ketika krisis datang. Sebagian peneliti menilai bahwa kredit yang diberikan tanpa analisis yang cukup menjadi salah satu akar masalah keuangan pada dekade berikutnya. Yang lain menekankan bahwa deregulasi memang diperlukan untuk memperbaiki efisiensi, dan persoalan utamanya terletak pada cara implementasi. Perdebatan juga menyentuh hubungan antara pemilik bank dan kelompok bisnis yang memiliki akses politik. Karena itu, Pakto 88 sering dibaca sebagai contoh bahwa reformasi ekonomi membutuhkan pasangan kebijakan, yaitu kebebasan pasar yang disertai pengawasan. Pelajaran ini tetap relevan ketika membahas krisis keuangan Asia pada 1997 dan 1998. Para ekonom sering membandingkan deregulasi 1988 dengan reformasi keuangan di negara lain pada dekade yang sama. Di banyak negara, pembukaan sektor keuangan diikuti dengan penguatan lembaga pengawas dan aturan kehati-hatian. Di Indonesia, perkembangan bank yang cepat tidak selalu diimbangi dengan pengawasan yang sepadan. Akibatnya, risiko kredit bermasalah dan konsentrasi kepemilikan menjadi perhatian. Pembaca dapat menggunakan Pakto 88 untuk membahas bagaimana liberalisasi keuangan harus dirancang dengan perlindungan bagi sistem dan nasabah. Pelajaran dari kebijakan ini menjadi bahan pembahasan penting dalam melihat krisis keuangan Asia yang terjadi beberapa tahun kemudian.  Pembaca dapat membandingkan Pakto 88 dengan reformasi keuangan di negara lain yang menghadapi persoalan serupa dalam dekade 1980-an. Di banyak negara, liberalisasi perbankan diikuti penguatan aturan kehati-hatian, batas maksimum kredit kepada pihak terkait, dan transparansi laporan keuangan. Di Indonesia, sebagian aturan itu baru diperkuat setelah masalah mulai terlihat. Peneliti juga mencatat bahwa keberhasilan deregulasi sangat bergantung pada kualitas manajemen bank dan kemampuan pemilik untuk membedakan kepentingan usaha dari kepentingan nasabah. Dengan kerangka ini, Pakto 88 dapat dibaca sebagai kebijakan yang membuka peluang besar sekaligus menguji kedewasaan sistem keuangan. Pelajaran itu terus relevan ketika kita menilai krisis keuangan Asia pada akhir dekade berikutnya.  Penilaian terhadap Pakto 88 akan berbeda jika dilihat dari sisi pelaku usaha dan dari sisi nasabah. Bagi pelaku usaha, aturan yang lebih longgar memberi kesempatan dan modal baru. Bagi nasabah, pertumbuhan bank yang cepat perlu dibarengi dengan perlindungan simpanan dan transparansi. Para pengajar keuangan sering menekankan bahwa keseimbangan antara dua kepentingan itu hanya dapat dicapai dengan aturan dan pengawasan yang konsisten. Karena itu, sejarah Pakto 88 layak dibahas secara kritis agar pelajar memahami bagaimana kebijakan yang berhasil di satu sisi dapat menyimpan kerentanan di sisi lain."
+    },
+    catatan: "Jumlah bank yang bermunculan dan dampaknya terhadap kredit bermasalah berbeda antarsumber. Rincian paket perlu dicek dari dokumen Bank Indonesia.",
+    sumber: ["Dokumen paket deregulasi 27 Oktober 1988 (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Apa fokus utama Paket Oktober 1988?",
+      pilihan: ["Deregulasi perbankan dan kemudahan investasi", "Penutupan semua bank swasta", "Pengembalian mata uang ke emas"],
+      benar: 0,
+      penjelasan: "Pakto 88 mempermudah pendirian bank dan mengurangi aturan perizinan, sehingga sektor keuangan berkembang pesat."
+    },
+    keputusan: {
+      peran: "Pengusaha muda yang ingin mendirikan bank kecil, 1989",
+      situasi: "Aturan baru memudahkan pendirian bank. Namun, modal awal masih besar dan banyak pesaing sudah masuk ke pasar.",
+      pilihan: [
+        { id: "a", teks: "Tunggu sampai pasar lebih stabil sebelum mendirikan bank.", konsekuensi: "Skenario alternatif. Risiko lebih kecil, tetapi peluang awal bisa diambil pesaing." },
+        { id: "b", teks: "Dirikan bank dengan rencana kredit yang hati-hati dan pengawasan internal yang kuat.", konsekuensi: "Pilihan ini sejalan dengan semangat deregulasi yang sehat. Bank bertahan, walau pertumbuhannya lebih lambat.", historis: true },
+        { id: "c", teks: "Dirikan bank secepat mungkin dan beri kredit besar ke kerabat.", konsekuensi: "Skenario alternatif. Bank tumbuh cepat, tetapi kredit macet dapat menghancurkan usaha dan kepercayaan." }
+      ],
+      hasilHistoris: "Pakto 88 membuka jalan bagi banyak bank baru, dan kebijakan itu menjadi bagian penting pertumbuhan ekonomi awal 1990-an."
+    }
+  },
+  {
+    id: "evt3-137",
+    judul: "Peristiwa Talangsari 1989 di Lampung",
+    tahun: "1989",
+    mulai: 1989,
+    akhir: 1989,
+    lokasi: { nama: "Talangsari, Lampung Timur", lat: -5.0, lng: 105.6, presisi: "kawasan" },
+    kategori: "perang",
+    penting: true,
+    ringkas: "Bentrokan di permukiman kelompok keagamaan di Lampung berujung banyak korban jiwa dan menjadi persoalan HAM yang lama tidak tuntas.",
+    cerita: {
+      L1: "Pada 7 Februari 1989 terjadi bentrokan di Talangsari, Lampung Timur, antara aparat dan warga permukiman yang dipimpin seorang tokoh keagamaan. Banyak warga tewas, dan sebagian dilaporkan ditangkap. Peristiwa ini menjadi salah satu kasus pelanggaran hak asasi manusia yang paling sering dibicarakan pada masa Orde Baru. Permukiman di Talangsari dibangun di kawasan yang masih relatif terpencil di Lampung.",
+      L2: "Permukiman Talangsari dibangun oleh kelompok yang menjalankan kehidupan keagamaan dengan aturan sendiri. Pemerintah dan aparat menilai kelompok itu menyimpang dan mengancam ketertiban. Setelah serangkaian peringatan dan upaya mediasi, aparat melakukan operasi ke permukiman. Bentrokan terjadi dan menimbulkan korban dari kedua pihak, dengan jumlah yang berbeda menurut sumber. Banyak warga kemudian ditahan dan diadili, sementara sebagian keluarga korban tidak mendapat kejelasan tentang nasib anggota mereka. Informasi dari lokasi sangat terbatas, dan pemberitaan saat itu sulit menyampaikan kejadian secara utuh. Akibatnya, cerita tentang Talangsari beredar lewat kesaksian keluarga dan lembaga hak asasi manusia. Kasus ini terus menjadi pengingat tentang batas antara penegakan hukum dan perlindungan hak warga. Warga hidup dengan aturan dan kegiatan keagamaan yang tertata, serta bertani di lahan sekitar permukiman. Hubungan mereka dengan warga desa lain tidak selalu lancar dan sering menimbulkan kecurigaan.  Setelah bentrokan, banyak warga yang selamat mengaku kehilangan rumah, harta, dan anggota keluarga. Sebagian dibawa ke tahanan dan harus menjalani proses yang sulit dipantau oleh pihak luar. Akses bagi wartawan dan lembaga independen sangat terbatas, sehingga informasi tentang jumlah korban dan keadaan tahanan berkembang dari kesaksian yang tidak selalu dapat diverifikasi. Keluarga korban yang berada di luar Lampung juga kesulitan mendapatkan kabar langsung. Dalam kondisi seperti itu, luka sosial tidak hanya lahir dari bentrokan, tetapi juga dari ketidakpastian yang berlangsung bertahun-tahun.  Kasus ini juga memunculkan pertanyaan tentang peran tokoh masyarakat dan tokoh agama dalam mencegah konflik. Sebagian pihak menilai dialog yang lebih awal dapat mengurangi risiko bentrokan, sementara pihak lain menilai situasinya sudah tidak memungkinkan untuk dinegosiasikan. Perbedaan penilaian ini membuat rekonstruksi peristiwa menjadi sulit dilakukan secara utuh. Lembaga hak asasi manusia kemudian mengumpulkan keterangan dari berbagai pihak untuk mencari kebenaran yang dapat dipertanggungjawabkan. Proses itu berjalan lambat, dan sebagian saksi telah meninggal sebelum kesaksian mereka dapat dicatat secara resmi.  Pendekatan persuasif dari pihak luar sering sulit diterima kedua pihak.",
+      L3: "Peneliti hak asasi manusia menilai Talangsari sebagai contoh penting bagaimana operasi keamanan dapat menimbulkan korban sipil dalam jumlah besar tanpa proses hukum yang terbuka. Pemerintah menyebut tindakan aparat dilakukan untuk menghentikan kegiatan yang dianggap berbahaya. Namun, kritik menyoroti penggunaan kekuatan yang berlebihan dan minimnya transparansi. Jumlah korban, penahanan, dan proses pengadilan berbeda antarsumber, sehingga penilaian pasti sulit dilakukan. Keluarga korban masih menuntut pengungkapan kebenaran dan pemulihan hak. Sejarawan juga menekankan pentingnya memahami konteks sosial dan keagamaan kelompok tersebut tanpa menyederhanakan mereka sebagai pelaku atau korban semata. Karena itu, Talangsari menjadi pelajaran tentang bagaimana kekerasan negara dapat meninggalkan luka jangka panjang di komunitas. Pembaca perlu membaca peristiwa ini dengan sikap hati-hati, memisahkan fakta yang sudah terdokumentasi dari klaim yang masih diperdebatkan. Peneliti hak asasi manusia membandingkan Talangsari dengan kasus kekerasan di daerah lain yang melibatkan kelompok keagamaan dan aparat keamanan. Pola yang sering terlihat adalah kurangnya proses hukum yang transparan dan minimnya akses bagi lembaga independen. Di Talangsari, keluarga korban masih menuntut kejelasan tentang jumlah korban dan nasib anggota keluarga yang hilang. Pembaca dapat menggunakan kasus ini untuk membahas hubungan antara keamanan negara, kebebasan beragama, dan hak atas keadilan.  Peneliti hak asasi manusia sering menekankan bahwa kasus seperti Talangsari menunjukkan pentingnya prinsip akuntabilitas dalam penggunaan kekuatan negara. Penilaian yang tepat harus membedakan antara tindakan aparat yang sah sesuai prosedur dan tindakan yang melampaui kewenangan. Pembaca juga perlu mengingat bahwa peristiwa ini menyangkut manusia yang kehilangan hak untuk hidup, mendapat peradilan yang adil, dan memperoleh pemulihan. Sejarawan yang menulis tentang Talangsari biasanya berusaha menghindari dua kesalahan sekaligus, yaitu menyederhanakan kelompok warga sebagai pelaku semata dan menghapus fakta korban yang jatuh dalam operasi keamanan. Dengan sikap seperti itu, peristiwa ini dapat dipelajari sebagai bagian penting dari upaya memahami batas antara keamanan dan keadilan.  Pembaca dapat membandingkan Talangsari dengan peristiwa kekerasan lain di Indonesia yang juga melibatkan kelompok keagamaan dan aparat. Pola yang sering muncul adalah ketiadaan proses hukum yang terbuka, sulitnya akses informasi, dan lambatnya pemulihan bagi korban. Di sisi lain, peneliti juga menekankan pentingnya membaca latar belakang kelompok secara adil, termasuk tujuan dan cara hidup mereka, tanpa menjadikan latar itu sebagai pembenaran kekerasan. Penilaian seperti ini memerlukan kehati-hatian karena menyangkut ingatan keluarga yang masih hidup. Dalam pelajaran sejarah, Talangsari dapat dibahas sebagai pengingat bahwa keamanan negara harus tunduk pada hukum dan penghormatan terhadap nyawa manusia.  Pembahasan kasus ini juga menuntut pengetahuan tentang sejarah lokal Lampung dan dinamika kelompok keagamaan di sana. Pembaca perlu membedakan kesaksian dari fakta yang sudah terdokumentasi."
+    },
+    catatan: "Jumlah korban dan proses hukum berbeda antarsumber. Penilaian atas kelompok yang terlibat diperdebatkan. Dokumentasi resmi perlu dicek.",
+    sumber: ["Laporan lembaga hak asasi manusia tentang Talangsari (rujukan umum)", "Kesaksian keluarga korban (rujukan umum)", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Di provinsi mana peristiwa Talangsari terjadi pada 1989?",
+      pilihan: ["Lampung", "Jawa Barat", "Sulawesi Selatan"],
+      benar: 0,
+      penjelasan: "Talangsari berada di Lampung Timur, dan bentrokan terjadi pada 7 Februari 1989."
+    },
+    keputusan: {
+      peran: "Pemimpin lokal yang diminta menjadi perantara antara warga dan aparat, 1989",
+      situasi: "Aparat mengirim peringatan agar warga keluar dari permukiman. Kamu tahu warga takut dan ada anak-anak di dalamnya.",
+      pilihan: [
+        { id: "a", teks: "Mendampingi warga untuk berunding dan mencari jalan keluar yang aman.", konsekuensi: "Ini skenario alternatif. Dialog bisa menghindari korban, tetapi perundingan sering sulit dicapai.", },
+        { id: "b", teks: "Diam dan menunggu keputusan dari atasan tanpa bertindak.", konsekuensi: "Pilihan ini banyak diambil pihak yang berada di luar permukiman saat itu. Operasi berlanjut dan korban bertambah.", historis: true },
+        { id: "c", teks: "Mengajak warga bersenjata untuk bertahan.", konsekuensi: "Ini skenario alternatif. Kekerasan makin besar, dan risiko korban semakin tinggi." }
+      ],
+      hasilHistoris: "Bentrokan Talangsari menewaskan banyak warga dan meninggalkan persoalan hak asasi yang belum tuntas hingga kini."
+    }
+  },
+  {
+    id: "evt3-138",
+    judul: "Pabrik baja Krakatau Steel di Cilegon",
+    tahun: "1977",
+    mulai: 1977,
+    akhir: 1990,
+    lokasi: { nama: "Cilegon, Banten", lat: -5.9, lng: 106.05, presisi: "kota" },
+    kategori: "perdagangan",
+    ringkas: "Pabrik baja terpadu di Cilegon mulai berproduksi dan menjadi bagian strategi industri berat masa Orde Baru.",
+    cerita: {
+      L1: "Pabrik baja Krakatau Steel di Cilegon, Banten, mulai berproduksi pada akhir 1970-an. Pabrik ini menjadi bagian dari upaya membangun industri berat di dalam negeri. Baja yang dihasilkan dipakai untuk konstruksi, otomotif, dan industri lain. Pabrik ini dibangun sebagai bagian dari upaya membangun industri dasar yang dapat memasok kebutuhan nasional.",
+      L2: "Pembangunan Krakatau Steel dimulai dengan dukungan pemerintah dan kerja sama teknologi dari luar negeri. Pemerintah ingin mengurangi impor baja dan membangun basis industri yang lebih mandiri. Lokasi di Cilegon dipilih karena dekat pelabuhan dan jalur industri di pesisir barat Jawa. Proyek ini membutuhkan tenaga teknis, insinyur, dan pekerja yang cukup banyak, sehingga kota kecil di sekitarnya ikut berkembang. Perusahaan juga menjadi sumber pendapatan penting bagi daerah dan pemerintah pusat. Namun, pengelolaan pabrik dan kebutuhan modal yang besar membuat perusahaan sering bergantung pada dukungan negara. Krakatau Steel kemudian menjadi contoh bagaimana industri dasar dibangun dengan dorongan kebijakan, sekaligus dengan risiko ketergantungan. Pembangunan melibatkan insinyur dari dalam dan luar negeri, serta pelatihan bagi tenaga kerja lokal. Kawasan pabrik menyediakan fasilitas penunjang seperti perumahan karyawan dan jalan akses.  Perusahaan juga harus menghadapi persaingan dari produk impor yang kadang lebih murah. Untuk bertahan, pabrik perlu terus memperbarui mesin dan meningkatkan efisiensi.  Pengalaman ini juga menjadi bahan belajar bagi industri baja di kawasan lain.",
+      L3: "Sejarawan industri menilai Krakatau Steel sebagai simbol ambisi industrialisasi Orde Baru. Pabrik ini menunjukkan keinginan Indonesia untuk tidak hanya mengekspor bahan mentah, tetapi juga menghasilkan barang industri. Namun, keberhasilannya tidak merata. Sebagian ekonom mempersoalkan efisiensi perusahaan negara dan ketergantungan pada proteksi. Pabrik besar juga membawa dampak lingkungan dan perubahan sosial di sekitar Cilegon. Warga desa yang sebelumnya bertani harus beradaptasi dengan pekerjaan industri. Di sisi lain, sebagian warga menikmati kesempatan kerja dan pendidikan yang tumbuh di sekitarnya. Karena itu, penilaian atas Krakatau Steel perlu memperhatikan dua sisi, yaitu kontribusi pada industri nasional dan biaya ekonominya bagi negara. Kisah pabrik ini membantu pembaca memahami bagaimana industri dasar membentuk arah pembangunan dan hubungan antara negara dan perusahaan. Peneliti industri sering membandingkan Krakatau Steel dengan pabrik baja di negara lain yang juga dibangun dengan dukungan negara. Keberhasilannya bergantung pada efisiensi produksi, kemampuan teknologi, dan akses pasar. Di Indonesia, persoalan utama sering berkaitan dengan modal, persaingan impor, dan tata kelola perusahaan negara. Pembaca dapat menggunakan contoh ini untuk membahas peran industri dasar dalam pembangunan ekonomi jangka panjang dan tantangan yang menyertainya.  Peneliti industri sering mengingatkan bahwa industri dasar membutuhkan perencanaan jangka panjang yang tidak mudah dicapai dalam satu siklus pemerintahan.  Hal ini membuat perencanaan teknologi menjadi bagian penting dari kebijakan industri."
+    },
+    catatan: "Tanggal mulai produksi dan kapasitas pabrik perlu dicek dari sumber perusahaan. Penilaian efisiensi diperdebatkan.",
+    sumber: ["Dokumen Krakatau Steel (rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Di kota mana pabrik Krakatau Steel berada?",
+      pilihan: ["Cilegon", "Surabaya", "Makassar"],
+      benar: 0,
+      penjelasan: "Krakatau Steel berada di Cilegon, Banten, dekat pelabuhan dan jalur industri di pesisir barat Jawa."
+    },
+    keputusan: {
+      peran: "Kepala desa di sekitar lokasi pabrik, 1976",
+      situasi: "Perusahaan meminta lahan sawah warga untuk perluasan pabrik. Warga khawatir kehilangan penghasilan, tetapi lapangan kerja baru dijanjikan.",
+      pilihan: [
+        { id: "a", teks: "Menolak pelepasan lahan dan mempertahankan sawah warga.", konsekuensi: "Ini skenario alternatif. Sawah terjaga, tetapi kesempatan kerja baru tertunda." },
+        { id: "b", teks: "Membantu pembebasan lahan dengan ganti rugi dan janji pekerjaan bagi warga.", konsekuensi: "Pilihan ini banyak diambil pemerintah desa saat itu. Pabrik berkembang, dan sebagian warga mendapat pekerjaan.", historis: true },
+        { id: "c", teks: "Menjual tanah desa kepada pengembang permukiman.", konsekuensi: "Ini skenario alternatif. Keuntungan jangka pendek ada, tetapi lahan pertanian desa berkurang." }
+      ],
+      hasilHistoris: "Krakatau Steel mulai berproduksi di Cilegon pada akhir 1970-an dan menjadi bagian industri berat nasional."
+    }
+  },
+  {
+    id: "evt3-139",
+    judul: "Gerakan Aceh Merdeka diproklamasikan 1976",
+    tahun: "1976",
+    mulai: 1976,
+    akhir: 1990,
+    lokasi: { nama: "Tiro, Pidie, Aceh", lat: 5.2, lng: 96.3, presisi: "kawasan" },
+    kategori: "perang",
+    penting: true,
+    ringkas: "Hasan di Tiro memproklamasikan Aceh Merdeka pada Desember 1976, dan konflik bersenjata di Aceh berlanjut selama bertahun-tahun.",
+    cerita: {
+      L1: "Pada 4 Desember 1976 Hasan di Tiro memproklamasikan berdirinya Aceh Merdeka di Pidie, Aceh. Gerakan ini menuntut kemerdekaan dari Republik Indonesia dengan alasan ketidakadilan ekonomi dan politik. Proklamasi itu menjadi awal konflik bersenjata yang berlangsung hingga tahun-tahun berikutnya. Proklamasi ini terjadi di tengah ketegangan antara pemerintah pusat dan sebagian masyarakat Aceh yang merasa diabaikan.",
+      L2: "Gerakan Aceh Merdeka lahir dari kekecewaan terhadap pemerintah pusat. Sebagian masyarakat Aceh merasa hasil kekayaan alam, terutama gas dan hasil bumi, tidak sebanding dengan kesejahteraan yang mereka terima. Kekecewaan itu juga berkaitan dengan sejarah politik Aceh sejak masa kemerdekaan, termasuk penyelesaian status daerah dan kebijakan pembangunan. Hasan di Tiro, tokoh yang pernah berada di luar negeri, mengorganisasi gerakan dan membangun jaringan dukungan. Pemerintah menilai gerakan ini sebagai ancaman terhadap keutuhan negara dan mengerahkan operasi militer ke daerah konflik. Dalam perjalanan konflik, warga sipil sering menjadi korban dari kedua pihak. Konflik ini kemudian menjadi salah satu persoalan politik terbesar di Indonesia sebelum penyelesaian damai pada awal abad ke-21. Hasan di Tiro menyampaikan tuntutan melalui pernyataan dan jaringan di luar negeri. Kelompok pendukungnya kemudian membangun struktur perlawanan di sejumlah daerah.  Konflik Aceh juga menimbulkan dampak yang luas bagi kehidupan ekonomi masyarakat. Kegiatan pertanian dan perdagangan terganggu oleh operasi keamanan dan pembatasan gerak warga. Keluarga yang kehilangan kepala rumah tangga harus mencari nafkah dengan cara yang lebih sulit. Pemerintah pusat berupaya membangun pembangunan di Aceh, tetapi sebagian warga menilai manfaatnya tidak sepenuhnya dirasakan di tingkat desa. Ketegangan itu memperkuat jurang antara harapan masyarakat dan kenyataan kebijakan. Di tengah situasi tersebut, dukungan terhadap gerakan bersenjata dan kritik terhadap pendekatan keamanan sama-sama tumbuh.  Dalam jangka panjang, konflik juga memengaruhi pendidikan dan kesehatan. Sekolah sering terpaksa diliburkan ketika situasi memburuk, dan fasilitas kesehatan sulit menjangkau warga di desa terpencil. Keluarga yang mengalami trauma membutuhkan dukungan psikologis yang belum tersedia secara memadai. Pengalaman seperti ini membentuk ingatan kolektif yang kuat dan memengaruhi cara masyarakat memandang negara. Para peneliti yang meneliti Aceh sering menyebut bahwa pemulihan sosial tidak dapat dipisahkan dari keadilan politik.  Keluarga di desa-desa sering harus berpindah tempat untuk mencari rasa aman, dan banyak anak kehilangan waktu sekolah. Pemulihan itu membutuhkan waktu lama dan kepercayaan yang tumbuh perlahan.",
+      L3: "Sejarawan dan peneliti konflik menilai Gerakan Aceh Merdeka sebagai hasil dari kombinasi faktor ekonomi, identitas, dan politik pusat-daerah. Penilaian terhadap tujuan gerakan beragam. Sebagian melihatnya sebagai perjuangan kemerdekaan yang dilandasi rasa tidak adil, sementara yang lain menilainya sebagai pemberontakan yang mengancam kesatuan negara. Pemerintah pada masa Orde Baru cenderung menggunakan pendekatan keamanan, sehingga kritik terhadap pelanggaran hak warga sering muncul. Data korban dari kedua sisi berbeda antarsumber, dan banyak kasus tidak terdokumentasi lengkap. Peneliti juga memperdebatkan apakah kebijakan pembangunan di Aceh cukup memberi manfaat bagi masyarakat setempat. Karena itu, konflik Aceh tidak dapat dibaca hanya sebagai persoalan separatisme atau hanya sebagai persoalan ketidakadilan. Pembaca perlu melihat keduanya saling terkait dan membentuk sejarah panjang yang kemudian menghasilkan penyelesaian politik di kemudian hari. Peneliti konflik membandingkan Aceh dengan wilayah lain yang juga mengalami konflik karena ketimpangan ekonomi dan perbedaan identitas. Di banyak tempat, penyelesaian damai membutuhkan kombinasi dialog politik, pembagian kewenangan, dan pemulihan hak korban. Di Aceh, perjalanan panjang konflik akhirnya membuka jalan bagi perundingan yang lebih serius. Pembaca dapat membandingkan pola ini untuk memahami bahwa konflik bersenjata sering berakar pada persoalan keadilan yang lama tidak ditangani.  Peneliti konflik sering menyebut bahwa penyelesaian damai di Aceh memerlukan lebih dari sekadar penghentian pertempuran. Dibutuhkan pengakuan terhadap sejarah ketidakadilan, pembagian kewenangan yang lebih jelas, dan pemulihan bagi korban dari kedua pihak. Pengalaman Aceh juga menunjukkan bahwa konflik yang berlangsung lama dapat membentuk generasi yang hidup dalam ketakutan dan ketidakpercayaan. Pembaca dapat menilai bahwa pembahasan tentang Aceh perlu menyertakan suara warga biasa, bukan hanya narasi resmi negara atau narasi gerakan. Dengan cara itu, sejarah konflik tidak hanya menjadi daftar peristiwa, melainkan juga pelajaran tentang bagaimana masyarakat menanggung akibat politik. Peristiwa 1976 menjadi titik awal yang penting untuk memahami dinamika tersebut.  Pembaca dapat membandingkan konflik Aceh dengan pengalaman konflik lain di Asia Tenggara, seperti di Mindanao atau wilayah otonomi lain yang juga memiliki tuntutan identitas dan ekonomi. Perbandingan itu memperlihatkan bahwa penyelesaian yang bertahan biasanya melibatkan pembagian kewenangan yang nyata, pengakuan terhadap perbedaan, serta mekanisme untuk memantau pelaksanaannya. Di Aceh, jalan menuju perdamaian juga dipengaruhi oleh perubahan politik nasional dan dukungan internasional. Namun, peneliti mengingatkan bahwa perdamaian tidak otomatis menyelesaikan luka korban, sehingga proses rekonsiliasi harus berjalan bersama pembangunan. Dengan demikian, konflik 1976 dapat dipahami sebagai salah satu episode dalam perjalanan panjang hubungan antara pusat dan daerah yang masih terus dibicarakan hingga kini.  Diskusi mengenai Aceh juga memerlukan kehati-hatian dalam memakai istilah yang sensitif bagi berbagai kelompok."
+    },
+    catatan: "Jumlah korban dan tuntutan gerakan dinilai berbeda antarsumber. Tanggal proklamasi dan rincian operasi perlu dicek dari dokumen.",
+    sumber: ["Dokumen Gerakan Aceh Merdeka (1976, rujukan umum)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Siapa yang memproklamasikan Aceh Merdeka pada Desember 1976?",
+      pilihan: ["Hasan di Tiro", "Teuku Umar", "Cut Nyak Dien"],
+      benar: 0,
+      penjelasan: "Hasan di Tiro memproklamasikan Aceh Merdeka pada 4 Desember 1976 di Pidie. Teuku Umar dan Cut Nyak Dien adalah pahlawan perang Aceh pada abad ke-19."
+    },
+    keputusan: {
+      peran: "Warga desa di Pidie, 1977",
+      situasi: "Aparat dan kelompok bersenjata sama-sama meminta bantuan dan informasi dari warga. Warga takut dianggap berpihak pada salah satu pihak.",
+      pilihan: [
+        { id: "a", teks: "Memberi informasi kepada kelompok bersenjata karena merasa setia pada gerakan.", konsekuensi: "Ini skenario alternatif. Warga mendapat perlindungan sementara, tetapi berisiko ditangkap aparat." },
+        { id: "b", teks: "Tidak memihak dan menjaga desa agar tetap tenang.", konsekuensi: "Pilihan ini banyak diambil warga yang ingin selamat. Desa terhindar sebagian dari bentrokan, meski tekanan tetap ada.", historis: true },
+        { id: "c", teks: "Meninggalkan desa dan mengungsi ke kota.", konsekuensi: "Ini skenario alternatif. Keselamatan terjaga, tetapi kehilangan rumah dan lahan pertanian." }
+      ],
+      hasilHistoris: "Aceh Merdeka diproklamasikan pada 1976, dan konflik bersenjata membawa dampak besar bagi warga sipil selama bertahun-tahun."
+    }
+  },
+  {
+    id: "evt3-140",
+    judul: "Berdirinya ICMI di Malang 1990",
+    tahun: "1990",
+    mulai: 1990,
+    akhir: 1998,
+    lokasi: { nama: "Malang, Jawa Timur", lat: -7.98, lng: 112.63, presisi: "kota" },
+    kategori: "politik",
+    ringkas: "Ikatan Cendekiawan Muslim Indonesia dibentuk di Malang dan menjadi wadah baru bagi kalangan cendekiawan Muslim.",
+    cerita: {
+      L1: "Pada Desember 1990 Ikatan Cendekiawan Muslim Indonesia atau ICMI dibentuk di Malang. Organisasi ini menjadi wadah bagi cendekiawan dan profesional Muslim di berbagai bidang. Pembentukannya menunjukkan perubahan hubungan antara kalangan Islam dan negara pada akhir masa Orde Baru. Pembentukan ICMI terjadi ketika ruang organisasi Islam dalam politik nasional sedang berubah.",
+      L2: "ICMI dibentuk setelah sebelumnya hubungan antara kelompok Islam dan pemerintah sering dianggap renggang. Organisasi ini mengumpulkan intelektual, akademisi, dan pengusaha Muslim dengan tujuan memperkuat peran umat dalam pembangunan. Kegiatannya meliputi diskusi, penerbitan, dan program pendidikan. Pemerintah menyambut pembentukan ICMI dengan dukungan, sementara sebagian kalangan menilai organisasi ini membawa kepentingan politik baru. Keanggotaan ICMI juga berkaitan dengan jaringan kekuasaan dan kesempatan ekonomi. Dalam beberapa tahun berikutnya, ICMI menjadi salah satu organisasi yang paling sering disebut dalam diskusi tentang hubungan agama dan politik di Indonesia. Pendiri ICMI mengadakan pertemuan di berbagai daerah dan menyusun program kegiatan intelektual. Organisasi ini juga membuka jaringan dengan lembaga pendidikan, media, dan dunia usaha.  Pengurus juga menyelenggarakan seminar dan penerbitan yang membahas isu pendidikan, ekonomi, dan kebijakan publik. Kegiatan ini menarik perhatian mahasiswa dan dosen dari berbagai perguruan tinggi.  Kegiatan itu juga membuka ruang diskusi tentang peran intelektual dalam membangun masyarakat. Peserta datang dari berbagai bidang, mulai dari pendidikan tinggi sampai dunia usaha.",
+      L3: "Peneliti politik Islam menilai ICMI sebagai contoh pergeseran hubungan antara negara dan kelompok Muslim di awal 1990-an. Organisasi ini mengisi ruang yang sebelumnya terbatas bagi kalangan Islam dalam politik nasional. Namun, penilaian terhadap ICMI beragam. Sebagian menekankan peran cendekiawan Muslim dalam memperkuat demokrasi dan pembangunan. Yang lain mempersoalkan kedekatan organisasi dengan kekuasaan dan kemungkinan terbentuknya jaringan patronase. Pertanyaan tentang representasi juga muncul, karena tidak semua kelompok Islam terwakili. Dalam konteks akhir Orde Baru, ICMI sering dibaca sebagai bagian dari strategi politik yang lebih luas. Pembaca dapat melihat ICMI sebagai contoh bagaimana organisasi keagamaan dan intelektual berinteraksi dengan negara, sekaligus menimbulkan perdebatan tentang batas antara kepentingan umat dan kepentingan kekuasaan. Peneliti hubungan agama dan negara sering membandingkan ICMI dengan organisasi cendekiawan keagamaan di negara lain yang juga memainkan peran politik. Di banyak negara, organisasi semacam ini menjadi jembatan antara kelompok agama dan kebijakan publik. Di Indonesia, ICMI menunjukkan bahwa hubungan itu dapat berkembang melalui jalur intelektual, tetapi juga rawan kedekatan dengan kekuasaan. Pembaca dapat menggunakan contoh ini untuk membahas bagaimana organisasi keagamaan membangun pengaruh tanpa kehilangan independensi.  Pembaca dapat membandingkan ICMI dengan organisasi keagamaan lain untuk melihat bagaimana setiap kelompok membangun pengaruh dengan cara yang berbeda.  Pembahasan tentang organisasi ini sering menyinggung hubungan antara iman, ilmu, dan kebijakan."
+    },
+    catatan: "Tujuan dan peran ICMI dinilai berbeda antarpeneliti. Tanggal dan susunan pengurus perlu dicek dari dokumen organisasi.",
+    sumber: ["Dokumen pembentukan ICMI (1990, rujukan umum)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Di kota mana ICMI dibentuk pada Desember 1990?",
+      pilihan: ["Malang", "Yogyakarta", "Padang"],
+      benar: 0,
+      penjelasan: "ICMI dibentuk di Malang, Jawa Timur, pada Desember 1990."
+    },
+    keputusan: {
+      peran: "Dosen perguruan tinggi yang diundang bergabung dengan ICMI, 1990",
+      situasi: "Undangan datang untuk bergabung dalam organisasi baru. Sebagian rekan menilai organisasi ini dekat dengan kekuasaan, sementara yang lain melihatnya sebagai kesempatan bagi umat.",
+      pilihan: [
+        { id: "a", teks: "Menolak bergabung karena khawatir kepentingan politik lebih besar daripada keilmuan.", konsekuensi: "Ini skenario alternatif. Independensi terjaga, tetapi peran dalam wadah baru hilang." },
+        { id: "b", teks: "Bergabung dan ikut diskusi keilmuan sambil menjaga jarak dari kepentingan politik.", konsekuensi: "Pilihan ini banyak diambil cendekiawan saat itu. Organisasi berkembang dengan berbagai kalangan di dalamnya.", historis: true },
+        { id: "c", teks: "Bergabung dan mengambil jabatan strategis demi akses kekuasaan.", konsekuensi: "Ini skenario alternatif. Akses politik terbuka, tetapi risiko konflik kepentingan besar." }
+      ],
+      hasilHistoris: "ICMI dibentuk di Malang pada 1990 dan menjadi wadah baru bagi cendekiawan Muslim dalam politik dan pembangunan."
+    }
+  },
+  {
+    id: "evt3-141",
+    judul: "Reformasi pajak 1983–1985 dan lahirnya PPN",
+    tahun: "1983–1985",
+    mulai: 1983,
+    akhir: 1990,
+    lokasi: { nama: "Jakarta (Direktorat Jenderal Pajak)", lat: -6.2, lng: 106.82, presisi: "kota" },
+    kategori: "perdagangan",
+    ringkas: "Reformasi pajak menggantikan pajak lama dengan Pajak Pertambahan Nilai, yang mulai berlaku pada 1985.",
+    cerita: {
+      L1: "Antara 1983 dan 1985 pemerintah melakukan reformasi sistem perpajakan. Pajak penjualan lama diganti dengan Pajak Pertambahan Nilai atau PPN, yang mulai berlaku pada 1985. Tujuannya adalah memperluas basis pajak dan membuat sistem lebih sederhana. Reformasi pajak dilakukan bersamaan dengan upaya mengurangi ketergantungan negara pada penerimaan minyak.",
+      L2: "Sebelum reformasi, sistem pajak penjualan dianggap berbelit dan memberi celah bagi penghindaran pajak. Pemerintah ingin sistem baru lebih mudah dipahami dan dijalankan. PPN dikenakan pada setiap tahap produksi dan distribusi, dengan mekanisme pengkreditan pajak masukan. Reformasi ini juga mengubah tata cara pelaporan dan pemeriksaan pajak penghasilan. Dunia usaha perlu menyesuaikan pembukuan dan administrasi mereka. Bagi pemerintah, pajak menjadi sumber penerimaan utama ketika penerimaan minyak menurun. Namun, perubahan ini juga menuntut kesiapan aparat dan pelaku usaha yang tidak selalu sama. Usaha kecil sering kesulitan memenuhi kewajiban administrasi, sementara usaha besar lebih mudah beradaptasi. Direktorat jenderal pajak melatih petugas dan menyiapkan formulir baru untuk pelaporan. Pengusaha dan konsultan pajak juga mengikuti sosialisasi tentang mekanisme pengkreditan pajak masukan.  Penerapan PPN juga menimbulkan kebutuhan akan sistem faktur dan pembukuan yang lebih tertib. Banyak usaha perlu menyiapkan sumber daya baru untuk memenuhi kewajiban tersebut.  Pelaku usaha kecil meminta kemudahan pelatihan dan panduan tertulis yang sederhana.",
+      L3: "Para ahli keuangan publik menilai reformasi pajak 1983 sampai 1985 sebagai langkah penting untuk mengurangi ketergantungan pada minyak. PPN dianggap lebih efisien karena pajak dikumpulkan secara bertahap dan sulit dihindari. Namun, dampaknya terhadap masyarakat berpenghasilan rendah menjadi perhatian karena beban pajak konsumsi dapat terasa lebih berat. Sebagian peneliti juga menyoroti kemampuan administrasi perpajakan yang belum sepenuhnya siap. Pengawasan dan penegakan aturan memerlukan sumber daya yang besar, dan tidak semua daerah memiliki kapasitas yang sama. Perdebatan lain menyangkut keadilan sistem, karena pelaku usaha besar sering memiliki ruang negosiasi yang lebih luas. Karena itu, reformasi pajak perlu dibaca sebagai perubahan teknis yang sekaligus berdampak pada hubungan antara negara, dunia usaha, dan masyarakat. Pembaca dapat menggunakannya untuk membahas pilihan kebijakan fiskal yang adil dan efektif. Ahli keuangan publik membandingkan PPN Indonesia dengan sistem pajak pertambahan nilai di negara lain yang diterapkan pada waktu hampir bersamaan. Banyak negara menghadapi tantangan yang sama, yaitu menjaga keadilan bagi kelompok berpenghasilan rendah sambil memperluas basis pajak. Di Indonesia, keberhasilan PPN juga bergantung pada kemampuan administrasi dan kepatuhan pelaku usaha. Pembaca dapat membahas reformasi pajak sebagai contoh bagaimana kebijakan fiskal membentuk hubungan antara negara dan warganya.  Pembaca dapat membahas apakah pajak konsumsi perlu diimbangi dengan bantuan langsung bagi kelompok berpenghasilan rendah agar beban tidak terlalu berat."
+    },
+    catatan: "Tarif dan mekanisme PPN serta dampaknya pada kelompok tertentu perlu dicek dari peraturan resmi.",
+    sumber: ["Undang-Undang PPN dan reformasi perpajakan (1983–1985, rujukan umum)", "Hal Hill, The Indonesian Economy since 1966", "Sejarah Nasional Indonesia VI"],
+    kuis: {
+      tanya: "Pajak apa yang mulai berlaku di Indonesia pada 1985 sebagai bagian reformasi pajak?",
+      pilihan: ["Pajak Pertambahan Nilai", "Pajak Bumi dan Bangunan", "Bea cukai minyak tanah"],
+      benar: 0,
+      penjelasan: "Pajak Pertambahan Nilai (PPN) mulai berlaku pada 1985 dan menggantikan pajak penjualan lama."
+    },
+    keputusan: {
+      peran: "Pemilik toko kelontong di pasar kota, 1985",
+      situasi: "PPN mulai berlaku dan kamu harus mencatat setiap transaksi dengan benar. Biaya pembukuan terasa berat untuk toko kecil seperti tokomu.",
+      pilihan: [
+        { id: "a", teks: "Abaikan pembukuan dan bayar pajak sekadar dugaan.", konsekuensi: "Ini skenario alternatif. Biaya awal hemat, tetapi risiko denda dan pemeriksaan meningkat.", },
+        { id: "b", teks: "Ikut pelatihan dan mulai mencatat transaksi dengan sederhana.", konsekuensi: "Pilihan ini banyak diambil pemilik usaha kecil. Administrasi berjalan, walau membutuhkan waktu dan tenaga.", historis: true },
+        { id: "c", teks: "Tutup toko dan pindah ke sektor yang tidak kena pajak.", konsekuensi: "Ini skenario alternatif. Terhindar dari kewajiban, tetapi usaha dan penghasilan hilang." }
+      ],
+      hasilHistoris: "Reformasi pajak dan PPN mulai berlaku pada 1985, dan mengubah cara dunia usaha mengelola administrasi keuangan."
+    }
+  },
 ];
