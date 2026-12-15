@@ -108,3 +108,26 @@
 }
 
 .bumi-kontrol__tombol:hover { background: #f4eddd; }
+
+/* Bumi memudar dan membesar saat dibuka (animasi langsung jalan saat muncul), lalu kebalikannya saat ditutup. */
+.globe--masuk { animation: globe-masuk 0.65s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.globe--keluar {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes globe-masuk {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Peta mengecil seperti diperkecil zoom-nya saat bumi dibuka. */
+#map.peta--ke-bumi {
+  transform: scale(0.42);
+  opacity: 0;
+  filter: blur(3px);
+  transform-origin: 50% 50%;
+}
+#map {
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.65s ease, filter 0.65s ease;
+}

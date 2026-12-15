@@ -283,7 +283,7 @@ export default function App() {
           />
         </Suspense>
         {bumiTerbuka && (
-          <Suspense fallback={<div className="globe" />}>
+          <Suspense fallback={<div className="globe globe--masuk" />}>
             <GlobeView
               active={active}
               year={year}

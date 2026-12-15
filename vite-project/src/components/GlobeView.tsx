@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useMemo, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, OrbitControls, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { KATEGORI } from "../data/era";
@@ -13,6 +13,11 @@ const TEKSTUR_BESAR = "https://upload.wikimedia.org/wikipedia/commons/5/56/Blue_
 const TEKSTUR_KECIL = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Blue_Marble_Next_Generation_%2B_topography_%2B_bathymetry.jpg/1280px-Blue_Marble_Next_Generation_%2B_topography_%2B_bathymetry.jpg";
 
 const RADIUS = 1;
+/** jarak kamera saat bumi tampak kecil, seperti dari luar angkasa */
+const JARAK_AWAL = 6;
+const DURASI_TRANSISI_MS = 650;
+
+type Fase = "masuk" | "keluar";
 
 /** Titik di permukaan bola untuk lintang dan bujur. Rumusnya sama dengan pemetaan tekstur equirectangular. */
 export function titikBumi(lat: number, lng: number, jari: number): THREE.Vector3 {
@@ -78,7 +83,17 @@ function Penanda({ event, onPick, onHover }: { event: SejarahEvent; onPick: (id:
   );
 }
 
-function Adegan({ active, hemat, onPick }: { active: SejarahEvent[]; hemat: boolean; onPick: (id: string) => void }) {
+/** Kamera bergerak dari jauh ke posisi bumi saat dibuka, dan menjauh lagi saat ditutup. */
+function AnimasiKamera({ fase, jarakAkhir }: { fase: Fase; jarakAkhir: number }) {
+  useFrame((state) => {
+    const tujuan = fase === "keluar" ? JARAK_AWAL : jarakAkhir;
+    const kamera = state.camera;
+    kamera.position.z += (tujuan - kamera.position.z) * 0.07;
+  });
+  return null;
+}
+
+function Adegan({ active, hemat, onPick, fase, jarakAkhir }: { active: SejarahEvent[]; hemat: boolean; onPick: (id: string) => void; fase: Fase; jarakAkhir: number }) {
   const [hover, setHover] = useState<string | null>(null);
   const url = hemat ? TEKSTUR_KECIL : TEKSTUR_BESAR;
   const terpilih = hover ? active.find((e) => e.id === hover) : undefined;
@@ -86,6 +101,7 @@ function Adegan({ active, hemat, onPick }: { active: SejarahEvent[]; hemat: bool
 
   return (
     <>
+      <AnimasiKamera fase={fase} jarakAkhir={jarakAkhir} />
       <color attach="background" args={["#0d0906"]} />
       <ambientLight intensity={0.85} />
       <directionalLight position={[3, 2, 4]} intensity={1.1} />
@@ -130,34 +146,55 @@ function adaWebGL(): boolean {
   }
 }
 
-/** Tampilan bumi 3D di atas peta. Dibuka dari tombol bumi atau dengan memperkecil peta terus-menerus. */
+/** Tampilan bumi 3D di atas peta. Peta mengecil saat bumi dibuka, dan kembali membesar saat ditutup. */
 export function GlobeView({ active, year, done, hemat, onPick, onClose }: Props) {
   const [webgl] = useState(adaWebGL);
   const kecil = useLayarKecil();
+  const [fase, setFase] = useState<Fase>("masuk");
+  const keluarRef = useRef(false);
+
   useEffect(() => {
-    const tutup = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", tutup);
+    const peta = document.getElementById("map");
+    peta?.classList.add("peta--ke-bumi");
     return () => {
-      window.removeEventListener("keydown", tutup);
+      peta?.classList.remove("peta--ke-bumi");
       document.body.style.cursor = "";
     };
-  }, [onClose]);
+  }, []);
+
+  const tutup = (lanjut?: () => void) => {
+    if (keluarRef.current) return;
+    keluarRef.current = true;
+    setFase("keluar");
+    document.getElementById("map")?.classList.remove("peta--ke-bumi");
+    window.setTimeout(() => (lanjut ? lanjut() : onClose()), DURASI_TRANSISI_MS);
+  };
+  const tutupRef = useRef(tutup);
+  tutupRef.current = tutup;
+
+  useEffect(() => {
+    const saatEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") tutupRef.current();
+    };
+    window.addEventListener("keydown", saatEsc);
+    return () => window.removeEventListener("keydown", saatEsc);
+  }, []);
+
+  const pilih = (id: string) => tutup(() => onPick(id));
 
   const sudahSelesai = active.filter((e) => done[e.id]).length;
 
   return (
-    <div className="globe" role="dialog" aria-label="Bumi 3D">
+    <div className={"globe globe--" + fase} role="dialog" aria-label="Bumi 3D">
       {webgl ? (
         <Canvas
           className="globe__kanvas"
           dpr={hemat ? 1 : [1, 1.5]}
-          camera={{ position: [0, 0.35, kecil ? 3.9 : 3.1], fov: 40 }}
+          camera={{ position: [0, 0.35, JARAK_AWAL], fov: 40 }}
           gl={{ antialias: !hemat, powerPreference: hemat ? "low-power" : "high-performance" }}
         >
           <Suspense fallback={null}>
-            <Adegan active={active} hemat={hemat} onPick={onPick} />
+            <Adegan active={active} hemat={hemat} onPick={pilih} fase={fase} jarakAkhir={kecil ? 3.9 : 3.1} />
           </Suspense>
         </Canvas>
       ) : (
@@ -165,7 +202,7 @@ export function GlobeView({ active, year, done, hemat, onPick, onClose }: Props)
       )}
 
       <header className="globe__bar">
-        <button type="button" className="globe__kembali" onClick={onClose}>← Kembali ke peta</button>
+        <button type="button" className="globe__kembali" onClick={() => tutup()}>← Kembali ke peta</button>
         <div className="globe__info">
           <strong>Bumi</strong>
           <span>{active.length} peristiwa pada {year} · {sudahSelesai} selesai</span>
