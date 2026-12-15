@@ -14,10 +14,11 @@ import { setEfek, setMusik, usePengaturanSuara } from "../lib/suara";
 import "../styles/menu-latar.css";
 import "../styles/menu-aero.css";
 import "../styles/menu-bento.css";
+import "../styles/menu-coklat.css";
 
-const MENU_FRAME = "w-fit rounded-full p-[3px] bg-[#1b3b34] dark:bg-[#1b3b34] shadow-none";
-const MENU_GLOW = ["#4ade80", "#2dd4bf", "#60a5fa"];
-const MENU_GLOW_PRIMARY = ["#000000", "#0b1f1c", "#2dd4bf"];
+const MENU_FRAME = "w-fit rounded-full p-[3px] bg-[#2e1f13] dark:bg-[#2e1f13] shadow-none";
+const MENU_GLOW = ["#d9a441", "#b5673f", "#efc26a"];
+const MENU_GLOW_PRIMARY = ["#140c07", "#3a2616", "#d9a441"];
 const MENU_GLOW_STRENGTH = 2.4;
 interface Props {
   onStart: () => void;
@@ -217,8 +218,8 @@ export function MainMenu({onChooseEra, onOpenMateri, onOpenKuis, tingkat, mode, 
         {shardsOk && tingkat === "tinggi" && (
           <Suspense fallback={null}>
           <AeroShards
-            shardColor="#3a6f6b"
-            accentColor="#7fc4bf"
+            shardColor="#6b4a2a"
+            accentColor="#e0b35a"
             placement="full"
             material="glass"
             markers="plus"
@@ -243,8 +244,8 @@ export function MainMenu({onChooseEra, onOpenMateri, onOpenKuis, tingkat, mode, 
       {shardsOk && tingkat === "tinggi" && (
         <Suspense fallback={null}>
         <AeroShards
-          shardColor="#3a6f6b"
-          accentColor="#7fc4bf"
+          shardColor="#6b4a2a"
+          accentColor="#e0b35a"
           placement="full"
           material="glass"
           markers="plus"

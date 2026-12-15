@@ -18,6 +18,7 @@ import "../styles/pemutar-musik.css";
 
 const BINGKAI = "w-fit rounded-full p-[3px] bg-[#1b3b34] dark:bg-[#1b3b34] shadow-none";
 const CAHAYA = ["#4ade80", "#2dd4bf", "#60a5fa"];
+const CAHAYA_COKLAT = ["#d9a441", "#b5673f", "#efc26a"];
 const SAMPUL = Object.values(GALERI_MENU_KECIL);
 
 const menit = (detik: number) => `${Math.floor(detik / 60)}:${String(Math.floor(detik % 60)).padStart(2, "0")}`;
@@ -109,7 +110,7 @@ export function PemutarMusik({ layar }: { layar: Screen }) {
 
   return (
     <div ref={wadahRef} className="pemutar" data-pemutar data-layar={layar}>
-      <NoiseBackground containerClassName={BINGKAI} gradientColors={CAHAYA} glow={bermain ? 2.4 : 0.8} animating={bermain}>
+      <NoiseBackground containerClassName={BINGKAI} gradientColors={layar === "menu" ? CAHAYA_COKLAT : CAHAYA} glow={bermain ? 2.4 : 0.8} animating={bermain}>
         <div className="pemutar__pil">
           <button type="button" className="pemutar__suara" aria-label={bermain ? "Matikan musik" : "Nyalakan musik"} title={bermain ? "Matikan musik" : "Nyalakan musik"} onClick={gantiNyala}>
             {bermain ? <IconVolume size={19} /> : <IconVolumeOff size={19} />}

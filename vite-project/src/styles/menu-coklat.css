@@ -1,0 +1,199 @@
+/*
+ * Tema coklat sejarah untuk menu utama.
+ * Hierarki warna:
+ *   primer   : coklat tua sebagai latar dan permukaan (kartu, tombol, panel)
+ *   sekunder : krem perkamen untuk teks utama, tan untuk teks pendukung dan garis
+ *   aksen    : emas untuk tombol utama dan sorotan, rust untuk aksen kedua
+ * Semua aturan diberi cakupan .landing-scroll-page supaya layar lain tidak ikut berubah.
+ */
+
+.landing-scroll-page {
+  --coklat-primer-0: #140c07;
+  --coklat-primer-1: #22160d;
+  --coklat-primer-2: #2e1f13;
+  --coklat-teks: #f1e4c8;
+  --coklat-sekunder: #cdb48a;
+  --coklat-sekunder-redup: #9c8160;
+  --coklat-aksen: #d9a441;
+  --coklat-aksen-terang: #efc26a;
+  --coklat-aksen-rust: #b5673f;
+  --coklat-garis: rgba(217, 164, 65, 0.3);
+}
+
+/* ——— latar ——— */
+.landing-screen--centered.landing-scroll-page {
+  background: radial-gradient(ellipse at 50% 0%, #3a2616 0%, var(--coklat-primer-0) 62%) !important;
+  color: var(--coklat-teks);
+}
+
+html:has(.landing-scroll-page),
+html:has(.landing-scroll-page) body {
+  background: var(--coklat-primer-0) !important;
+}
+
+#root:has(.landing-scroll-page) {
+  scrollbar-color: var(--coklat-sekunder-redup) var(--coklat-primer-0);
+}
+#root:has(.landing-scroll-page)::-webkit-scrollbar-track { background: var(--coklat-primer-0); }
+#root:has(.landing-scroll-page)::-webkit-scrollbar-thumb { background: #5a4026; }
+
+.landing-scroll-page .menu-marquee-redup {
+  background: rgba(20, 12, 7, 0.85);
+}
+
+.landing-scroll-page .menu-aero::after {
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(20, 12, 7, 0.62), rgba(20, 12, 7, 0) 100%);
+}
+
+/* ——— navigasi dan merek ——— */
+.landing-scroll-page .landing-nav--center { border-bottom-color: rgba(214, 194, 160, 0.2); }
+.landing-scroll-page .landing-brand-mark { border-color: var(--coklat-aksen); color: var(--coklat-aksen-terang); }
+.landing-scroll-page .landing-brand-copy strong { color: var(--coklat-teks); }
+.landing-scroll-page .landing-brand-copy span { color: var(--coklat-sekunder); }
+.landing-scroll-page .landing-nav-note { color: var(--coklat-sekunder); }
+.landing-scroll-page .landing-eyebrow { color: var(--coklat-aksen); }
+.landing-scroll-page .landing-eyebrow span { background: var(--coklat-aksen); }
+
+/* ——— kartu bento ——— */
+.landing-scroll-page .menu-bento__kartu {
+  border-color: var(--coklat-garis);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(217, 164, 65, 0.16), transparent 60%),
+    rgba(34, 22, 13, 0.46);
+  color: var(--coklat-teks);
+}
+.landing-scroll-page .menu-bento__judul { color: var(--coklat-teks); }
+.landing-scroll-page .menu-bento__sub { color: var(--coklat-sekunder); }
+
+.landing-scroll-page .menu-bento__fitur {
+  border-color: var(--coklat-garis);
+  background: var(--coklat-primer-1);
+  color: var(--coklat-teks);
+}
+.landing-scroll-page .menu-bento__fitur:focus-visible { outline-color: var(--coklat-aksen); }
+.landing-scroll-page .menu-bento__fitur::after {
+  background: linear-gradient(to top left, rgba(20, 12, 7, 0.85) 0%, rgba(20, 12, 7, 0) 55%);
+}
+
+/* ——— judul dan teks tengah ——— */
+.landing-scroll-page .landing-title-composition h1 { color: var(--coklat-teks); }
+.landing-scroll-page .landing-title-composition h1 em { color: var(--coklat-aksen-terang); }
+.landing-scroll-page .landing-title-spiral { filter: drop-shadow(0 0 26px rgba(217, 164, 65, 0.2)); }
+.landing-scroll-page .landing-description--center { color: var(--coklat-sekunder); }
+.landing-scroll-page .menu-aero-content h2 { color: var(--coklat-teks); }
+.landing-scroll-page .menu-aero-content h2 em { color: var(--coklat-aksen); }
+.landing-scroll-page .menu-aero-desc { color: var(--coklat-sekunder); }
+.landing-scroll-page .menu-aero-hint { color: var(--coklat-sekunder-redup); }
+.landing-scroll-page .menu-aero-hint:hover { color: var(--coklat-teks); }
+
+/* ——— tombol (jelly) ——— */
+.landing-scroll-page .jelly-button {
+  border-color: rgba(217, 164, 65, 0.55);
+  background: rgba(34, 22, 13, 0.8);
+  color: var(--coklat-teks);
+  box-shadow: inset 0 1px rgba(255, 233, 190, 0.08), 0 10px 26px rgba(10, 6, 3, 0.45);
+}
+.landing-scroll-page .jelly-button span { color: var(--coklat-aksen); }
+.landing-scroll-page .jelly-button:hover {
+  background: rgba(78, 52, 27, 0.88);
+  border-color: var(--coklat-aksen-terang);
+  color: var(--coklat-teks);
+  box-shadow: inset 0 1px rgba(255, 233, 190, 0.12), 0 12px 28px rgba(10, 6, 3, 0.5);
+}
+.landing-scroll-page .jelly-button--primary {
+  background: var(--coklat-aksen);
+  border-color: var(--coklat-aksen-terang);
+  color: var(--coklat-primer-1);
+}
+.landing-scroll-page .jelly-button--primary span { color: var(--coklat-primer-1); }
+.landing-scroll-page .jelly-button--primary:hover {
+  background: var(--coklat-aksen-terang);
+  color: var(--coklat-primer-1);
+}
+:root.grafis-ringan .landing-scroll-page .jelly-button:not(.jelly-button--primary) { background: rgba(34, 22, 13, 0.94); }
+:root.grafis-ringan .landing-scroll-page .jelly-button--primary { background: var(--coklat-aksen); color: var(--coklat-primer-1); }
+
+/* ——— Pengaturan ——— */
+.landing-scroll-page .menu-settings-toggle {
+  border-color: rgba(217, 164, 65, 0.5);
+  background: rgba(20, 12, 7, 0.78);
+  color: var(--coklat-teks);
+}
+.landing-scroll-page .menu-settings-toggle:hover { border-color: var(--coklat-aksen-terang); color: var(--coklat-aksen-terang); }
+.landing-scroll-page .menu-settings-panel {
+  border-color: var(--coklat-garis);
+  background: rgba(26, 17, 10, 0.95);
+  color: var(--coklat-teks);
+}
+.landing-scroll-page .menu-settings-head button { color: var(--coklat-teks); }
+.landing-scroll-page .menu-settings-section { color: var(--coklat-aksen); }
+.landing-scroll-page .menu-settings-row em { color: var(--coklat-aksen-terang); }
+.landing-scroll-page .menu-settings-row input[type=range] { accent-color: var(--coklat-aksen); }
+.landing-scroll-page .menu-settings-hint { color: var(--coklat-sekunder-redup); }
+.landing-scroll-page .menu-settings-centang input[type=checkbox] { accent-color: var(--coklat-aksen); }
+
+/* ——— bagian Jejak panjang ——— */
+.landing-scroll-page .landing-below-fold { background: var(--coklat-primer-0); border-top-color: rgba(214, 194, 160, 0.14); }
+.landing-scroll-page .landing-below-copy h2 { color: var(--coklat-teks); }
+.landing-scroll-page .landing-below-copy h2 em { color: var(--coklat-aksen-terang); }
+.landing-scroll-page .landing-below-copy > p:not(.landing-eyebrow) { color: var(--coklat-sekunder); }
+
+.landing-scroll-page .flex-carousel { color: var(--coklat-teks); }
+.landing-scroll-page .flex-carousel__card { border-color: rgba(217, 164, 65, 0.25); background: var(--coklat-primer-1); }
+.landing-scroll-page .flex-carousel__card-label small { color: var(--coklat-aksen); }
+.landing-scroll-page .flex-carousel__caption h3 { color: var(--coklat-teks); }
+.landing-scroll-page .flex-carousel__caption p { color: var(--coklat-sekunder); }
+.landing-scroll-page .flex-carousel__count { color: var(--coklat-sekunder); }
+.landing-scroll-page .flex-carousel__count i { color: var(--coklat-sekunder-redup); }
+.landing-scroll-page .flex-carousel__controls button {
+  border-color: rgba(217, 164, 65, 0.45);
+  background: rgba(20, 12, 7, 0.7);
+  color: var(--coklat-teks);
+}
+.landing-scroll-page .flex-carousel__controls button:hover {
+  background: var(--coklat-aksen);
+  border-color: var(--coklat-aksen);
+  color: var(--coklat-primer-1);
+}
+.landing-scroll-page .flex-carousel:focus-visible { outline-color: var(--coklat-aksen); }
+
+/* ——— catatan dan footer ——— */
+.landing-scroll-page .landing-era-note { color: var(--coklat-sekunder-redup); }
+.landing-scroll-page .landing-era-note i { background: var(--coklat-aksen); box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.18); }
+.landing-scroll-page .landing-era-note b { color: var(--coklat-teks); }
+.landing-scroll-page .landing-footer { border-top-color: rgba(214, 194, 160, 0.16); color: var(--coklat-sekunder-redup); }
+.landing-scroll-page .landing-footer span { color: var(--coklat-sekunder-redup); }
+
+/* ——— pemutar musik saat menu utama tampil ——— */
+.pemutar[data-layar="menu"] .pemutar__pil { background: var(--coklat-primer-1); }
+.pemutar[data-layar="menu"] .pemutar__pil button:hover { background: rgba(217, 164, 65, 0.18); color: var(--coklat-aksen-terang); }
+.pemutar[data-layar="menu"] .pemutar__eq i { background: var(--coklat-aksen); }
+.pemutar[data-layar="menu"] .pemutar__panel {
+  border-color: var(--coklat-garis);
+  background:
+    radial-gradient(260px circle at var(--x, 20%) var(--y, 0%), rgba(217, 164, 65, 0.16), transparent 70%),
+    var(--coklat-primer-1);
+}
+.pemutar[data-layar="menu"] .pemutar__sampul { border-color: rgba(217, 164, 65, 0.25); }
+.pemutar[data-layar="menu"] .pemutar__info a { color: var(--coklat-aksen-terang); }
+.pemutar[data-layar="menu"] .pemutar__info strong { color: var(--coklat-teks); }
+.pemutar[data-layar="menu"] .pemutar__info { color: var(--coklat-sekunder); }
+.pemutar[data-layar="menu"] .pemutar__waktu,
+.pemutar[data-layar="menu"] .pemutar__volume { color: var(--coklat-sekunder); }
+.pemutar[data-layar="menu"] input[type="range"] {
+  background: linear-gradient(to right, var(--coklat-aksen) var(--isi), rgba(241, 228, 200, 0.18) var(--isi)) center / 100% 4px no-repeat;
+}
+.pemutar[data-layar="menu"] input[type="range"]::-webkit-slider-thumb { background: var(--coklat-teks); }
+.pemutar[data-layar="menu"] input[type="range"]::-moz-range-thumb { background: var(--coklat-teks); }
+.pemutar[data-layar="menu"] .pemutar__kontrol button { border-color: rgba(217, 164, 65, 0.25); background: var(--coklat-primer-2); }
+.pemutar[data-layar="menu"] .pemutar__kontrol .pemutar__putar { background: var(--coklat-aksen); color: var(--coklat-primer-1); }
+.pemutar[data-layar="menu"] .pemutar__kontrol button:hover { border-color: var(--coklat-aksen); }
+.pemutar[data-layar="menu"] .pemutar__kontrol .pemutar__putar:hover { background: var(--coklat-aksen-terang); }
+.pemutar[data-layar="menu"] .pemutar__daftar { border-top-color: rgba(217, 164, 65, 0.2); }
+.pemutar[data-layar="menu"] .pemutar__daftar button { color: var(--coklat-sekunder); }
+.pemutar[data-layar="menu"] .pemutar__daftar button[aria-current] { background: rgba(217, 164, 65, 0.2); color: var(--coklat-teks); }
+.pemutar[data-layar="menu"] .pemutar__daftar button:hover { background: rgba(217, 164, 65, 0.12); color: var(--coklat-teks); }
+.pemutar[data-layar="menu"] .pemutar__nomor { color: var(--coklat-sekunder-redup); }
+.pemutar[data-layar="menu"] :is(button, a, input):focus-visible { outline-color: var(--coklat-aksen); }
+.pemutar[data-layar="menu"] .pemutar__judul-pil,
+.pemutar[data-layar="menu"] .pemutar__buka { color: var(--coklat-teks); }
