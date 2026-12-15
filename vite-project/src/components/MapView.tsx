@@ -30,6 +30,8 @@ interface Props {
   darkMap?: boolean;
   /** perangkat lemah: tanpa relief dan animasi ubin, bentuk wilayah lebih sederhana */
   ringan?: boolean;
+  /** dipanggil saat tombol bumi ditekan atau peta diperkecil terus-menerus */
+  onBumi?: () => void;
 }
 
 const RETINA_ASLI = L.Browser.retina;
@@ -98,7 +100,7 @@ function makeEventIcon(categoryId: string, color: string, kind: "utama" | "sampi
   });
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, ringan = false }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, ringan = false, onBumi }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -112,6 +114,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   onSelectRef.current = onSelect;
   const onKingdomRef = useRef(onKingdomSelect);
   onKingdomRef.current = onKingdomSelect;
+  const onBumiRef = useRef(onBumi);
+  onBumiRef.current = onBumi;
   // Dibaca saat peta dibuat.
   const ringanRef = useRef(ringan);
   ringanRef.current = ringan;
@@ -138,6 +142,26 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     mapRef.current = map;
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
+
+    // Tombol bumi 3D di bawah kontrol zoom.
+    const KontrolBumi = L.Control.extend({
+      onAdd: () => {
+      const wadah = L.DomUtil.create("div", "leaflet-bar bumi-kontrol");
+      const tombol = L.DomUtil.create("a", "bumi-kontrol__tombol", wadah);
+      tombol.setAttribute("href", "#");
+      tombol.setAttribute("role", "button");
+      tombol.setAttribute("title", "Lihat bumi 3D");
+      tombol.setAttribute("aria-label", "Lihat bumi 3D");
+      tombol.textContent = "🌍";
+      L.DomEvent.on(tombol, "click", (e) => {
+        L.DomEvent.stop(e);
+        onBumiRef.current?.();
+      });
+      L.DomEvent.disableClickPropagation(wadah);
+      return wadah;
+      },
+    });
+    new KontrolBumi({ position: "bottomright" }).addTo(map);
     map.fitBounds([[-10.5, 95], [6, 141]]);
 
     // World_Topo_Map sudah punya label, jadi tidak perlu lapisan referensi lagi.
@@ -196,8 +220,30 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     const timer = window.setTimeout(resize, 150);
     window.addEventListener("resize", resize);
 
+    // Memperkecil peta terus-menerus di batas terkecil membuka tampilan bumi 3D.
+    let hitungKeluar = 0;
+    let waktuKeluar: number | undefined;
+    const kePerkecil = (event: WheelEvent) => {
+      if (event.deltaY <= 0 || map.getZoom() > map.getMinZoom()) {
+        hitungKeluar = 0;
+        return;
+      }
+      hitungKeluar += 1;
+      window.clearTimeout(waktuKeluar);
+      waktuKeluar = window.setTimeout(() => {
+        hitungKeluar = 0;
+      }, 900);
+      if (hitungKeluar >= 4) {
+        hitungKeluar = 0;
+        onBumiRef.current?.();
+      }
+    };
+    el.addEventListener("wheel", kePerkecil, { passive: true });
+
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(waktuKeluar);
+      el.removeEventListener("wheel", kePerkecil);
       window.removeEventListener("resize", resize);
       map.remove();
       mapRef.current = null;

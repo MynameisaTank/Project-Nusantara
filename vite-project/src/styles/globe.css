@@ -1,0 +1,110 @@
+/* Bumi 3D di atas peta: layar penuh, dengan tema coklat sejarah. */
+.globe {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: #0d0906;
+  color: #f1e4c8;
+  font-family: var(--sans, system-ui, sans-serif);
+  overflow: hidden;
+}
+
+.globe__kanvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.globe__galat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #cdb48a;
+}
+
+.globe__bar {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  left: max(14px, env(safe-area-inset-left, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.globe__bar > * { pointer-events: auto; }
+
+.globe__kembali {
+  padding: 9px 16px;
+  border: 1px solid rgba(217, 164, 65, 0.55);
+  border-radius: 999px;
+  background: rgba(20, 12, 7, 0.82);
+  color: #f1e4c8;
+  font: 600 13px var(--sans, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.globe__kembali:hover { border-color: #efc26a; color: #efc26a; }
+
+.globe__kembali:focus-visible { outline: 2px solid #d9a441; outline-offset: 3px; }
+
+.globe__info {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+.globe__info strong { font: 400 20px var(--serif, Georgia, serif); color: #f1e4c8; }
+.globe__info span { font-size: 12px; color: #cdb48a; }
+
+.globe__petunjuk {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(520px, calc(100vw - 32px));
+  text-align: center;
+  font-size: 12px;
+  color: #9c8160;
+  pointer-events: none;
+}
+
+.globe-label {
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 8px 12px;
+  border: 1px solid rgba(217, 164, 65, 0.5);
+  border-radius: 10px;
+  background: rgba(20, 12, 7, 0.92);
+  color: #f1e4c8;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.globe-label strong { font: 400 15px var(--serif, Georgia, serif); }
+.globe-label span { font-size: 11px; color: #cdb48a; }
+
+/* Tombol bumi di sudut peta, di atas kontrol zoom. */
+.bumi-kontrol__tombol {
+  display: grid !important;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  color: #5a3d22;
+}
+
+.bumi-kontrol__tombol:hover { background: #f4eddd; }

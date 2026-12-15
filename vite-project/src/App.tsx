@@ -16,6 +16,7 @@ import { PemutarMusik } from "./components/PemutarMusik";
 const ERA_MIN_LOADING_MS = 4000;
 import { MainMenu } from "./components/MainMenu";
 const EraSelect = lazy(() => import("./components/EraSelect").then((module) => ({ default: module.EraSelect })));
+const GlobeView = lazy(() => import("./components/GlobeView").then((module) => ({ default: module.GlobeView })));
 import { ScreenCurtain } from "./components/ScreenCurtain";
 const QuizMode = lazy(() => import("./components/QuizMode").then((module) => ({ default: module.QuizMode })));
 import { QuizClipTransition } from "./components/QuizClipTransition";
@@ -76,6 +77,7 @@ export default function App() {
   const [mapLoading, setMapLoading] = useState(false);
   const [showClouds, setShowClouds] = useState(false);
   const [eraReady, setEraReady] = useState(false);
+  const [bumiTerbuka, setBumiTerbuka] = useState(false);
   const [eraMinDone, setEraMinDone] = useState(false);
   const [deteksi, setDeteksi] = useState<Deteksi | null>(null);
   const [modeGrafis, setModeGrafis] = useState<ModeGrafis>(() => bacaMode());
@@ -277,8 +279,24 @@ export default function App() {
             onKingdomSelect={pickKingdom}
             darkMap={darkMap}
             ringan={hemat}
+            onBumi={() => setBumiTerbuka(true)}
           />
         </Suspense>
+        {bumiTerbuka && (
+          <Suspense fallback={<div className="globe" />}>
+            <GlobeView
+              active={active}
+              year={year}
+              done={selesai}
+              hemat={hemat}
+              onPick={(id) => {
+                setBumiTerbuka(false);
+                pickEvent(id);
+              }}
+              onClose={() => setBumiTerbuka(false)}
+            />
+          </Suspense>
+        )}
         <NowList active={active} events={events} year={year} era={era} done={selesai} selectedId={panelId} onPick={pickEvent} onYear={changeYear} />
         <YearBadge year={year} playing={playing} />
         <TimelineDrawer events={events} year={year} selectedId={panelId} onPick={pickEvent} />
