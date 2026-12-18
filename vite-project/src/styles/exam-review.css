@@ -13,6 +13,8 @@
   --era0: #d8b45c;
   --era1: #7fc4bf;
   --era2: #e8803a;
+  --era3: #d98aa8;
+  --era4: #a3b86c;
   min-height: 100vh;
   padding: 28px clamp(16px, 4vw, 56px) 96px;
   background: #050606;
@@ -105,6 +107,8 @@
 .exam-edge { --edge: var(--era1); }
 .exam-edge--era0 { --edge: var(--era0); }
 .exam-edge--era2 { --edge: var(--era2); }
+.exam-edge--era3 { --edge: var(--era3); }
+.exam-edge--era4 { --edge: var(--era4); }
 
 .exam-edge-base {
   fill: none;
@@ -158,6 +162,8 @@
 }
 .exam-node--era0 { border-top-color: var(--era0); }
 .exam-node--era2 { border-top-color: var(--era2); }
+.exam-node--era3 { border-top-color: var(--era3); }
+.exam-node--era4 { border-top-color: var(--era4); }
 .exam-node:hover { transform: translateY(-3px); border-color: #3b4a47; }
 .exam-node.is-active {
   border-color: #f4eddd;
@@ -226,6 +232,8 @@
 .exam-tag--era0 { border-color: var(--era0); color: var(--era0); }
 .exam-tag--era1 { border-color: var(--era1); color: var(--era1); }
 .exam-tag--era2 { border-color: var(--era2); color: var(--era2); }
+.exam-tag--era3 { border-color: var(--era3); color: var(--era3); }
+.exam-tag--era4 { border-color: var(--era4); color: var(--era4); }
 
 .exam-detail h2 { margin: 0 0 4px; font: 400 1.55rem/1.2 var(--serif, Georgia, serif); padding-right: 28px; }
 .exam-detail-meta { margin: 0 0 14px; font-size: 13px; color: #a8a396; }
@@ -353,6 +361,8 @@
 }
 .exam-node--era0 .exam-node-circle { border-color: var(--era0); }
 .exam-node--era2 .exam-node-circle { border-color: var(--era2); }
+.exam-node--era3 .exam-node-circle { border-color: var(--era3); }
+.exam-node--era4 .exam-node-circle { border-color: var(--era4); }
 .exam-node:hover .exam-node-circle { transform: scale(1.1); }
 .exam-node.is-active .exam-node-circle {
   border-color: #f4eddd;
@@ -469,6 +479,8 @@
 }
 .exam-node--era0 .exam-node-year { border-color: var(--era0); }
 .exam-node--era2 .exam-node-year { border-color: var(--era2); }
+.exam-node--era3 .exam-node-year { border-color: var(--era3); }
+.exam-node--era4 .exam-node-year { border-color: var(--era4); }
 .exam-node.is-active .exam-node-year { background: #f4eddd; color: #0a0e0e; border-color: #f4eddd; }
 .exam-node-title {
   font: 400 13.5px/1.28 var(--serif, "IM Fell English", Georgia, serif);

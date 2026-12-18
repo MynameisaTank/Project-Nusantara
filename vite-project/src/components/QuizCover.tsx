@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { NoiseBackground } from "./ui/noise-background";
 import { amankan } from "../lib/clientLog";
+import { gambarResponsif } from "../lib/gambar";
 
 const QC_FRAME_CTA = "block w-full rounded-md p-[3px] bg-[#0f1f1d] dark:bg-[#0f1f1d] shadow-none";
 const QC_GLOW_CTA = ["#000000", "#0b1f1c", "#2dd4bf"];
@@ -16,41 +17,77 @@ export const WAKTU_OPSI = [
   { detik: 30, label: "30" },
   { detik: 0, label: "∞" },
 ];
+/** Kartu periode kuis, masing-masing 200 tahun. */
 export const ERA_OPSI: { nilai: EraKuis; judul: string; rentang: string; deskripsi: string; gambar: string }[] = [
   {
     nilai: "semua",
-    judul: "Semua era",
-    rentang: "800–2026",
-    deskripsi: "Seluruh periode dalam peta, dari Borobudur sampai Reformasi.",
+    judul: "Semua periode",
+    rentang: "400–2026",
+    deskripsi: "Seluruh peristiwa di peta, dari yupa Kutai sampai tahun 2026.",
     gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mendut_Java_Indonesia_Candi-Mendut-02.jpg/1280px-Mendut_Java_Indonesia_Candi-Mendut-02.jpg",
   },
   {
-    nilai: 0,
-    judul: "Era Awal",
-    rentang: "800–1200",
-    deskripsi: "Dari Borobudur ke Kadiri: Medang, Sriwijaya, Bali Kuno, dan Airlangga.",
+    nilai: 400,
+    judul: "400–600",
+    rentang: "Abad ke-5–6",
+    deskripsi: "Yupa Kutai, prasasti Purnawarman, dan kabar pertama Jawa dalam catatan Tiongkok.",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Ciaruteun_Inscription_as_it_is.jpg/960px-Ciaruteun_Inscription_as_it_is.jpg",
+  },
+  {
+    nilai: 600,
+    judul: "600–800",
+    rentang: "Abad ke-7–8",
+    deskripsi: "Kalingga, bangkitnya Sriwijaya, Prasasti Canggal, dan awal Wangsa Syailendra.",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Kalasan_Temple_from_the_north-east%2C_23_November_2013.jpg/960px-Kalasan_Temple_from_the_north-east%2C_23_November_2013.jpg",
+  },
+  {
+    nilai: 800,
+    judul: "800–1000",
+    rentang: "Abad ke-9–10",
+    deskripsi: "Borobudur, Prambanan, Medang pindah ke timur, dan Bali Kuno.",
     gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg/1280px-Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg",
   },
   {
-    nilai: 1,
-    judul: "Era I",
-    rentang: "1200–1617",
-    deskripsi: "Dari Majapahit ke perdagangan global, dari pusat kerajaan sampai pelabuhan rempah.",
+    nilai: 1000,
+    judul: "1000–1200",
+    rentang: "Abad ke-11–12",
+    deskripsi: "Pralaya, serangan Chola, Airlangga, lalu Janggala dan Kadiri.",
+    gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Candi_Belahan_1.jpg/960px-Candi_Belahan_1.jpg",
+  },
+  {
+    nilai: 1200,
+    judul: "1200–1400",
+    rentang: "Abad ke-13–14",
+    deskripsi: "Singhasari, serbuan Mongol, Majapahit, dan Samudra Pasai.",
     gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Candi_penataran.jpg/1280px-Candi_penataran.jpg",
   },
   {
-    nilai: 2,
-    judul: "Era II",
-    rentang: "1600–1800",
-    deskripsi: "Perdagangan dan kekuasaan kolonial: VOC, Mataram, dan persaingan di pesisir.",
+    nilai: 1400,
+    judul: "1400–1600",
+    rentang: "Abad ke-15–16",
+    deskripsi: "Melaka, Demak, datangnya Portugis, dan perebutan jalur rempah.",
+    gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Masjid_Agung_Demak_DiKab.Demak_Jateng_Indonesia.jpg/960px-Masjid_Agung_Demak_DiKab.Demak_Jateng_Indonesia.jpg",
+  },
+  {
+    nilai: 1600,
+    judul: "1600–1800",
+    rentang: "Abad ke-17–18",
+    deskripsi: "VOC, Mataram, Gowa, Banten, dan persaingan di pesisir.",
     gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Benteng_Fort_Rotterdam_Makassar.jpg/1280px-Benteng_Fort_Rotterdam_Makassar.jpg",
   },
   {
-    nilai: 3,
-    judul: "Era III",
-    rentang: "1800–2026",
-    deskripsi: "Kolonialisme dan zaman modern, dari Perang Padri dan Perang Jawa sampai kemerdekaan dan Reformasi.",
+    nilai: 1800,
+    judul: "1800–2000",
+    rentang: "Abad ke-19–20",
+    deskripsi: "Perang Jawa, Padri, pergerakan nasional, Proklamasi, sampai Reformasi.",
     gambar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Gedung_Sate_Bandung.jpg/1280px-Gedung_Sate_Bandung.jpg",
+  },
+  {
+    nilai: 2000,
+    judul: "2000–2026",
+    rentang: "Abad ke-21",
+    deskripsi: "Otonomi daerah, tsunami Aceh, pembangunan, dan peristiwa sampai 2026.",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/KCIC_400-5_with_Whoosh_logo.jpg/960px-KCIC_400-5_with_Whoosh_logo.jpg",
   },
 ];
 export const KESULITAN_OPSI: { nilai: Kesulitan; judul: string; catatan: string; deskripsi: string }[] = [
@@ -72,9 +109,10 @@ interface Props {
   onBack: () => void;
 }
 
-/** Pilih era dan atur kuis, gaya "cover page" dari Codrops. */
+/** Pilih periode dan atur kuis, gaya "cover page" dari Codrops. */
 export function QuizCover({ era, onEra, kesulitan, onKesulitan, jumlah, onJumlah, waktu, onWaktu, onMulai, onBack }: Props) {
   const gridRef = useRef<HTMLDivElement>(null);
+  const barisRef = useRef<HTMLDivElement>(null);
   const pratinjauRef = useRef<HTMLElement>(null);
   const kinetikRef = useRef<HTMLDivElement>(null);
   const typeRef = useRef<HTMLDivElement>(null);
@@ -169,6 +207,24 @@ export function QuizCover({ era, onEra, kesulitan, onKesulitan, jumlah, onJumlah
   const bukaAman = amankan("cover:buka-era", buka);
   const tutupAman = amankan("cover:tutup-era", tutup);
 
+  // Roda tetikus vertikal menggeser deretan kartu ke samping.
+  useEffect(() => {
+    const baris = barisRef.current;
+    if (!baris) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const maks = baris.scrollWidth - baris.clientWidth;
+      if (maks <= 0) return;
+      const ke = baris.scrollLeft + e.deltaY;
+      // di ujung deretan, biarkan halaman bergulir seperti biasa
+      if ((e.deltaY < 0 && baris.scrollLeft <= 0) || (e.deltaY > 0 && baris.scrollLeft >= maks - 1)) return;
+      e.preventDefault();
+      baris.scrollLeft = Math.max(0, Math.min(maks, ke));
+    };
+    baris.addEventListener("wheel", onWheel, { passive: false });
+    return () => baris.removeEventListener("wheel", onWheel);
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && terbukaRef.current) tutup();
@@ -190,30 +246,31 @@ export function QuizCover({ era, onEra, kesulitan, onKesulitan, jumlah, onJumlah
 
       <div ref={gridRef} className="qc-grid-wrap">
         <div className="qc-intro">
-          <h1 className="qc-title">Pilih era</h1>
+          <h1 className="qc-title">Pilih periode</h1>
+          <p className="qc-lede">Soal dibagi per 200 tahun. Geser ke samping untuk melihat semua periode.</p>
         </div>
-        <div className="qc-grid">
+        <div ref={barisRef} className="qc-grid qc-grid--geser" aria-label="Periode kuis">
           {ERA_OPSI.map((o, i) => (
             <article className="qc-item" key={String(o.nilai)}>
               <div className="qc-item-img">
-                <div className="qc-item-inner" style={{ backgroundImage: `url("${o.gambar}")` }} />
+                <div className="qc-item-inner" style={{ backgroundImage: `url("${gambarResponsif(o.gambar, 330)}")` }} />
               </div>
               <div className="qc-item-meta">
                 <span>{String(i + 1).padStart(2, "0")}</span>
-                <span>{o.rentang}</span>
+                <span>{o.rentang} · {jumlahTersedia(o.nilai, "campur")} soal</span>
               </div>
               <h2 className="qc-item-judul">{o.judul}</h2>
               <p className="qc-item-desc">{o.deskripsi}</p>
-              <button type="button" className="qc-item-link" onClick={() => bukaAman(o.nilai)}>Pilih era</button>
+              <button type="button" className="qc-item-link" onClick={() => bukaAman(o.nilai)}>Pilih periode</button>
             </article>
           ))}
         </div>
       </div>
 
       <section ref={pratinjauRef} className="qc-preview" aria-label={`Konfigurasi ${eraAktif.judul}`}>
-        <button type="button" className="qc-preview-back" onClick={tutupAman}>← Pilih era lain</button>
+        <button type="button" className="qc-preview-back" onClick={tutupAman}>← Pilih periode lain</button>
         <div className="qc-preview-img">
-          <div className="qc-preview-img-inner" style={{ backgroundImage: `url("${eraAktif.gambar}")` }} />
+          <div className="qc-preview-img-inner" style={{ backgroundImage: `url("${gambarResponsif(eraAktif.gambar, 1280)}")` }} />
         </div>
 
         <div className="qc-preview-judul">
@@ -265,7 +322,7 @@ export function QuizCover({ era, onEra, kesulitan, onKesulitan, jumlah, onJumlah
               MULAI KUIS ({jumlahEfektif} SOAL) →
             </button>
             </NoiseBackground>
-            {tersedia === 0 &&<p className="qc-catatan">Belum ada soal untuk era ini. Pilih era lain untuk mulai kuis.</p>}
+            {tersedia === 0 &&<p className="qc-catatan">Belum ada soal untuk periode ini. Pilih periode lain untuk mulai kuis.</p>}
           </div></div>
         </div>
       </section>

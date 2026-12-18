@@ -1,4 +1,5 @@
 import { DETAIL_KERAJAAN_AWAL } from "./penguasaAwal";
+import { DETAIL_KERAJAAN_KUNO } from "./penguasaKuno";
 
 export interface Penguasa {
   nama: string;
@@ -19,6 +20,7 @@ export interface DetailKerajaan {
 
 /** Detail kerajaan untuk panel. Penguasa hanya diisi kalau tanggalnya cukup dikenal; bendera hanya kalau ada sumbernya. */
 export const DETAIL_KERAJAAN: Record<string, DetailKerajaan> = {
+  ...DETAIL_KERAJAAN_KUNO,
   ...DETAIL_KERAJAAN_AWAL,
   singhasari: {
     tahunDidirikan: "1222",

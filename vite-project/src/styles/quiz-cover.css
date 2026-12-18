@@ -95,6 +95,25 @@
   gap: 28px;
 }
 .qc-item { display: flex; flex-direction: column; gap: 8px; }
+
+/* deretan periode yang digeser ke samping */
+.qc-grid.qc-grid--geser {
+  max-width: none;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(18px, 4vw, 56px);
+  margin-inline: calc(-1 * clamp(18px, 4vw, 56px));
+  padding: 0 clamp(18px, 4vw, 56px) 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--qc-aksen-kuat) transparent;
+}
+.qc-grid--geser::-webkit-scrollbar { height: 8px; }
+.qc-grid--geser::-webkit-scrollbar-thumb { background: #2a6f69; border-radius: 999px; }
+.qc-grid--geser .qc-item { flex: 0 0 clamp(240px, 24vw, 300px); scroll-snap-align: start; }
+.qc-grid--geser .qc-item-judul { font-size: 34px; }
 .qc-item-img {
   position: relative;
   overflow: hidden;
@@ -294,11 +313,11 @@
 /* ——— layar sempit ——— */
 @media (max-width: 960px) {
   .qc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .qc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qc-baris { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (max-width: 640px) {
   .qc-grid { grid-template-columns: 1fr; }
+  .qc-grid--geser .qc-item { flex-basis: 78vw; }
   .qc-tingkat { grid-template-columns: 1fr; }
   .qc-seg { display: flex; width: 100%; }
   .qc-seg-btn { flex: 1; min-width: 0; padding: 12px 6px; }

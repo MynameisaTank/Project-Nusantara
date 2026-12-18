@@ -10,6 +10,7 @@ import { PENGUASA_JAWA_BALI } from "./penguasaJawaBali";
 import { PENGUASA_SUMATRA_SEMENANJUNG } from "./penguasaSumatraSemenanjung";
 import { PENGUASA_TIMUR } from "./penguasaTimur";
 import { PENGUASA_AWAL } from "./penguasaAwal";
+import { PENGUASA_KUNO } from "./penguasaKuno";
 import { FOTO_PENGUASA } from "./fotoPenguasa";
 
 export interface FotoPenguasa {
@@ -607,6 +608,7 @@ export const DETAIL_PENGUASA: Record<string, DetailPenguasa> = {
 
 // Biografi di file ini diutamakan; file per wilayah melengkapi yang belum ada.
 const SEMUA_PENGUASA: Record<string, DetailPenguasa> = {
+  ...PENGUASA_KUNO,
   ...PENGUASA_AWAL,
   ...PENGUASA_MODERN,
   ...PENGUASA_KOLONIAL,
