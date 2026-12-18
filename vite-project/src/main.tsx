@@ -7,6 +7,8 @@ import "./styles/noise-frames.css";
 import App from "./App";
 import "./styles/mobile.css";
 import "./styles/ringan.css";
+// terakhir: tema putih-coklat layar peta menimpa warna lama (lihat berkasnya)
+import "./styles/peta-coklat.css";
 import { pasangPenangkapGalat } from "./lib/clientLog";
 import { mulaiPwa } from "./lib/pwa";
 import { pasangLayarPenuhOtomatis } from "./lib/layarPenuh";

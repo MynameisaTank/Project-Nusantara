@@ -89,8 +89,9 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 .leaflet-container { background: #e7eeeb; font-family: var(--sans); }
 /* World_Topo_Map aslinya pucat: hijau daratan hampir hilang dan laut biru sangat terang. Diperkaya untuk mode terang. */
 .leaflet-tile-pane { filter: brightness(0.86) saturate(1.5) contrast(1.15) hue-rotate(8deg); }
-/* Awan putih tenggelam di peta terang: diberi bayangan lembut supaya bentuknya terbaca. */
-.leaflet-awan-pane { filter: drop-shadow(0 1px 2px rgba(30, 48, 78, 0.5)); }
+/* Awan sudah diputihkan dan dipertebal per ubin (putihkanAwan di lib/awanOwm.ts); di sini hanya dihaluskan.
+   --awan-blur diatur MapView sesuai zoom, karena di atas zoom 5 ubin diperbesar. */
+.leaflet-awan-pane { filter: blur(var(--awan-blur, 2px)); }
 .leaflet-overlay-pane { pointer-events: none; }
 .leaflet-control-attribution {
   padding: 2px 6px !important; color: #687875 !important;
@@ -853,12 +854,13 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 }
 
 /* Mode gelap peta: lapisan peta dibalik warnanya; wilayah dan penanda tidak ikut karena ada di pane lain. */
-#map.map-dark.leaflet-container { background: #0c0f0e; }
+#map.map-dark.leaflet-container { background: #0f0a06; }
 #map.map-dark .leaflet-tile-pane { filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.95); }
-#map.map-dark .leaflet-awan-pane { filter: none; }
-#map.map-dark .leaflet-control-zoom a { background: #1a1f1e; color: #e8e2d2; border-color: #2c3432; }
+/* Awan malam: pelembut lebih lebar dan lebih tipis, supaya tampak seperti awan disinari bulan, bukan kabut yang menutupi peta. */
+#map.map-dark .leaflet-awan-pane { filter: blur(calc(var(--awan-blur, 2px) * 1.5)); opacity: 0.65; }
+#map.map-dark .leaflet-control-zoom a { background: #1f150d; color: #f1e4c8; border-color: #3d2b1a; }
 
-/* Mode gelap antarmuka peta */
+/* Mode gelap antarmuka peta: coklat tua, krem, dan emas seperti menu utama (menu-coklat.css) */
 html.ui-dark .topbar,
 html.ui-dark .timebar,
 html.ui-dark .panel,
@@ -871,9 +873,9 @@ html.ui-dark .explorer-search,
 html.ui-dark .slider-wrap,
 html.ui-dark .event-list,
 html.ui-dark .menu-return {
-  background: #000 !important;
-  border-color: #1c1c1c !important;
-  color: #e6e6e6 !important;
+  background: #170f09 !important;
+  border-color: #2e2014 !important;
+  color: #f1e4c8 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -882,42 +884,43 @@ html.ui-dark .transport-button,
 html.ui-dark .levels button,
 html.ui-dark .wilayah-toggle,
 html.ui-dark .dark-toggle {
-  background: #0a0a0a !important;
-  border-color: #2a2a2a !important;
-  color: #d9d9d9 !important;
+  background: #1f150d !important;
+  border-color: #3d2b1a !important;
+  color: #e3d3b4 !important;
 }
 html.ui-dark .transport-button.active,
 html.ui-dark .levels button.active,
 html.ui-dark .wilayah-toggle.active,
 html.ui-dark .dark-toggle.active {
-  background: #1f1f1f !important;
-  color: #ffffff !important;
+  background: #3a2716 !important;
+  border-color: #d9a441 !important;
+  color: #fff6e3 !important;
 }
 html.ui-dark .panel p,
 html.ui-dark .panel .meta,
 html.ui-dark .timeline-drawer-note,
 html.ui-dark .event-list-meta,
 html.ui-dark .event-meta {
-  color: #a8a8a8 !important;
+  color: #b5a084 !important;
 }
 html.ui-dark .progress,
 html.ui-dark .track-marks {
-  color: #9a9a9a !important;
+  color: #a08b6e !important;
 }
 
 html.ui-dark .event-row,
 html.ui-dark .event-explorer,
 html.ui-dark .event-row-copy,
 html.ui-dark .event-list .event-row {
-  background: #000 !important;
-  color: #f0f0f0 !important;
+  background: #170f09 !important;
+  color: #f1e4c8 !important;
   opacity: 1 !important;
-  border-color: #1c1c1c !important;
+  border-color: #2e2014 !important;
 }
 html.ui-dark .event-title,
 html.ui-dark .event-row .event-title,
 html.ui-dark .event-row.is-sampingan .event-title {
-  color: #f5f5f5 !important;
+  color: #f6ead3 !important;
   opacity: 1 !important;
 }
 html.ui-dark .event-meta,
@@ -925,69 +928,69 @@ html.ui-dark .event-list-meta,
 html.ui-dark .explorer-kicker,
 html.ui-dark .explorer-heading-main,
 html.ui-dark .event-empty {
-  color: #bdbdbd !important;
+  color: #bfa98a !important;
   opacity: 1 !important;
 }
 html.ui-dark .explorer-search input,
 html.ui-dark .explorer-search,
 html.ui-dark input[type="search"],
 html.ui-dark input[type="text"] {
-  background: #0a0a0a !important;
-  color: #f5f5f5 !important;
-  border-color: #2a2a2a !important;
+  background: #1f150d !important;
+  color: #f6ead3 !important;
+  border-color: #3d2b1a !important;
 }
 html.ui-dark .explorer-search input::placeholder,
 html.ui-dark input::placeholder {
-  color: #8a8a8a !important;
+  color: #8f7a5e !important;
 }
 
 /* panel detail memakai variabel warna terang supaya teks terbaca di atas hitam */
 html.ui-dark .panel {
-  --ink: #f2f2f2;
-  --ink-soft: #d0d0d0;
-  --muted: #a8a8a8;
-  --line: #2a2a2a;
-  --surface-soft: #161616;
+  --ink: #f4e8d0;
+  --ink-soft: #e0cfae;
+  --muted: #b5a084;
+  --line: #3d2b1a;
+  --surface-soft: #21170e;
 }
 
 html.ui-dark .panel .opt,
 html.ui-dark .panel .choice {
-  background: #000 !important;
-  border-color: #2a2a2a !important;
-  color: #e6e6e6 !important;
+  background: #170f09 !important;
+  border-color: #3d2b1a !important;
+  color: #f1e4c8 !important;
 }
 html.ui-dark .panel .opt:hover:not(:disabled) {
-  background: #141414 !important;
-  border-color: #6b4f43 !important;
-  color: #ffffff !important;
+  background: #261a10 !important;
+  border-color: #8a6a3e !important;
+  color: #fff6e3 !important;
 }
 html.ui-dark .panel .opt.right {
-  background: #0b1d13 !important;
-  border-color: #2f6b47 !important;
-  color: #9fe0b6 !important;
+  background: #18200f !important;
+  border-color: #5b7a35 !important;
+  color: #c5dca0 !important;
 }
 html.ui-dark .panel .opt.wrong {
-  background: #1d0c0b !important;
-  border-color: #6b2f2a !important;
-  color: #f2a79f !important;
+  background: #26110b !important;
+  border-color: #8a3a26 !important;
+  color: #f0b4a0 !important;
 }
-html.ui-dark .panel .choice.mine { background: #141414 !important; border-color: #6b4f43 !important; }
+html.ui-dark .panel .choice.mine { background: #261a10 !important; border-color: #8a6a3e !important; }
 html.ui-dark .panel .hasil,
 html.ui-dark .panel .verdict.diff,
 html.ui-dark .panel .verdict.same {
-  background: #0d0d0d !important;
-  color: #d9d9d9 !important;
+  background: #1d140c !important;
+  color: #e3d3b4 !important;
 }
 html.ui-dark .panel .close {
-  background: #000 !important;
-  border-color: #2a2a2a !important;
-  color: #d9d9d9 !important;
+  background: #170f09 !important;
+  border-color: #3d2b1a !important;
+  color: #e3d3b4 !important;
 }
-html.ui-dark .panel .close:hover { background: #141414 !important; color: #ffffff !important; }
+html.ui-dark .panel .close:hover { background: #261a10 !important; color: #fff6e3 !important; }
 
 html.ui-dark .atlas-marker {
   border-color: var(--marker-color, #647b68);
-  background: color-mix(in srgb, var(--marker-color, #647b68) 22%, #000);
+  background: color-mix(in srgb, var(--marker-color, #647b68) 22%, #140c07);
   box-shadow:
     inset 0 0 6px color-mix(in srgb, var(--marker-color, #647b68) 75%, transparent),
     0 0 0 1px color-mix(in srgb, var(--marker-color, #647b68) 80%, transparent),
@@ -1007,9 +1010,9 @@ html.ui-dark .atlas-marker.is-selected { outline-color: var(--marker-color, #647
 
 html.ui-dark .panel .kingdom-rulers li { background: transparent !important; }
 html.ui-dark .panel .kingdom-rulers li.is-current {
-  background: #1a1a1a !important;
-  color: #ffffff !important;
-  box-shadow: inset 2px 0 0 #5fd4cf;
+  background: #2a1d12 !important;
+  color: #fff6e3 !important;
+  box-shadow: inset 2px 0 0 #d9a441;
 }
 html.ui-dark .panel .story,
 html.ui-dark .panel .story p,
@@ -1026,10 +1029,10 @@ html.ui-dark .panel .q,
 html.ui-dark .panel .choice .teks,
 html.ui-dark .panel .choice .akibat,
 html.ui-dark .panel .kingdom-rulers li span {
-  color: #ffffff !important;
+  color: #f4e8d0 !important;
 }
-html.ui-dark .atlas-marker.is-complete::after { border-color: #000; }
-html.ui-dark .travel-vessel svg { stroke: #000; }
+html.ui-dark .atlas-marker.is-complete::after { border-color: #140c07; }
+html.ui-dark .travel-vessel svg { stroke: #140c07; }
 
 html.ui-dark [class*="explorer"],
 html.ui-dark [class*="drawer"],
@@ -1037,15 +1040,15 @@ html.ui-dark [class*="panel-head"],
 html.ui-dark [class*="panel-body"],
 html.ui-dark .panel-head,
 html.ui-dark .panel-body {
-  background-color: #000 !important;
-  color: #f2f2f2 !important;
-  border-color: #1c1c1c !important;
+  background-color: #170f09 !important;
+  color: #f1e4c8 !important;
+  border-color: #2e2014 !important;
 }
 html.ui-dark .timeline-drawer-handle,
 html.ui-dark .timeline-drawer-count {
-  background: #000 !important;
-  color: #f2f2f2 !important;
-  border-color: #2a2a2a !important;
+  background: #170f09 !important;
+  color: #f1e4c8 !important;
+  border-color: #3d2b1a !important;
 }
 
 html.ui-dark .explorer-heading-main,
@@ -1057,42 +1060,42 @@ html.ui-dark .year-badge,
 html.ui-dark .year-plain,
 html.ui-dark .year-shuffle,
 html.ui-dark .year-badge-suffix {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #f8eedb !important;
+  -webkit-text-fill-color: #f8eedb !important;
 }
 
 html.ui-dark .event-list,
 html.ui-dark .panel-body,
 html.ui-dark .explorer-content {
-  scrollbar-color: #3a3a3a #000 !important;
+  scrollbar-color: #5a4026 #170f09 !important;
   scrollbar-width: thin;
 }
 html.ui-dark .event-list::-webkit-scrollbar,
 html.ui-dark .panel-body::-webkit-scrollbar,
 html.ui-dark .explorer-content::-webkit-scrollbar {
   width: 10px;
-  background: #000;
+  background: #170f09;
 }
 html.ui-dark .event-list::-webkit-scrollbar-track,
 html.ui-dark .panel-body::-webkit-scrollbar-track,
 html.ui-dark .explorer-content::-webkit-scrollbar-track {
-  background: #000;
+  background: #170f09;
 }
 html.ui-dark .event-list::-webkit-scrollbar-thumb,
 html.ui-dark .panel-body::-webkit-scrollbar-thumb,
 html.ui-dark .explorer-content::-webkit-scrollbar-thumb {
-  background: #3a3a3a;
+  background: #5a4026;
   border-radius: 999px;
 }
 html.ui-dark .leaflet-control-zoom a,
 html.ui-dark .leaflet-control-zoom-in,
 html.ui-dark .leaflet-control-zoom-out {
-  background: #0a0a0a !important;
-  color: #f2f2f2 !important;
-  border-color: #2a2a2a !important;
+  background: #1f150d !important;
+  color: #f1e4c8 !important;
+  border-color: #3d2b1a !important;
 }
 html.ui-dark .leaflet-control-zoom a:hover {
-  background: #1f1f1f !important;
+  background: #3a2716 !important;
 }
 
 .event-desc { display: block; margin-top: 3px; font-size: 0.85em; line-height: 1.4; opacity: 0.85; }

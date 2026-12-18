@@ -110,7 +110,7 @@ export function PemutarMusik({ layar }: { layar: Screen }) {
 
   return (
     <div ref={wadahRef} className="pemutar" data-pemutar data-layar={layar}>
-      <NoiseBackground containerClassName={BINGKAI} gradientColors={layar === "menu" ? CAHAYA_COKLAT : CAHAYA} glow={bermain ? 2.4 : 0.8} animating={bermain}>
+      <NoiseBackground containerClassName={BINGKAI} gradientColors={layar === "menu" || layar === "game" ? CAHAYA_COKLAT : CAHAYA} glow={bermain ? 2.4 : 0.8} animating={bermain}>
         <div className="pemutar__pil">
           <button type="button" className="pemutar__suara" aria-label={bermain ? "Matikan musik" : "Nyalakan musik"} title={bermain ? "Matikan musik" : "Nyalakan musik"} onClick={gantiNyala}>
             {bermain ? <IconVolume size={19} /> : <IconVolumeOff size={19} />}

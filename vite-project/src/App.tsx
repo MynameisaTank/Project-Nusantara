@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { CloudTransition } from "./components/CloudTransition";
 import { Header } from "./components/Header";
 import { LoadingScreen, MIN_LOADING_MS } from "./components/LoadingScreen";
@@ -46,6 +46,10 @@ export default function App() {
   // musik peta saat peta tampil, musik menu di layar lain (menu, pilih era, kuis, materi)
   useEffect(() => {
     aturSuasana(screen === "game" ? "peta" : "menu");
+  }, [screen]);
+  // tema putih-coklat (styles/peta-coklat.css) hanya untuk layar peta; dipasang sebelum digambar supaya warna lama tidak sempat muncul
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("layar-peta", screen === "game");
   }, [screen]);
   // tanda untuk pesan cadangan di index.html
   useEffect(() => {

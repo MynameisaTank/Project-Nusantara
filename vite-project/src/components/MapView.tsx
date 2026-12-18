@@ -10,7 +10,7 @@ import { warnaCerah } from "../lib/warnaCerah";
 import { MODA_LABEL, MODA_SVG } from "../lib/moda";
 import { perjalananDekat } from "../lib/perjalanan";
 import { layarKecil } from "../lib/layar";
-import { ATRIBUSI_AWAN, UBIN_KOSONG, urlUbinAwan } from "../lib/awanOwm";
+import { ATRIBUSI_AWAN, muatUbinAwan, putihkanAwan, UKURAN_UBIN } from "../lib/awanOwm";
 import "../styles/jenis-event.css";
 import "../styles/perjalanan.css";
 import "../styles/wilayah.css";
@@ -102,12 +102,44 @@ function makeEventIcon(categoryId: string, color: string, kind: "utama" | "sampi
   });
 }
 
-/** Awan menipis saat peta diperbesar, lalu hilang (seperti turun ke bawah awan). */
+/**
+ * Awan menipis saat peta diperbesar, lalu hilang (seperti turun ke bawah awan).
+ * Ubinnya sudah dipertebal (putihkanAwan), jadi zoom 7–8 dibuat lebih tipis agar detail peta tetap terbaca.
+ */
 function opasitasAwan(zoom: number): number {
   if (zoom <= 6) return 0.9;
-  if (zoom <= 7) return 0.6;
-  if (zoom <= 8) return 0.3;
+  if (zoom <= 7) return 0.5;
+  if (zoom <= 8) return 0.25;
   return 0;
+}
+
+/**
+ * Jari-jari pelembut awan dalam px layar (dipakai filter blur pada .leaflet-awan-pane di style.css).
+ * Di atas zoom 5 ubin diperbesar sehingga petak datanya ikut membesar, jadi pelembutnya juga.
+ */
+function pelembutAwan(zoom: number): number {
+  return zoom <= 5 ? 2 : Math.min(10, 2 * 2 ** (zoom - 5));
+}
+
+/**
+ * Ubin awan digambar ke kanvas lalu diputihkan sekali saat dimuat (putihkanAwan),
+ * jadi tidak ada biaya tambahan saat peta digeser. Ubin yang gagal dimuat dibiarkan kosong.
+ */
+class LapisanAwan extends L.GridLayer {
+  protected override createTile(coords: L.Coords, selesai: L.DoneCallback): HTMLElement {
+    const kanvas = document.createElement("canvas");
+    kanvas.width = UKURAN_UBIN;
+    kanvas.height = UKURAN_UBIN;
+    void muatUbinAwan(coords.z, coords.x, coords.y).then((img) => {
+      const ctx = img ? kanvas.getContext("2d", { willReadFrequently: true }) : null;
+      if (img && ctx) {
+        ctx.drawImage(img, 0, 0, UKURAN_UBIN, UKURAN_UBIN);
+        putihkanAwan(ctx, UKURAN_UBIN, UKURAN_UBIN);
+      }
+      selesai(undefined, kanvas);
+    });
+    return kanvas;
+  }
 }
 
 /**
@@ -119,21 +151,22 @@ function pasangAwan(map: L.Map, hemat: boolean): () => void {
   const pane = map.createPane("awan");
   pane.style.zIndex = "450";
   pane.style.pointerEvents = "none";
-  const lapisan = L.tileLayer(urlUbinAwan(), {
+  const lapisan = new LapisanAwan({
     pane: "awan",
-    errorTileUrl: UBIN_KOSONG,
     // Data awannya kasar, jadi ubin zoom 5 cukup diperbesar: jauh lebih sedikit permintaan ke API.
     maxNativeZoom: 5,
     attribution: ATRIBUSI_AWAN,
     ...(hemat ? { keepBuffer: 1, updateWhenZooming: false } : {})
   });
   const atur = () => {
-    const opasitas = opasitasAwan(map.getZoom());
+    const zoom = map.getZoom();
+    const opasitas = opasitasAwan(zoom);
     if (opasitas === 0) {
       // dilepas, bukan cuma disembunyikan, supaya tidak meminta ubin yang tidak terlihat
       if (map.hasLayer(lapisan)) lapisan.remove();
       return;
     }
+    pane.style.setProperty("--awan-blur", `${pelembutAwan(zoom)}px`);
     lapisan.setOpacity(opasitas);
     if (!map.hasLayer(lapisan)) lapisan.addTo(map);
   };
