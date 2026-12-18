@@ -1,7 +1,7 @@
 import type { Kerajaan } from "../data/kerajaan";
 
-const OPASITAS_MIN = 0.06;
-const OPASITAS_MAKS = 0.3;
+const OPASITAS_MIN = 0.08;
+const OPASITAS_MAKS = 0.36;
 
 /** Interpolasi linear; di luar rentang tahun hasilnya 0. */
 export function kekuatanPadaTahun(k: Kerajaan, tahun: number): number {

@@ -1,4 +1,6 @@
 import type { SejarahEvent, Era } from "../types";
+import { EVENTS3B } from "./events3b";
+import { EVENTS3C } from "./events3c";
 
 /* Peristiwa era 3 (1800–2026). Belum ditinjau sejarawan; fakta yang diperdebatkan diberi catatan. */
 export const ERA3: Era = { id: "era-3", nama: "Kolonialisme dan Zaman Modern", mulai: 1800, akhir: 2026, tahunAwal: 1800 };
@@ -4289,4 +4291,6 @@ export const EVENTS3: SejarahEvent[] = [
       hasilHistoris: "Reformasi pajak dan PPN mulai berlaku pada 1985, dan mengubah cara dunia usaha mengelola administrasi keuangan."
     }
   },
+  ...EVENTS3B,
+  ...EVENTS3C,
 ];

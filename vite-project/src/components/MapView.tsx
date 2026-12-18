@@ -6,6 +6,7 @@ import type { Kerajaan } from "../data/kerajaan";
 import type { SejarahEvent } from "../types";
 import { isUtama } from "../lib/jenis";
 import { kekuatanPadaTahun, opasitasWilayah } from "../lib/kekuasaan";
+import { warnaCerah } from "../lib/warnaCerah";
 import { MODA_LABEL, MODA_SVG } from "../lib/moda";
 import { perjalananDekat } from "../lib/perjalanan";
 import { layarKecil } from "../lib/layar";
@@ -329,11 +330,11 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     for (const k of wilayah) {
       const kolonial = k.jenis === "kolonial";
       const poly = L.polygon(k.wilayah, {
-        color: k.warna,
+        color: warnaCerah(k.warna),
         weight: kolonial ? 2 : 1,
         dashArray: kolonial ? "4 3" : undefined,
         opacity: 0,
-        fillColor: k.warna,
+        fillColor: warnaCerah(k.warna),
         fillOpacity: 0,
         interactive: true,
         smoothFactor: ringanRef.current ? 2.5 : 1
