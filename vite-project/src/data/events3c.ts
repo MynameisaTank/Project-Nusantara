@@ -9,6 +9,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-170", judul: "UU Penanaman Modal Asing dan tambang Freeport", tahun: "1967–1973",
     mulai: 1967, akhir: 1973, lokasi: { nama: "Ertsberg, dekat Tembagapura, Papua", lat: -4.1, lng: 137.13, presisi: "kawasan" },
     kategori: "perdagangan", moda: "pesawat",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/05/Grasberg_mine.jpg", alt: "Tambang Grasberg di Papua", sumber: "Alfindra Primaldhi via Wikimedia Commons · CC BY 2.0" },
     ringkas: "Pemerintah Orde Baru membuka pintu bagi modal asing; kontrak pertama di bawah undang-undang baru diberikan kepada Freeport untuk menambang tembaga di Papua.",
     cerita: {
       L1: "Pada Januari 1967 pemerintah mengesahkan Undang-Undang Penanaman Modal Asing. Undang-undang ini menarik kembali investor asing setelah masa nasionalisasi dan krisis ekonomi. Kontrak karya pertama yang ditandatangani di bawah aturan baru itu diberikan kepada perusahaan Amerika Freeport pada April 1967, untuk menambang tembaga di Gunung Ertsberg, Papua. Tambang itu mulai berproduksi pada 1973.",
@@ -38,6 +39,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-171", judul: "Letusan Gunung Galunggung", tahun: "1982–1983",
     mulai: 1982, akhir: 1983, lokasi: { nama: "Gunung Galunggung, Tasikmalaya", lat: -7.25, lng: 108.058, presisi: "kawasan" },
     kategori: "budaya", moda: "pesawat",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/41/Galunggung_lahar.jpg", alt: "Lahar Gunung Galunggung", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Galunggung meletus berulang kali selama sembilan bulan; abunya bahkan membuat mesin pesawat jet mati di udara.",
     cerita: {
       L1: "Pada April 1982 Gunung Galunggung di Tasikmalaya mulai meletus. Letusan berulang kali terjadi sampai Januari 1983. Puluhan ribu warga mengungsi, sawah tertutup abu, dan aliran lahar merusak desa. Abu letusan juga membuat mesin sebuah pesawat British Airways mati di udara, walaupun pesawat itu akhirnya berhasil mendarat dengan selamat. Kawahnya kini menjadi tempat wisata.",
@@ -67,6 +69,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-172", judul: "KTT Gerakan Non-Blok di Jakarta", tahun: "1992",
     mulai: 1992, akhir: 1992, lokasi: { nama: "Jakarta Convention Center, Senayan", lat: -6.213, lng: 106.807, presisi: "situs" },
     kategori: "diplomasi",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Jakarta_Convention_Center_main_lobby_%281%29.jpg", alt: "Lobi Jakarta Convention Center", sumber: "RasyaAbhirama13 via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Indonesia menjadi tuan rumah KTT Gerakan Non-Blok ke-10 dan memimpin gerakan itu pada masa awal setelah Perang Dingin.",
     cerita: {
       L1: "Pada September 1992 Jakarta menjadi tuan rumah Konferensi Tingkat Tinggi Gerakan Non-Blok yang kesepuluh. Pemimpin dan wakil dari lebih dari seratus negara hadir. Presiden Soeharto menjadi ketua Gerakan Non-Blok sampai 1995. KTT ini menghasilkan Pesan Jakarta, yang menekankan kerja sama ekonomi dan pembangunan setelah Perang Dingin berakhir. KTT ini memperkuat citra Indonesia di dunia internasional.",
@@ -96,6 +99,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-173", judul: "Bom Hotel JW Marriott Jakarta", tahun: "2003",
     mulai: 2003, akhir: 2003, lokasi: { nama: "Hotel JW Marriott, Mega Kuningan, Jakarta", lat: -6.228, lng: 106.827, presisi: "situs" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Skyline_of_Kuningan_Area%2C_Jakarta.jpg", alt: "Kawasan Kuningan, Jakarta, tempat Hotel JW Marriott berada", sumber: "Muhammad Rasyid Prabowo via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Bom mobil meledak di depan hotel internasional di Jakarta, menewaskan belasan orang; pelakunya jaringan Jemaah Islamiyah.",
     cerita: {
       L1: "Pada 5 Agustus 2003 sebuah bom mobil meledak di depan Hotel JW Marriott di kawasan Mega Kuningan, Jakarta. Ledakan itu menewaskan dua belas orang, sebagian besar warga Indonesia, dan melukai lebih dari seratus orang. Polisi menyimpulkan bahwa serangan dilakukan jaringan Jemaah Islamiyah, kelompok yang juga bertanggung jawab atas Bom Bali 2002.",
@@ -125,6 +129,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-174", judul: "Rangkaian gempa Lombok", tahun: "2018",
     mulai: 2018, akhir: 2018, lokasi: { nama: "Lombok Utara, Nusa Tenggara Barat", lat: -8.35, lng: 116.4, presisi: "kawasan" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/56/Joko_Widodo_Lombok_Earthquake_damage.jpg", alt: "Presiden Joko Widodo meninjau kerusakan akibat gempa Lombok", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Serangkaian gempa kuat mengguncang Lombok pada Juli dan Agustus 2018, menewaskan ratusan orang dan merusak puluhan ribu rumah.",
     cerita: {
       L1: "Pada 29 Juli 2018 gempa bermagnitudo 6,4 mengguncang Lombok. Seminggu kemudian, pada 5 Agustus, gempa yang lebih kuat terjadi, disusul gempa besar lain pada 19 Agustus. Lebih dari lima ratus orang meninggal, ratusan ribu orang mengungsi, dan puluhan ribu rumah rusak. Daerah yang paling parah adalah Lombok Utara. Gempa juga memicu longsor di Gunung Rinjani.",
@@ -154,6 +159,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-175", judul: "Tsunami Selat Sunda", tahun: "2018",
     mulai: 2018, akhir: 2018, lokasi: { nama: "Pantai Banten dan Lampung, Selat Sunda", lat: -6.3, lng: 105.83, presisi: "kawasan" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/be/Sunda_strait_tsunami.jpg", alt: "Kerusakan akibat tsunami Selat Sunda", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Longsoran tubuh Gunung Anak Krakatau memicu tsunami tanpa peringatan di pesisir Banten dan Lampung, menewaskan lebih dari empat ratus orang.",
     cerita: {
       L1: "Pada malam 22 Desember 2018 gelombang tsunami tiba-tiba menerjang pantai Banten dan Lampung. Tsunami ini dipicu longsoran besar di tubuh Gunung Anak Krakatau yang sedang erupsi. Karena tidak didahului gempa, tidak ada peringatan dini. Lebih dari empat ratus orang meninggal, termasuk penonton dan pemain sebuah konser di tepi pantai Tanjung Lesung.",
@@ -183,6 +189,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-176", judul: "Jatuhnya Lion Air JT610", tahun: "2018",
     mulai: 2018, akhir: 2019, lokasi: { nama: "Perairan Tanjung Karawang, Jawa Barat", lat: -5.82, lng: 107.12, presisi: "kawasan" },
     kategori: "budaya", moda: "pesawat",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d6/Lion_Air_Boeing_737-MAX8_PK-LQP.jpg", alt: "Pesawat Lion Air Boeing 737 MAX 8 PK-LQP", sumber: "PK-REN via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Pesawat Boeing 737 MAX jatuh ke laut tak lama setelah lepas landas dari Jakarta; penyelidikan mengungkap cacat sistem kendali yang mengguncang industri penerbangan dunia.",
     cerita: {
       L1: "Pada 29 Oktober 2018 pesawat Lion Air JT610 jatuh ke Laut Jawa sekitar tiga belas menit setelah lepas landas dari Bandara Soekarno-Hatta menuju Pangkalpinang. Seluruh 189 orang di dalamnya meninggal. Penyelidikan menemukan masalah pada sistem kendali otomatis pesawat Boeing 737 MAX 8, yang kemudian juga dikaitkan dengan kecelakaan di Ethiopia pada 2019.",
@@ -212,6 +219,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-177", judul: "Larangan ekspor bijih nikel dan hilirisasi", tahun: "2020",
     mulai: 2020, akhir: 2023, lokasi: { nama: "Kawasan industri Morowali, Sulawesi Tengah", lat: -2.83, lng: 122.17, presisi: "kawasan" },
     kategori: "perdagangan", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kawasan_Pelabuhan_PT._IMIP_di_Labota%2C_Morowali.jpg", alt: "Kawasan pelabuhan industri nikel IMIP di Morowali", sumber: "Marwan Mohamad via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Indonesia melarang ekspor bijih nikel mentah untuk memaksa pengolahan di dalam negeri; smelter tumbuh pesat, tetapi kebijakan ini digugat di WTO dan dikritik soal lingkungan.",
     cerita: {
       L1: "Mulai 1 Januari 2020 Indonesia melarang ekspor bijih nikel mentah. Pemerintah ingin nikel diolah di dalam negeri supaya nilai tambahnya dinikmati Indonesia. Pabrik pengolahan atau smelter tumbuh pesat, terutama di Sulawesi dan Maluku Utara, dengan banyak modal dari Tiongkok. Uni Eropa menggugat kebijakan ini di Organisasi Perdagangan Dunia. Kebijakan ini disebut hilirisasi.",
@@ -241,6 +249,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-178", judul: "Putusan MK tentang batas usia calon presiden dan wakil presiden", tahun: "2023",
     mulai: 2023, akhir: 2024, lokasi: { nama: "Gedung Mahkamah Konstitusi, Jakarta", lat: -6.1756, lng: 106.8216, presisi: "situs" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/fa/ConstitutionalCourtIndonesia.jpg", alt: "Gedung Mahkamah Konstitusi di Jakarta", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Mahkamah Konstitusi membuka jalan bagi calon di bawah 40 tahun yang pernah menjabat kepala daerah; putusan itu memungkinkan Gibran Rakabuming Raka maju sebagai calon wakil presiden.",
     cerita: {
       L1: "Pada 16 Oktober 2023 Mahkamah Konstitusi memutus perkara nomor 90 tentang syarat usia calon presiden dan wakil presiden. Undang-undang mensyaratkan usia minimal 40 tahun. MK menambahkan bahwa orang yang lebih muda boleh mencalonkan diri jika pernah atau sedang menjabat sebagai pejabat yang dipilih lewat pemilu, termasuk kepala daerah. Putusan ini memungkinkan Gibran Rakabuming Raka, Wali Kota Solo dan putra Presiden Joko Widodo, menjadi calon wakil presiden.",
@@ -271,6 +280,7 @@ export const EVENTS3C: SejarahEvent[] = [
     mulai: 2016, akhir: 2023, lokasi: { nama: "Stasiun Halim, Jakarta, sampai Tegalluar, Bandung", lat: -6.6, lng: 107.3, presisi: "kawasan" },
     rute: [{ nama: "Jalur kereta cepat Halim–Tegalluar", kepastian: "perkiraan", titik: [[-6.247, 106.885], [-6.32, 107.13], [-6.48, 107.33], [-6.83, 107.47], [-6.95, 107.7]] }],
     kategori: "perdagangan", moda: "kereta",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8b/KCIC_400-5_with_Whoosh_logo.jpg", alt: "Kereta cepat Whoosh", sumber: "Dwifa Bagaskoro S A via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Kereta cepat pertama di Asia Tenggara mulai beroperasi, memangkas perjalanan Jakarta–Bandung menjadi sekitar 40 menit, tetapi biayanya membengkak dan utangnya menjadi beban.",
     cerita: {
       L1: "Pada 2 Oktober 2023 Presiden Joko Widodo meresmikan kereta cepat Jakarta–Bandung, yang diberi nama Whoosh. Kereta ini melaju sampai 350 kilometer per jam di jalur sepanjang sekitar 142 kilometer. Proyek ini dibangun oleh konsorsium perusahaan Indonesia dan Tiongkok. Biayanya membengkak dari rencana awal, sehingga utangnya menjadi bahan perdebatan. Kereta ini kini melayani ribuan penumpang setiap hari.",
@@ -300,6 +310,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-180", judul: "Indonesia menjadi anggota BRICS", tahun: "2025",
     mulai: 2025, akhir: 2025, lokasi: { nama: "Jakarta", lat: -6.177, lng: 106.83, presisi: "kota" },
     kategori: "diplomasi",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/77/2024_BRICS_Summit_%281729759568%29.jpg", alt: "KTT BRICS 2024", sumber: "Wikimedia Commons · CC BY 4.0" },
     ringkas: "Indonesia resmi bergabung dengan BRICS, kelompok negara berkembang besar yang dipimpin Brasil, Rusia, India, Tiongkok, dan Afrika Selatan.",
     cerita: {
       L1: "Pada 6 Januari 2025 Brasil, sebagai ketua BRICS saat itu, mengumumkan bahwa Indonesia resmi menjadi anggota penuh. BRICS adalah kelompok negara berkembang besar yang awalnya terdiri atas Brasil, Rusia, India, Tiongkok, dan Afrika Selatan. Pemerintah menyatakan keanggotaan ini sesuai dengan politik luar negeri bebas aktif dan untuk memperluas kerja sama ekonomi.",
@@ -329,6 +340,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-181", judul: "Program Makan Bergizi Gratis dimulai", tahun: "2025",
     mulai: 2025, akhir: 2026, lokasi: { nama: "Sekolah-sekolah di seluruh Indonesia (dimulai di 190 dapur)", lat: -6.2, lng: 106.85, presisi: "kawasan" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8c/MBG_Smakenza.jpg", alt: "Makanan program Makan Bergizi Gratis di sekolah", sumber: "Pattynotheme via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Pemerintah Prabowo memulai program makan siang bergizi gratis untuk pelajar, balita, dan ibu hamil; program ini menyerap anggaran sangat besar dan diwarnai kasus keracunan.",
     cerita: {
       L1: "Pada 6 Januari 2025 pemerintah memulai program Makan Bergizi Gratis atau MBG. Program ini adalah janji kampanye utama Presiden Prabowo Subianto. Anak sekolah, balita, ibu hamil, dan ibu menyusui mendapat makanan bergizi setiap hari, dimasak di dapur-dapur khusus. Pemerintah membentuk Badan Gizi Nasional untuk mengelolanya. Program ini menyerap anggaran sangat besar dan sempat diwarnai banyak kasus keracunan.",
@@ -358,6 +370,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-182", judul: "Danantara diluncurkan", tahun: "2025",
     mulai: 2025, akhir: 2025, lokasi: { nama: "Istana Kepresidenan, Jakarta", lat: -6.17, lng: 106.824, presisi: "situs" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Launching_of_Daya_Anagata_Nusantara.jpg", alt: "Peluncuran Danantara di Istana", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemerintah membentuk Badan Pengelola Investasi Daya Anagata Nusantara untuk mengelola saham BUMN-BUMN besar dalam satu lembaga investasi.",
     cerita: {
       L1: "Pada 24 Februari 2025 Presiden Prabowo Subianto meluncurkan Danantara, singkatan dari Daya Anagata Nusantara. Lembaga ini mengelola saham negara di BUMN-BUMN besar, seperti bank-bank negara, Pertamina, PLN, dan Telkom. Pemerintah ingin Danantara menjadi lembaga investasi besar yang mendanai proyek-proyek strategis. Pembentukannya didahului perubahan Undang-Undang BUMN. Pembentukannya memicu perdebatan soal pengawasan.",
@@ -387,6 +400,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-183", judul: "Revisi UU TNI dan gelombang protes", tahun: "2025",
     mulai: 2025, akhir: 2025, lokasi: { nama: "Gedung DPR, Senayan, Jakarta", lat: -6.21, lng: 106.8, presisi: "situs" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/fc/2025_Indonesia_Gelap_protests_21_February_%28cropped%29.jpg", alt: "Unjuk rasa Indonesia Gelap pada Februari 2025", sumber: "David Wadie Fisher-Freberg via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "DPR mengesahkan perubahan UU TNI yang memperluas jabatan sipil bagi prajurit aktif; mahasiswa dan masyarakat sipil memprotes karena khawatir dwifungsi kembali.",
     cerita: {
       L1: "Pada 20 Maret 2025 DPR mengesahkan perubahan Undang-Undang Tentara Nasional Indonesia. Perubahan ini menambah jumlah kementerian dan lembaga sipil yang boleh dijabat prajurit aktif dan menaikkan usia pensiun prajurit. Pembahasannya sangat cepat. Mahasiswa dan kelompok masyarakat sipil berdemonstrasi di banyak kota karena khawatir peran militer dalam pemerintahan sipil kembali seperti masa Orde Baru.",
@@ -416,6 +430,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-184", judul: "Perang Kamang melawan pajak Belanda", tahun: "1908",
     mulai: 1908, akhir: 1908, lokasi: { nama: "Kamang, Agam, Sumatra Barat", lat: -0.25, lng: 100.42, presisi: "kawasan" },
     kategori: "perang",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/16/Tugu_Perjuangan_Rakyat_Kamang_1908%2C_Bukittinggi%2C_Sumatera_Barat.jpg", alt: "Tugu Perjuangan Rakyat Kamang 1908", sumber: "Cindi CGJ via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pada Juni 1908 rakyat Kamang di Minangkabau melawan pasukan Belanda karena menolak pajak langsung yang menggantikan sistem tanam paksa kopi.",
     cerita: {
       L1: "Pada malam 15 Juni 1908 rakyat Kamang, dekat Bukittinggi, bertempur melawan pasukan Belanda. Mereka menolak belasting, pajak langsung atas tanah, rumah, dan penghasilan yang baru diberlakukan pemerintah kolonial di Sumatra Barat. Perlawanan dipimpin para ulama dan pemuka adat, antara lain Haji Abdul Manan. Pertempuran berakhir dengan kekalahan rakyat dan banyak korban jiwa.",
@@ -445,6 +460,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-185", judul: "Wabah pes di Malang", tahun: "1911",
     mulai: 1910, akhir: 1916, lokasi: { nama: "Malang, Jawa Timur", lat: -7.98, lng: 112.63, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/31/COLLECTIE_TROPENMUSEUM_De_ingang_van_het_ziekenhuis_de_Centrale_Burgerlijke_Ziekeninrichting_Salemba_TMnr_60014145.jpg", alt: "Pintu masuk rumah sakit di Jawa pada masa kolonial", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Wabah pes yang muncul di Malang pada 1910–1911 menewaskan ribuan orang dan mendorong pemerintah kolonial menjalankan program kesehatan besar, termasuk perbaikan rumah.",
     cerita: {
       L1: "Pada akhir 1910 penyakit pes muncul di Malang, Jawa Timur, dan pada 1911 menyebar menjadi wabah besar. Pes adalah penyakit menular yang dibawa kutu tikus. Ribuan orang meninggal. Pemerintah kolonial membentuk dinas khusus pemberantasan pes, membakar dan merombak rumah warga, dan mengirim dokter ke desa-desa. Dokter Jawa Tjipto Mangoenkoesoemo ikut membantu.",
@@ -474,6 +490,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-186", judul: "Kongres Bahasa Indonesia I di Solo", tahun: "1938",
     mulai: 1938, akhir: 1938, lokasi: { nama: "Surakarta", lat: -7.57, lng: 110.82, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Ki_Hadjar_Dewantara%2C_Djawa_Baroe_%281943%29%2C_p5.jpg", alt: "Ki Hajar Dewantara", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada Juni 1938 para tokoh pergerakan, wartawan, dan sastrawan berkumpul di Solo untuk membahas pengembangan bahasa Indonesia sebagai bahasa persatuan.",
     cerita: {
       L1: "Pada 25 sampai 28 Juni 1938 berlangsung Kongres Bahasa Indonesia pertama di Surakarta. Kongres ini diprakarsai wartawan Raden Mas Soedardjo Tjokrosisworo dan dihadiri tokoh seperti Ki Hajar Dewantara, Amir Sjarifuddin, dan Sanusi Pane. Para peserta membahas tata bahasa, ejaan, istilah baru, dan cara agar bahasa Indonesia dipakai dalam pendidikan dan lembaga resmi.",
@@ -503,6 +520,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-187", judul: "Oeang Republik Indonesia diterbitkan", tahun: "1946",
     mulai: 1946, akhir: 1950, lokasi: { nama: "Yogyakarta", lat: -7.80, lng: 110.36, presisi: "kota" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d8/Indonesia_1945_100r_Obv.jpg", alt: "Uang kertas ORI pecahan 100 rupiah", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 30 Oktober 1946 pemerintah Republik mengedarkan uang kertas sendiri, Oeang Republik Indonesia, sebagai tanda kedaulatan dan alat melawan uang NICA.",
     cerita: {
       L1: "Pada 30 Oktober 1946 pemerintah Republik Indonesia mulai mengedarkan uang sendiri bernama Oeang Republik Indonesia atau ORI. Sebelumnya rakyat memakai uang Jepang dan uang Hindia Belanda. Malam sebelumnya Wakil Presiden Mohammad Hatta berpidato di radio mengumumkan uang baru itu. Tanggal 30 Oktober kemudian diperingati sebagai Hari Oeang.",
@@ -532,6 +550,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-188", judul: "Peristiwa Cikini: granat untuk Sukarno", tahun: "1957",
     mulai: 1957, akhir: 1957, lokasi: { nama: "Perguruan Cikini, Jakarta", lat: -6.19, lng: 106.84, presisi: "situs" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/41/Kepala_BRANI_Zulkifli_Lubis.jpg", alt: "Zulkifli Lubis", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 30 November 1957 granat dilemparkan ke arah Presiden Sukarno saat ia menghadiri acara di sekolah anaknya di Cikini; Sukarno selamat, tetapi sejumlah orang tewas dan puluhan terluka.",
     cerita: {
       L1: "Pada malam 30 November 1957 Presiden Sukarno menghadiri acara amal di Perguruan Cikini, Jakarta, sekolah tempat anak-anaknya belajar. Saat ia keluar, beberapa granat dilemparkan ke arahnya. Sukarno selamat, tetapi beberapa orang, termasuk anak-anak, tewas dan puluhan lainnya luka-luka. Para pelaku ditangkap dan diadili. Peristiwa ini mengejutkan seluruh negeri.",
@@ -561,6 +580,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-189", judul: "Tenggelamnya KMP Tampomas II", tahun: "1981",
     mulai: 1981, akhir: 1981, lokasi: { nama: "Perairan Kepulauan Masalembu, Laut Jawa", lat: -5.5, lng: 114.4, presisi: "kawasan" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/36/Pulau-masalembo.jpg", alt: "Pulau Masalembo di Laut Jawa", sumber: "Wikimedia Commons · GFDL" },
     ringkas: "Pada akhir Januari 1981 kapal penumpang Tampomas II terbakar dan tenggelam di Laut Jawa dalam pelayaran Jakarta–Ujung Pandang; ratusan orang meninggal.",
     cerita: {
       L1: "Pada 25 Januari 1981 kapal penumpang KMP Tampomas II terbakar di dekat Kepulauan Masalembu, Laut Jawa, dalam perjalanan dari Jakarta ke Ujung Pandang. Api menjalar dari geladak kendaraan, dan dua hari kemudian kapal tenggelam. Menurut angka resmi, lebih dari 400 orang meninggal, tetapi banyak pihak menduga jumlahnya lebih besar. Peristiwa ini menjadi salah satu bencana laut terburuk di Indonesia.",
@@ -590,6 +610,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-190", judul: "KTT APEC di Bogor dan Deklarasi Bogor", tahun: "1994",
     mulai: 1994, akhir: 1994, lokasi: { nama: "Istana Bogor", lat: -6.6, lng: 106.8, presisi: "situs" },
     kategori: "diplomasi",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Istana_presiden_republik_Indonesia_di_Bogor.jpg", alt: "Istana Bogor", sumber: "Nafisathallah via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Pada 15 November 1994 para pemimpin negara Asia-Pasifik bertemu di Istana Bogor dan menyepakati target perdagangan dan investasi yang bebas dan terbuka.",
     cerita: {
       L1: "Pada 15 November 1994 Indonesia menjadi tuan rumah pertemuan para pemimpin Kerja Sama Ekonomi Asia-Pasifik atau APEC di Istana Bogor. Hadir antara lain Presiden Amerika Serikat Bill Clinton dan para pemimpin Jepang, Tiongkok, dan Australia. Pertemuan ini menghasilkan Deklarasi Bogor, yang menargetkan perdagangan bebas dan terbuka di kawasan Asia-Pasifik.",
@@ -619,6 +640,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-191", judul: "MRT Jakarta mulai beroperasi", tahun: "2019",
     mulai: 2013, akhir: 2019, lokasi: { nama: "Jalur Lebak Bulus–Bundaran HI, Jakarta", lat: -6.24, lng: 106.8, presisi: "kota" },
     kategori: "perdagangan", moda: "kereta",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/34/MRTset3.jpg", alt: "Kereta MRT Jakarta", sumber: "Alvin Imanuel via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pada Maret 2019 kereta Mass Rapid Transit pertama Indonesia mulai beroperasi di Jakarta, menghubungkan Lebak Bulus dan Bundaran Hotel Indonesia.",
     cerita: {
       L1: "Pada 24 Maret 2019 Presiden Joko Widodo meresmikan MRT Jakarta, kereta cepat dalam kota pertama di Indonesia. Jalur pertamanya sepanjang sekitar 16 kilometer menghubungkan Lebak Bulus di selatan Jakarta dengan Bundaran Hotel Indonesia di pusat kota, sebagian di atas tanah dan sebagian di bawah tanah. Layanan komersial dimulai pada awal April 2019.",
@@ -648,6 +670,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-192", judul: "KUHP nasional mulai berlaku", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Kementerian Hukum, Jakarta", lat: -6.22, lng: 106.83, presisi: "kota" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/69/Anggota_Komisi_III_DPR_RI_Taufik_Basari_saat_rapat_pembahasan_RUU_KUHP.jpg", alt: "Rapat pembahasan RUU KUHP di DPR", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 2 Januari 2026 Kitab Undang-Undang Hukum Pidana buatan bangsa sendiri mulai berlaku, menggantikan kitab pidana warisan Hindia Belanda yang dipakai lebih dari seratus tahun.",
     cerita: {
       L1: "Pada 2 Januari 2026 Indonesia mulai memakai Kitab Undang-Undang Hukum Pidana yang baru, yaitu Undang-Undang Nomor 1 Tahun 2023. Kitab ini menggantikan hukum pidana peninggalan pemerintah kolonial Belanda yang berlaku sejak 1918. Pengesahannya pada akhir 2022 sempat memicu protes, karena beberapa pasal dinilai bisa membatasi kebebasan berpendapat dan mencampuri urusan pribadi warga.",
@@ -677,6 +700,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-193", judul: "PP Tunas: pembatasan media sosial untuk anak", tahun: "2026",
     mulai: 2025, akhir: 2026, lokasi: { nama: "Kementerian Komunikasi dan Digital, Jakarta", lat: -6.18, lng: 106.82, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Online_age_verification_laws_by_country.png", alt: "Peta negara yang mengatur verifikasi usia daring", sumber: "Anotheroneoutthere3 via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Mulai 28 Maret 2026 anak di bawah 16 tahun dibatasi memakai sejumlah platform media sosial dan gim daring berdasarkan peraturan perlindungan anak di ruang digital.",
     cerita: {
       L1: "Pada 28 Maret 2026 pemerintah mulai menerapkan pembatasan akun media sosial bagi anak di bawah 16 tahun. Aturannya dikenal sebagai PP Tunas, peraturan pemerintah tentang perlindungan anak dalam sistem elektronik yang terbit pada 2025. Platform seperti Facebook, Instagram, Threads, X, TikTok, YouTube, Bigo Live, dan Roblox wajib menyesuaikan diri.",
@@ -706,6 +730,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-194", judul: "Kepala BGN dicopot di tengah kasus MBG", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Badan Gizi Nasional, Jakarta", lat: -6.23, lng: 106.83, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/77/Kepala_Badan_Gizi_Nasional%2C_Dadan_Hindayana_%28cropped%29.png", alt: "Dadan Hindayana, Kepala Badan Gizi Nasional", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada Juni 2026 Kepala Badan Gizi Nasional Dadan Hindayana diberhentikan dan kemudian ditahan bersama dua wakilnya, di tengah kritik atas kasus keracunan program Makan Bergizi Gratis.",
     cerita: {
       L1: "Pada 2 Juni 2026 Presiden Prabowo memberhentikan Dadan Hindayana dari jabatan Kepala Badan Gizi Nasional, lembaga yang menjalankan program Makan Bergizi Gratis. Sehari kemudian Dadan dan dua wakil kepala badan itu ditahan. Peristiwa ini terjadi setelah berbulan-bulan kritik terhadap kasus keracunan makanan dan pengelolaan anggaran program.",
@@ -735,6 +760,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-195", judul: "Rupiah anjlok, BBM naik, dan protes mahasiswa", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Kawasan Medan Merdeka, Jakarta", lat: -6.175, lng: 106.827, presisi: "kota" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/1e/15_June_2026_student_protest_in_Southern_Sumatra.jpg", alt: "Unjuk rasa mahasiswa di Sumatra Selatan, 15 Juni 2026", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada Juni 2026 rupiah menyentuh rekor terlemah di atas Rp18.000 per dolar, harga BBM nonsubsidi naik tajam, dan mahasiswa turun ke jalan; pada Oktober bursa saham mengalami kejatuhan harian terdalam sejak 1998.",
     cerita: {
       L1: "Pada 4 Juni 2026 nilai tukar rupiah jatuh ke rekor terlemah, sekitar Rp18.028 per dolar Amerika. Enam hari kemudian harga bensin nonsubsidi seperti Pertamax naik dari Rp12.300 menjadi Rp16.250 per liter. Mahasiswa di Jakarta, Bandung, Sumatra Utara, dan Sumatra Selatan berdemonstrasi pada 12 sampai 15 Juni. Pada Oktober indeks saham anjlok lebih dari sebelas persen dalam sehari.",
@@ -764,6 +790,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-196", judul: "Vonis Nadiem Makarim dalam kasus Chromebook", tahun: "2026",
     mulai: 2025, akhir: 2026, lokasi: { nama: "Pengadilan Tipikor Jakarta Pusat", lat: -6.16, lng: 106.85, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nadiem_Minister.jpg", alt: "Nadiem Makarim saat menjabat menteri", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 30 Juni 2026 mantan Menteri Pendidikan Nadiem Makarim divonis sepuluh tahun penjara dalam perkara korupsi pengadaan laptop Chromebook untuk sekolah.",
     cerita: {
       L1: "Pada 30 Juni 2026 Pengadilan Tindak Pidana Korupsi Jakarta menjatuhkan hukuman sepuluh tahun penjara kepada Nadiem Makarim. Nadiem adalah pendiri Gojek yang menjadi Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi pada 2019 sampai 2024. Ia dinyatakan bersalah dalam perkara pengadaan laptop Chromebook untuk sekolah-sekolah di seluruh Indonesia.",
@@ -793,6 +820,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-197", judul: "Gempa Flores 2026", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Lepas pantai utara Nagekeo, Flores", lat: -8.36, lng: 121.5, presisi: "kawasan" },
     kategori: "budaya", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/81/Building_Destroyed_in_the_Flores_earthquake_2026_%28cropped%29.jpg", alt: "Bangunan rusak akibat gempa Flores 2026", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 15 Agustus 2026 gempa bermagnitudo 7,7 mengguncang Flores bagian tengah, menewaskan sekitar 135 orang dan merusak banyak bangunan di Nagekeo dan sekitarnya.",
     cerita: {
       L1: "Pada 15 Agustus 2026 gempa kuat bermagnitudo 7,7 mengguncang Pulau Flores, Nusa Tenggara Timur. Pusat gempa berada sekitar 30 kilometer di timur laut Mbay, ibu kota Kabupaten Nagekeo. Sekitar 135 orang meninggal, banyak warga terluka, dan ribuan orang mengungsi. Gempa ini menjadi salah satu bencana terbesar di Indonesia pada 2026.",
@@ -822,6 +850,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-198", judul: "Kebakaran hutan dan kabut asap 2026", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Kalimantan Tengah", lat: -2.21, lng: 113.92, presisi: "kawasan" },
     kategori: "diplomasi", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d8/September_1%2C_2026_UTC%2C_Southeast_Asia_Haze_NOAA_Imagery.jpg", alt: "Citra satelit kabut asap di Asia Tenggara, 1 September 2026", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Dari Agustus hingga November 2026 kebakaran hutan dan lahan melanda Kalimantan, Sumatra, dan Papua Selatan; kabut asap menyebar ke negara tetangga dan ratusan ribu warga menderita infeksi saluran pernapasan.",
     cerita: {
       L1: "Pada Agustus 2026 kebakaran hutan dan lahan di Kalimantan memasuki fase kritis. Api kemudian juga meluas di Sumatra Selatan dan Papua Selatan. Kabut asap menutup kota-kota, sekolah diliburkan, dan lebih dari 330 ribu kasus infeksi saluran pernapasan tercatat. Malaysia dan Brunei meminta penanganan bersama melalui mekanisme ASEAN.",
@@ -851,6 +880,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-199", judul: "Gibran mundur, MPR memilih wakil presiden baru", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Gedung MPR/DPR, Senayan, Jakarta", lat: -6.21, lng: 106.80, presisi: "kota" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/60/Chairman_of_the_MPR_RI_Ahmad_Muzani_received_Gibran_Rakabuming_Raka%27s_letter_of_resignation_from_the_position_of_Vice_President_of_the_Republic_of_Indonesia.jpg", alt: "Ketua MPR Ahmad Muzani menerima Gibran Rakabuming Raka", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada November 2026 Wakil Presiden Gibran Rakabuming Raka mengundurkan diri di tengah kontroversi ijazah SMA-nya; pada 11 Desember MPR memilih Andi Amran Sulaiman sebagai wakil presiden.",
     cerita: {
       L1: "Pada 10 November 2026 Wakil Presiden Gibran Rakabuming Raka mengumumkan pengunduran dirinya, dan dua hari kemudian ia resmi berhenti. Pengunduran diri itu terjadi setelah berbulan-bulan kontroversi tentang ijazah sekolah menengahnya. Pada 11 Desember 2026 Majelis Permusyawaratan Rakyat memilih Andi Amran Sulaiman, yang saat itu Menteri Pertanian, sebagai wakil presiden baru.",
@@ -880,6 +910,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-200", judul: "UU Perampasan Aset disahkan", tahun: "2026",
     mulai: 2008, akhir: 2026, lokasi: { nama: "Gedung DPR, Senayan, Jakarta", lat: -6.2095, lng: 106.801, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/58/DPR-MPR_building_complex.jpg", alt: "Kompleks gedung DPR/MPR di Senayan", sumber: "Puspita Nasution via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pada 19 November 2026 DPR mengesahkan Undang-Undang Perampasan Aset, yang memungkinkan negara merampas harta hasil kejahatan tanpa harus menunggu putusan pidana terhadap pelakunya.",
     cerita: {
       L1: "Pada 19 November 2026 DPR mengesahkan Undang-Undang Perampasan Aset. Undang-undang ini memungkinkan negara mengambil harta yang diduga berasal dari kejahatan, seperti korupsi dan pencucian uang, tanpa harus menunggu pelakunya dihukum. Rancangannya sudah disusun sejak 2008 tetapi bertahun-tahun tertunda, sampai desakan demonstrasi membuatnya kembali dibahas. Pengesahannya disambut gembira para pegiat antikorupsi.",
@@ -909,6 +940,7 @@ export const EVENTS3C: SejarahEvent[] = [
     id: "evt3-201", judul: "Tempe diakui UNESCO", tahun: "2026",
     mulai: 2026, akhir: 2026, lokasi: { nama: "Jawa Tengah", lat: -7.15, lng: 110.4, presisi: "pulau" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Tempeh_%288681605421%29.jpg", alt: "Tempe", sumber: "Veganbaking.net from USA via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Pada 1 Desember 2026 UNESCO memasukkan budaya tempe Indonesia ke dalam daftar Warisan Budaya Takbenda Kemanusiaan.",
     cerita: {
       L1: "Pada 1 Desember 2026 UNESCO mengakui budaya tempe sebagai Warisan Budaya Takbenda Kemanusiaan dari Indonesia. Tempe adalah makanan dari kedelai yang difermentasi dengan jamur hingga menyatu menjadi padat. Pengakuan ini mencakup pengetahuan membuat tempe, alat dan ragi tradisional, serta peran tempe dalam kehidupan sehari-hari masyarakat.",

@@ -6,6 +6,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-142", judul: "Perang Tondano di Minahasa", tahun: "1808–1809",
     mulai: 1808, akhir: 1809, lokasi: { nama: "Minawanua, tepi Danau Tondano, Minahasa", lat: 1.3, lng: 124.91, presisi: "kawasan" },
     kategori: "perang", moda: "perahu",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d2/COLLECTIE_TROPENMUSEUM_Dorpsgezicht_te_Tondano_noord-Celebes._TMnr_60008303.jpg", alt: "Pemandangan desa di Tondano, Minahasa, pada masa kolonial", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Para pemimpin walak Minahasa menolak menyerahkan pemuda untuk dijadikan serdadu Belanda dan bertahan di benteng di Danau Tondano.",
     cerita: {
       L1: "Pada 1808 pemerintah Hindia Belanda di bawah Daendels membutuhkan banyak serdadu untuk menghadapi Inggris. Para kepala walak di Minahasa diminta menyerahkan pemuda untuk dilatih menjadi tentara. Sebagian kepala walak menolak, lalu bertahan di permukiman Minawanua di tepi Danau Tondano. Pengepungan berlangsung berbulan-bulan dan benteng itu baru jatuh pada Agustus 1809. Peristiwa ini kemudian dikenang sebagai Perang Tondano II.",
@@ -35,6 +36,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-143", judul: "Kebun Raya Bogor didirikan", tahun: "1817",
     mulai: 1817, akhir: 1817, lokasi: { nama: "Kebun Raya Bogor (Buitenzorg)", lat: -6.597, lng: 106.799, presisi: "situs" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/f4/Bogor_Botanical_Gardens_Java18.jpg", alt: "Kebun Raya Bogor", sumber: "Arabsalam via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Kebun botani di halaman istana Buitenzorg menjadi pusat penelitian tumbuhan tropis sekaligus tempat uji tanaman perkebunan.",
     cerita: {
       L1: "Pada 18 Mei 1817 kebun botani resmi didirikan di samping istana gubernur jenderal di Buitenzorg, nama lama Bogor. Pendirinya adalah ahli botani Jerman-Belanda Caspar Georg Carl Reinwardt. Kebun ini mengumpulkan tumbuhan dari seluruh Nusantara dan dunia, lalu berkembang menjadi pusat penelitian tumbuhan tropis yang terkenal. Koleksinya kini mencakup belasan ribu tumbuhan.",
@@ -64,6 +66,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-144", judul: "Perang Bali dan benteng Jagaraga", tahun: "1846–1849",
     mulai: 1846, akhir: 1849, lokasi: { nama: "Jagaraga, Buleleng, Bali", lat: -8.115, lng: 115.165, presisi: "kawasan" },
     kategori: "perang", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/be/Het_zevende_bataljon_tot_de_aanval_oprukkend.jpg", alt: "Batalion ketujuh maju menyerang dalam perang di Bali", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Belanda mengirim tiga ekspedisi ke Bali utara untuk menghapus hak tawan karang; perlawanan dipimpin Patih Jelantik dari benteng Jagaraga.",
     cerita: {
       L1: "Raja-raja Bali memegang hak tawan karang, yaitu hak menyita kapal yang terdampar di pantai mereka. Belanda menuntut hak itu dihapus dan meminta pengakuan kekuasaan. Kerajaan Buleleng menolak, sehingga Belanda mengirim ekspedisi pada 1846, 1848, dan 1849. Patih Jelantik memimpin pertahanan di benteng Jagaraga, yang baru jatuh pada ekspedisi ketiga. Bali selatan baru ditaklukkan puluhan tahun kemudian.",
@@ -93,6 +96,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-145", judul: "Raden Saleh melukis Penangkapan Pangeran Diponegoro", tahun: "1857",
     mulai: 1857, akhir: 1857, lokasi: { nama: "Batavia", lat: -6.135, lng: 106.813, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Raden_Saleh_-_Diponegoro_arrest.jpg", alt: "Lukisan Penangkapan Pangeran Diponegoro karya Raden Saleh", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pelukis Jawa terkemuka membuat versi tandingan atas lukisan Belanda tentang penangkapan Diponegoro.",
     cerita: {
       L1: "Raden Saleh adalah pelukis Jawa yang belajar di Eropa selama lebih dari dua puluh tahun. Setelah pulang ke Jawa, ia menyelesaikan lukisan Penangkapan Pangeran Diponegoro pada 1857. Lukisan ini menggambarkan peristiwa di Magelang tahun 1830, tetapi dengan sudut pandang yang berbeda dari lukisan pelukis Belanda Nicolaas Pieneman. Lukisan itu kini menjadi koleksi Istana Kepresidenan.",
@@ -122,6 +126,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-146", judul: "Perlawanan Sultan Thaha Syaifuddin di Jambi", tahun: "1858–1904",
     mulai: 1858, akhir: 1904, lokasi: { nama: "Jambi dan hulu Batanghari", lat: -1.6, lng: 103.61, presisi: "kawasan" },
     kategori: "perang", moda: "perahu",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/24/Sultan_Thaha_Syaifuddin.jpg", alt: "Sultan Thaha Syaifuddin dari Jambi", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sultan Jambi menolak perjanjian yang membatasi kedaulatannya dan memimpin perlawanan dari hulu sungai selama lebih dari 40 tahun.",
     cerita: {
       L1: "Sultan Thaha Syaifuddin naik takhta Jambi pada 1855. Ia menolak memperbarui perjanjian dengan Belanda yang membatasi kekuasaan kesultanan. Pada 1858 Belanda menyerang istana dan mengangkat sultan lain. Thaha mundur ke daerah hulu Sungai Batanghari dan tetap memimpin perlawanan sampai ia wafat pada 1904. Ia dikenal sebagai sultan yang tidak pernah menyerah.",
@@ -151,6 +156,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-147", judul: "Pelabuhan Tanjung Priok dibuka", tahun: "1886",
     mulai: 1877, akhir: 1886, lokasi: { nama: "Tanjung Priok, Batavia", lat: -6.104, lng: 106.88, presisi: "situs" },
     kategori: "perdagangan", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/dc/Port_of_Tanjung_Priok_in_1908.jpg", alt: "Pelabuhan Tanjung Priok pada 1908", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pelabuhan modern dibangun di timur Batavia karena kapal uap besar tidak bisa lagi berlabuh di Sunda Kelapa yang dangkal.",
     cerita: {
       L1: "Setelah Terusan Suez dibuka pada 1869, kapal uap dari Eropa datang ke Hindia Belanda lebih cepat dan lebih sering. Pelabuhan lama Sunda Kelapa terlalu dangkal untuk kapal besar. Karena itu pemerintah membangun pelabuhan baru di Tanjung Priok sejak 1877, dan pelabuhan itu mulai dipakai pada 1886. Sampai sekarang Tanjung Priok adalah pelabuhan terbesar Indonesia.",
@@ -180,6 +186,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-148", judul: "KPM menguasai pelayaran antarpulau", tahun: "1888–1891",
     mulai: 1888, akhir: 1891, lokasi: { nama: "Batavia, pusat jaringan KPM", lat: -6.13, lng: 106.83, presisi: "kota" },
     kategori: "perdagangan", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/06/COLLECTIE_TROPENMUSEUM_De_raderboot_Negara_van_de_KPM_op_de_Barito-rivier_TMnr_60018688.jpg", alt: "Kapal roda KPM Negara di Sungai Barito", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Perusahaan pelayaran Belanda KPM mendapat kontrak pemerintah dan menyatukan jalur kapal uap di seluruh Nusantara.",
     cerita: {
       L1: "Koninklijke Paketvaart-Maatschappij atau KPM didirikan pada 1888 dan mulai berlayar pada 1891. Perusahaan ini mendapat kontrak pemerintah untuk mengangkut pos, pegawai, tentara, dan barang ke berbagai pulau. Kapal-kapal KPM menghubungkan pelabuhan besar dan kecil, sehingga jaringan pelayaran Nusantara semakin terpusat di bawah kendali Belanda. Setelah kemerdekaan, armada dan jalurnya menjadi dasar perusahaan pelayaran Pelni.",
@@ -209,6 +216,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-149", judul: "Sekolah Dokter Jawa menjadi STOVIA", tahun: "1898–1902",
     mulai: 1898, akhir: 1902, lokasi: { nama: "Weltevreden, Batavia", lat: -6.177, lng: 106.84, presisi: "situs" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/80/COLLECTIE_TROPENMUSEUM_Leerlingen_van_de_School_tot_Opleiding_van_Indische_Artsen_%28STOVIA%29_Doctor_Jawa_TMnr_60047128.jpg", alt: "Siswa Sekolah Dokter Jawa di Batavia", sumber: "Tropenmuseum via Wikimedia Commons · domain publik" },
     ringkas: "Pendidikan dokter bumiputra di Batavia diubah menjadi STOVIA, sekolah yang kemudian melahirkan banyak tokoh pergerakan.",
     cerita: {
       L1: "Sejak 1851 Batavia punya sekolah untuk melatih juru kesehatan bumiputra yang disebut Sekolah Dokter Jawa. Sekolah ini diperbarui dan pada 1898 sampai 1902 berubah menjadi STOVIA, singkatan dari School tot Opleiding van Inlandsche Artsen. Banyak pelajarnya kemudian menjadi tokoh pergerakan nasional, termasuk para pendiri Budi Utomo pada 1908. Gedungnya kini menjadi Museum Kebangkitan Nasional.",
@@ -238,6 +246,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-150", judul: "Ekspedisi Belanda ke Bone dan Sulawesi Selatan", tahun: "1905–1906",
     mulai: 1905, akhir: 1906, lokasi: { nama: "Watampone, Bone", lat: -4.54, lng: 120.33, presisi: "kota" },
     kategori: "perang", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/85/COLLECTIE_TROPENMUSEUM_Paleis_van_de_vorstin_van_Bone_op_Celebes_TMnr_60015648.jpg", alt: "Istana penguasa Bone di Sulawesi Selatan", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Belanda menaklukkan Bone, Gowa, dan kerajaan-kerajaan lain di Sulawesi Selatan dalam satu ekspedisi besar.",
     cerita: {
       L1: "Pada 1905 Belanda menuntut Kerajaan Bone menyerahkan hak memungut bea di pelabuhannya. Raja Bone, La Pawawoi Karaeng Segeri, menolak. Belanda mengirim ekspedisi militer besar, merebut Watampone, dan menangkap raja. Setelah itu Gowa dan kerajaan-kerajaan lain di Sulawesi Selatan juga ditaklukkan, sehingga seluruh daerah itu berada di bawah Belanda. Ekspedisi ini mengakhiri kemerdekaan kerajaan-kerajaan Bugis dan Makassar.",
@@ -267,6 +276,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-151", judul: "Tirto Adhi Soerjo menerbitkan Medan Prijaji", tahun: "1907",
     mulai: 1907, akhir: 1912, lokasi: { nama: "Bandung", lat: -6.917, lng: 107.609, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Medan_Prijaji.jpg", alt: "Halaman surat kabar Medan Prijaji", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Surat kabar milik bumiputra yang memakai bahasa Melayu dan membela pembaca dari perlakuan sewenang-wenang pejabat.",
     cerita: {
       L1: "Pada 1907 Tirto Adhi Soerjo mendirikan surat kabar Medan Prijaji di Bandung. Surat kabar ini dimiliki, dikelola, dan ditulis oleh orang bumiputra, memakai bahasa Melayu, dan berani mengkritik pejabat kolonial. Tirto kemudian dikenal sebagai salah satu pelopor pers nasional Indonesia. Tirto juga ikut merintis organisasi dagang bumiputra yang menjadi cikal bakal Sarekat Islam.",
@@ -296,6 +306,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-152", judul: "Indische Partij dan Tiga Serangkai", tahun: "1912–1913",
     mulai: 1912, akhir: 1913, lokasi: { nama: "Bandung", lat: -6.914, lng: 107.611, presisi: "kota" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8e/E.F.E_Douwes_Dekker%2C_Lukisan_Revolusi_Rakjat_Indonesia_%281949%29.jpg", alt: "Ernest Douwes Dekker, salah satu Tiga Serangkai", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Partai politik pertama di Hindia Belanda yang terang-terangan menuntut kemerdekaan, didirikan oleh Douwes Dekker, Tjipto Mangoenkoesoemo, dan Soewardi Soerjaningrat.",
     cerita: {
       L1: "Pada 25 Desember 1912 Indische Partij didirikan di Bandung. Pendirinya dikenal sebagai Tiga Serangkai: Ernest Douwes Dekker, Tjipto Mangoenkoesoemo, dan Soewardi Soerjaningrat. Partai ini menyerukan bahwa semua orang yang menganggap Hindia sebagai tanah airnya harus bersatu dan memerintah diri sendiri. Pemerintah kolonial menolak mengakuinya, dan ketiga pendirinya dibuang ke Belanda pada 1913.",
@@ -325,6 +336,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-153", judul: "Volksraad dibuka di Batavia", tahun: "1918",
     mulai: 1918, akhir: 1942, lokasi: { nama: "Gedung Volksraad, Pejambon, Batavia", lat: -6.172, lng: 106.836, presisi: "situs" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/c/cc/COLLECTIE_TROPENMUSEUM_Het_gebouw_van_de_Volksraad_te_Batavia_gelegen_in_het_Hertogspark_tussen_het_Koningsplein-Oost_en_Waterlooplein_TMnr_60010973.jpg", alt: "Gedung Volksraad di Batavia", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Dewan Rakyat kolonial dibuka dengan sebagian anggota bumiputra, tetapi hanya berwenang memberi nasihat.",
     cerita: {
       L1: "Pada 18 Mei 1918 Volksraad atau Dewan Rakyat dibuka di Batavia. Anggotanya terdiri atas orang Eropa, bumiputra, dan Timur Asing, sebagian dipilih dan sebagian diangkat. Volksraad hanya boleh memberi nasihat kepada gubernur jenderal, tetapi menjadi tempat para tokoh pergerakan menyuarakan kritik secara terbuka. Gedungnya kemudian dipakai untuk sidang BPUPKI pada 1945.",
@@ -354,6 +366,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-154", judul: "Pemogokan buruh kereta api VSTP", tahun: "1923",
     mulai: 1923, akhir: 1923, lokasi: { nama: "Semarang", lat: -6.967, lng: 110.42, presisi: "kota" },
     kategori: "politik", moda: "kereta",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Semaun_Suara_Merdeka_5_February_1955_p2.jpg", alt: "Semaun, pemimpin serikat buruh kereta api", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Serikat buruh kereta api dan trem melancarkan pemogokan besar di Jawa; pemerintah menjawab dengan penangkapan dan larangan mogok.",
     cerita: {
       L1: "Pada Mei 1923 ribuan pegawai kereta api dan trem di Jawa melakukan pemogokan. Mereka tergabung dalam VSTP, serikat buruh yang berpusat di Semarang dan dipimpin Semaun. Buruh menuntut perbaikan upah dan menolak pemotongan gaji di tengah krisis ekonomi. Pemerintah kolonial menangkap Semaun, memecat ribuan pekerja, dan membuat aturan yang melarang pemogokan.",
@@ -383,6 +396,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-155", judul: "Pujangga Baru dan Polemik Kebudayaan", tahun: "1933–1935",
     mulai: 1933, akhir: 1935, lokasi: { nama: "Batavia", lat: -6.18, lng: 106.83, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cover_Poedjangga_Baroe_1937.jpg", alt: "Sampul majalah Poedjangga Baroe tahun 1937", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Majalah sastra Pujangga Baru lahir, lalu para cendekiawan berdebat terbuka tentang arah kebudayaan Indonesia: meniru Barat atau berakar pada tradisi.",
     cerita: {
       L1: "Pada 1933 Sutan Takdir Alisjahbana, Armijn Pane, dan Amir Hamzah mendirikan majalah Pujangga Baru. Majalah ini memuat puisi, cerita, dan esai dalam bahasa Indonesia. Pada 1935 terjadi perdebatan terbuka di surat kabar dan majalah tentang arah kebudayaan bangsa. Perdebatan itu kemudian dikenal sebagai Polemik Kebudayaan. Perdebatan itu masih sering dibahas sampai sekarang.",
@@ -412,6 +426,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-156", judul: "Pemberontakan di kapal De Zeven Provinciën", tahun: "1933",
     mulai: 1933, akhir: 1933, lokasi: { nama: "Olehleh (Ulee Lheue), Aceh, lalu perairan barat Sumatra", lat: 5.56, lng: 95.29, presisi: "kawasan" },
     kategori: "perang", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/42/Muiterij_op_het_Nederlandse_marineschip_De_Zeven_Provinci%C3%ABn%2C_1933%2C_SFA022003671.jpg", alt: "Pemberontakan di kapal De Zeven Provinciën, 1933", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Awak kapal perang Belanda, sebagian besar bumiputra, mengambil alih kapal sebagai protes atas pemotongan gaji; kapal itu dihentikan dengan bom dari udara.",
     cerita: {
       L1: "Pada 4 Februari 1933 awak kapal perang De Zeven Provinciën mengambil alih kapal ketika berlabuh di dekat Olehleh, Aceh. Mereka memprotes pemotongan gaji akibat krisis ekonomi. Kapal berlayar di sepanjang pantai barat Sumatra. Pada 10 Februari pesawat Belanda menjatuhkan bom ke kapal itu, dan 23 awak tewas. Para pemimpinnya kemudian dihukum penjara berat.",
@@ -441,6 +456,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-157", judul: "Sukarno dibuang ke Ende dan Bengkulu", tahun: "1934–1942",
     mulai: 1934, akhir: 1942, lokasi: { nama: "Ende, Flores", lat: -8.845, lng: 121.663, presisi: "kota" },
     kategori: "politik", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Pohon_Sukun_Bung_Karno_di_Ende.jpg", alt: "Pohon sukun tempat Bung Karno merenung di Ende", sumber: "Iskandar Hale Usman via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pemerintah kolonial mengasingkan Sukarno ke Ende dan kemudian Bengkulu, jauh dari pusat pergerakan di Jawa.",
     cerita: {
       L1: "Sukarno ditangkap lagi pada Agustus 1933 karena kegiatan politiknya bersama Partindo. Tanpa pengadilan, gubernur jenderal memutuskan membuangnya ke Ende di Flores. Ia tiba di sana pada awal 1934 bersama keluarganya dan tinggal empat tahun. Pada 1938 ia dipindahkan ke Bengkulu, tempat ia tinggal sampai Jepang datang pada 1942. Ia baru kembali ke Jawa setelah Jepang datang.",
@@ -470,6 +486,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-158", judul: "Hatta dan Sjahrir di Banda Neira", tahun: "1936–1942",
     mulai: 1936, akhir: 1942, lokasi: { nama: "Banda Neira, Maluku", lat: -4.525, lng: 129.9, presisi: "kota" },
     kategori: "politik", moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bandaneira-0039.JPG", alt: "Banda Neira, tempat pembuangan Hatta dan Sjahrir", sumber: "Anton Leddin via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Setelah setahun di kamp Boven Digul, Mohammad Hatta dan Sutan Sjahrir dipindahkan ke Banda Neira dan mengajar anak-anak setempat.",
     cerita: {
       L1: "Mohammad Hatta dan Sutan Sjahrir ditangkap pada 1934 karena memimpin Pendidikan Nasional Indonesia. Mereka mula-mula dibuang ke kamp Boven Digul di Papua. Pada 1936 keduanya dipindahkan ke Banda Neira di Maluku. Di sana mereka tinggal sampai awal 1942, membaca, menulis, dan mengajar anak-anak Banda. Rumah pengasingan mereka kini menjadi situs sejarah.",
@@ -499,6 +516,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-159", judul: "Petisi Soetardjo di Volksraad", tahun: "1936–1938",
     mulai: 1936, akhir: 1938, lokasi: { nama: "Gedung Volksraad, Batavia", lat: -6.171, lng: 106.835, presisi: "situs" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Soetardjo_Kartohadikoesoemo%2C_Djawa_Baroe_%281943%29%2C_p5.jpg", alt: "Soetardjo Kartohadikoesoemo, pengusul Petisi Soetardjo", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Usul moderat agar Hindia Belanda diberi pemerintahan sendiri secara bertahap dalam sepuluh tahun disetujui Volksraad tetapi ditolak Belanda.",
     cerita: {
       L1: "Pada Juli 1936 Soetardjo Kartohadikoesoemo, anggota Volksraad, mengajukan petisi kepada pemerintah Belanda. Ia meminta diadakan konferensi untuk merencanakan pemerintahan sendiri bagi Hindia Belanda dalam waktu sepuluh tahun, tetap di dalam ikatan Kerajaan Belanda. Volksraad menyetujui petisi itu, tetapi pemerintah Belanda menolaknya pada 1938. Penolakan itu mengecewakan kaum pergerakan yang moderat.",
@@ -528,6 +546,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-160", judul: "GAPI dan tuntutan Indonesia Berparlemen", tahun: "1939–1941",
     mulai: 1939, akhir: 1941, lokasi: { nama: "Batavia", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/53/Muhammad_Husni_Thamrin.png", alt: "Mohammad Husni Thamrin", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Partai-partai pergerakan bergabung dalam GAPI dan menuntut parlemen yang dipilih rakyat; Kongres Rakyat Indonesia mengukuhkan bendera, lagu, dan bahasa nasional.",
     cerita: {
       L1: "Pada 21 Mei 1939 beberapa partai pergerakan membentuk Gabungan Politik Indonesia atau GAPI. Mereka menuntut Indonesia Berparlemen, yaitu parlemen yang dipilih rakyat dan pemerintah yang bertanggung jawab kepadanya. Pada Desember 1939 GAPI menyelenggarakan Kongres Rakyat Indonesia, yang menetapkan Merah Putih, Indonesia Raya, dan bahasa Indonesia sebagai lambang bangsa.",
@@ -557,6 +576,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-161", judul: "Pertempuran Laut Jawa", tahun: "1942",
     mulai: 1942, akhir: 1942, lokasi: { nama: "Laut Jawa, utara Surabaya", lat: -6.2, lng: 112.4, presisi: "kawasan" },
     kategori: "perang", moda: "kapal-eropa",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/46/Aerial_view_of_HNLMS_Java_%28cropped%29.jpg", alt: "Kapal penjelajah Belanda HNLMS Java, yang tenggelam dalam Pertempuran Laut Jawa", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Armada gabungan Sekutu di bawah Laksamana Karel Doorman dihancurkan Jepang, membuka jalan pendaratan di Jawa.",
     cerita: {
       L1: "Pada 27 Februari 1942 armada gabungan Belanda, Inggris, Amerika Serikat, dan Australia bertempur melawan armada Jepang di Laut Jawa. Sekutu dipimpin Laksamana Muda Karel Doorman. Dalam pertempuran yang berlangsung sampai malam, sebagian besar kapal Sekutu tenggelam dan Doorman gugur. Beberapa hari kemudian Jepang mendarat di Jawa. Kekalahan ini mengakhiri kekuasaan Belanda di Jawa.",
@@ -586,6 +606,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-162", judul: "Peristiwa Rengasdengklok", tahun: "1945",
     mulai: 1945, akhir: 1945, lokasi: { nama: "Rengasdengklok, Karawang", lat: -6.157, lng: 107.298, presisi: "situs" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Rumah_persembunyian.jpg", alt: "Rumah persembunyian Sukarno dan Hatta di Rengasdengklok", sumber: "Nelly via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Para pemuda membawa Sukarno dan Hatta ke Rengasdengklok untuk mendesak proklamasi segera, sehari sebelum kemerdekaan dinyatakan.",
     cerita: {
       L1: "Pada 15 Agustus 1945 Jepang menyerah kepada Sekutu. Para pemuda di Jakarta ingin kemerdekaan segera diproklamasikan tanpa menunggu Jepang. Sukarno dan Hatta ingin menunggu rapat PPKI. Pada dini hari 16 Agustus para pemuda membawa keduanya ke markas PETA di Rengasdengklok, Karawang. Malamnya mereka kembali ke Jakarta, dan proklamasi dibacakan keesokan paginya.",
@@ -615,6 +636,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-163", judul: "Puputan Margarana", tahun: "1946",
     mulai: 1946, akhir: 1946, lokasi: { nama: "Desa Marga, Tabanan, Bali", lat: -8.47, lng: 115.15, presisi: "situs" },
     kategori: "perang",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/1a/Lukisan_I_Gusti_Ngurah.jpg", alt: "Lukisan I Gusti Ngurah Rai", sumber: "Hardjanto via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pasukan Ciung Wanara pimpinan I Gusti Ngurah Rai bertempur habis-habisan melawan Belanda di Marga; hampir seluruh pasukan gugur.",
     cerita: {
       L1: "Pada 20 November 1946 pasukan Ciung Wanara di bawah Letnan Kolonel I Gusti Ngurah Rai terkepung tentara Belanda di Desa Marga, Tabanan. Mereka menolak menyerah dan bertempur sampai titik darah penghabisan. Ngurah Rai dan sekitar sembilan puluh enam anggota pasukannya gugur. Peristiwa ini dikenal sebagai Puputan Margarana. Ngurah Rai kemudian menjadi pahlawan nasional.",
@@ -644,6 +666,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-164", judul: "Proklamasi Republik Maluku Selatan", tahun: "1950",
     mulai: 1950, akhir: 1950, lokasi: { nama: "Ambon", lat: -3.695, lng: 128.18, presisi: "kota" },
     kategori: "politik", moda: "kapal-eropa",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/05/Aankomst_van_Ambonnezen_in_Nederland_Weeknummer%2C_51-13_-_Open_Beelden_-_16551.ogv", alt: "Kedatangan warga Maluku di Belanda pada 1951", sumber: "Wikimedia Commons · CC BY-SA 3.0 nl" },
     ringkas: "Sekelompok bekas pejabat Negara Indonesia Timur dan anggota KNIL memproklamasikan Republik Maluku Selatan; pemerintah RI menumpasnya lewat operasi militer.",
     cerita: {
       L1: "Pada 25 April 1950 Republik Maluku Selatan atau RMS diproklamasikan di Ambon. Tokoh utamanya adalah Dr. Christiaan Soumokil, bekas jaksa agung Negara Indonesia Timur. Mereka menolak bergabung dengan negara kesatuan Republik Indonesia. Pemerintah pusat mengirim pasukan, dan Ambon direbut pada November 1950. Sisa pasukannya bertahan di Pulau Seram selama bertahun-tahun.",
@@ -673,6 +696,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-165", judul: "Deklarasi Djuanda dan wawasan Nusantara", tahun: "1957",
     mulai: 1957, akhir: 1982, lokasi: { nama: "Jakarta", lat: -6.175, lng: 106.827, presisi: "kota" },
     kategori: "diplomasi", penting: true, moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Djuanda_Kartawidjaja_1962.jpg", alt: "Perdana Menteri Djuanda Kartawidjaja", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Indonesia menyatakan bahwa laut di antara pulau-pulaunya adalah bagian wilayah nasional, gagasan yang 25 tahun kemudian diakui hukum laut internasional.",
     cerita: {
       L1: "Pada 13 Desember 1957 Perdana Menteri Djuanda Kartawidjaja mengumumkan bahwa semua laut di antara pulau-pulau Indonesia adalah bagian dari wilayah Indonesia. Sebelumnya, laut wilayah hanya selebar tiga mil dari setiap pantai, sehingga ada laut bebas di tengah-tengah Nusantara. Pernyataan ini dikenal sebagai Deklarasi Djuanda dan menjadi dasar konsep negara kepulauan.",
@@ -702,6 +726,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-166", judul: "Nasionalisasi perusahaan Belanda", tahun: "1957–1959",
     mulai: 1957, akhir: 1959, lokasi: { nama: "Jakarta", lat: -6.17, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Indonesian_soldiers_guarding_KPM_office_after_seizure%2C_Angkatan_Darat_%281958-01%29%2C_p31.jpg", alt: "Tentara menjaga kantor KPM setelah diambil alih", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Buruh mengambil alih perusahaan Belanda setelah PBB menolak membahas Irian Barat; tentara lalu mengendalikannya dan perusahaan itu dinasionalisasi.",
     cerita: {
       L1: "Pada Desember 1957 serikat buruh mengambil alih perusahaan-perusahaan Belanda di Indonesia, mulai dari perusahaan pelayaran KPM. Aksi ini terjadi setelah Sidang Umum PBB menolak membahas sengketa Irian Barat. Tentara kemudian mengambil alih pengelolaan, dan pada 1958 pemerintah mengesahkan undang-undang nasionalisasi. Puluhan ribu warga Belanda meninggalkan Indonesia. Perusahaan-perusahaan itu menjadi perusahaan negara.",
@@ -731,6 +756,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-167", judul: "Asian Games IV di Jakarta", tahun: "1962",
     mulai: 1962, akhir: 1962, lokasi: { nama: "Gelora Bung Karno, Senayan, Jakarta", lat: -6.218, lng: 106.802, presisi: "situs" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Asian_Games_1962_stamp_of_Indonesia_20.jpg", alt: "Perangko Asian Games IV Jakarta 1962", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Jakarta menjadi tuan rumah Asian Games dengan kompleks olahraga Senayan, Hotel Indonesia, dan siaran televisi pertama.",
     cerita: {
       L1: "Pada 24 Agustus sampai 4 September 1962 Jakarta menjadi tuan rumah Asian Games IV. Untuk acara ini dibangun kompleks olahraga Senayan dengan stadion utama berkapasitas sangat besar, Hotel Indonesia, dan jembatan Semanggi. Televisi Republik Indonesia juga mulai siaran pada hari pembukaan. Indonesia meraih banyak medali dan menempati urutan kedua perolehan medali.",
@@ -760,6 +786,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-168", judul: "GANEFO di Jakarta", tahun: "1963",
     mulai: 1963, akhir: 1963, lokasi: { nama: "Gelora Bung Karno, Jakarta", lat: -6.2185, lng: 106.8025, presisi: "situs" },
     kategori: "diplomasi",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/fd/GANEFO_Stadium.jpg", alt: "Stadion utama saat GANEFO 1963", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Indonesia menyelenggarakan pesta olahraga negara-negara kekuatan baru sebagai tandingan Olimpiade.",
     cerita: {
       L1: "Setelah keanggotaannya di Komite Olimpiade Internasional ditangguhkan, Indonesia menyelenggarakan Games of the New Emerging Forces atau GANEFO. Pesta olahraga ini berlangsung di Jakarta pada 10 sampai 22 November 1963. Ribuan atlet dari puluhan negara Asia, Afrika, Amerika Latin, dan Eropa ikut serta. Tiongkok meraih medali terbanyak.",
@@ -789,6 +816,7 @@ export const EVENTS3B: SejarahEvent[] = [
     id: "evt3-169", judul: "Indonesia keluar dari PBB", tahun: "1965–1966",
     mulai: 1965, akhir: 1966, lokasi: { nama: "Jakarta", lat: -6.168, lng: 106.83, presisi: "kota" },
     kategori: "diplomasi",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/44/Subandrio_1964.jpg", alt: "Menteri Luar Negeri Subandrio pada 1964", sumber: "Harry Pot via Wikimedia Commons · CC0" },
     ringkas: "Sebagai protes atas terpilihnya Malaysia menjadi anggota Dewan Keamanan, Indonesia keluar dari PBB; keanggotaan dipulihkan setelah pergantian pemerintahan.",
     cerita: {
       L1: "Pada Januari 1965 Indonesia menyatakan keluar dari Perserikatan Bangsa-Bangsa. Keputusan ini diambil Presiden Sukarno sebagai protes karena Malaysia, yang sedang dikonfrontasi Indonesia, terpilih menjadi anggota tidak tetap Dewan Keamanan. Indonesia adalah satu-satunya negara yang pernah keluar dari PBB. Pada September 1966 Indonesia kembali menjadi anggota. Pemerintah baru kemudian membawa Indonesia kembali ke PBB.",

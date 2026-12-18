@@ -101,6 +101,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-004", judul: "Geger Sepehi: penyerbuan Keraton Yogyakarta", tahun: "1812",
     mulai: 1812, akhir: 1815, lokasi: { nama: "Keraton Yogyakarta", lat: -7.805, lng: 110.364, presisi: "situs" },
     kategori: "perang", penting: false, moda: "kuda",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-01.jpg/500px-Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-01.jpg", alt: "Keraton Yogyakarta", sumber: "CEphoto, Uwe Aranas via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Pasukan Inggris dan sepoy India menyerbu Keraton Yogyakarta dan menjarah naskah serta pusaka.",
     cerita: {
       L1: "Pada 20 Juni 1812 pasukan Inggris yang sebagian besar terdiri dari serdadu India (sepoy) menyerbu Keraton Yogyakarta. Benteng keraton jatuh dalam satu hari. Sultan Hamengkubuwana II diturunkan dan diasingkan ke Penang, lalu putranya diangkat sebagai Hamengkubuwana III. Orang Jawa menyebut peristiwa ini Geger Sepehi, dari kata sepoy.",
@@ -160,6 +161,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-006", judul: "Perlawanan Pattimura di Saparua", tahun: "1817",
     mulai: 1817, akhir: 1820, lokasi: { nama: "Benteng Duurstede, Saparua", lat: -3.57, lng: 128.66, presisi: "situs" },
     kategori: "perang", penting: false, moda: "perahu",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Rumah_Kediaman_Thomas_Matulessy_Negeri_Haria.jpg/500px-Rumah_Kediaman_Thomas_Matulessy_Negeri_Haria.jpg", alt: "Rumah kediaman Thomas Matulessy di Negeri Haria, Saparua", sumber: "Angel Keleyan via Wikimedia Commons · CC0" },
     ringkas: "Rakyat Saparua yang dipimpin Thomas Matulessy (Pattimura) merebut benteng Belanda setelah Belanda kembali ke Maluku.",
     cerita: {
       L1: "Pada Mei 1817, tak lama setelah Belanda menerima kembali Maluku dari Inggris, rakyat Saparua bangkit melawan. Dipimpin Thomas Matulessy yang bergelar Kapitan Pattimura, mereka merebut Benteng Duurstede dan menewaskan residen Belanda beserta keluarganya. Perlawanan menyebar ke pulau-pulau sekitar, tetapi dipadamkan pada akhir 1817. Pattimura dihukum gantung di Ambon pada Desember 1817.",
@@ -189,6 +191,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-007", judul: "Raffles mendirikan pos Inggris di Singapura", tahun: "1819",
     mulai: 1819, akhir: 1824, lokasi: { nama: "Singapura", lat: 1.29, lng: 103.85, presisi: "kota" },
     kategori: "perdagangan", penting: false, moda: "kapal-eropa",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Statue_of_Sir_Stamford_Raffles_at_his_historic_landing_site_in_1819.jpg/500px-Statue_of_Sir_Stamford_Raffles_at_his_historic_landing_site_in_1819.jpg", alt: "Patung Stamford Raffles di tempat pendaratannya di Singapura", sumber: "Birbirby via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Raffles membuat perjanjian dengan penguasa Johor dan mendirikan pelabuhan Inggris di Singapura.",
     cerita: {
       L1: "Pada Januari 1819 Thomas Stamford Raffles mendarat di Singapura, pulau kecil di ujung Semenanjung Malaya. Pada 6 Februari 1819 ia menandatangani perjanjian dengan Temenggung Abdul Rahman dan Tengku Hussein, yang diakui Inggris sebagai Sultan Johor. Inggris mendapat hak membangun pos dagang. Dalam beberapa tahun Singapura tumbuh menjadi pelabuhan bebas yang ramai.",
@@ -218,6 +221,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-008", judul: "Palembang jatuh: perlawanan Sultan Mahmud Badaruddin II", tahun: "1819–1821",
     mulai: 1819, akhir: 1823, lokasi: { nama: "Palembang, Sumatra Selatan", lat: -2.99, lng: 104.76, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-eropa",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Mahmud_Badaruddin_II.jpg", alt: "Sultan Mahmud Badaruddin II", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sultan Palembang dua kali mengalahkan ekspedisi Belanda sebelum kotanya direbut pada 1821.",
     cerita: {
       L1: "Sultan Mahmud Badaruddin II dari Palembang menolak kembalinya kekuasaan Belanda setelah masa Inggris. Pada 1819 pasukannya memukul mundur dua ekspedisi Belanda di Sungai Musi. Pada 1821 Belanda datang dengan armada yang jauh lebih besar dan merebut Palembang. Sultan diasingkan ke Ternate, dan Kesultanan Palembang dihapus pada 1823.",
@@ -337,6 +341,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-012", judul: "Perang Banjar", tahun: "1859–1905",
     mulai: 1859, akhir: 1866, lokasi: { nama: "Martapura, Kalimantan Selatan", lat: -3.41, lng: 114.85, presisi: "kota" },
     kategori: "perang", penting: false, moda: "perahu",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Pangeran_Antasari_Museum_Lambung_Mangkurat.JPG", alt: "Gambar Pangeran Antasari di Museum Lambung Mangkurat", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sengketa takhta Banjar yang dicampuri Belanda berubah menjadi perang panjang yang dipimpin Pangeran Antasari.",
     cerita: {
       L1: "Pada 28 April 1859 pasukan Pangeran Antasari menyerang tambang batu bara Belanda Oranje Nassau di Pengaron, Kalimantan Selatan. Serangan itu menandai awal Perang Banjar. Pada 1860 Belanda menghapus Kesultanan Banjar. Antasari wafat pada 1862, tetapi para pengikut dan keturunannya terus melawan sampai 1905. Perang ini menjadi salah satu perlawanan terpanjang di Kalimantan.",
@@ -366,6 +371,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-013", judul: "Multatuli menerbitkan Max Havelaar", tahun: "1860",
     mulai: 1856, akhir: 1865, lokasi: { nama: "Rangkasbitung, Lebak, Banten", lat: -6.36, lng: 106.25, presisi: "kota" },
     kategori: "budaya", penting: false, moda: "kuda",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Max_Havelaar_9e_druk.jpg", alt: "Sampul Max Havelaar cetakan kesembilan", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Bekas pejabat kolonial Eduard Douwes Dekker menulis novel yang membuka mata pembaca Belanda tentang penindasan di Hindia.",
     cerita: {
       L1: "Pada 1860 terbit novel Max Havelaar karya Multatuli, nama pena Eduard Douwes Dekker. Ia pernah menjadi Asisten Residen di Lebak, Banten, dan mengundurkan diri setelah laporannya tentang pemerasan rakyat oleh bupati diabaikan atasannya. Novel itu mengkritik pemerintahan kolonial dan menggugah perdebatan di Belanda tentang cara Hindia diperintah.",
@@ -396,6 +402,7 @@ export const EVENTS3: SejarahEvent[] = [
     mulai: 1864, akhir: 1875, lokasi: { nama: "Stasiun Samarang (Kemijen), Semarang", lat: -6.96, lng: 110.45, presisi: "situs" },
     rute: [{ nama: "Jalur Semarang–Tanggung (1867), lalu ke Surakarta dan Yogyakarta (1872)", kepastian: "perkiraan", titik: [[-6.96, 110.45], [-7.07, 110.62], [-7.2, 110.75], [-7.57, 110.82], [-7.79, 110.37]] }],
     kategori: "perdagangan", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Lawang_Sewu_Semarang_cropped.jpg/500px-Lawang_Sewu_Semarang_cropped.jpg", alt: "Gedung Lawang Sewu di Semarang, bekas kantor perusahaan kereta api", sumber: "Everyone Sinks Starco via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Perusahaan swasta NISM membuka jalur kereta api pertama di Hindia Belanda, antara Semarang dan Tanggung.",
     cerita: {
       L1: "Pada 10 Agustus 1867 jalur kereta api pertama di Hindia Belanda dibuka antara Semarang dan Tanggung, sepanjang sekitar 25 kilometer. Jalur ini dibangun perusahaan swasta Nederlandsch-Indische Spoorweg Maatschappij (NISM). Pada 1872 jalurnya mencapai Surakarta dan Yogyakarta, sehingga hasil perkebunan dari pedalaman lebih cepat sampai ke pelabuhan.",
@@ -425,6 +432,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-015", judul: "Undang-Undang Agraria dan perkebunan Deli", tahun: "1870–1880-an",
     mulai: 1870, akhir: 1890, lokasi: { nama: "Medan dan Tanah Deli, Sumatra Utara", lat: 3.59, lng: 98.67, presisi: "kota" },
     kategori: "perdagangan", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Istana_Maimun_Kota_Medan_5.jpg/500px-Istana_Maimun_Kota_Medan_5.jpg", alt: "Istana Maimun di Medan", sumber: "Rafliyan18 via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Undang-Undang Agraria 1870 membuka tanah jajahan bagi perusahaan swasta, dan perkebunan tembakau Deli tumbuh dengan kuli kontrak.",
     cerita: {
       L1: "Pada 1870 parlemen Belanda mengesahkan Undang-Undang Agraria. Perusahaan swasta kini boleh menyewa tanah dalam jangka panjang sampai 75 tahun. Di Sumatra Timur, perkebunan tembakau Deli yang dirintis Jacob Nienhuys sejak 1863 berkembang pesat. Ribuan kuli kontrak dari Tiongkok dan Jawa didatangkan, dan banyak dari mereka bekerja dalam kondisi yang sangat keras.",
@@ -484,6 +492,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-017", judul: "Perlawanan Sisingamangaraja XII", tahun: "1878–1907",
     mulai: 1878, akhir: 1907, lokasi: { nama: "Bakkara, Tapanuli", lat: 2.28, lng: 98.83, presisi: "kawasan" },
     kategori: "perang", penting: false, moda: "kuda",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/MUS_C.3.2._Uang_Indonesia_Rp1.000_Raja_Sisingamangaraja_XII%2C_1980-1988%3B_1.jpg/500px-MUS_C.3.2._Uang_Indonesia_Rp1.000_Raja_Sisingamangaraja_XII%2C_1980-1988%3B_1.jpg", alt: "Uang kertas Rp1.000 bergambar Sisingamangaraja XII", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Raja-imam Batak Sisingamangaraja XII memimpin perlawanan panjang terhadap perluasan kekuasaan Belanda di Tapanuli.",
     cerita: {
       L1: "Pada 1878 Sisingamangaraja XII, pemimpin keagamaan dan adat masyarakat Batak Toba, mulai melawan perluasan kekuasaan Belanda di Tapanuli. Perlawanan berlangsung hampir tiga puluh tahun dengan perang gerilya di dataran tinggi sekitar Danau Toba. Pada 17 Juni 1907 Sisingamangaraja XII gugur bersama beberapa anaknya dalam serangan pasukan Belanda di Dairi.",
@@ -513,6 +522,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-018", judul: "Letusan Krakatau", tahun: "1883",
     mulai: 1883, akhir: 1886, lokasi: { nama: "Krakatau, Selat Sunda", lat: -6.1, lng: 105.42, presisi: "situs" },
     kategori: "budaya", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Krakatoa_eruption_lithograph.jpg/500px-Krakatoa_eruption_lithograph.jpg", alt: "Litografi letusan Krakatau 1883", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Letusan Krakatau dan tsunami yang menyusulnya menewaskan lebih dari 36.000 orang di pesisir Banten dan Lampung.",
     cerita: {
       L1: "Pada 26–27 Agustus 1883 Gunung Krakatau di Selat Sunda meletus dahsyat. Ledakan terakhirnya terdengar sampai ribuan kilometer jauhnya. Gelombang tsunami setinggi puluhan meter menghantam pesisir Banten dan Lampung dan menewaskan lebih dari 36.000 orang. Debu letusan menyebar ke seluruh dunia dan membuat langit senja berwarna merah selama berbulan-bulan.",
@@ -542,6 +552,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-019", judul: "Pemberontakan petani Banten di Cilegon", tahun: "1888",
     mulai: 1888, akhir: 1891, lokasi: { nama: "Cilegon, Banten", lat: -6.0, lng: 106.05, presisi: "kota" },
     kategori: "agama", penting: false, moda: "kuda",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kartodirdjo%2C_Sartono._The_peasants%27_revolt_of_Banten_in_1888.jpg/500px-Kartodirdjo%2C_Sartono._The_peasants%27_revolt_of_Banten_in_1888.jpg", alt: "Sampul buku Sartono Kartodirdjo tentang pemberontakan petani Banten 1888", sumber: "Herrmann &amp; Co. (Batavia) via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Petani dan ulama Banten menyerang pejabat kolonial di Cilegon dalam pemberontakan yang dipadamkan dalam beberapa hari.",
     cerita: {
       L1: "Pada 9 Juli 1888 ratusan petani yang dipimpin para haji dan ulama menyerang pejabat kolonial di Cilegon, Banten. Beberapa pejabat Belanda dan pribumi beserta keluarganya terbunuh. Pasukan Belanda memadamkan pemberontakan dalam beberapa hari, dan para pemimpinnya tewas atau diasingkan. Peristiwa ini dikenal juga sebagai Geger Cilegon.",
@@ -571,6 +582,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-020", judul: "Belanda menaklukkan Lombok", tahun: "1894",
     mulai: 1894, akhir: 1897, lokasi: { nama: "Cakranegara, Lombok", lat: -8.59, lng: 116.14, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/COLLECTIE_TROPENMUSEUM_De_Pura_Meru_in_Tjakranegara_TMnr_60017199.jpg/500px-COLLECTIE_TROPENMUSEUM_De_Pura_Meru_in_Tjakranegara_TMnr_60017199.jpg", alt: "Pura Meru di Cakranegara, Lombok", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Ekspedisi Belanda ke Lombok, yang semula didukung bangsawan Sasak, berakhir dengan hancurnya Kerajaan Mataram-Cakranegara.",
     cerita: {
       L1: "Pada 1894 Belanda mengirim ekspedisi militer ke Lombok, yang diperintah raja-raja Bali dari Mataram dan Cakranegara. Bangsawan Sasak yang memberontak terhadap raja Bali meminta bantuan Belanda. Pada Agustus 1894 pasukan Bali menyergap tentara Belanda dan menewaskan banyak serdadu. Belanda membalas pada November 1894, menghancurkan Cakranegara, dan menguasai seluruh Lombok.",
@@ -600,6 +612,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-021", judul: "Politik Etis dan utang budi Belanda", tahun: "1901",
     mulai: 1899, akhir: 1912, lokasi: { nama: "Batavia (Weltevreden)", lat: -6.17, lng: 106.83, presisi: "kota" },
     kategori: "politik", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Conrad_Theodor_van_Deventer.jpg", alt: "Conrad Theodor van Deventer", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemerintah Belanda mengumumkan kebijakan baru untuk menyejahterakan rakyat Hindia lewat irigasi, emigrasi, dan pendidikan.",
     cerita: {
       L1: "Pada 1901 Ratu Wilhelmina dari Belanda menyatakan bahwa negerinya punya kewajiban moral terhadap rakyat Hindia. Pernyataan itu menandai awal Politik Etis. Pemerintah kolonial berjanji memperbaiki kesejahteraan rakyat melalui tiga program: irigasi, emigrasi (perpindahan penduduk dari Jawa), dan edukasi. Dalam praktik hasilnya terbatas, tetapi sekolah-sekolah baru melahirkan kaum terpelajar yang kelak memimpin pergerakan nasional.",
@@ -629,6 +642,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-022", judul: "Surat-surat Kartini", tahun: "1899–1904",
     mulai: 1899, akhir: 1911, lokasi: { nama: "Jepara, Jawa Tengah", lat: -6.59, lng: 110.67, presisi: "kota" },
     kategori: "budaya", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/COLLECTIE_TROPENMUSEUM_Portret_van_Raden_Ajeng_Kartini_TMnr_10018776.jpg/500px-COLLECTIE_TROPENMUSEUM_Portret_van_Raden_Ajeng_Kartini_TMnr_10018776.jpg", alt: "Potret Raden Ajeng Kartini", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Raden Ajeng Kartini menulis surat-surat tentang pendidikan dan kebebasan perempuan yang kemudian terbit sebagai buku.",
     cerita: {
       L1: "Raden Ajeng Kartini, putri Bupati Jepara, menulis banyak surat kepada sahabat-sahabatnya di Belanda antara 1899 dan 1904. Dalam surat itu ia mengkritik pingitan, perkawinan paksa, dan sempitnya kesempatan pendidikan bagi perempuan Jawa. Kartini wafat pada 1904 dalam usia 25 tahun. Pada 1911 surat-suratnya diterbitkan dengan judul Door Duisternis tot Licht, yang kemudian dikenal sebagai Habis Gelap Terbitlah Terang.",
@@ -658,6 +672,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-023", judul: "Puputan Badung dan Klungkung", tahun: "1906–1908",
     mulai: 1906, akhir: 1910, lokasi: { nama: "Denpasar (Badung), Bali", lat: -8.65, lng: 115.22, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Dutch_troops_landing_at_Sanur_1906.jpg/500px-Dutch_troops_landing_at_Sanur_1906.jpg", alt: "Pendaratan pasukan Belanda di Sanur, 1906", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Keluarga raja Badung dan Klungkung memilih bertempur sampai mati daripada menyerah kepada pasukan Belanda.",
     cerita: {
       L1: "Pada 20 September 1906 pasukan Belanda menyerbu Badung di Bali selatan. Raja Badung bersama keluarga dan pengikutnya keluar dari istana berpakaian putih dan menyerbu barisan Belanda. Ratusan orang tewas dalam peristiwa yang disebut puputan, yaitu perang sampai titik darah penghabisan. Pada 1908 puputan serupa terjadi di Klungkung, kerajaan tertinggi di Bali.",
@@ -717,6 +732,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-025", judul: "Sarekat Islam menjadi gerakan massa", tahun: "1912",
     mulai: 1912, akhir: 1923, lokasi: { nama: "Laweyan, Surakarta", lat: -7.57, lng: 110.8, presisi: "kawasan" },
     kategori: "politik", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/LogoSI.svg/500px-LogoSI.svg.png", alt: "Lambang Sarekat Islam", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Organisasi pedagang batik Muslim di Surakarta berkembang menjadi gerakan massa terbesar di Hindia Belanda.",
     cerita: {
       L1: "Sarekat Islam berawal dari Sarekat Dagang Islam, perkumpulan pedagang batik Muslim di Surakarta yang dipimpin Haji Samanhudi. Pada 1912 namanya diubah menjadi Sarekat Islam, dan Haji Oemar Said Tjokroaminoto dari Surabaya muncul sebagai pemimpinnya. Dalam beberapa tahun organisasi ini memiliki ratusan ribu anggota di Jawa dan pulau-pulau lain.",
@@ -746,6 +762,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-026", judul: "Ahmad Dahlan mendirikan Muhammadiyah", tahun: "1912",
     mulai: 1912, akhir: 1925, lokasi: { nama: "Kauman, Yogyakarta", lat: -7.803, lng: 110.362, presisi: "situs" },
     kategori: "agama", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Ahmad_Dahlan.jpg/500px-Ahmad_Dahlan.jpg", alt: "Ahmad Dahlan", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Organisasi pembaruan Islam yang mendirikan sekolah, rumah sakit, dan panti asuhan modern.",
     cerita: {
       L1: "Pada 18 November 1912 Kiai Haji Ahmad Dahlan mendirikan Muhammadiyah di Kampung Kauman, Yogyakarta. Organisasi ini ingin memurnikan ajaran Islam dari praktik yang dianggap tidak berdasar, sekaligus memajukan umat lewat pendidikan dan kegiatan sosial. Muhammadiyah mendirikan sekolah yang memadukan pelajaran agama dan ilmu umum, rumah sakit, serta panti asuhan, dan berkembang menjadi salah satu organisasi Islam terbesar di Indonesia.",
@@ -775,6 +792,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-027", judul: "Ki Hajar Dewantara mendirikan Taman Siswa", tahun: "1922",
     mulai: 1922, akhir: 1932, lokasi: { nama: "Taman Siswa, Yogyakarta", lat: -7.808, lng: 110.379, presisi: "situs" },
     kategori: "budaya", penting: false, moda: "kereta",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ki_Hadjar_Dewantara_Mimbar_Umum_18_October_1949_p2.jpg", alt: "Ki Hajar Dewantara", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sekolah nasional yang mendidik anak pribumi dengan semangat kebangsaan dan kebudayaan sendiri, di luar sistem sekolah kolonial.",
     cerita: {
       L1: "Pada 3 Juli 1922 Raden Mas Soewardi Soerjaningrat, yang kemudian dikenal sebagai Ki Hajar Dewantara, mendirikan Perguruan Nasional Taman Siswa di Yogyakarta. Sekolah ini mendidik anak-anak pribumi dengan bahasa, budaya, dan semangat kebangsaan mereka sendiri. Taman Siswa menyebar ke berbagai kota dan menjadi tantangan bagi sistem pendidikan kolonial.",
@@ -804,6 +822,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-028", judul: "Lahirnya Nahdlatul Ulama", tahun: "1926",
     mulai: 1926, akhir: 1935, lokasi: { nama: "Surabaya, Jawa Timur", lat: -7.24, lng: 112.74, presisi: "kota" },
     kategori: "agama", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Hasyim_Asyari.jpg/500px-Hasyim_Asyari.jpg", alt: "Hasyim Asy'ari", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Para ulama pesantren mendirikan Nahdlatul Ulama untuk mempertahankan tradisi bermazhab di tengah gerakan pembaruan Islam.",
     cerita: {
       L1: "Pada 31 Januari 1926 para ulama pesantren berkumpul di Surabaya dan mendirikan Nahdlatul Ulama (NU), yang berarti kebangkitan ulama. Pemimpin utamanya adalah Kiai Haji Hasyim Asy'ari dari Pesantren Tebuireng, Jombang, dengan penggerak Kiai Haji Abdul Wahab Hasbullah. NU membela tradisi Islam bermazhab dan pendidikan pesantren, dan kelak menjadi organisasi Islam terbesar di Indonesia.",
@@ -833,6 +852,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-029", judul: "Pemberontakan PKI dan kamp Boven Digul", tahun: "1926–1927",
     mulai: 1926, akhir: 1935, lokasi: { nama: "Tanah Merah, Boven Digul, Papua", lat: -6.1, lng: 140.3, presisi: "kota" },
     kategori: "politik", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tugu_Muhammad_Hatta_Boven_Digoel.jpg/500px-Tugu_Muhammad_Hatta_Boven_Digoel.jpg", alt: "Tugu Mohammad Hatta di Boven Digul", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemberontakan komunis di Jawa dan Sumatra Barat gagal, dan pemerintah membuang ribuan orang ke kamp tahanan di pedalaman Papua.",
     cerita: {
       L1: "Pada November 1926 Partai Komunis Indonesia (PKI) memimpin pemberontakan di Batavia, Banten, dan beberapa tempat di Jawa, lalu di Silungkang, Sumatra Barat, pada Januari 1927. Pemberontakan itu dipadamkan dengan cepat. Ribuan orang ditangkap, dan pemerintah kolonial membuka kamp pembuangan di Boven Digul, di pedalaman Papua, untuk menahan para tahanan politik.",
@@ -862,6 +882,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-030", judul: "PNI dan pidato Indonesia Menggugat", tahun: "1927–1930",
     mulai: 1927, akhir: 1934, lokasi: { nama: "Gedung Landraad (Indonesia Menggugat), Bandung", lat: -6.913, lng: 107.611, presisi: "situs" },
     kategori: "politik", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Presiden_Sukarno.jpg/500px-Presiden_Sukarno.jpg", alt: "Sukarno", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sukarno mendirikan Partai Nasional Indonesia dan, ketika diadili, membacakan pembelaan terkenal Indonesia Menggugat.",
     cerita: {
       L1: "Pada 4 Juli 1927 Sukarno dan kawan-kawannya dari Algemeene Studieclub di Bandung mendirikan Perserikatan Nasional Indonesia, yang kemudian menjadi Partai Nasional Indonesia (PNI). Partai ini menuntut kemerdekaan Indonesia dan menolak bekerja sama dengan pemerintah kolonial. Pada akhir 1929 Sukarno ditangkap, dan dalam persidangan di Bandung pada 1930 ia membacakan pembelaan berjudul Indonesia Menggugat.",
@@ -951,6 +972,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-033", judul: "Romusha, PETA, dan perlawanan Blitar", tahun: "1943–1945",
     mulai: 1943, akhir: 1945, lokasi: { nama: "Blitar, Jawa Timur", lat: -8.1, lng: 112.17, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Supriyadi.jpg/500px-Supriyadi.jpg", alt: "Supriyadi, pemimpin perlawanan PETA di Blitar", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Jepang mengerahkan pekerja paksa (romusha) dan melatih tentara sukarela PETA, yang sebagian anggotanya memberontak di Blitar pada 1945.",
     cerita: {
       L1: "Pada masa pendudukan, Jepang mengerahkan ratusan ribu pekerja paksa yang disebut romusha untuk membangun jalan, rel kereta, lapangan terbang, dan benteng, di Indonesia maupun di luar negeri. Pada Oktober 1943 Jepang juga membentuk PETA (Pembela Tanah Air), tentara sukarela Indonesia. Pada 14 Februari 1945 satu batalion PETA di Blitar yang dipimpin Shodancho Supriyadi memberontak terhadap Jepang.",
@@ -980,6 +1002,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-034", judul: "Sidang BPUPKI dan lahirnya Pancasila", tahun: "1945",
     mulai: 1945, akhir: 1945, lokasi: { nama: "Gedung Chuo Sangi-In (Gedung Pancasila), Jakarta", lat: -6.173, lng: 106.835, presisi: "situs" },
     kategori: "politik", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Gedpancasila.jpg/500px-Gedpancasila.jpg", alt: "Gedung Pancasila di Jakarta, tempat sidang BPUPKI", sumber: "Rochelimit via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Badan bentukan Jepang membahas dasar negara dan undang-undang dasar Indonesia, dan Sukarno mengusulkan Pancasila.",
     cerita: {
       L1: "Pada Mei 1945 Jepang membentuk Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (BPUPKI) yang diketuai Radjiman Wedyodiningrat. Dalam sidang pertama, 29 Mei–1 Juni 1945, para anggota membahas dasar negara. Pada 1 Juni 1945 Sukarno menyampaikan pidato tentang lima dasar yang ia namai Pancasila. Sidang kedua pada Juli 1945 membahas rancangan undang-undang dasar.",
@@ -1069,6 +1092,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-037", judul: "Perundingan Linggarjati", tahun: "1946–1947",
     mulai: 1946, akhir: 1947, lokasi: { nama: "Linggarjati, Kuningan, Jawa Barat", lat: -6.885, lng: 108.48, presisi: "situs" },
     kategori: "diplomasi", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Sutan_Sjahrir%2C_10_Orang_Indonesia_Terbesar_Sekarang_%281952%29%2C_p136.jpg/500px-Sutan_Sjahrir%2C_10_Orang_Indonesia_Terbesar_Sekarang_%281952%29%2C_p136.jpg", alt: "Sutan Sjahrir, perdana menteri saat Perundingan Linggarjati", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Republik Indonesia dan Belanda berunding di Linggarjati, dan Belanda mengakui kekuasaan Republik atas Jawa, Sumatra, dan Madura.",
     cerita: {
       L1: "Pada 11–15 November 1946 delegasi Republik Indonesia yang dipimpin Perdana Menteri Sutan Sjahrir dan delegasi Belanda yang dipimpin Willem Schermerhorn berunding di Linggarjati, dekat Cirebon, dengan perantaraan diplomat Inggris Lord Killearn. Hasilnya, Belanda mengakui secara de facto kekuasaan Republik atas Jawa, Sumatra, dan Madura, dan kedua pihak sepakat membentuk negara federal Republik Indonesia Serikat.",
@@ -1098,6 +1122,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-038", judul: "Agresi Militer Belanda I dan Perjanjian Renville", tahun: "1947–1948",
     mulai: 1947, akhir: 1948, lokasi: { nama: "Teluk Jakarta (kapal USS Renville)", lat: -6.08, lng: 106.88, presisi: "kawasan" },
     kategori: "perang", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/USS_Renville_%28APA-227%29.jpg/500px-USS_Renville_%28APA-227%29.jpg", alt: "Kapal USS Renville, tempat Perjanjian Renville ditandatangani", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Belanda menyerang wilayah Republik, PBB turun tangan, dan Perjanjian Renville mempersempit wilayah Republik.",
     cerita: {
       L1: "Pada 21 Juli 1947 Belanda melancarkan serangan militer besar ke wilayah Republik di Jawa dan Sumatra, yang mereka sebut aksi polisionil. Pasukan Belanda merebut kota-kota, perkebunan, dan pelabuhan penting. Dewan Keamanan PBB menyerukan gencatan senjata, dan perundingan di atas kapal Amerika USS Renville menghasilkan perjanjian pada 17 Januari 1948 yang mempersempit wilayah Republik.",
@@ -1127,6 +1152,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-039", judul: "Agresi Militer II dan Serangan Umum 1 Maret", tahun: "1948–1949",
     mulai: 1948, akhir: 1949, lokasi: { nama: "Yogyakarta", lat: -7.8, lng: 110.366, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Munumen_Serangan_Umum_1_Maret_1949.jpg/500px-Munumen_Serangan_Umum_1_Maret_1949.jpg", alt: "Monumen Serangan Umum 1 Maret 1949 di Yogyakarta", sumber: "Sabjan Badio via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Belanda merebut ibu kota Yogyakarta dan menangkap para pemimpin Republik, tetapi gerilya dan Serangan Umum 1 Maret menunjukkan Republik masih hidup.",
     cerita: {
       L1: "Pada 19 Desember 1948 Belanda menyerang Yogyakarta, ibu kota Republik. Sukarno, Hatta, dan sejumlah menteri ditangkap dan diasingkan. Pemerintahan darurat dibentuk di Sumatra Barat, dan Panglima Besar Soedirman memimpin perang gerilya meskipun sakit parah. Pada 1 Maret 1949 pasukan Republik menyerbu dan menguasai Yogyakarta selama sekitar enam jam.",
@@ -1186,6 +1212,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-041", judul: "Pemilihan umum pertama 1955", tahun: "1955",
     mulai: 1955, akhir: 1959, lokasi: { nama: "Jakarta", lat: -6.21, lng: 106.82, presisi: "kota" },
     kategori: "politik", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Sidik_Djojosukarto%2C_Kepartaian_di_Indonesia_%281954%29%2C_p20.jpg/500px-Sidik_Djojosukarto%2C_Kepartaian_di_Indonesia_%281954%29%2C_p20.jpg", alt: "Sidik Djojosukarto, tokoh partai pada masa Pemilu 1955", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Indonesia menyelenggarakan pemilu nasional pertama untuk memilih anggota DPR dan Konstituante, yang dinilai bebas dan berlangsung damai.",
     cerita: {
       L1: "Pada 29 September 1955 rakyat Indonesia memilih anggota Dewan Perwakilan Rakyat dalam pemilihan umum nasional pertama. Pada 15 Desember 1955 diadakan pemilu kedua untuk memilih anggota Konstituante, badan yang bertugas menyusun undang-undang dasar baru. Puluhan partai ikut serta, dan empat partai terbesar adalah PNI, Masyumi, Nahdlatul Ulama, dan PKI.",
@@ -1245,6 +1272,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-043", judul: "Pergolakan PRRI dan Permesta", tahun: "1957–1961",
     mulai: 1957, akhir: 1961, lokasi: { nama: "Bukittinggi, Sumatra Barat", lat: -0.305, lng: 100.369, presisi: "kota" },
     kategori: "perang", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Syafruddin_Prawiranegara%2C_minister_van_Financi%C3%ABn_%28Menteri_Keuangan%29_in_het_kabin%2C_Bestanddeelnr_11876_%28cropped%29.jpg/500px-Syafruddin_Prawiranegara%2C_minister_van_Financi%C3%ABn_%28Menteri_Keuangan%29_in_het_kabin%2C_Bestanddeelnr_11876_%28cropped%29.jpg", alt: "Syafruddin Prawiranegara", sumber: "Fotograaf Onbekend / DLC via Wikimedia Commons · CC0" },
     ringkas: "Tokoh militer dan politik di Sumatra dan Sulawesi menentang pemerintah pusat dan membentuk pemerintahan tandingan.",
     cerita: {
       L1: "Pada 15 Februari 1958 sekelompok perwira militer dan politisi di Sumatra memproklamasikan Pemerintah Revolusioner Republik Indonesia (PRRI) di Bukittinggi, dengan Sjafruddin Prawiranegara sebagai perdana menteri. Gerakan serupa, Permesta (Perjuangan Rakyat Semesta), sudah dideklarasikan di Makassar pada Maret 1957 dan kemudian berpusat di Sulawesi Utara. Pemerintah pusat menumpas keduanya dengan operasi militer.",
@@ -1274,6 +1302,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-044", judul: "Dekrit Presiden 5 Juli 1959", tahun: "1959",
     mulai: 1959, akhir: 1965, lokasi: { nama: "Istana Merdeka, Jakarta", lat: -6.1685, lng: 106.8265, presisi: "situs" },
     kategori: "politik", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/1959_Sukarno%27s_Presidential_Decree.jpg/500px-1959_Sukarno%27s_Presidential_Decree.jpg", alt: "Naskah Dekrit Presiden 5 Juli 1959", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Presiden Sukarno membubarkan Konstituante dan memberlakukan kembali UUD 1945, membuka masa Demokrasi Terpimpin.",
     cerita: {
       L1: "Pada 5 Juli 1959 Presiden Sukarno mengeluarkan dekrit yang membubarkan Konstituante dan memberlakukan kembali Undang-Undang Dasar 1945. Dekrit ini mengakhiri masa demokrasi parlementer dan membuka masa Demokrasi Terpimpin, ketika presiden memegang kekuasaan yang sangat besar dengan dukungan tentara. Dekrit itu dibacakan dalam sebuah upacara di Istana Merdeka dan disiarkan ke seluruh negeri.",
@@ -1333,6 +1362,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-046", judul: "Konfrontasi Indonesia-Malaysia", tahun: "1963–1966",
     mulai: 1963, akhir: 1966, lokasi: { nama: "Perbatasan Kalimantan Barat–Sarawak", lat: 1.03, lng: 110.6, presisi: "kawasan" },
     kategori: "perang", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/British_forces_in_Borneo_during_Confrontation.jpg/500px-British_forces_in_Borneo_during_Confrontation.jpg", alt: "Pasukan Inggris di Kalimantan saat Konfrontasi", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sukarno menentang pembentukan Malaysia dan melancarkan konfrontasi politik dan militer yang berakhir setelah 1966.",
     cerita: {
       L1: "Pada 1963 Presiden Sukarno menentang pembentukan Federasi Malaysia, yang menyatukan Malaya, Singapura, Sarawak, dan Sabah. Ia menganggapnya sebagai proyek neokolonial Inggris. Indonesia melancarkan konfrontasi dengan semboyan Ganyang Malaysia, termasuk penyusupan pasukan ke Kalimantan bagian utara dan Semenanjung Malaya. Konfrontasi berakhir pada 1966 setelah perubahan politik di Indonesia.",
@@ -1392,6 +1422,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-048", judul: "Supersemar dan lahirnya Orde Baru", tahun: "1966–1968",
     mulai: 1966, akhir: 1971, lokasi: { nama: "Istana Bogor, Jawa Barat", lat: -6.597, lng: 106.797, presisi: "situs" },
     kategori: "politik", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Supersemar_I.JPG/500px-Supersemar_I.JPG", alt: "Naskah Supersemar", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Surat Perintah 11 Maret 1966 memberi Soeharto wewenang luas yang ia pakai untuk mengambil alih kekuasaan dari Sukarno.",
     cerita: {
       L1: "Pada 11 Maret 1966 Presiden Sukarno menandatangani surat perintah di Istana Bogor yang memberi Letnan Jenderal Soeharto wewenang mengambil tindakan yang dianggap perlu untuk menjamin keamanan. Surat ini dikenal sebagai Supersemar. Soeharto memakainya untuk membubarkan PKI dan menangkap menteri-menteri pendukung Sukarno. Pada 1967 ia menjadi pejabat presiden, dan pada 1968 diangkat sebagai presiden.",
@@ -1421,6 +1452,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-049", judul: "Berdirinya ASEAN", tahun: "1967",
     mulai: 1967, akhir: 1976, lokasi: { nama: "Bangkok, Thailand", lat: 13.75, lng: 100.49, presisi: "kota" },
     kategori: "diplomasi", penting: false, moda: "pesawat",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/a/a3/Stamp_of_Indonesia_-_1981_-_Colnect_255669_-_Inauguration_of_ASEAN_Secretariat.jpeg", alt: "Perangko peresmian Sekretariat ASEAN tahun 1981", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Indonesia, Malaysia, Filipina, Singapura, dan Thailand mendirikan Perhimpunan Bangsa-Bangsa Asia Tenggara (ASEAN).",
     cerita: {
       L1: "Pada 8 Agustus 1967 menteri luar negeri Indonesia, Malaysia, Filipina, Singapura, dan Thailand menandatangani Deklarasi Bangkok. Dengan deklarasi itu berdirilah Association of Southeast Asian Nations (ASEAN). Indonesia diwakili Adam Malik. Organisasi ini bertujuan memajukan kerja sama ekonomi, sosial, dan budaya serta menjaga perdamaian di kawasan.",
@@ -1450,6 +1482,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-050", judul: "Peristiwa Malari", tahun: "1974",
     mulai: 1974, akhir: 1977, lokasi: { nama: "Kawasan Senen, Jakarta", lat: -6.175, lng: 106.842, presisi: "kawasan" },
     kategori: "politik", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MalariRiotsJakarta1.jpg/500px-MalariRiotsJakarta1.jpg", alt: "Kerusuhan Malari di Jakarta", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Demonstrasi mahasiswa menentang modal asing saat kunjungan Perdana Menteri Jepang berubah menjadi kerusuhan di Jakarta.",
     cerita: {
       L1: "Pada 15 Januari 1974, saat Perdana Menteri Jepang Kakuei Tanaka berkunjung ke Jakarta, mahasiswa berdemonstrasi menentang dominasi modal asing, terutama Jepang, dan menentang para penasihat presiden. Demonstrasi berubah menjadi kerusuhan: mobil dan toko dibakar, terutama di kawasan Senen. Peristiwa ini dikenal sebagai Malari, singkatan dari Malapetaka Lima Belas Januari.",
@@ -1479,6 +1512,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-051", judul: "Invasi dan integrasi Timor Timur", tahun: "1975–1976",
     mulai: 1975, akhir: 1980, lokasi: { nama: "Dili, Timor Timur", lat: -8.556, lng: 125.578, presisi: "kota" },
     kategori: "perang", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Timor_-_Indonesian_Invasion.png/500px-Timor_-_Indonesian_Invasion.png", alt: "Invasi Indonesia ke Timor Timur", sumber: "J. Patrick Fischer and Borysk5 via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Setelah Portugal meninggalkan koloninya, Indonesia menyerbu Timor Timur dan menjadikannya provinsi ke-27, langkah yang tidak diakui PBB.",
     cerita: {
       L1: "Pada 7 Desember 1975 pasukan Indonesia menyerbu Dili, ibu kota Timor Portugis, dalam Operasi Seroja. Beberapa hari sebelumnya partai Fretilin menyatakan kemerdekaan Timor Timur. Pada Juli 1976 Indonesia menetapkan Timor Timur sebagai provinsi ke-27. PBB tidak pernah mengakui penggabungan ini, dan konflik bersenjata serta penderitaan rakyat berlangsung lebih dari dua puluh tahun.",
@@ -1508,6 +1542,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-052", judul: "Revolusi Hijau dan swasembada beras", tahun: "1984",
     mulai: 1969, akhir: 1988, lokasi: { nama: "Karawang, lumbung padi Jawa Barat", lat: -6.32, lng: 107.3, presisi: "kawasan" },
     kategori: "perdagangan", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Petani_Padi_Desa_Walahar.jpg/500px-Petani_Padi_Desa_Walahar.jpg", alt: "Petani padi di Desa Walahar", sumber: "Kuncoro Widyo Rumpoko via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Program intensifikasi pertanian Orde Baru membuat Indonesia mencapai swasembada beras pada 1984.",
     cerita: {
       L1: "Pada 1984 Indonesia, yang pada 1970-an termasuk pengimpor beras terbesar di dunia, berhasil memproduksi beras cukup untuk kebutuhan dalam negeri. Keberhasilan ini dicapai lewat Revolusi Hijau: benih padi unggul, pupuk dan pestisida bersubsidi, irigasi, kredit petani, dan penyuluhan. Pada 1985 Presiden Soeharto menerima penghargaan dari Organisasi Pangan dan Pertanian PBB (FAO) di Roma.",
@@ -1537,6 +1572,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-053", judul: "Krisis moneter Asia melanda Indonesia", tahun: "1997–1998",
     mulai: 1997, akhir: 1999, lokasi: { nama: "Bank Indonesia, Jakarta", lat: -6.182, lng: 106.822, presisi: "situs" },
     kategori: "perdagangan", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Asienkrise.svg/500px-Asienkrise.svg.png", alt: "Grafik krisis keuangan Asia", sumber: "Max Roser via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Nilai rupiah anjlok, bank-bank bangkrut, dan jutaan orang jatuh miskin dalam krisis ekonomi yang ikut menjatuhkan Orde Baru.",
     cerita: {
       L1: "Pada Juli 1997 krisis keuangan yang bermula di Thailand menyebar ke Indonesia. Nilai rupiah merosot dari sekitar 2.400 per dolar Amerika menjadi lebih dari 16.000 per dolar pada 1998. Perusahaan dan bank yang berutang dalam dolar bangkrut, harga kebutuhan pokok melonjak, dan jutaan orang kehilangan pekerjaan. Krisis ekonomi ini berubah menjadi krisis politik yang mengakhiri pemerintahan Soeharto.",
@@ -1596,6 +1632,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-055", judul: "Referendum Timor Timur", tahun: "1999",
     mulai: 1999, akhir: 2000, lokasi: { nama: "Dili, Timor Timur", lat: -8.553, lng: 125.56, presisi: "kota" },
     kategori: "politik", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Bulletin_Timor_1999.png/500px-Bulletin_Timor_1999.png", alt: "Buletin tentang Timor Timur tahun 1999", sumber: "Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Rakyat Timor Timur memilih merdeka dalam jajak pendapat yang diawasi PBB, disusul kekerasan milisi dan pengiriman pasukan internasional.",
     cerita: {
       L1: "Pada 30 Agustus 1999 rakyat Timor Timur mengikuti jajak pendapat yang diselenggarakan PBB. Mereka diminta memilih antara otonomi khusus di dalam Indonesia atau menolaknya, yang berarti merdeka. Sekitar 78,5 persen pemilih menolak otonomi. Setelah hasilnya diumumkan, milisi pro-integrasi melakukan kekerasan besar-besaran, dan pasukan internasional pimpinan Australia dikirim untuk memulihkan keamanan.",
@@ -1625,6 +1662,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-056", judul: "Pemilu demokratis 1999 dan presiden baru", tahun: "1999",
     mulai: 1999, akhir: 2000, lokasi: { nama: "Jakarta", lat: -6.196, lng: 106.83, presisi: "kota" },
     kategori: "politik", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/President_Abdurrahman_Wahid_-_Indonesia.jpg/500px-President_Abdurrahman_Wahid_-_Indonesia.jpg", alt: "Presiden Abdurrahman Wahid", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemilu multipartai pertama setelah Orde Baru diikuti 48 partai, dan MPR memilih Abdurrahman Wahid sebagai presiden.",
     cerita: {
       L1: "Pada 7 Juni 1999 Indonesia menyelenggarakan pemilu multipartai pertama sejak 1955. Sebanyak 48 partai ikut serta, dan PDI Perjuangan pimpinan Megawati Soekarnoputri meraih suara terbanyak. Pada Oktober 1999 MPR memilih Abdurrahman Wahid (Gus Dur) sebagai presiden dan Megawati sebagai wakil presiden. Pemilu ini dinilai bebas dan damai oleh pemantau dalam dan luar negeri.",
@@ -1654,6 +1692,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-057", judul: "Pemberontakan Samin di Blora", tahun: "1907–1914",
     mulai: 1907, akhir: 1914, lokasi: { nama: "Blora, Jawa Tengah", lat: -6.97, lng: 111.42, presisi: "kota" },
     kategori: "politik", penting: false, moda: "kuda",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Suku_Samin.jpg/500px-Suku_Samin.jpg", alt: "Masyarakat Samin", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pengikut ajaran Surontiko Samin menolak pajak dan kerja wajib secara damai, dan penolakan itu menyebar ke sejumlah kabupaten di Jawa.",
     cerita: {
       L1: "Sejak sekitar 1907 para pengikut ajaran Surontiko Samin di Blora, Jawa Tengah, menolak membayar pajak, menolak kerja wajib, dan menentang aturan kehutanan pemerintah kolonial. Mereka memilih hidup sederhana, jujur, dan tidak mengikuti tata cara yang dipaksakan pejabat desa. Pemerintah menganggap gerakan ini berbahaya, tetapi perlawanan mereka berbeda dari pemberontakan bersenjata: mereka menolak secara terbuka tanpa kekerasan.",
@@ -1683,6 +1722,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-058", judul: "Kongres Perempuan Indonesia pertama", tahun: "1928",
     mulai: 1928, akhir: 1932, lokasi: { nama: "Dalem Jayadipuran, Yogyakarta", lat: -7.8, lng: 110.37, presisi: "situs" },
     kategori: "budaya", penting: false, moda: "kereta",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Dalem_Jayadipuran_%281%29.jpg", alt: "Dalem Jayadipuran di Yogyakarta, tempat Kongres Perempuan pertama", sumber: "Fandy Aprianto Rohman via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Perkumpulan perempuan dari berbagai daerah berkumpul di Yogyakarta dan membahas pendidikan serta hak perempuan. Tanggalnya kini diperingati sebagai Hari Ibu.",
     cerita: {
       L1: "Pada 22–25 Desember 1928 perkumpulan perempuan dari berbagai daerah berkumpul di Yogyakarta dalam Kongres Perempuan Indonesia pertama. Mereka membahas pendidikan perempuan, perkawinan anak, dan perlunya organisasi perempuan yang bersatu. Kongres ini kini diperingati sebagai Hari Ibu setiap 22 Desember. Peringatan itu mengingatkan bahwa perjuangan perempuan untuk pendidikan dan hak berorganisasi sudah dimulai jauh sebelum kemerdekaan.",
@@ -1712,6 +1752,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-059", judul: "Pertempuran Lima Hari di Semarang", tahun: "1945",
     mulai: 1945, akhir: 1945, lokasi: { nama: "Semarang, Jawa Tengah", lat: -6.97, lng: 110.42, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kuda",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tugu_Muda_Landscape.jpg/500px-Tugu_Muda_Landscape.jpg", alt: "Tugu Muda di Semarang", sumber: "Farhan Syafiq Fadhillah via Wikimedia Commons · CC0" },
     ringkas: "Pemuda dan rakyat Semarang bertempur melawan sisa pasukan Jepang selama lima hari setelah seorang dokter tewas.",
     cerita: {
       L1: "Pada 15–20 Oktober 1945 pecah pertempuran di Semarang antara pemuda dan rakyat melawan sisa pasukan Jepang yang masih bersenjata. Pertempuran dipicu penahanan orang Indonesia oleh Jepang dan kabar bahwa persediaan air minum di kota telah diracuni. Dalam lima hari, ratusan orang tewas, termasuk dr. Kariadi, dokter rumah sakit setempat yang pergi memeriksa sumber air.",
@@ -1741,6 +1782,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-060", judul: "Palagan Ambarawa", tahun: "1945",
     mulai: 1945, akhir: 1946, lokasi: { nama: "Ambarawa, Jawa Tengah", lat: -7.26, lng: 110.4, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kuda",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/DSCN73644_-_Benteng_Fort_Willem_1.jpg/500px-DSCN73644_-_Benteng_Fort_Willem_1.jpg", alt: "Benteng Willem I di Ambarawa", sumber: "Jay Mambrasar via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pasukan Republik mengepung tentara Sekutu yang bertahan di Ambarawa dan memaksa mereka mundur ke Semarang.",
     cerita: {
       L1: "Pada 20 November 1945 pasukan Sekutu yang datang untuk membebaskan tawanan perang masuk ke Ambarawa, Jawa Tengah, bersama rombongan Belanda. Tentara Republik mengepung mereka. Pertempuran berlangsung hingga 15 Desember 1945, ketika pasukan Sekutu dipukul mundur ke Semarang. Peristiwa ini dikenal sebagai Palagan Ambarawa. Peristiwa itu juga menjadi salah satu pertempuran besar pertama yang melibatkan pasukan Republik dan Sekutu di Jawa Tengah.",
@@ -1830,6 +1872,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-063", judul: "Pemberontakan Andi Azis di Makassar", tahun: "1950",
     mulai: 1950, akhir: 1952, lokasi: { nama: "Makassar, Sulawesi Selatan", lat: -5.147, lng: 119.432, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-uap",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Peristiwa_Andi_Azis_%285_April_1950%29.jpg/500px-Peristiwa_Andi_Azis_%285_April_1950%29.jpg", alt: "Peristiwa Andi Azis, 5 April 1950", sumber: "Menatakataku via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Bekas perwira KNIL, Andi Azis, menyerang Makassar dan menahan perwira setempat untuk menolak peleburan pasukannya ke dalam TNI.",
     cerita: {
       L1: "Pada 5 April 1950 Andi Azis, bekas perwira KNIL yang masuk TNI, memimpin pasukannya menyerang Makassar dan menahan sejumlah perwira TNI setempat. Ia menolak masuknya pasukan dari Jawa yang dikirim pemerintah pusat untuk menegakkan negara kesatuan. Pemberontakan dipadamkan dalam beberapa hari, dan Andi Azis menyerah.",
@@ -1919,6 +1962,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-066", judul: "Peristiwa Tanjung Priok 1984", tahun: "1984",
     mulai: 1984, akhir: 1985, lokasi: { nama: "Tanjung Priok, Jakarta Utara", lat: -6.104, lng: 106.879, presisi: "kota" },
     kategori: "politik", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tanjung_priok2.jpg/500px-Tanjung_priok2.jpg", alt: "Kawasan Tanjung Priok, Jakarta", sumber: "Hullie via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Aparat menembak massa yang memprotes kebijakan asas tunggal Pancasila dan penahanan tokoh setempat di Tanjung Priok, Jakarta Utara.",
     cerita: {
       L1: "Pada 12 September 1984 aparat keamanan menembak massa di kawasan Tanjung Priok, Jakarta Utara. Massa memprotes kebijakan asas tunggal Pancasila bagi organisasi kemasyarakatan dan penahanan sejumlah tokoh setempat yang dianggap menghasut. Jumlah korban tewas diperdebatkan, dari belasan hingga ratusan orang. Peristiwa itu menjadi salah satu tragedi paling diingat dalam hubungan antara negara dan kelompok Islam pada masa Orde Baru.",
@@ -2159,6 +2203,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-074", judul: "Gempa bumi Yogyakarta 2006", tahun: "2006",
     mulai: 2006, akhir: 2007, lokasi: { nama: "Bantul, Yogyakarta", lat: -7.8880, lng: 110.3290, presisi: "kawasan" },
     kategori: "budaya", penting: false, moda: "kereta",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Candi_Prambanan%2C_Java_1105.jpg/1280px-Candi_Prambanan%2C_Java_1105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", alt: "Candi Prambanan setelah gempa Yogyakarta", sumber: "Michael Gunther via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Gempa berkekuatan sekitar 6,3 pada 27 Mei 2006 merusak Yogyakarta dan Jawa Tengah bagian selatan, menewaskan ribuan orang.",
     cerita: {
       L1: "Pada 27 Mei 2006 gempa berkekuatan sekitar 6,3 mengguncang Yogyakarta dan wilayah sekitarnya pada pagi hari. Ribuan orang tewas, terutama di Bantul, dan puluhan ribu rumah rusak. Banyak sekolah dan bangunan bersejarah ikut hancur atau retak. Beberapa desa di Bantul kehilangan hampir seluruh rumah dalam hitungan menit, dan banyak keluarga harus tinggal di tenda selama berbulan-bulan.",
@@ -2188,6 +2233,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-075", judul: "Semburan lumpur Lapindo di Sidoarjo", tahun: "2006",
     mulai: 2006, akhir: 2012, lokasi: { nama: "Sidoarjo, Jawa Timur", lat: -7.5226, lng: 112.7159, presisi: "kawasan" },
     kategori: "perdagangan", penting: false, moda: "kereta",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/dc/Pre-Sidoarjo_Mud_Flow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", alt: "Semburan lumpur di Sidoarjo", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Semburan lumpur panas dari pengeboran gas di Sidoarjo sejak Mei 2006 menggenangi permukiman, pabrik, dan jalan, memaksa ribuan warga mengungsi.",
     cerita: {
       L1: "Sejak 29 Mei 2006 semburan lumpur panas muncul di kawasan pengeboran gas di Porong, Sidoarjo, Jawa Timur. Lumpur terus mengalir selama bertahun-tahun, menggenangi desa, sawah, pabrik, dan jalan tol. Ribuan warga terpaksa meninggalkan rumah mereka. Lumpur itu juga menutup sejumlah ruas jalan dan mengganggu jalur logistik antarkota selama berbulan-bulan.",
@@ -2217,6 +2263,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-076", judul: "Krisis finansial global dan respons Indonesia", tahun: "2008",
     mulai: 2008, akhir: 2009, lokasi: { nama: "Jakarta", lat: -6.2088, lng: 106.8456, presisi: "kota" },
     kategori: "perdagangan", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Jakarta_Indonesia_Museum-Bank-Indonesia-02.jpg/1280px-Jakarta_Indonesia_Museum-Bank-Indonesia-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", alt: "Museum Bank Indonesia di Jakarta", sumber: "CEphoto, Uwe Aranas via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Krisis keuangan global 2008 mengguncang pasar saham dan nilai tukar Indonesia, tetapi ekonomi tumbuh positif berkat permintaan domestik yang kuat.",
     cerita: {
       L1: "Pada akhir 2008 krisis keuangan yang berawal dari pasar perumahan Amerika Serikat menyebar ke seluruh dunia. Di Indonesia indeks saham jatuh tajam dan nilai rupiah melemah, tetapi ekonomi tetap tumbuh positif pada 2009. Pemerintah menyiapkan paket stimulus untuk menjaga konsumsi dan kredit usaha kecil. Keputusan ini diambil dalam waktu singkat, ketika pasar masih bergejolak.",
@@ -2246,6 +2293,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-077", judul: "Gempa bumi Padang 2009", tahun: "2009",
     mulai: 2009, akhir: 2010, lokasi: { nama: "Padang, Sumatra Barat", lat: -0.9471, lng: 100.4172, presisi: "kota" },
     kategori: "budaya", penting: false, moda: "pesawat",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Jam_Gadang%2C_Bukittinggi%2C_2016-02-12_01.jpg/1280px-Jam_Gadang%2C_Bukittinggi%2C_2016-02-12_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", alt: "Jam Gadang di Bukittinggi, Sumatra Barat", sumber: "Crisco 1492 via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Gempa berkekuatan sekitar 7,6 pada 30 September 2009 merobohkan banyak bangunan di Padang dan sekitarnya, menewaskan lebih dari seribu orang.",
     cerita: {
       L1: "Pada 30 September 2009 gempa berkekuatan sekitar 7,6 mengguncang lepas pantai Sumatra Barat. Padang dan sejumlah kabupaten di sekitarnya mengalami kerusakan parah. Lebih dari seribu orang tewas, sebagian besar tertimbun bangunan yang runtuh, dan puluhan ribu rumah rusak. Gempa ini menjadi salah satu bencana terbesar di Sumatra Barat pada awal abad ke-21.",
@@ -3209,6 +3257,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-109", judul: "Pemilu 1971 dan kemenangan Golkar", tahun: "1971",
     mulai: 1971, akhir: 1977, lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik", penting: true,
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Logo_Golkar.svg/500px-Logo_Golkar.svg.png", alt: "Lambang Golkar", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemilu pertama masa Orde Baru dimenangkan Golkar dengan dukungan besar dari birokrasi dan aparat.",
     cerita: {
       L1: "Pada 3 Juli 1971 Indonesia menyelenggarakan pemilihan umum pertama masa Orde Baru. Golkar, yang didukung birokrasi dan aparat, memenangkan sebagian besar kursi DPR. Partai-partai yang sebelumnya berpengaruh mendapat perolehan jauh lebih kecil, dan sejak itu pola politik Orde Baru mulai terlihat jelas.",
@@ -3238,6 +3287,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-110", judul: "Boom minyak dan ledakan belanja negara", tahun: "1973–1974",
     mulai: 1973, akhir: 1980, lokasi: { nama: "Jakarta (pusat kebijakan ekonomi)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan",
+    gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Oil_price_1900_int.png/500px-Oil_price_1900_int.png", alt: "Grafik harga minyak dunia sejak 1900", sumber: "user:MGTom via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Kenaikan harga minyak dunia membawa pendapatan besar bagi negara, tetapi juga memicu protes dan ketergantungan.",
     cerita: {
       L1: "Pada Oktober 1973 negara-negara Arab membatasi ekspor minyak sebagai respons atas perang Arab-Israel. Harga minyak dunia melonjak tajam dalam waktu singkat. Indonesia sebagai pengekspor minyak mendapat pemasukan yang jauh lebih besar, dan uang itu segera masuk ke anggaran pembangunan.",
@@ -3267,6 +3317,7 @@ export const EVENTS3: SejarahEvent[] = [
     id: "evt3-111", judul: "Krisis utang Pertamina", tahun: "1975",
     mulai: 1975, akhir: 1976, lokasi: { nama: "Jakarta (kantor pusat Pertamina)", lat: -6.23, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan", penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Menteri_Minyak%2C_Gas_dan_Bumi_Ibnu_Sutowo.jpg", alt: "Ibnu Sutowo, Direktur Utama Pertamina", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Perusahaan minyak negara tidak mampu membayar utang jangka pendek yang sangat besar, dan pemerintah harus turun tangan.",
     cerita: {
       L1: "Pada 1975 Pertamina, perusahaan minyak milik negara, tidak sanggup membayar utang jangka pendek yang jatuh tempo dalam waktu berdekatan. Utang itu berasal dari berbagai proyek besar yang dibiayai dengan pinjaman yang harus segera dilunasi. Pemerintah kemudian turun tangan untuk mencegah kebangkrutan dan menanggung sebagian beban utang.",
@@ -3300,6 +3351,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1982,
     lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/05/Amir_Murtono%2C_Memperkenalkan_Anggota-Anggota_DPR_Hasil_Pemilu_1982%2C_p148_%283x4%29.jpg", alt: "Amir Murtono dari Golkar memperkenalkan anggota DPR hasil pemilu", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemilu kedua masa Orde Baru tetap diikuti tiga partai, dan Golkar kembali memenangkan sebagian besar kursi.",
     cerita: {
       L1: "Pada Mei 1977 Indonesia kembali menyelenggarakan pemilihan umum. Peserta pemilu tetap tiga kelompok, yaitu Golkar, Partai Persatuan Pembangunan, dan Partai Demokrasi Indonesia. Golkar kembali menjadi pemenang dengan selisih yang besar. Pemilu ini menjadi bagian dari pola pemilihan umum yang berulang setiap lima tahun pada masa itu.",
@@ -3333,6 +3385,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1987,
     lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/53/Jailani_Naro%2C_Dewan_Perwakilan_Rakyat_Republik_Indonesia_Periode_1971_-_1977%2C_p14.jpg", alt: "Jailani Naro, Ketua Umum PPP", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemilu ketiga masa Orde Baru berlangsung dengan pola yang sama dan Golkar kembali memegang mayoritas.",
     cerita: {
       L1: "Pada Mei 1982 pemilihan umum ketiga masa Orde Baru digelar. Seperti pemilu sebelumnya, pesertanya Golkar, PPP, dan PDI. Golkar kembali menjadi partai dengan jumlah kursi terbanyak di DPR. Pemilu ini diikuti kelompok pemilih baru yang lahir setelah pemilu 1971 dan 1977.",
@@ -3366,6 +3419,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1992,
     lokasi: { nama: "Jakarta (pemilu nasional)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e3/1987_Indonesian_election_GOLKAR_Campaign.jpg", alt: "Kampanye Golkar dalam Pemilu 1987", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemilu keempat masa Orde Baru mencatat perolehan Golkar yang sangat besar, dan partai lain semakin tertinggal.",
     cerita: {
       L1: "Pada April 1987 Indonesia menyelenggarakan pemilu keempat masa Orde Baru. Golkar memperoleh suara yang jauh lebih besar dibanding pemilu sebelumnya. PPP dan PDI tetap menjadi peserta, tetapi bagian mereka semakin kecil. Pemilu keempat ini berlangsung pada masa ketika pemerintah sedang menata ulang kebijakan ekonomi.",
@@ -3400,6 +3454,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Jakarta (kantor partai)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/9/98/United_Development_Party_HQ.jpg", alt: "Kantor pusat Partai Persatuan Pembangunan di Jakarta", sumber: "Davidelit via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Partai-partai yang sebelumnya banyak dilebur menjadi dua partai, yaitu PPP dan PDI, bersama Golkar sebagai peserta pemilu.",
     cerita: {
       L1: "Pada 1973 pemerintah Orde Baru meminta partai-partai politik yang sudah ada digabung. Partai-partai Islam dilebur menjadi Partai Persatuan Pembangunan, sedangkan partai nasionalis dan Kristen dilebur menjadi Partai Demokrasi Indonesia. Golkar tidak ikut difusi dan tetap menjadi kekuatan utama di pemerintahan. Fusi ini dilakukan di tengah upaya pemerintah menata ulang kekuatan politik setelah pemilu 1971.",
@@ -3434,6 +3489,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Jakarta (DPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/4f/MarriageCulture_Java_Indonesia.jpg", alt: "Upacara pernikahan adat Jawa", sumber: "Oviee Arian via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Undang-undang perkawinan nasional disahkan setelah perdebatan panjang tentang hukum agama, adat, dan hak perempuan.",
     cerita: {
       L1: "Pada 1974 pemerintah Indonesia mengesahkan Undang-Undang Perkawinan yang berlaku secara nasional. Sebelumnya, perkawinan diatur oleh berbagai hukum agama dan adat yang berbeda. Undang-undang ini menyatukan sebagian aturan dasar, sehingga hukum keluarga memiliki landasan yang sama. Rancangan undang-undang ini dibahas di tengah beragam pendapat tentang cara menata hukum keluarga.",
@@ -3467,6 +3523,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1983,
     lokasi: { nama: "Seluruh Indonesia (kebijakan nasional)", lat: -2.5, lng: 118.0, presisi: "pulau" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8c/SD_Inpres_Be%27lang_Bonto_Atu.jpg", alt: "Gedung SD Inpres di Bonto Atu, Sulawesi Selatan", sumber: "Muhammad Hamka Mauladi via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Instruksi Presiden membangun sekolah dasar di seluruh Indonesia dengan dana dari pemerintah pusat.",
     cerita: {
       L1: "Pada 1973 pemerintah meluncurkan program pembangunan sekolah dasar melalui instruksi presiden. Program ini dikenal sebagai Inpres SD dan membangun sekolah di banyak desa yang sebelumnya belum memiliki gedung sekolah. Program berlanjut selama beberapa tahun dan mengubah wajah pendidikan dasar. Program ini dimulai di tengah kebutuhan besar akan sekolah di daerah yang jauh dari pusat kota.",
@@ -3500,6 +3557,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Jakarta (kantor pusat BKKBN)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/79/Keluarga_Berencana%2C_75rp_%281972%29.jpg", alt: "Perangko Keluarga Berencana tahun 1972", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Program keluarga berencana dikembangkan melalui lembaga nasional dan menjadi bagian penting kebijakan kependudukan.",
     cerita: {
       L1: "Pada 1970 pemerintah membentuk lembaga untuk mengelola program keluarga berencana. Lembaga ini kemudian dikenal sebagai BKKBN. Program KB dikembangkan untuk menekan laju pertumbuhan penduduk yang dianggap menghambat pembangunan dan kesejahteraan. Program KB tumbuh bersama perubahan pola hidup keluarga di kota dan desa.",
@@ -3533,6 +3591,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1983,
     lokasi: { nama: "Borobudur, Magelang, Jawa Tengah", lat: -7.6079, lng: 110.2038, presisi: "situs" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Soeharto_meresmikan_restorasi_Candi_Borobudur.jpg", alt: "Presiden Soeharto meresmikan selesainya pemugaran Candi Borobudur", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Candi Borobudur dibongkar, dibersihkan, dan dipasang kembali dengan bantuan internasional dalam kurun sepuluh tahun.",
     cerita: {
       L1: "Antara 1973 dan 1983 Borobudur dipugar dengan bantuan UNESCO dan pemerintah Indonesia. Ribuan batu dibongkar, dibersihkan, lalu dipasang kembali dengan susunan yang diperbaiki. Pemugaran ini menjadi salah satu proyek konservasi terbesar di Asia Tenggara pada masa itu. Pemugaran ini melibatkan tenaga ahli dari berbagai negara dengan pengalaman konservasi yang berbeda.",
@@ -3566,6 +3625,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Jakarta Timur (TMII)", lat: -6.3025, lng: 106.8951, presisi: "kawasan" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Istana_Anak-anak_Indonesia_TMII_%282025%29_-_img_01.jpg", alt: "Istana Anak-anak Indonesia di Taman Mini Indonesia Indah", sumber: "Chainwit. via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Taman budaya yang menampilkan anjungan dari berbagai provinsi dan dibuka sebagai etalase keragaman Indonesia.",
     cerita: {
       L1: "Pada 1975 Taman Mini Indonesia Indah dibuka di Jakarta Timur. Taman ini menampilkan rumah adat dan budaya dari berbagai provinsi dalam bentuk anjungan. Gagasan utamanya adalah memperlihatkan keragaman Indonesia dalam satu tempat. Pembangunan taman ini berjalan bersamaan dengan rencana pembangunan nasional yang lebih besar.",
@@ -3599,6 +3659,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Jakarta (stasiun bumi)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/a/a4/STS-41-B_Palapa_B-2_deployment.jpg", alt: "Satelit Palapa B-2 dilepas dari pesawat ulang-alik pada 1984", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Satelit Palapa pertama membuka jalur telekomunikasi bagi kota dan pulau-pulau yang sebelumnya sulit dihubungkan.",
     cerita: {
       L1: "Pada Juli 1976 Indonesia meluncurkan Satelit Palapa pertama untuk keperluan telekomunikasi nasional. Satelit ini membantu menghubungkan telepon, telegraf, dan siaran televisi di seluruh kepulauan. Bagi negara yang terdiri atas ribuan pulau, peluncuran ini dianggap sebagai lompatan besar. Pembangunan satelit ini didukung oleh rencana pemerataan informasi bagi seluruh daerah.",
@@ -3632,6 +3693,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Jakarta–Bogor (Jagorawi)", lat: -6.4, lng: 106.85, presisi: "kawasan" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/55/Jakarta-Bogor-Ciawi_%28JBC%29_Toll_Road_%28Jalan_Tol_2%29%2C_August_2019_%287%29.jpg", alt: "Jalan tol Jagorawi", sumber: "Firzafp via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Jalan tol Jagorawi dibuka sebagai jalan tol pertama Indonesia dan menghubungkan Jakarta dengan Bogor.",
     cerita: {
       L1: "Pada Maret 1978 jalan tol Jagorawi dibuka untuk umum. Jalan ini menghubungkan Jakarta dengan Bogor dan Ciawi, dan menjadi jalan tol pertama di Indonesia. Bagi warga kota, perjalanan ke daerah Puncak dan Bogor menjadi jauh lebih cepat. Pembangunan jalan tol ini dilakukan ketika jalur lama antara Jakarta dan Bogor sudah sangat padat.",
@@ -3666,6 +3728,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Kampus-kampus di Jakarta dan Bandung", lat: -6.9, lng: 107.6, presisi: "kota" },
     kategori: "politik",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/bf/ITB_1.jpg", alt: "Kampus Institut Teknologi Bandung", sumber: "User:Anton Leddin via Wikimedia Commons · CC BY 2.5" },
     ringkas: "Gerakan mahasiswa menolak kebijakan kampus yang membatasi kegiatan politik, dan pemerintah menjawabnya dengan NKK dan BKK.",
     cerita: {
       L1: "Sepanjang 1978 mahasiswa di Jakarta, Bandung, dan kota lain menggelar aksi menentang kebijakan pemerintah. Aksi itu dipicu oleh pembatasan kegiatan kampus dan rencana penataan organisasi mahasiswa. Pemerintah kemudian menerbitkan kebijakan Normalisasi Kehidupan Kampus atau NKK, disertai pembentukan Badan Koordinasi Kemahasiswaan atau BKK. Gerakan mahasiswa tahun 1978 berkembang di tengah ketegangan antara kampus dan pemerintah.",
@@ -3699,6 +3762,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Jakarta (MPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Garuda_Pancasila_Poster_%28color%29.jpg", alt: "Poster Garuda Pancasila", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "MPR menetapkan Pedoman Penghayatan dan Pengamalan Pancasila, yang kemudian diajarkan di sekolah dan organisasi.",
     cerita: {
       L1: "Pada 1978 Majelis Permusyawaratan Rakyat menetapkan Pedoman Penghayatan dan Pengamalan Pancasila, yang dikenal sebagai P4. Pedoman ini diterapkan dalam pendidikan, pegawai negeri, dan berbagai organisasi. Tujuannya adalah menjadikan Pancasila sebagai pedoman hidup berbangsa. Penyusunan pedoman ini melibatkan pembahasan tentang cara menjelaskan Pancasila kepada warga yang beragam.",
@@ -3732,6 +3796,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1983,
     lokasi: { nama: "Jakarta (gedung MPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6c/MPRSession.jpg", alt: "Sidang Majelis Permusyawaratan Rakyat", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Sidang Umum MPR memilih kembali Soeharto sebagai presiden untuk periode ketiga.",
     cerita: {
       L1: "Pada 1978 Sidang Umum MPR kembali memilih Soeharto sebagai presiden untuk periode ketiga. Pemilihan dilakukan oleh anggota MPR yang sebagian besar berasal dari DPR dan utusan daerah. Hasilnya sudah dapat diperkirakan sejak awal karena struktur politik didominasi satu partai. Sidang ini digelar ketika pemerintah sedang menyusun rencana pembangunan lima tahunan berikutnya.",
@@ -3765,6 +3830,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1981,
     lokasi: { nama: "Bangkok, Thailand (Bandara Don Mueang)", lat: 13.9126, lng: 100.6068, presisi: "situs" },
     kategori: "perang",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Garuda_McDonnell_Douglas_DC-9-32_Wallner.jpg", alt: "Pesawat DC-9 Garuda Indonesia, jenis yang dibajak pada 1981", sumber: "Rolf Wallner via Wikimedia Commons · GFDL 1.2" },
     ringkas: "Pesawat Garuda Woyla dibajak kelompok bersenjata dan dibebaskan oleh pasukan Indonesia di Bangkok.",
     cerita: {
       L1: "Pada Maret 1981 pesawat Garuda Woyla dibajak oleh sekelompok orang bersenjata saat terbang di wilayah Indonesia. Pesawat itu dibawa ke Thailand, dan pembajak menuntut pembebasan tahanan. Pemerintah Indonesia mengirim pasukan khusus untuk membebaskan para penumpang. Peristiwa ini menjadi perhatian dunia penerbangan karena terjadi di pesawat domestik dengan banyak penumpang.",
@@ -3798,6 +3864,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1983,
     lokasi: { nama: "Kalimantan Timur dan Sumatra", lat: 0.5, lng: 116.5, presisi: "kawasan" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/db/TOMS_indonesia_smog_lrg.jpg", alt: "Citra satelit kabut asap di atas Indonesia", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Kebakaran hutan dan lahan yang dipicu kemarau panjang meluas di Kalimantan dan Sumatra.",
     cerita: {
       L1: "Pada 1982 dan 1983 kebakaran hutan dan lahan meluas di Kalimantan dan Sumatra. Kemarau panjang dan pembukaan lahan membuat api mudah menyebar. Asap menyelimuti wilayah yang luas dan mengganggu kesehatan serta transportasi. Kebakaran terjadi di kawasan yang kaya lahan gambut, sehingga api dapat bertahan lama di bawah permukaan.",
@@ -3832,6 +3899,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Jakarta (Bank Indonesia dan kementerian ekonomi)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/5e/Coins_of_the_Rupiah_%28as_of_2013%29.jpg", alt: "Uang logam rupiah", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Rupiah didevaluasi pada Maret 1983 setelah harga minyak turun, dan pemerintah mulai membuka ekonomi dengan kebijakan baru.",
     cerita: {
       L1: "Pada 30 Maret 1983 pemerintah Indonesia mendevaluasi rupiah. Nilai tukar rupiah terhadap dolar Amerika diturunkan karena penerimaan negara dari minyak merosot. Langkah ini menandai berakhirnya masa ekonomi yang sangat bergantung pada harga minyak yang tinggi. Keputusan devaluasi diambil ketika harga minyak dunia sudah lama menurun dan cadangan devisa makin tertekan.",
@@ -3866,6 +3934,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Jawa Tengah dan Jawa Timur (pelaksanaan)", lat: -7.5, lng: 111.5, presisi: "kawasan" },
     kategori: "politik",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Suharto_1978.jpg", alt: "Presiden Soeharto pada 1978", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Serangkaian penembakan terhadap orang yang dicap kriminal terjadi dalam operasi rahasia yang kemudian menjadi perdebatan panjang.",
     cerita: {
       L1: "Antara 1983 dan 1985 banyak orang ditemukan tewas di jalan, di tepi sungai, atau di tempat sepi, dengan tubuh penuh luka tembak. Mereka umumnya dicap sebagai pelaku kejahatan. Peristiwa ini dikenal dengan sebutan penembakan misterius, atau Petrus. Operasi ini berlangsung di berbagai daerah dengan pola yang tampak serupa dari hari ke hari.",
@@ -3900,6 +3969,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Jakarta (DPR)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "politik",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/c/c0/Garuda_Pancasila.jpg", alt: "Lambang negara Garuda Pancasila", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Semua organisasi massa dan partai diwajibkan menjadikan Pancasila sebagai asas tunggal.",
     cerita: {
       L1: "Pada 1985 pemerintah menetapkan undang-undang yang mewajibkan organisasi kemasyarakatan dan partai politik mencantumkan Pancasila sebagai satu-satunya asas. Kebijakan ini dikenal sebagai asas tunggal. Organisasi yang sebelumnya memakai dasar agama atau ideologi lain harus menyesuaikan diri. Penerapan asas tunggal berlangsung di tengah perdebatan tentang hubungan agama dan negara.",
@@ -3933,6 +4003,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1985,
     lokasi: { nama: "Borobudur, Magelang, Jawa Tengah", lat: -7.6079, lng: 110.2038, presisi: "situs" },
     kategori: "agama",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/66/Borobudur_Bombing_1985.jpg", alt: "Stupa Borobudur yang rusak akibat bom 1985", sumber: "Gunawan Kartapranata via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Ledakan bom merusak sejumlah stupa di Borobudur, dan peristiwa ini mengguncang kepercayaan publik terhadap keamanan situs warisan.",
     cerita: {
       L1: "Pada 21 Januari 1985 beberapa ledakan terjadi di kompleks Borobudur. Sejumlah stupa rusak, dan pemerintah segera menutup kawasan untuk penyelidikan. Peristiwa ini menjadi pukulan besar bagi perlindungan warisan budaya di Indonesia. Ledakan terjadi di kawasan candi yang setiap harinya didatangi banyak wisatawan dan peziarah.",
@@ -3966,6 +4037,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Kedung Ombo, Jawa Tengah", lat: -7.3, lng: 110.8, presisi: "kawasan" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/16/Boyolayar_Kedungombo_Sragen.jpg", alt: "Waduk Kedung Ombo di Boyolayar, Sragen", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pembangunan waduk memindahkan ribuan keluarga dari desa-desa di Jawa Tengah dengan ganti rugi yang dipersoalkan.",
     cerita: {
       L1: "Pembangunan waduk Kedung Ombo di Jawa Tengah dilakukan pada 1985 sampai 1989. Waduk ini dibangun untuk mengairi sawah dan menyediakan air bagi kawasan sekitarnya. Pembangunan itu juga memindahkan warga dari desa-desa yang terendam. Keputusan membangun waduk diambil untuk menyediakan air dan mencegah banjir di daerah hilir.",
@@ -3999,6 +4071,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1989,
     lokasi: { nama: "Lampung dan pulau-pulau luar Jawa", lat: -4.5, lng: 105.3, presisi: "kawasan" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Stamp_of_Indonesia_-_1993_-_Colnect_252646_-_Resettlement_Programme.jpeg", alt: "Perangko program transmigrasi tahun 1993", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemerintah memindahkan keluarga dari Jawa ke luar Jawa sebagai bagian rencana pembangunan lima tahunan.",
     cerita: {
       L1: "Selama Repelita III dan IV, pemerintah memperluas program transmigrasi dari Jawa ke luar Jawa. Keluarga yang berpindah mendapat lahan, rumah, dan bantuan awal untuk memulai pertanian. Program ini bertujuan mengurangi kepadatan penduduk di Jawa dan memanfaatkan lahan yang belum banyak digarap. Program transmigrasi pada periode ini dirancang dengan target jumlah keluarga yang harus dipindahkan setiap tahun.",
@@ -4032,6 +4105,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Tangerang, Banten (Bandara Soekarno–Hatta)", lat: -6.1256, lng: 106.6559, presisi: "situs" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/28/Soekarno-Hatta_Airport_aerial_view.jpg", alt: "Bandara Soekarno–Hatta dari udara", sumber: "Gunawan Kartapranata via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Bandara internasional baru menggantikan Kemayoran sebagai pintu utama penerbangan ke Jakarta.",
     cerita: {
       L1: "Pada 1985 Bandara Internasional Soekarno–Hatta mulai digunakan di Tangerang. Bandara ini menggantikan Kemayoran sebagai pintu utama penerbangan internasional ke Jakarta. Namanya diambil dari dua proklamator kemerdekaan Indonesia. Pembangunan bandara baru juga berhubungan dengan rencana pengembangan kawasan industri dan permukiman di Tangerang.",
@@ -4065,6 +4139,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Seluruh Indonesia (desa dan dusun)", lat: -2.5, lng: 118.0, presisi: "pulau" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Indonesian_midwives.jpg", alt: "Bidan desa di Indonesia", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pos pelayanan terpadu di desa melibatkan kader untuk memantau tumbuh kembang anak dan kesehatan ibu.",
     cerita: {
       L1: "Pada 1986 pemerintah mengembangkan pos pelayanan terpadu di desa yang dikenal sebagai posyandu. Kader warga membantu menimbang bayi, memantau tumbuh kembang anak, dan memberi penyuluhan kesehatan ibu. Posyandu menjadi bagian dari layanan kesehatan dasar di tingkat desa. Layanan posyandu dikembangkan sebagai bagian dari upaya menurunkan angka kematian bayi dan ibu.",
@@ -4099,6 +4174,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Jakarta (Bank Indonesia)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Plaza_Bapindo_-_panoramio.jpg", alt: "Gedung Plaza Bapindo di Jakarta", sumber: "musnahterinjak via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Paket Oktober 1988 membuka perizinan bank dan mempermudah investasi, sehingga sektor keuangan tumbuh pesat.",
     cerita: {
       L1: "Pada 27 Oktober 1988 pemerintah mengumumkan paket deregulasi yang dikenal sebagai Pakto 88. Paket ini terutama memudahkan pendirian bank baru dan mengurangi aturan perizinan. Akibatnya jumlah bank meningkat tajam dalam beberapa tahun berikutnya. Paket ini diumumkan setelah pemerintah menilai ekonomi perlu dibuka lebih luas bagi investasi swasta.",
@@ -4133,6 +4209,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Talangsari, Lampung Timur", lat: -5.0, lng: 105.6, presisi: "kawasan" },
     kategori: "perang",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Islamic_Centre%2C_Sukadana.jpg", alt: "Islamic Centre di Sukadana, Lampung Timur", sumber: "Crisco 1492 via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Bentrokan di permukiman kelompok keagamaan di Lampung berujung banyak korban jiwa dan menjadi persoalan HAM yang lama tidak tuntas.",
     cerita: {
       L1: "Pada 7 Februari 1989 terjadi bentrokan di Talangsari, Lampung Timur, antara aparat dan warga permukiman yang dipimpin seorang tokoh keagamaan. Banyak warga tewas, dan sebagian dilaporkan ditangkap. Peristiwa ini menjadi salah satu kasus pelanggaran hak asasi manusia yang paling sering dibicarakan pada masa Orde Baru. Permukiman di Talangsari dibangun di kawasan yang masih relatif terpencil di Lampung.",
@@ -4166,6 +4243,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Cilegon, Banten", lat: -5.9, lng: 106.05, presisi: "kota" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Krakatau_Steel_%26_Graha_Adhi.jpg", alt: "Gedung Krakatau Steel di Jakarta", sumber: "BxHxTxCx via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Pabrik baja terpadu di Cilegon mulai berproduksi dan menjadi bagian strategi industri berat masa Orde Baru.",
     cerita: {
       L1: "Pabrik baja Krakatau Steel di Cilegon, Banten, mulai berproduksi pada akhir 1970-an. Pabrik ini menjadi bagian dari upaya membangun industri berat di dalam negeri. Baja yang dihasilkan dipakai untuk konstruksi, otomotif, dan industri lain. Pabrik ini dibangun sebagai bagian dari upaya membangun industri dasar yang dapat memasok kebutuhan nasional.",
@@ -4200,6 +4278,7 @@ export const EVENTS3: SejarahEvent[] = [
     lokasi: { nama: "Tiro, Pidie, Aceh", lat: 5.2, lng: 96.3, presisi: "kawasan" },
     kategori: "perang",
     penting: true,
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/fb/Hasan_di_Tiro.jpg", alt: "Hasan di Tiro, pendiri Gerakan Aceh Merdeka", sumber: "Rozal Nawafil, S.Tr.IP via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Hasan di Tiro memproklamasikan Aceh Merdeka pada Desember 1976, dan konflik bersenjata di Aceh berlanjut selama bertahun-tahun.",
     cerita: {
       L1: "Pada 4 Desember 1976 Hasan di Tiro memproklamasikan berdirinya Aceh Merdeka di Pidie, Aceh. Gerakan ini menuntut kemerdekaan dari Republik Indonesia dengan alasan ketidakadilan ekonomi dan politik. Proklamasi itu menjadi awal konflik bersenjata yang berlangsung hingga tahun-tahun berikutnya. Proklamasi ini terjadi di tengah ketegangan antara pemerintah pusat dan sebagian masyarakat Aceh yang merasa diabaikan.",
@@ -4233,6 +4312,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1998,
     lokasi: { nama: "Malang, Jawa Timur", lat: -7.98, lng: 112.63, presisi: "kota" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/2a/B._J._Habibie%2C_President_of_Indonesia_portrait.jpg", alt: "B. J. Habibie, ketua pertama ICMI", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Ikatan Cendekiawan Muslim Indonesia dibentuk di Malang dan menjadi wadah baru bagi kalangan cendekiawan Muslim.",
     cerita: {
       L1: "Pada Desember 1990 Ikatan Cendekiawan Muslim Indonesia atau ICMI dibentuk di Malang. Organisasi ini menjadi wadah bagi cendekiawan dan profesional Muslim di berbagai bidang. Pembentukannya menunjukkan perubahan hubungan antara kalangan Islam dan negara pada akhir masa Orde Baru. Pembentukan ICMI terjadi ketika ruang organisasi Islam dalam politik nasional sedang berubah.",
@@ -4266,6 +4346,7 @@ export const EVENTS3: SejarahEvent[] = [
     akhir: 1990,
     lokasi: { nama: "Jakarta (Direktorat Jenderal Pajak)", lat: -6.2, lng: 106.82, presisi: "kota" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Materai_25rp.jpg", alt: "Meterai Rp25, salah satu bentuk pungutan negara", sumber: "Direktorat Jenderal Pajak via Wikimedia Commons · CC BY 2.5" },
     ringkas: "Reformasi pajak menggantikan pajak lama dengan Pajak Pertambahan Nilai, yang mulai berlaku pada 1985.",
     cerita: {
       L1: "Antara 1983 dan 1985 pemerintah melakukan reformasi sistem perpajakan. Pajak penjualan lama diganti dengan Pajak Pertambahan Nilai atau PPN, yang mulai berlaku pada 1985. Tujuannya adalah memperluas basis pajak dan membuat sistem lebih sederhana. Reformasi pajak dilakukan bersamaan dengan upaya mengurangi ketergantungan negara pada penerimaan minyak.",

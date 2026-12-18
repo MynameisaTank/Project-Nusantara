@@ -1275,6 +1275,7 @@ export const EVENTS0: SejarahEvent[] = [
     akhir: 1000,
     lokasi: { nama: "Jawa Tengah dan Jawa Timur", lat: -7.6, lng: 111.5, presisi: "kawasan" },
     kategori: "politik",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/24/Prasasti_Bandaralim_atau_Wwhan_di_Museum_Trowulan.jpg", alt: "Prasasti Wwahan atau Bandaralim di Museum Trowulan, contoh prasasti penetapan tanah", sumber: "Risanprasetyo/Febri Ady Prasetyo via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Sima adalah status tanah atau desa yang diberi hak istimewa, termasuk pembebasan pajak, dan tercatat dalam banyak prasasti.",
     cerita: {
       L1: "Sima adalah status istimewa yang diberikan raja kepada desa atau tanah tertentu. Desa yang menerima sima biasanya dibebaskan dari sebagian pajak dan kewajiban tertentu. Banyak prasasti Jawa dari abad ke-9 sampai ke-10 mencatat pemberian sima ini. Dengan status sima, sebuah desa dapat mengatur sebagian urusannya sendiri, meskipun tetap berada di bawah pengawasan istana.",
@@ -1308,6 +1309,7 @@ export const EVENTS0: SejarahEvent[] = [
     akhir: 860,
     lokasi: { nama: "Dataran Kedu, Magelang, Jawa Tengah", lat: -7.6, lng: 110.2, presisi: "kawasan" },
     kategori: "agama",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Candi_Mendut_-_facade_north_%282025%29_-_img_01.jpg", alt: "Candi Mendut di dataran Kedu, Magelang", sumber: "Chainwit. via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Prasasti berangka 824 dari Samaratungga yang mencatat pemberian tanah dan penetapan bangunan suci di Dataran Kedu.",
     cerita: {
       L1: "Prasasti Karangtengah berangka 824 dikeluarkan oleh Raja Samaratungga dari wangsa Syailendra. Prasasti ini mencatat pemberian tanah dan penetapan kegiatan keagamaan di Dataran Kedu, Magelang. Banyak peneliti mengaitkan prasasti ini dengan kawasan Borobudur. Prasasti ini juga menunjukkan bahwa keputusan tentang tanah dan kegiatan suci dapat diumumkan secara resmi kepada masyarakat sekitar.",
@@ -1342,6 +1344,7 @@ export const EVENTS0: SejarahEvent[] = [
     lokasi: { nama: "Nusantara bagian barat (perkiraan)", lat: -2.0, lng: 110.0, presisi: "kawasan" },
     kategori: "perdagangan",
     moda: "jong",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/02/Indonesian_archipelago_in_Ajayib_al-Hind.jpg", alt: "Gambaran kepulauan Nusantara dari terbitan Ajaib al-Hind", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Ahli geografi Arab abad ke-9 menyebut Zabaj, negeri yang kaya emas dan rempah di seberang lautan.",
     cerita: {
       L1: "Pada abad ke-9 seorang ahli geografi Arab, Ibnu Khurdadhbih, menulis tentang jalur-jalur dagang Asia. Dalam tulisannya disebut sebuah negeri bernama Zabaj, yang dikenal kaya emas dan hasil alam. Banyak peneliti menafsirkan Zabaj sebagai wilayah di Nusantara, meskipun letak pastinya belum disepakati. Catatan ini termasuk sumber yang sering dikutip ketika membahas pelayaran Asia pada masa itu.",
@@ -1375,6 +1378,7 @@ export const EVENTS0: SejarahEvent[] = [
     akhir: 1100,
     lokasi: { nama: "Pelabuhan dan pasar Jawa Timur", lat: -7.2, lng: 112.7, presisi: "kawasan" },
     kategori: "perdagangan",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d3/3_different_types_of_Northern_Song_dynasty_coins.jpg", alt: "Tiga jenis uang kepeng Dinasti Song Utara", sumber: "Donald Trung via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Uang tembaga berlubang dari Tiongkok, yang disebut kepeng, dipakai dalam perdagangan dan pembayaran di Jawa.",
     cerita: {
       L1: "Uang kepeng adalah keping tembaga berlubang di tengahnya yang dibuat di Tiongkok dan dibawa ke berbagai pelabuhan Asia. Di Jawa, uang ini dipakai dalam perdagangan sehari-hari dan dalam beberapa pembayaran. Kepeng menjadi tanda bahwa perdagangan dengan Tiongkok sudah berlangsung lama. Karena mudah dibawa dan dipakai di banyak tempat, kepeng menjadi salah satu alat pertukaran yang paling dikenal di kawasan ini.",
@@ -1409,6 +1413,7 @@ export const EVENTS0: SejarahEvent[] = [
     lokasi: { nama: "Lembah Bujang, Kedah, Malaysia", lat: 5.7, lng: 100.4, presisi: "kawasan" },
     kategori: "perdagangan",
     moda: "jong",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Candi_Batu_Pahat_of_Bujang_Valley.jpg", alt: "Candi Bukit Batu Pahat di Lembah Bujang, Kedah", sumber: "abdullatif hamidin via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Kawasan di Kedah dengan sisa candi dan permukiman yang diduga menjadi pelabuhan perdagangan di Semenanjung Melayu.",
     cerita: {
       L1: "Lembah Bujang di Kedah, Malaysia, memiliki banyak sisa candi dan permukiman dari masa lampau. Tempat ini diduga menjadi pelabuhan dagang di Semenanjung Melayu sekitar abad ke-9 sampai ke-11. Sisa candinya menunjukkan adanya pengaruh Hindu dan Buddha di kawasan itu. Kawasan ini sering disebut sebagai salah satu situs penting untuk memahami jaringan perdagangan di Selat Malaka.",
@@ -1442,6 +1447,7 @@ export const EVENTS0: SejarahEvent[] = [
     akhir: 1100,
     lokasi: { nama: "Gunung Penanggungan, Mojokerto–Pasuruan, Jawa Timur", lat: -7.6, lng: 112.6, presisi: "kawasan" },
     kategori: "agama",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Mount_Penanggungan_viewed_from_Porong.jpg", alt: "Gunung Penanggungan dilihat dari Porong", sumber: "Dede2008 via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Gunung yang dipenuhi candi dan petirtaan, dan dianggap sebagai tempat suci pada masa Jawa Timur kuno.",
     cerita: {
       L1: "Gunung Penanggungan di Jawa Timur dipenuhi sisa candi, petirtaan, dan bangunan suci dari abad ke-10 sampai ke-11. Gunung ini dianggap tempat suci, dan banyak pemuja datang ke lerengnya. Peninggalan di sana menjadi salah satu kumpulan candi paling padat di Jawa Timur. Banyak pengunjung masih mendaki gunung ini untuk melihat sisa bangunan dan mengenal sejarah keagamaan Jawa Timur.",
@@ -1475,6 +1481,7 @@ export const EVENTS0: SejarahEvent[] = [
     akhir: 1200,
     lokasi: { nama: "Kediri, Jawa Timur", lat: -7.82, lng: 112.02, presisi: "kota" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/75/COLLECTIE_TROPENMUSEUM_Prins_Panji_in_een_hof_met_drie_vrouwen._TMnr_2110-1.jpg", alt: "Gambar Panji di taman bersama tiga perempuan", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Cerita percintaan pangeran Janggala dan putri Kadiri yang kemudian menyebar di banyak negeri Asia Tenggara.",
     cerita: {
       L1: "Cerita Panji berkisah tentang cinta antara pangeran dari Janggala dan putri dari Kadiri. Cerita ini diperkirakan berkembang pada abad ke-12 di Jawa Timur. Kemudian kisah ini menyebar ke berbagai negeri di Asia Tenggara dan menjadi sumber banyak pertunjukan. Tokoh-tokoh dalam cerita ini kemudian muncul dalam berbagai bentuk seni, mulai dari relief hingga pertunjukan.",
@@ -1509,6 +1516,7 @@ export const EVENTS0: SejarahEvent[] = [
     lokasi: { nama: "Gresik, Jawa Timur", lat: -7.16, lng: 112.65, presisi: "kota" },
     kategori: "perdagangan",
     moda: "jong",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/01/Situs_Makam_Leran_%283%29.png", alt: "Situs makam kuno di Leran, Gresik", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pedagang dari Gujarat dan Persia singgah di pelabuhan Jawa dan ikut membawa barang serta gagasan baru.",
     cerita: {
       L1: "Pada abad ke-10 dan ke-11, pedagang dari Gujarat dan Persia singgah di pelabuhan-pelabuhan Jawa. Mereka membawa barang seperti kain, manik-manik, dan barang logam, lalu membeli hasil bumi serta rempah. Kehadiran mereka menjadi bagian penting dari perdagangan lintas samudra. Kehadiran mereka menjadikan pelabuhan tempat bertemunya berbagai pedagang, dengan kebiasaan dan bahasa yang berbeda.",
@@ -1543,6 +1551,7 @@ export const EVENTS0: SejarahEvent[] = [
     lokasi: { nama: "Kaifeng, ibu kota Dinasti Song (Tiongkok)", lat: 34.8, lng: 114.3, presisi: "kota" },
     kategori: "diplomasi",
     moda: "jong",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/9/90/Song_Taizu.jpg", alt: "Potret Kaisar Taizu, pendiri Dinasti Song", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Utusan Sanfoqi, nama Tiongkok untuk Sriwijaya, beberapa kali datang ke istana Song untuk menjalin hubungan dagang dan diplomatik.",
     cerita: {
       L1: "Dalam catatan Dinasti Song, utusan dari Sanfoqi beberapa kali datang ke ibu kota Tiongkok pada abad ke-10 dan ke-11. Sanfoqi adalah nama yang dipakai orang Tiongkok untuk Sriwijaya. Kunjungan itu membawa hadiah dan permintaan untuk mempertahankan hubungan dagang. Setiap kunjungan dicatat dengan cermat dalam sejarah dinasti, sehingga catatan itu menjadi salah satu sumber penting untuk hubungan Nusantara dan Tiongkok.",
@@ -1576,6 +1585,7 @@ export const EVENTS0: SejarahEvent[] = [
     akhir: 1000,
     lokasi: { nama: "Jawa Tengah dan Jawa Timur (perkiraan)", lat: -7.6, lng: 111.5, presisi: "kawasan" },
     kategori: "budaya",
+    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/63/Kakawin_ramayana_Or_14022_f2-4.jpg", alt: "Halaman naskah Kakawin Ramayana", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Kisah Ramayana digubah dalam bentuk kakawin Jawa Kuno dan menjadi salah satu karya sastra awal di Jawa.",
     cerita: {
       L1: "Kakawin Ramayana adalah versi Jawa Kuno dari kisah Ramayana yang berasal dari India. Karya ini diperkirakan digubah pada abad ke-9 atau ke-10. Ia menjadi salah satu bukti bahwa cerita India sudah dikenal dan diolah oleh pujangga Jawa sejak lama. Versi Jawa ini menunjukkan bagaimana cerita dari luar diolah sesuai kebiasaan dan bahasa masyarakat setempat.",
