@@ -115,6 +115,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   /* skrip analitik Vercel dibiarkan lewat jaringan */
   if (url.pathname.startsWith("/_vercel/")) return;
+  /* fungsi server (ubin awan) selalu lewat jaringan supaya awannya tidak basi */
+  if (url.pathname.startsWith("/api/")) return;
 
   /* musik diputar langsung dari jaringan: berkasnya besar dan diminta per potongan (206), yang tidak bisa disimpan */
   if (/\\.(ogg|mp3|m4a|wav)$/.test(url.pathname)) return;

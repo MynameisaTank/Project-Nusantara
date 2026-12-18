@@ -1,8 +1,28 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { GET as ambilUbinAwan } from "./api/awan";
 import { serviceWorkerPrecache } from "./vite-sw";
+
+/** Dev saja: layani /api/awan seperti fungsi Vercel, kuncinya dibaca dari .env.local (OWM_API_KEY). */
+function apiAwanDev(): Plugin {
+  return {
+    name: "api-awan-dev",
+    apply: "serve",
+    configureServer(server) {
+      const env = loadEnv(server.config.mode, server.config.envDir || server.config.root, "");
+      server.middlewares.use("/api/awan", (req: IncomingMessage, res: ServerResponse) => {
+        process.env.OWM_API_KEY = env.OWM_API_KEY ?? "";
+        void ambilUbinAwan(new Request(new URL(req.url ?? "", "http://localhost"))).then(async (hasil) => {
+          res.statusCode = hasil.status;
+          hasil.headers.forEach((nilai, kunci) => res.setHeader(kunci, nilai));
+          res.end(Buffer.from(await hasil.arrayBuffer()));
+        });
+      });
+    },
+  };
+}
 
 /** Dev saja: cetak galat browser di terminal. */
 function logGalatKeTerminal(): Plugin {
@@ -47,7 +67,7 @@ function logGalatKeTerminal(): Plugin {
 const HOST_TEROWONGAN = [".trycloudflare.com", ".ngrok-free.app", ".ngrok-free.dev", ".ngrok.io", ".loca.lt", ".lhr.life", ".serveousercontent.com"];
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), logGalatKeTerminal(), serviceWorkerPrecache()],
+  plugins: [react(), tailwindcss(), logGalatKeTerminal(), apiAwanDev(), serviceWorkerPrecache()],
   base: "./",
   server: { allowedHosts: HOST_TEROWONGAN },
   preview: { allowedHosts: HOST_TEROWONGAN },

@@ -9,6 +9,7 @@ import { kekuatanPadaTahun, opasitasWilayah } from "../lib/kekuasaan";
 import { MODA_LABEL, MODA_SVG } from "../lib/moda";
 import { perjalananDekat } from "../lib/perjalanan";
 import { layarKecil } from "../lib/layar";
+import { ATRIBUSI_AWAN, UBIN_KOSONG, urlUbinAwan } from "../lib/awanOwm";
 import "../styles/jenis-event.css";
 import "../styles/perjalanan.css";
 import "../styles/wilayah.css";
@@ -100,6 +101,49 @@ function makeEventIcon(categoryId: string, color: string, kind: "utama" | "sampi
   });
 }
 
+/** Awan menipis saat peta diperbesar, lalu hilang (seperti turun ke bawah awan). */
+function opasitasAwan(zoom: number): number {
+  if (zoom <= 6) return 0.9;
+  if (zoom <= 7) return 0.6;
+  if (zoom <= 8) return 0.3;
+  return 0;
+}
+
+/**
+ * Awan nyata dari OpenWeatherMap (lewat /api/awan). Panenya sendiri: di atas wilayah (400),
+ * di bawah penanda (600), dan tidak ikut dibalik warnanya oleh mode gelap (filter hanya pada tile pane).
+ * Mengembalikan fungsi pembersih.
+ */
+function pasangAwan(map: L.Map, hemat: boolean): () => void {
+  const pane = map.createPane("awan");
+  pane.style.zIndex = "450";
+  pane.style.pointerEvents = "none";
+  const lapisan = L.tileLayer(urlUbinAwan(), {
+    pane: "awan",
+    errorTileUrl: UBIN_KOSONG,
+    // Data awannya kasar, jadi ubin zoom 5 cukup diperbesar: jauh lebih sedikit permintaan ke API.
+    maxNativeZoom: 5,
+    attribution: ATRIBUSI_AWAN,
+    ...(hemat ? { keepBuffer: 1, updateWhenZooming: false } : {})
+  });
+  const atur = () => {
+    const opasitas = opasitasAwan(map.getZoom());
+    if (opasitas === 0) {
+      // dilepas, bukan cuma disembunyikan, supaya tidak meminta ubin yang tidak terlihat
+      if (map.hasLayer(lapisan)) lapisan.remove();
+      return;
+    }
+    lapisan.setOpacity(opasitas);
+    if (!map.hasLayer(lapisan)) lapisan.addTo(map);
+  };
+  map.on("zoomend", atur);
+  atur();
+  return () => {
+    map.off("zoomend", atur);
+    lapisan.remove();
+  };
+}
+
 export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, ringan = false, onBumi }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -169,6 +213,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       ).addTo(map);
     }
 
+    const lepasAwan = pasangAwan(map, hemat);
+
     const layer = L.layerGroup().addTo(map);
     const markers = new Map<string, L.Marker>();
 
@@ -226,6 +272,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       window.clearTimeout(waktuKeluar);
       el.removeEventListener("wheel", kePerkecil);
       window.removeEventListener("resize", resize);
+      lepasAwan();
       map.remove();
       mapRef.current = null;
       layerRef.current = null;
