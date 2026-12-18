@@ -87,7 +87,10 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   background: #e7eeeb;
 }
 .leaflet-container { background: #e7eeeb; font-family: var(--sans); }
-.leaflet-tile-pane { filter: saturate(1.16) contrast(1.035) brightness(1.015); }
+/* World_Topo_Map aslinya pucat: hijau daratan hampir hilang dan laut biru sangat terang. Diperkaya untuk mode terang. */
+.leaflet-tile-pane { filter: brightness(0.86) saturate(1.5) contrast(1.15) hue-rotate(8deg); }
+/* Awan putih tenggelam di peta terang: diberi bayangan lembut supaya bentuknya terbaca. */
+.leaflet-awan-pane { filter: drop-shadow(0 1px 2px rgba(30, 48, 78, 0.5)); }
 .leaflet-overlay-pane { pointer-events: none; }
 .leaflet-control-attribution {
   padding: 2px 6px !important; color: #687875 !important;
@@ -852,6 +855,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 /* Mode gelap peta: lapisan peta dibalik warnanya; wilayah dan penanda tidak ikut karena ada di pane lain. */
 #map.map-dark.leaflet-container { background: #0c0f0e; }
 #map.map-dark .leaflet-tile-pane { filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.95); }
+#map.map-dark .leaflet-awan-pane { filter: none; }
 #map.map-dark .leaflet-control-zoom a { background: #1a1f1e; color: #e8e2d2; border-color: #2c3432; }
 
 /* Mode gelap antarmuka peta */

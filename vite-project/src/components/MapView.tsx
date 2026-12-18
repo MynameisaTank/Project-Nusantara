@@ -174,7 +174,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     const map = L.map(el, {
       zoomControl: false,
       minZoom: 4,
-      maxZoom: 10,
+      maxZoom: 14,
       maxBounds: L.latLngBounds([[-18, 88], [14, 150]]),
       maxBoundsViscosity: 0.72,
       scrollWheelZoom: true,
@@ -193,7 +193,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
       {
-        maxZoom: 13,
+        maxZoom: 14,
         opacity: 1,
         ...(hemat ? { keepBuffer: 1, updateWhenZooming: false } : {}),
         attribution:
@@ -206,7 +206,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
         {
-          maxZoom: 13,
+          maxZoom: 14,
+          // Relief Esri hanya sampai zoom 13; di atasnya ubin 13 diperbesar.
+          maxNativeZoom: 13,
           opacity: 0.12,
           attribution: "Hillshade &copy; Esri"
         }
