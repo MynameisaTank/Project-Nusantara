@@ -104,12 +104,12 @@ function makeEventIcon(categoryId: string, color: string, kind: "utama" | "sampi
 
 /**
  * Awan menipis saat peta diperbesar, lalu hilang (seperti turun ke bawah awan).
- * Ubinnya sudah dipertebal (putihkanAwan), jadi zoom 7–8 dibuat lebih tipis agar detail peta tetap terbaca.
+ * Dibuat cukup tembus pandang supaya awan putih tidak menyilaukan dan warna wilayah di bawahnya tetap terbaca.
  */
 function opasitasAwan(zoom: number): number {
-  if (zoom <= 6) return 0.9;
-  if (zoom <= 7) return 0.5;
-  if (zoom <= 8) return 0.25;
+  if (zoom <= 6) return 0.7;
+  if (zoom <= 7) return 0.38;
+  if (zoom <= 8) return 0.18;
   return 0;
 }
 
@@ -426,7 +426,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       if (!poly) continue;
       const kekuatan = kekuatanPadaTahun(k, year);
       const fillOpacity = opasitasWilayah(kekuatan);
-      poly.setStyle({ fillOpacity, opacity: fillOpacity > 0 ? Math.min(0.55, fillOpacity + 0.2) : 0 });
+      poly.setStyle({ fillOpacity, opacity: fillOpacity > 0 ? Math.min(0.7, fillOpacity + 0.22) : 0 });
 
       const label = wilayahLabelRef.current.get(k.id);
       if (label) {

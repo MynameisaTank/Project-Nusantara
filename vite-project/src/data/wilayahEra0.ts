@@ -1,5 +1,6 @@
 import { KERAJAAN_ERA1, type Kerajaan } from "./kerajaan";
 import { WILAYAH_PROVINSI } from "./wilayahProvinsi";
+import { KEDAH, LANGKASUKA } from "./bentukSemenanjung";
 
 /* Wilayah era awal (800–1200). Bentuknya dipakai ulang dari era 1; hanya perkiraan kasar, bukan batas yang tercatat. */
 const bentuk = (id: string): Kerajaan["wilayah"] => KERAJAAN_ERA1.find((k) => k.id === id)?.wilayah ?? [];
@@ -13,6 +14,18 @@ const PANJALU: Kerajaan["wilayah"] = [[
 const JANGGALA: Kerajaan["wilayah"] = [[
   [-6.813, 112.2], [-6.871, 112.583], [-7.531, 112.761], [-7.728, 113.133], [-7.9, 113.5],
   [-8.35, 113.5], [-8.281, 113.241], [-8.447, 112.673], [-8.406, 112.35],
+]];
+// Lwaram, yang biasa disamakan dengan Ngloram dekat Cepu, di pedalaman Blora.
+const WURAWARI: Kerajaan["wilayah"] = [[
+  [-6.85, 111.2], [-6.88, 111.7], [-7.2, 111.78], [-7.35, 111.5], [-7.25, 111.15], [-7.0, 111.05],
+]];
+// Padang Lawas di hulu Barumun, tempat kompleks Biaro Bahal.
+const PANAI: Kerajaan["wilayah"] = [[
+  [1.95, 99.5], [1.9, 100.15], [1.55, 100.4], [1.05, 100.3], [0.9, 99.85], [1.2, 99.45], [1.6, 99.35],
+]];
+// Ujung utara Sumatra di sekitar Banda Aceh dan Teluk Lamreh.
+const LAMURI: Kerajaan["wilayah"] = [[
+  [5.62, 95.2], [5.62, 95.65], [5.35, 96.0], [5.05, 95.95], [4.95, 95.55], [5.25, 95.25],
 ]];
 
 export const WILAYAH_ERA0: Kerajaan[] = [
@@ -73,6 +86,14 @@ export const WILAYAH_ERA0: Kerajaan[] = [
     wilayah: bentuk("pajajaran"),
     kekuatan: [[800, 0.2], [932, 0.3], [1030, 0.45], [1200, 0.35]],
   },
+  {
+    id: "wurawari",
+    nama: "Wurawari (Lwaram)",
+    warna: "#6a6fb0",
+    wilayah: WURAWARI,
+    catatan: "Hanya dikenal dari Prasasti Pucangan (1041), yang menyebut Haji Wurawari dari Lwaram menyerang istana Medang pada 1016 dan dikalahkan Airlangga pada 1032. Letak Lwaram di sekitar Cepu masih dugaan.",
+    kekuatan: [[1000, 0.1], [1016, 0.4], [1020, 0.25], [1032, 0.12], [1033, 0]],
+  },
 
   // --- Bali ---
   {
@@ -115,5 +136,41 @@ export const WILAYAH_ERA0: Kerajaan[] = [
     warna: "#2f5a7a",
     wilayah: bentuk("brunei"),
     kekuatan: [[977, 0.25], [1082, 0.3], [1200, 0.3]],
+  },
+  {
+    id: "panai",
+    nama: "Panai (Padang Lawas)",
+    warna: "#c0803a",
+    wilayah: PANAI,
+    catatan: "Disebut Pannai dalam Prasasti Tanjore (1030–1031) sebagai negeri yang diserang Chola. Candi-candi bata Biaro Bahal di Padang Lawas kebanyakan berasal dari abad ke-11 sampai ke-14.",
+    kekuatan: [[1000, 0.15], [1025, 0.3], [1030, 0.2], [1100, 0.3], [1200, 0.35]],
+  },
+  {
+    id: "lamuri",
+    nama: "Lamuri",
+    warna: "#8a4fa0",
+    wilayah: LAMURI,
+    catatan: "Disebut Ramni atau Lamuri dalam kabar pelaut Arab dan Ilamuridesam dalam Prasasti Tanjore. Situs Lamreh di Aceh Besar sering dikaitkan dengannya, tetapi pusatnya belum pasti.",
+    kekuatan: [[850, 0.15], [1000, 0.25], [1025, 0.3], [1100, 0.3], [1200, 0.35]],
+  },
+
+  // --- Semenanjung Melayu ---
+  {
+    id: "kadaram",
+    nama: "Kadaram (Kedah)",
+    warna: "#b0485e",
+    wilayah: KEDAH,
+    labelPoint: [5.6, 100.6],
+    catatan: "Pelabuhan di pantai barat Semenanjung yang erat dengan Sriwijaya. Prasasti Chola menyebutnya Kadaram; serangan Chola melanda pada 1025 dan sekali lagi sekitar 1068.",
+    kekuatan: [[800, 0.3], [1000, 0.35], [1025, 0.15], [1068, 0.2], [1200, 0.25]],
+  },
+  {
+    id: "langkasuka",
+    nama: "Langkasuka",
+    warna: "#4f9a6a",
+    wilayah: LANGKASUKA,
+    labelPoint: [6.75, 101.4],
+    catatan: "Disebut Ilangasoka dalam Prasasti Tanjore. Pada masa ini sering dianggap berada dalam lingkup pengaruh Sriwijaya.",
+    kekuatan: [[800, 0.25], [1025, 0.2], [1200, 0.2]],
   },
 ];

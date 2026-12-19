@@ -857,7 +857,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 #map.map-dark.leaflet-container { background: #0f0a06; }
 #map.map-dark .leaflet-tile-pane { filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.95); }
 /* Awan malam: pelembut lebih lebar dan lebih tipis, supaya tampak seperti awan disinari bulan, bukan kabut yang menutupi peta. */
-#map.map-dark .leaflet-awan-pane { filter: blur(calc(var(--awan-blur, 2px) * 1.5)); opacity: 0.65; }
+#map.map-dark .leaflet-awan-pane { filter: blur(calc(var(--awan-blur, 2px) * 1.5)); opacity: 0.55; }
 #map.map-dark .leaflet-control-zoom a { background: #1f150d; color: #f1e4c8; border-color: #3d2b1a; }
 
 /* Mode gelap antarmuka peta: coklat tua, krem, dan emas seperti menu utama (menu-coklat.css) */

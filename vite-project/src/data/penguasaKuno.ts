@@ -41,6 +41,31 @@ export const DETAIL_KERAJAAN_KUNO: Record<string, DetailKerajaan> = {
     ringkasan: "Negeri di tepi Batanghari yang disinggahi Yijing pada 672 lalu masuk ke dalam kekuasaan Sriwijaya. Nama penguasanya pada masa ini tidak diketahui.",
     penguasa: [],
   },
+  kantoli: {
+    tahunDidirikan: "utusan pertama ke Tiongkok tercatat pada 441",
+    ringkasan: "Negeri dagang di laut selatan yang mengirim utusan ke istana Tiongkok antara 441 dan 563. Wolters menganggapnya pendahulu Sriwijaya di Sumatra bagian tenggara, tetapi letaknya belum dapat dipastikan. Nama raja di bawah adalah bacaan modern atas tulisan Tiongkok.",
+    penguasa: [kira("Gautama Subhadra", 502, 517), kira("Vijayavarman", 518, 530)],
+  },
+  "tulang-bawang": {
+    tahunDidirikan: "tidak diketahui; sumber tertulisnya diperdebatkan",
+    ringkasan: "Negeri di Lampung bagian timur yang dalam buku populer sering disamakan dengan To-lang-p'o-hwang dari catatan Tiongkok, padahal sumber asli nama itu sulit ditelusuri. Yang lebih pasti, Prasasti Palas Pasemah dan Prasasti Bungkuk menunjukkan Lampung sudah berada di bawah Sriwijaya pada akhir abad ke-7. Nama penguasanya tidak diketahui.",
+    penguasa: [],
+  },
+  galuh: {
+    tahunDidirikan: "menurut tradisi 612; tidak ada prasasti",
+    ringkasan: "Kerajaan di Priangan timur yang dikenal dari Carita Parahyangan dan naskah Sunda lain. Tradisi menyebut Wretikandayun sebagai pendirinya dan mengaitkan Sanjaya dengan Galuh, tetapi tidak ada prasasti sezaman. Penguasanya tidak dicantumkan karena tahunnya hanya berasal dari naskah Wangsakerta.",
+    penguasa: [],
+  },
+  "kedah-kataha": {
+    tahunDidirikan: "permukiman pelabuhan di Lembah Bujang sejak abad ke-5",
+    ringkasan: "Pelabuhan di pantai barat Semenanjung yang dalam sumber India disebut Kataha dan dalam catatan Yijing disebut Jiecha. Prasasti Buddhagupta, seorang nakhoda dari Raktamrittika, menunjukkan pelaut India singgah di sini. Nama penguasanya tidak diketahui.",
+    penguasa: [],
+  },
+  "langkasuka-awal": {
+    tahunDidirikan: "utusan ke Tiongkok tercatat pada 515",
+    ringkasan: "Negeri di pantai timur Semenanjung, di sekitar Pattani, yang dalam catatan Dinasti Liang disebut Langyaxiu. Catatan itu menyebut raja bernama Bhagadatta mengirim utusan pada 515, lalu utusan lain pada 523, 531, dan 568.",
+    penguasa: [kira("Bhagadatta", 515, 530)],
+  },
 };
 
 export const PENGUASA_KUNO: Record<string, DetailPenguasa> = {
@@ -91,5 +116,17 @@ export const PENGUASA_KUNO: Record<string, DetailPenguasa> = {
   "sriwijaya-kuno|Sri Indrawarman": {
     tentang: ["Raja Sriwijaya yang dikenal dari catatan Tiongkok dan dari kabar Arab tentang surat raja Sriwijaya kepada khalifah Umar bin Abdul Aziz. Tahunnya hanya perkiraan."],
     sorotan: ["Dikenal dari sumber Tiongkok dan Arab"],
+  },
+  "kantoli|Gautama Subhadra": {
+    tentang: ["Raja Kantoli yang menurut Liangshu bermimpi bertemu seorang biksu, lalu mengirim utusan ke istana Liang pada 502. Namanya hanya bacaan modern atas tulisan Tiongkok."],
+    sorotan: ["Utusan ke istana Liang (502)", "Kisah mimpi tentang biksu"],
+  },
+  "kantoli|Vijayavarman": {
+    tentang: ["Putra Gautama Subhadra yang mengirim utusan ke Tiongkok pada 518 dengan surat bernada Buddhis. Setelah masanya, utusan Kantoli makin jarang tercatat."],
+    sorotan: ["Utusan ke Tiongkok (518)"],
+  },
+  "langkasuka-awal|Bhagadatta": {
+    tentang: ["Raja Langyaxiu yang menurut Liangshu mengirim utusan dengan surat ke kaisar Liang pada 515. Ia satu-satunya raja Langkasuka masa ini yang namanya tercatat."],
+    sorotan: ["Utusan ke istana Liang (515)"],
   },
 };

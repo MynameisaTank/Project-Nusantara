@@ -79,6 +79,31 @@ export const DETAIL_KERAJAAN_AWAL: Record<string, DetailKerajaan> = {
     ringkasan: "Negeri di pesisir utara Kalimantan yang dikenal dari catatan Dinasti Song. Sering dianggap pendahulu Brunei, tetapi letak dan luasnya tidak pasti.",
     penguasa: [],
   },
+  wurawari: {
+    tahunDidirikan: "tidak diketahui; disebut dalam Prasasti Pucangan",
+    ringkasan: "Penguasa daerah dari Lwaram yang menurut Prasasti Pucangan menyerbu istana Dharmawangsa Teguh pada 1016 sehingga terjadi pralaya. Sebagian ahli dulu mengaitkannya dengan Sriwijaya, tetapi kini lebih sering dianggap bawahan setempat yang memberontak. Airlangga mengalahkannya pada 1032.",
+    penguasa: [],
+  },
+  panai: {
+    tahunDidirikan: "tidak diketahui; disebut dalam Prasasti Tanjore (1030–1031)",
+    ringkasan: "Negeri di Padang Lawas, Sumatra Utara, di jalur darat antara pantai timur dan pantai barat. Prasasti Tanjore menyebutnya di antara negeri yang ditaklukkan Chola, dan candi-candi bata Biaro Bahal menunjukkan pemeluk Buddha Wajrayana di sana. Nama penguasanya tidak diketahui.",
+    penguasa: [],
+  },
+  lamuri: {
+    tahunDidirikan: "disebut dalam sumber Arab sejak abad ke-9",
+    ringkasan: "Negeri pelabuhan di ujung utara Sumatra yang menjadi persinggahan pertama kapal dari Samudra Hindia. Sumber Arab menyebutnya Ramni, sedangkan Prasasti Tanjore menyebutnya Ilamuridesam. Nama penguasanya tidak diketahui.",
+    penguasa: [],
+  },
+  kadaram: {
+    tahunDidirikan: "permukiman pelabuhan sejak abad ke-5",
+    ringkasan: "Pelabuhan Kedah yang dalam prasasti Chola disebut Kadaram dan sering dianggap pelabuhan kedua Sriwijaya. Raja Sanggramawijayottunggawarman ditawan di sini menurut Prasasti Tanjore. Sekitar 1068 Chola kembali datang dan, menurut prasasti Virarajendra, menyerahkan negeri itu kepada rajanya yang meminta bantuan.",
+    penguasa: [],
+  },
+  langkasuka: {
+    tahunDidirikan: "sudah ada sejak awal abad ke-6",
+    ringkasan: "Negeri di pantai timur Semenanjung yang dalam Prasasti Tanjore disebut Ilangasoka. Pada masa ini Langkasuka lebih banyak tercatat sebagai bagian dari jaringan pelabuhan Sriwijaya daripada sebagai kerajaan yang berdiri sendiri.",
+    penguasa: [],
+  },
 };
 
 export const PENGUASA_AWAL: Record<string, DetailPenguasa> = {

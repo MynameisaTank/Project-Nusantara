@@ -28,8 +28,8 @@ export function warnaCerah(hex: string): string {
     if (h < 0) h += 360;
   }
   // abu-abu (mis. pendudukan Jepang) tetap abu-abu, hanya sedikit diterangkan
-  const s2 = s < 0.08 ? s : Math.min(0.92, s * 1.35 + 0.08);
-  const l2 = Math.min(0.62, Math.max(0.5, l + 0.1));
+  const s2 = s < 0.08 ? s : Math.min(0.97, s * 1.5 + 0.12);
+  const l2 = Math.min(0.64, Math.max(0.54, l + 0.14));
   const hasil = dariHsl(h, s2, l2);
   tersimpan.set(hex, hasil);
   return hasil;

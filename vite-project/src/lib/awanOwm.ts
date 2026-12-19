@@ -23,9 +23,9 @@ export function muatUbinAwan(z: number, x: number, y: number): Promise<HTMLImage
 /**
  * Ubin OWM berisi putih yang sangat tipis (alfa paling tinggi sekitar 0,5, rata-rata 0,15),
  * jadi di atas peta tampak sebagai kabut abu-abu. Warnanya dijadikan putih bersih dan alfanya
- * dipertebal dengan kurva 1 - (1 - a)^k: awan tipis kira-kira dua kali lipat, awan tebal mendekati pekat.
+ * dipertebal sedikit dengan kurva 1 - (1 - a)^k (k kecil supaya awan tetap tembus pandang).
  */
-const PENEBAL_ALFA = 2.3;
+const PENEBAL_ALFA = 1.7;
 const TABEL_ALFA = Uint8ClampedArray.from({ length: 256 }, (_, a) => Math.round(255 * (1 - Math.pow(1 - a / 255, PENEBAL_ALFA))));
 
 /** Memutihkan dan mempertebal awan di kanvas; dipakai peta 2D (per ubin) dan bumi 3D. */
