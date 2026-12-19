@@ -14,6 +14,14 @@ export interface DataEra {
   bentrok?: Bentrok[];
 }
 
+/** Wilayah era 3 dipakai dua era; ambil yang pernah berkuasa di dalam rentang era saja. */
+function wilayahDalam(wilayah: Kerajaan[], mulai: number, akhir: number): Kerajaan[] {
+  return wilayah.filter((k) => k.kekuatan.some(([t, v], i) => {
+    const lanjut = k.kekuatan[i + 1];
+    return v > 0 && t <= akhir && (lanjut ? lanjut[0] : t) >= mulai;
+  }));
+}
+
 const PEMUAT: Record<string, () => Promise<DataEra>> = {
   "era-kuno": async () => {
     const [{ ERA_KUNO, EVENTS_KUNO }, { WILAYAH_ERA_KUNO }] = await Promise.all([import("./eventsKuno"), import("./wilayahEraKuno")]);
@@ -46,7 +54,11 @@ const PEMUAT: Record<string, () => Promise<DataEra>> = {
   },
   "era-3": async () => {
     const [{ ERA3, EVENTS3 }, { WILAYAH_ERA3 }] = await Promise.all([import("./events3"), import("./wilayahEra3")]);
-    return { era: ERA3, events: EVENTS3, wilayah: WILAYAH_ERA3 };
+    return { era: ERA3, events: EVENTS3, wilayah: wilayahDalam(WILAYAH_ERA3, ERA3.mulai, ERA3.akhir) };
+  },
+  "era-kini": async () => {
+    const [{ ERA_KINI, EVENTS_KINI }, { WILAYAH_ERA3 }] = await Promise.all([import("./eventsKini"), import("./wilayahEra3")]);
+    return { era: ERA_KINI, events: EVENTS_KINI, wilayah: wilayahDalam(WILAYAH_ERA3, ERA_KINI.mulai, ERA_KINI.akhir) };
   },
 };
 

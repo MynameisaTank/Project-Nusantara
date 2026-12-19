@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { Bentrok, Pasukan, PihakPasukan } from "../types";
 import { PROFIL_SATUAN, type AngkaKorban, type KorbanSisi, type Pertempuran } from "../data/profilSatuan";
 import { PERTEMPURAN_MERDEKA } from "../data/pertempuranMerdeka";
 import { TOKOH_MILITER } from "../data/tokohMiliter";
+import { INDUK_SATUAN, KOMANDO_MERDEKA } from "../data/komandoMerdeka";
 import { FOTO_TOKOH } from "../data/fotoTokoh";
 import { inisialNama } from "../data/penguasaDetail";
 import { keadaanPasukan } from "../lib/posisiPasukan";
@@ -134,7 +135,7 @@ export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPili
           {tokoh ? (
             <TokohView id={tokoh} onKembali={() => setTokoh(null)} kembaliKe={judul} />
           ) : satuan ? (
-            <SatuanView p={satuan} year={year} onTokoh={setTokoh} onPilih={onPilih} />
+            <SatuanView p={satuan} year={year} pasukanById={pasukanById} onTokoh={setTokoh} onPilih={onPilih} />
           ) : pertempuran || bentrokTunggal ? (
             <PertempuranView g={pertempuran} bentrok={bentrokGrup} pasukanById={pasukanById} onPilih={onPilih} onZoom={() => zoomKe(bentrokGrup, false)} />
           ) : (
@@ -171,7 +172,9 @@ function KartuTokoh({ kunci, peran, onTokoh }: { kunci: string; peran: string; o
   );
 }
 
-function SatuanView({ p, year, onTokoh, onPilih }: { p: Pasukan; year: number; onTokoh: (id: string) => void; onPilih: (x: PilihanMiliter) => void }) {
+function SatuanView({ p, year, pasukanById, onTokoh, onPilih }: {
+  p: Pasukan; year: number; pasukanById: Map<string, Pasukan>; onTokoh: (id: string) => void; onPilih: (x: PilihanMiliter) => void;
+}) {
   const prof = PROFIL_SATUAN[p.id];
   const k = keadaanPasukan(p, year);
   const awal = p.titik[0]?.[0], akhir = p.titik[p.titik.length - 1]?.[0];
@@ -202,6 +205,8 @@ function SatuanView({ p, year, onTokoh, onPilih }: { p: Pasukan; year: number; o
           </div>
         </section>
       )}
+
+      <RantaiKomando id={p.id} pasukanById={pasukanById} onTokoh={onTokoh} onPilih={onPilih} />
 
       {prof && (
         <>
@@ -234,6 +239,62 @@ function SatuanView({ p, year, onTokoh, onPilih }: { p: Pasukan; year: number; o
       {prof?.catatan && <p className="kingdom-note">{prof.catatan}</p>}
       <p className="kingdom-note">Jumlah pasukan dan susunan satuan adalah perkiraan.</p>
     </>
+  );
+}
+
+/** induk → anak-anaknya, urut menurut kemunculan di data */
+const ANAK_KOMANDO = new Map<string, string[]>();
+for (const [anak, induk] of Object.entries(INDUK_SATUAN)) ANAK_KOMANDO.set(induk, [...(ANAK_KOMANDO.get(induk) ?? []), anak]);
+for (const [id, k] of Object.entries(KOMANDO_MERDEKA)) if (k.induk) ANAK_KOMANDO.set(k.induk, [...(ANAK_KOMANDO.get(k.induk) ?? []), id]);
+const indukDari = (id: string) => INDUK_SATUAN[id] ?? KOMANDO_MERDEKA[id]?.induk;
+
+/** Pohon komando: jalur dari puncak ke satuan ini dibuka penuh, cabang lain cukup satu tingkat. */
+function RantaiKomando({ id, pasukanById, onTokoh, onPilih }: {
+  id: string; pasukanById: Map<string, Pasukan>; onTokoh: (id: string) => void; onPilih: (x: PilihanMiliter) => void;
+}) {
+  const jalur = new Set<string>([id]);
+  let puncak = id;
+  for (let i = 0, up = indukDari(id); up && i < 12; i++, up = indukDari(up)) { jalur.add(up); puncak = up; }
+  if (puncak === id && !ANAK_KOMANDO.has(id)) return null;
+  const catatan = [...jalur].map((k) => KOMANDO_MERDEKA[k]?.catatan).filter(Boolean);
+
+  const simpul = (k: string): ReactNode => {
+    const kom = KOMANDO_MERDEKA[k];
+    const sat = pasukanById.get(k);
+    if (!kom && !sat) return null;
+    const komandan = kom?.komandan ?? PROFIL_SATUAN[k]?.komandan;
+    const anak = (ANAK_KOMANDO.get(k) ?? []).filter((a) => KOMANDO_MERDEKA[a] || pasukanById.has(a));
+    const buka = jalur.has(k);
+    const nama = sat ? sat.satuan ?? sat.nama : kom!.nama;
+    return (
+      <li key={k} className={k === id ? "militer-pohon__ini" : undefined}>
+        <div className="militer-pohon__simpul">
+          {sat && k !== id ? (
+            <button type="button" className="kingdom-ruler-btn" onClick={() => onPilih({ jenis: "satuan", id: k })}>{nama}</button>
+          ) : (
+            <strong aria-current={k === id ? "true" : undefined}>{nama}</strong>
+          )}
+          {sat?.eselon && <small className="militer-pohon__eselon">{NAMA_ESELON[sat.eselon]}</small>}
+          {komandan && (
+            TOKOH_MILITER[komandan] ? (
+              <button type="button" className="militer-pohon__tokoh" onClick={() => onTokoh(komandan)}>{TOKOH_MILITER[komandan]!.nama}</button>
+            ) : (
+              <span className="militer-pohon__tokoh">{komandan}</span>
+            )
+          )}
+          {!buka && anak.length > 0 && <small className="militer-pohon__lagi">+{anak.length} satuan</small>}
+        </div>
+        {buka && anak.length > 0 && <ul>{anak.map(simpul)}</ul>}
+      </li>
+    );
+  };
+
+  return (
+    <section className="step">
+      <h3>Rantai komando</h3>
+      <ul className="militer-pohon">{simpul(puncak)}</ul>
+      {catatan.map((c) => <p key={c} className="kingdom-note">{c}</p>)}
+    </section>
   );
 }
 

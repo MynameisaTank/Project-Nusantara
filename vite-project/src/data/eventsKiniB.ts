@@ -1,13 +1,11 @@
 import type { SejarahEvent } from "../types";
+import { bln } from "../lib/waktu";
 
-/*
- * Tambahan peristiwa era 3 (bagian 2: 1908–2026). Belum ditinjau sejarawan; belum punya gambar dan belum masuk graf Materi Evaluasi.
- * Peristiwa 2026 disusun dari pemberitaan dan linimasa Wikipedia per Desember 2026; angka korban dan rincian bisa berubah.
- */
-export const EVENTS3C: SejarahEvent[] = [
+/* Peristiwa 1967–2026, dipindah dari era 3. Peristiwa 2026 disusun dari pemberitaan dan linimasa Wikipedia per Desember 2026; angka korban dan rincian bisa berubah. */
+export const EVENTS_KINI_B: SejarahEvent[] = [
   {
     id: "evt3-170", judul: "UU Penanaman Modal Asing dan tambang Freeport", tahun: "1967–1973",
-    mulai: 1967, akhir: 1973, lokasi: { nama: "Ertsberg, dekat Tembagapura, Papua", lat: -4.1, lng: 137.13, presisi: "kawasan" },
+    mulai: bln(1967,1), akhir: bln(1973,12), lokasi: { nama: "Ertsberg, dekat Tembagapura, Papua", lat: -4.1, lng: 137.13, presisi: "kawasan" },
     kategori: "perdagangan", moda: "pesawat",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/0/05/Grasberg_mine.jpg", alt: "Tambang Grasberg di Papua", sumber: "Alfindra Primaldhi via Wikimedia Commons · CC BY 2.0" },
     ringkas: "Pemerintah Orde Baru membuka pintu bagi modal asing; kontrak pertama di bawah undang-undang baru diberikan kepada Freeport untuk menambang tembaga di Papua.",
@@ -37,7 +35,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-171", judul: "Letusan Gunung Galunggung", tahun: "1982–1983",
-    mulai: 1982, akhir: 1983, lokasi: { nama: "Gunung Galunggung, Tasikmalaya", lat: -7.25, lng: 108.058, presisi: "kawasan" },
+    mulai: bln(1982,4), akhir: bln(1983,1), lokasi: { nama: "Gunung Galunggung, Tasikmalaya", lat: -7.25, lng: 108.058, presisi: "kawasan" },
     kategori: "budaya", moda: "pesawat",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/41/Galunggung_lahar.jpg", alt: "Lahar Gunung Galunggung", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Galunggung meletus berulang kali selama sembilan bulan; abunya bahkan membuat mesin pesawat jet mati di udara.",
@@ -67,7 +65,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-172", judul: "KTT Gerakan Non-Blok di Jakarta", tahun: "1992",
-    mulai: 1992, akhir: 1992, lokasi: { nama: "Jakarta Convention Center, Senayan", lat: -6.213, lng: 106.807, presisi: "situs" },
+    mulai: bln(1992,9), akhir: bln(1992,10), lokasi: { nama: "Jakarta Convention Center, Senayan", lat: -6.213, lng: 106.807, presisi: "situs" },
     kategori: "diplomasi",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Jakarta_Convention_Center_main_lobby_%281%29.jpg", alt: "Lobi Jakarta Convention Center", sumber: "RasyaAbhirama13 via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Indonesia menjadi tuan rumah KTT Gerakan Non-Blok ke-10 dan memimpin gerakan itu pada masa awal setelah Perang Dingin.",
@@ -97,7 +95,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-173", judul: "Bom Hotel JW Marriott Jakarta", tahun: "2003",
-    mulai: 2003, akhir: 2003, lokasi: { nama: "Hotel JW Marriott, Mega Kuningan, Jakarta", lat: -6.228, lng: 106.827, presisi: "situs" },
+    mulai: bln(2003,8), akhir: bln(2003,11), lokasi: { nama: "Hotel JW Marriott, Mega Kuningan, Jakarta", lat: -6.228, lng: 106.827, presisi: "situs" },
     kategori: "politik",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Skyline_of_Kuningan_Area%2C_Jakarta.jpg", alt: "Kawasan Kuningan, Jakarta, tempat Hotel JW Marriott berada", sumber: "Muhammad Rasyid Prabowo via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Bom mobil meledak di depan hotel internasional di Jakarta, menewaskan belasan orang; pelakunya jaringan Jemaah Islamiyah.",
@@ -127,7 +125,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-174", judul: "Rangkaian gempa Lombok", tahun: "2018",
-    mulai: 2018, akhir: 2018, lokasi: { nama: "Lombok Utara, Nusa Tenggara Barat", lat: -8.35, lng: 116.4, presisi: "kawasan" },
+    mulai: bln(2018,7), akhir: bln(2018,10), lokasi: { nama: "Lombok Utara, Nusa Tenggara Barat", lat: -8.35, lng: 116.4, presisi: "kawasan" },
     kategori: "budaya",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/56/Joko_Widodo_Lombok_Earthquake_damage.jpg", alt: "Presiden Joko Widodo meninjau kerusakan akibat gempa Lombok", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Serangkaian gempa kuat mengguncang Lombok pada Juli dan Agustus 2018, menewaskan ratusan orang dan merusak puluhan ribu rumah.",
@@ -157,7 +155,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-175", judul: "Tsunami Selat Sunda", tahun: "2018",
-    mulai: 2018, akhir: 2018, lokasi: { nama: "Pantai Banten dan Lampung, Selat Sunda", lat: -6.3, lng: 105.83, presisi: "kawasan" },
+    mulai: bln(2018,12), akhir: bln(2019,3), lokasi: { nama: "Pantai Banten dan Lampung, Selat Sunda", lat: -6.3, lng: 105.83, presisi: "kawasan" },
     kategori: "budaya",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/be/Sunda_strait_tsunami.jpg", alt: "Kerusakan akibat tsunami Selat Sunda", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Longsoran tubuh Gunung Anak Krakatau memicu tsunami tanpa peringatan di pesisir Banten dan Lampung, menewaskan lebih dari empat ratus orang.",
@@ -187,7 +185,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-176", judul: "Jatuhnya Lion Air JT610", tahun: "2018",
-    mulai: 2018, akhir: 2019, lokasi: { nama: "Perairan Tanjung Karawang, Jawa Barat", lat: -5.82, lng: 107.12, presisi: "kawasan" },
+    mulai: bln(2018,10), akhir: bln(2019,3), lokasi: { nama: "Perairan Tanjung Karawang, Jawa Barat", lat: -5.82, lng: 107.12, presisi: "kawasan" },
     kategori: "budaya", moda: "pesawat",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d6/Lion_Air_Boeing_737-MAX8_PK-LQP.jpg", alt: "Pesawat Lion Air Boeing 737 MAX 8 PK-LQP", sumber: "PK-REN via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Pesawat Boeing 737 MAX jatuh ke laut tak lama setelah lepas landas dari Jakarta; penyelidikan mengungkap cacat sistem kendali yang mengguncang industri penerbangan dunia.",
@@ -217,7 +215,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-177", judul: "Larangan ekspor bijih nikel dan hilirisasi", tahun: "2020",
-    mulai: 2020, akhir: 2023, lokasi: { nama: "Kawasan industri Morowali, Sulawesi Tengah", lat: -2.83, lng: 122.17, presisi: "kawasan" },
+    mulai: bln(2020,1), akhir: bln(2021,12), lokasi: { nama: "Kawasan industri Morowali, Sulawesi Tengah", lat: -2.83, lng: 122.17, presisi: "kawasan" },
     kategori: "perdagangan", moda: "kapal-uap",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kawasan_Pelabuhan_PT._IMIP_di_Labota%2C_Morowali.jpg", alt: "Kawasan pelabuhan industri nikel IMIP di Morowali", sumber: "Marwan Mohamad via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Indonesia melarang ekspor bijih nikel mentah untuk memaksa pengolahan di dalam negeri; smelter tumbuh pesat, tetapi kebijakan ini digugat di WTO dan dikritik soal lingkungan.",
@@ -247,7 +245,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-178", judul: "Putusan MK tentang batas usia calon presiden dan wakil presiden", tahun: "2023",
-    mulai: 2023, akhir: 2024, lokasi: { nama: "Gedung Mahkamah Konstitusi, Jakarta", lat: -6.1756, lng: 106.8216, presisi: "situs" },
+    mulai: bln(2023,10), akhir: bln(2024,2), lokasi: { nama: "Gedung Mahkamah Konstitusi, Jakarta", lat: -6.1756, lng: 106.8216, presisi: "situs" },
     kategori: "politik", penting: true,
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/fa/ConstitutionalCourtIndonesia.jpg", alt: "Gedung Mahkamah Konstitusi di Jakarta", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Mahkamah Konstitusi membuka jalan bagi calon di bawah 40 tahun yang pernah menjabat kepala daerah; putusan itu memungkinkan Gibran Rakabuming Raka maju sebagai calon wakil presiden.",
@@ -277,7 +275,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-179", judul: "Kereta cepat Jakarta–Bandung (Whoosh)", tahun: "2023",
-    mulai: 2016, akhir: 2023, lokasi: { nama: "Stasiun Halim, Jakarta, sampai Tegalluar, Bandung", lat: -6.6, lng: 107.3, presisi: "kawasan" },
+    mulai: bln(2023,10), akhir: bln(2024,1), lokasi: { nama: "Stasiun Halim, Jakarta, sampai Tegalluar, Bandung", lat: -6.6, lng: 107.3, presisi: "kawasan" },
     rute: [{ nama: "Jalur kereta cepat Halim–Tegalluar", kepastian: "perkiraan", titik: [[-6.247, 106.885], [-6.32, 107.13], [-6.48, 107.33], [-6.83, 107.47], [-6.95, 107.7]] }],
     kategori: "perdagangan", moda: "kereta",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8b/KCIC_400-5_with_Whoosh_logo.jpg", alt: "Kereta cepat Whoosh", sumber: "Dwifa Bagaskoro S A via Wikimedia Commons · CC BY-SA 4.0" },
@@ -308,7 +306,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-180", judul: "Indonesia menjadi anggota BRICS", tahun: "2025",
-    mulai: 2025, akhir: 2025, lokasi: { nama: "Jakarta", lat: -6.177, lng: 106.83, presisi: "kota" },
+    mulai: bln(2025,1), akhir: bln(2025,4), lokasi: { nama: "Jakarta", lat: -6.177, lng: 106.83, presisi: "kota" },
     kategori: "diplomasi",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/77/2024_BRICS_Summit_%281729759568%29.jpg", alt: "KTT BRICS 2024", sumber: "Wikimedia Commons · CC BY 4.0" },
     ringkas: "Indonesia resmi bergabung dengan BRICS, kelompok negara berkembang besar yang dipimpin Brasil, Rusia, India, Tiongkok, dan Afrika Selatan.",
@@ -338,7 +336,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-181", judul: "Program Makan Bergizi Gratis dimulai", tahun: "2025",
-    mulai: 2025, akhir: 2026, lokasi: { nama: "Sekolah-sekolah di seluruh Indonesia (dimulai di 190 dapur)", lat: -6.2, lng: 106.85, presisi: "kawasan" },
+    mulai: bln(2025,1), akhir: bln(2025,12), lokasi: { nama: "Sekolah-sekolah di seluruh Indonesia (dimulai di 190 dapur)", lat: -6.2, lng: 106.85, presisi: "kawasan" },
     kategori: "politik", penting: true,
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8c/MBG_Smakenza.jpg", alt: "Makanan program Makan Bergizi Gratis di sekolah", sumber: "Pattynotheme via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Pemerintah Prabowo memulai program makan siang bergizi gratis untuk pelajar, balita, dan ibu hamil; program ini menyerap anggaran sangat besar dan diwarnai kasus keracunan.",
@@ -368,7 +366,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-182", judul: "Danantara diluncurkan", tahun: "2025",
-    mulai: 2025, akhir: 2025, lokasi: { nama: "Istana Kepresidenan, Jakarta", lat: -6.17, lng: 106.824, presisi: "situs" },
+    mulai: bln(2025,2), akhir: bln(2025,6), lokasi: { nama: "Istana Kepresidenan, Jakarta", lat: -6.17, lng: 106.824, presisi: "situs" },
     kategori: "perdagangan",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Launching_of_Daya_Anagata_Nusantara.jpg", alt: "Peluncuran Danantara di Istana", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pemerintah membentuk Badan Pengelola Investasi Daya Anagata Nusantara untuk mengelola saham BUMN-BUMN besar dalam satu lembaga investasi.",
@@ -398,7 +396,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-183", judul: "Revisi UU TNI dan gelombang protes", tahun: "2025",
-    mulai: 2025, akhir: 2025, lokasi: { nama: "Gedung DPR, Senayan, Jakarta", lat: -6.21, lng: 106.8, presisi: "situs" },
+    mulai: bln(2025,3), akhir: bln(2025,5), lokasi: { nama: "Gedung DPR, Senayan, Jakarta", lat: -6.21, lng: 106.8, presisi: "situs" },
     kategori: "politik",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/f/fc/2025_Indonesia_Gelap_protests_21_February_%28cropped%29.jpg", alt: "Unjuk rasa Indonesia Gelap pada Februari 2025", sumber: "David Wadie Fisher-Freberg via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "DPR mengesahkan perubahan UU TNI yang memperluas jabatan sipil bagi prajurit aktif; mahasiswa dan masyarakat sipil memprotes karena khawatir dwifungsi kembali.",
@@ -427,158 +425,8 @@ export const EVENTS3C: SejarahEvent[] = [
     },
   },
   {
-    id: "evt3-184", judul: "Perang Kamang melawan pajak Belanda", tahun: "1908",
-    mulai: 1908, akhir: 1908, lokasi: { nama: "Kamang, Agam, Sumatra Barat", lat: -0.25, lng: 100.42, presisi: "kawasan" },
-    kategori: "perang",
-    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/16/Tugu_Perjuangan_Rakyat_Kamang_1908%2C_Bukittinggi%2C_Sumatera_Barat.jpg", alt: "Tugu Perjuangan Rakyat Kamang 1908", sumber: "Cindi CGJ via Wikimedia Commons · CC BY-SA 4.0" },
-    ringkas: "Pada Juni 1908 rakyat Kamang di Minangkabau melawan pasukan Belanda karena menolak pajak langsung yang menggantikan sistem tanam paksa kopi.",
-    cerita: {
-      L1: "Pada malam 15 Juni 1908 rakyat Kamang, dekat Bukittinggi, bertempur melawan pasukan Belanda. Mereka menolak belasting, pajak langsung atas tanah, rumah, dan penghasilan yang baru diberlakukan pemerintah kolonial di Sumatra Barat. Perlawanan dipimpin para ulama dan pemuka adat, antara lain Haji Abdul Manan. Pertempuran berakhir dengan kekalahan rakyat dan banyak korban jiwa.",
-      L2: "Sejak masa Perang Padri, rakyat Minangkabau diwajibkan menanam kopi dan menjualnya kepada pemerintah dengan harga murah. Sistem ini sangat dibenci, tetapi pada awal abad ke-20 pemerintah menghapusnya dan menggantinya dengan pajak uang yang dipungut langsung dari setiap kepala keluarga. Bagi masyarakat Minangkabau, pajak atas tanah dianggap melanggar adat, karena tanah ulayat adalah milik kaum dan suku, bukan milik pribadi yang bisa dikenai pungutan. Para penghulu juga merasa perjanjian lama dengan Belanda, yang dikenal sebagai Plakat Panjang 1833, telah dikhianati karena plakat itu menjanjikan rakyat tidak akan dibebani pajak. Penolakan menyebar ke banyak nagari, dan di Kamang rakyat berkumpul serta bersumpah melawan. Ketika pasukan Belanda datang untuk menangkap para pemimpin, terjadi pertempuran sengit pada malam hari. Senjata rakyat berupa pedang, tombak, dan senapan tua tidak sebanding dengan senapan pasukan kolonial. Pada bulan yang sama, perlawanan serupa terjadi di Manggopoh, Agam, dipimpin Siti Manggopoh, seorang perempuan yang kemudian dikenang sebagai pahlawan lokal.",
-      L3: "Perang Kamang sering ditempatkan dalam rangkaian perlawanan rakyat terhadap pajak kolonial yang terjadi di berbagai daerah pada awal abad ke-20. Sejarawan seperti Rusli Amran menulis bahwa peristiwa ini memperlihatkan benturan antara kebijakan ekonomi modern pemerintah kolonial dan sistem adat Minangkabau tentang tanah dan kewajiban. Pemerintah kolonial memandang belasting sebagai pembaruan yang lebih adil daripada tanam paksa, sementara rakyat memandangnya sebagai beban baru dan penghinaan terhadap adat. Peran ulama tarekat dalam menggerakkan perlawanan juga menarik perhatian peneliti, karena memperlihatkan hubungan erat antara agama, adat, dan perlawanan politik di Minangkabau. Jumlah korban di pihak rakyat berbeda-beda dalam berbagai sumber, dari puluhan hingga lebih dari seratus orang, karena laporan Belanda dan ingatan lisan masyarakat tidak selalu sejalan. Di Kamang kini berdiri tugu peringatan, dan peristiwa ini diperingati setiap tahun oleh masyarakat setempat. Bagi siswa, Perang Kamang memperlihatkan bahwa perlawanan terhadap penjajahan tidak selalu dipimpin raja atau bangsawan, tetapi juga oleh rakyat desa yang mempertahankan hak dan adatnya. Perang Kamang juga memengaruhi kebijakan pemerintah kolonial berikutnya. Setelah perlawanan dipadamkan, pemerintah tetap memungut pajak, tetapi lebih berhati-hati dalam mendekati para penghulu dan ulama, dan memperkuat pengawasan terhadap perguruan agama. Dua dasawarsa kemudian, Sumatra Barat kembali bergolak dalam pemberontakan Silungkang 1927, yang memperlihatkan bahwa ketidakpuasan rakyat belum padam.",
-    },
-    catatan: "Jumlah korban dan nama-nama pemimpin selain Haji Abdul Manan berbeda dalam sumber Belanda dan tradisi lisan.",
-    sumber: ["Rusli Amran, Sumatra Barat: Plakat Panjang", "Wikipedia bahasa Indonesia, Perang Kamang", "Taufik Abdullah, kajian tentang Minangkabau dan perubahan sosial"],
-    kuis: {
-      tanya: "Apa penyebab utama Perang Kamang 1908?",
-      pilihan: ["Penolakan terhadap pajak langsung Belanda", "Perebutan takhta kerajaan", "Larangan berdagang lada", "Pemaksaan masuk agama"],
-      benar: 0,
-      penjelasan: "Rakyat Kamang menolak belasting, pajak langsung yang dianggap melanggar adat dan janji Plakat Panjang.",
-    },
-    keputusan: {
-      peran: "Penghulu nagari di Agam, 1908",
-      situasi: "Pemerintah kolonial mewajibkan pajak atas tanah dan penghasilan. Rakyat marah karena tanah ulayat dianggap tidak boleh dipajaki.",
-      pilihan: [
-        { id: "a", teks: "Bergabung dengan rakyat dan para ulama untuk melawan.", konsekuensi: "Pilihan ini paling dekat dengan yang terjadi di Kamang. Perlawanan berani, tetapi kalah senjata dan banyak korban jatuh.", historis: true },
-        { id: "b", teks: "Mengirim utusan untuk merundingkan keringanan pajak.", konsekuensi: "Ini skenario alternatif. Korban jiwa bisa dihindari, tetapi pemerintah belum tentu mau mengalah." },
-        { id: "c", teks: "Menarik pajak dari rakyat sesuai perintah.", konsekuensi: "Ini skenario alternatif. Hubungan dengan Belanda aman, tetapi kehormatan di mata kaum hilang." },
-      ],
-      hasilHistoris: "Pertempuran di Kamang pada 15 dan 16 Juni 1908 berakhir dengan kekalahan rakyat, tetapi dikenang sebagai simbol perlawanan terhadap pajak kolonial.",
-    },
-  },
-  {
-    id: "evt3-185", judul: "Wabah pes di Malang", tahun: "1911",
-    mulai: 1910, akhir: 1916, lokasi: { nama: "Malang, Jawa Timur", lat: -7.98, lng: 112.63, presisi: "kota" },
-    kategori: "budaya",
-    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/31/COLLECTIE_TROPENMUSEUM_De_ingang_van_het_ziekenhuis_de_Centrale_Burgerlijke_Ziekeninrichting_Salemba_TMnr_60014145.jpg", alt: "Pintu masuk rumah sakit di Jawa pada masa kolonial", sumber: "Tropenmuseum via Wikimedia Commons · CC BY-SA 3.0" },
-    ringkas: "Wabah pes yang muncul di Malang pada 1910–1911 menewaskan ribuan orang dan mendorong pemerintah kolonial menjalankan program kesehatan besar, termasuk perbaikan rumah.",
-    cerita: {
-      L1: "Pada akhir 1910 penyakit pes muncul di Malang, Jawa Timur, dan pada 1911 menyebar menjadi wabah besar. Pes adalah penyakit menular yang dibawa kutu tikus. Ribuan orang meninggal. Pemerintah kolonial membentuk dinas khusus pemberantasan pes, membakar dan merombak rumah warga, dan mengirim dokter ke desa-desa. Dokter Jawa Tjipto Mangoenkoesoemo ikut membantu.",
-      L2: "Para ahli kesehatan saat itu menduga bibit penyakit masuk bersama beras impor dari Burma yang diturunkan di pelabuhan Surabaya, lalu diangkut dengan kereta api ke pedalaman. Tikus yang terinfeksi bersembunyi di karung-karung beras dan di gudang. Rumah warga yang beratap ijuk atau rumbia dan berdinding bambu menjadi tempat tikus bersarang. Pemerintah kolonial mendirikan Dienst der Pestbestrijding pada 1911 untuk melawan wabah. Petugas memeriksa rumah, mengisolasi orang sakit, menyuntikkan vaksin, dan memaksa warga membongkar rumah yang dianggap berbahaya lalu membangun kembali dengan genteng dan dinding papan. Program perbaikan rumah ini menjangkau ratusan ribu rumah di Jawa selama beberapa dasawarsa. Tjipto Mangoenkoesoemo, dokter lulusan sekolah dokter Jawa yang dikenal kritis terhadap pemerintah, menawarkan diri bekerja di daerah wabah ketika banyak dokter Eropa enggan. Atas jasanya ia dianugerahi bintang penghargaan oleh pemerintah Belanda. Selain itu, petugas memasang perangkap tikus dan membagikan penjelasan tentang kebersihan rumah dan gudang beras kepada warga desa. Sekolah-sekolah di daerah wabah juga sempat ditutup sementara.",
-      L3: "Sejarawan kesehatan seperti Terence Hull dan Syefri Luwis memperlihatkan bahwa wabah pes di Jawa berlangsung lama, dari 1910 hingga akhir 1930-an, dan menewaskan lebih dari dua ratus ribu orang. Wabah di Malang adalah awal dari rangkaian itu. Penanganannya memperlihatkan dua wajah kebijakan kolonial. Di satu sisi, pemerintah menerapkan ilmu kedokteran modern, melakukan pendataan, dan membangun rumah yang lebih sehat. Di sisi lain, tindakan seperti pembakaran rumah, isolasi paksa, dan pemeriksaan jenazah sering dilakukan tanpa penjelasan dan menimbulkan ketakutan serta kemarahan warga. Sebagian warga menyembunyikan anggota keluarga yang sakit agar rumahnya tidak dibongkar. Para pemuka pergerakan memakai pengalaman ini untuk mengkritik pemerintah yang dianggap lebih peduli melindungi perkebunan dan perdagangan daripada kesejahteraan rakyat. Peristiwa ini juga menjadi bagian dari sejarah lahirnya layanan kesehatan masyarakat di Indonesia. Pengalaman pandemi COVID-19 pada 2020 membuat banyak orang kembali tertarik mempelajari wabah pes, karena persoalan karantina, kepercayaan publik, dan peran tenaga kesehatan ternyata berulang dalam bentuk baru. Pemerintah kolonial juga mendirikan laboratorium dan rumah sakit khusus untuk meneliti dan merawat penderita pes. Data yang dikumpulkan para petugas, seperti jumlah kematian per desa dan jumlah rumah yang diperbaiki, kini menjadi sumber penting bagi sejarawan. Namun data itu disusun dari sudut pandang pemerintah, sehingga suara warga yang mengalami wabah lebih sulit ditemukan dan harus dicari dari surat kabar bumiputra serta ingatan lisan.",
-    },
-    catatan: "Jumlah korban wabah di Malang dan seluruh Jawa berbeda menurut sumber; dugaan asal penyakit dari beras impor adalah penjelasan para ahli masa itu.",
-    sumber: ["Syefri Luwis, Epidemi Penyakit Pes di Malang 1911–1916", "Terence H. Hull, kajian tentang wabah pes di Jawa", "Wikipedia bahasa Indonesia, Tjipto Mangoenkoesoemo"],
-    kuis: {
-      tanya: "Hewan apa yang menjadi pembawa utama penyakit pes?",
-      pilihan: ["Nyamuk", "Tikus dan kutunya", "Ayam", "Lalat"],
-      benar: 1,
-      penjelasan: "Pes ditularkan oleh kutu yang hidup pada tikus, sehingga rumah yang menjadi sarang tikus sangat berbahaya.",
-    },
-    keputusan: {
-      peran: "Dokter muda di Jawa, 1911",
-      situasi: "Wabah pes merebak di Malang. Banyak dokter enggan datang karena takut tertular. Kamu punya pilihan untuk tetap bekerja di kota atau berangkat ke daerah wabah.",
-      pilihan: [
-        { id: "a", teks: "Berangkat ke Malang untuk merawat warga yang sakit.", konsekuensi: "Pilihan ini paling dekat dengan tindakan Tjipto Mangoenkoesoemo. Nyawamu berisiko, tetapi banyak warga tertolong.", historis: true },
-        { id: "b", teks: "Tetap di kota dan membantu dengan menulis tentang cara mencegah penyakit.", konsekuensi: "Ini skenario alternatif. Pengetahuan tersebar, tetapi warga di daerah wabah kekurangan tenaga medis." },
-        { id: "c", teks: "Menolak terlibat karena tidak setuju dengan cara kasar pemerintah.", konsekuensi: "Ini skenario alternatif. Sikap kritismu jelas, tetapi warga yang sakit tidak mendapat pertolongan." },
-      ],
-      hasilHistoris: "Pemerintah membentuk dinas pemberantasan pes pada 1911, dan Tjipto Mangoenkoesoemo ikut bekerja di daerah wabah.",
-    },
-  },
-  {
-    id: "evt3-186", judul: "Kongres Bahasa Indonesia I di Solo", tahun: "1938",
-    mulai: 1938, akhir: 1938, lokasi: { nama: "Surakarta", lat: -7.57, lng: 110.82, presisi: "kota" },
-    kategori: "budaya",
-    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Ki_Hadjar_Dewantara%2C_Djawa_Baroe_%281943%29%2C_p5.jpg", alt: "Ki Hajar Dewantara", sumber: "Wikimedia Commons · domain publik" },
-    ringkas: "Pada Juni 1938 para tokoh pergerakan, wartawan, dan sastrawan berkumpul di Solo untuk membahas pengembangan bahasa Indonesia sebagai bahasa persatuan.",
-    cerita: {
-      L1: "Pada 25 sampai 28 Juni 1938 berlangsung Kongres Bahasa Indonesia pertama di Surakarta. Kongres ini diprakarsai wartawan Raden Mas Soedardjo Tjokrosisworo dan dihadiri tokoh seperti Ki Hajar Dewantara, Amir Sjarifuddin, dan Sanusi Pane. Para peserta membahas tata bahasa, ejaan, istilah baru, dan cara agar bahasa Indonesia dipakai dalam pendidikan dan lembaga resmi.",
-      L2: "Sepuluh tahun setelah Sumpah Pemuda 1928 menyatakan bahasa Indonesia sebagai bahasa persatuan, bahasa ini masih berkembang dan belum memiliki aturan yang seragam. Ejaan yang dipakai adalah ejaan van Ophuijsen dari 1901, yang dibuat untuk bahasa Melayu dalam lingkungan pendidikan kolonial. Surat kabar, majalah, dan penerbit seperti Balai Pustaka memakai gaya yang berbeda-beda. Banyak istilah ilmu pengetahuan dan pemerintahan belum memiliki padanan dalam bahasa Indonesia. Para peserta kongres membahas berbagai makalah, misalnya tentang sejarah bahasa, pengajaran bahasa di sekolah, pemakaian bahasa dalam pers, dan pembentukan kata baru. Kongres menghasilkan sejumlah keputusan, antara lain perlunya lembaga dan fakultas yang mempelajari bahasa, perlunya menyusun tata bahasa baru, pemakaian kata asing secara terpilih untuk istilah ilmu, perbaikan ejaan, serta harapan agar bahasa Indonesia dipakai dalam badan perwakilan seperti Volksraad. Suasana kongres sangat bersemangat. Banyak pembicara berpidato dalam bahasa Indonesia yang tertata, sebagai bukti bahwa bahasa itu mampu dipakai untuk membahas persoalan ilmiah. Surat kabar pergerakan memberitakan jalannya kongres secara luas.",
-      L3: "Sejarawan bahasa menilai Kongres Bahasa Indonesia I sebagai langkah penting yang mengubah bahasa Indonesia dari semboyan politik menjadi proyek kebudayaan yang terencana. Kongres ini menunjukkan bahwa kaum pergerakan menyadari bahasa tidak cukup hanya dinyatakan sebagai bahasa persatuan, tetapi juga harus dikembangkan supaya mampu dipakai dalam ilmu pengetahuan, hukum, dan pemerintahan. Keputusan-keputusan kongres tidak langsung terlaksana karena pemerintah kolonial tidak mendukung dan tak lama kemudian datang pendudukan Jepang. Ironisnya, pada masa Jepang bahasa Indonesia justru berkembang pesat karena bahasa Belanda dilarang, dan pemerintah pendudukan membentuk komisi istilah. Setelah merdeka, gagasan kongres dilanjutkan melalui ejaan Republik 1947, lembaga bahasa, dan kongres-kongres berikutnya yang terus diadakan hingga kini. Perdebatan di kongres 1938 tentang seberapa banyak kata asing dan kata daerah yang boleh diserap juga masih terdengar sampai sekarang, misalnya dalam diskusi tentang istilah teknologi dan kata-kata bahasa Inggris dalam percakapan sehari-hari. Bagi siswa, kongres ini memperlihatkan bahwa bahasa yang mereka pakai setiap hari adalah hasil kerja sadar banyak orang. Salah satu tokoh penting dalam kongres, Amir Sjarifuddin, kelak menjadi perdana menteri Republik. Ki Hajar Dewantara kemudian menjadi menteri pendidikan pertama. Hal ini menunjukkan bahwa para pemikir bahasa pada 1938 juga merupakan pemimpin politik yang kelak membangun negara, dan gagasan mereka tentang bahasa ikut membentuk kebijakan pendidikan nasional.",
-    },
-    catatan: "Daftar lengkap pembicara dan rumusan keputusan kongres berbeda sedikit dalam beberapa sumber.",
-    sumber: ["Harimurti Kridalaksana, Masa-masa Awal Bahasa Indonesia", "Badan Pengembangan dan Pembinaan Bahasa, sejarah Kongres Bahasa Indonesia", "Wikipedia bahasa Indonesia, Kongres Bahasa Indonesia"],
-    kuis: {
-      tanya: "Di kota mana Kongres Bahasa Indonesia pertama diadakan pada 1938?",
-      pilihan: ["Jakarta", "Bandung", "Surakarta", "Medan"],
-      benar: 2,
-      penjelasan: "Kongres Bahasa Indonesia I diadakan di Surakarta atau Solo pada 25 sampai 28 Juni 1938.",
-    },
-    keputusan: {
-      peran: "Wartawan pergerakan, 1938",
-      situasi: "Bahasa Indonesia sudah disepakati sebagai bahasa persatuan, tetapi ejaan dan istilahnya belum seragam. Kamu ingin memajukan bahasa itu.",
-      pilihan: [
-        { id: "a", teks: "Mengundang para tokoh untuk berkumpul dalam sebuah kongres bahasa.", konsekuensi: "Pilihan ini paling dekat dengan yang terjadi. Gagasan pengembangan bahasa dirumuskan bersama, walau pelaksanaannya tertunda.", historis: true },
-        { id: "b", teks: "Menyusun kamus sendiri dan menyebarkannya lewat surat kabar.", konsekuensi: "Ini skenario alternatif. Hasilnya cepat terlihat, tetapi belum tentu diterima semua pihak." },
-        { id: "c", teks: "Menunggu pemerintah kolonial mengatur bahasa.", konsekuensi: "Ini skenario alternatif. Tidak ada biaya, tetapi pemerintah kolonial tidak berkepentingan memajukan bahasa persatuan." },
-      ],
-      hasilHistoris: "Kongres Bahasa Indonesia I berlangsung di Surakarta pada Juni 1938 dan merumuskan berbagai usulan pengembangan bahasa.",
-    },
-  },
-  {
-    id: "evt3-187", judul: "Oeang Republik Indonesia diterbitkan", tahun: "1946",
-    mulai: 1946, akhir: 1950, lokasi: { nama: "Yogyakarta", lat: -7.80, lng: 110.36, presisi: "kota" },
-    kategori: "perdagangan",
-    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d8/Indonesia_1945_100r_Obv.jpg", alt: "Uang kertas ORI pecahan 100 rupiah", sumber: "Wikimedia Commons · domain publik" },
-    ringkas: "Pada 30 Oktober 1946 pemerintah Republik mengedarkan uang kertas sendiri, Oeang Republik Indonesia, sebagai tanda kedaulatan dan alat melawan uang NICA.",
-    cerita: {
-      L1: "Pada 30 Oktober 1946 pemerintah Republik Indonesia mulai mengedarkan uang sendiri bernama Oeang Republik Indonesia atau ORI. Sebelumnya rakyat memakai uang Jepang dan uang Hindia Belanda. Malam sebelumnya Wakil Presiden Mohammad Hatta berpidato di radio mengumumkan uang baru itu. Tanggal 30 Oktober kemudian diperingati sebagai Hari Oeang.",
-      L2: "Setelah proklamasi, di wilayah Indonesia beredar beberapa jenis uang sekaligus: uang pendudukan Jepang yang nilainya terus merosot, uang Hindia Belanda lama, dan sejak 1946 uang yang diedarkan NICA, pemerintahan sipil Belanda yang kembali bersama Sekutu. Belanda memakai uangnya sendiri untuk menguasai ekonomi dan melemahkan Republik. Pemerintah Republik di bawah Menteri Keuangan memutuskan mencetak uang sendiri. Pencetakan dilakukan dalam keadaan serba sulit, dengan bahan dan mesin terbatas, dan sebagian dipindahkan dari Jakarta ke daerah Republik karena alasan keamanan. Uang kertas ORI bergambar Presiden Sukarno dan ditandatangani Menteri Keuangan A.A. Maramis. Pemerintah juga mengatur penukaran uang Jepang dengan ORI pada nilai tertentu. Karena wilayah Republik terpecah oleh blokade Belanda, beberapa daerah seperti Sumatra kemudian menerbitkan uang daerah sendiri yang dikenal sebagai ORIDA. Pengumuman Hatta di radio disambut dengan antusias. Di banyak tempat rakyat mengantre menukarkan uang lama, dan memiliki uang Republik dianggap sebagai kebanggaan sekaligus tanda kesetiaan pada perjuangan. Uang itu dicetak dalam beberapa pecahan, dari sen hingga ratusan rupiah.",
-      L3: "Bagi sejarawan, ORI bukan hanya alat pembayaran tetapi juga simbol politik. Uang yang beredar di tangan rakyat menunjukkan pemerintahan mana yang diakui dan dipercaya. Ketika rakyat menolak uang NICA dan memakai ORI, mereka sedang menyatakan dukungan terhadap Republik. Namun ORI juga menghadapi masalah besar. Pemerintah mencetak uang dalam jumlah banyak untuk membiayai perjuangan, sehingga inflasi melonjak dan harga barang naik tajam. Blokade ekonomi Belanda membuat ekspor dan impor terhambat. Pemalsuan uang juga terjadi. Setelah pengakuan kedaulatan pada 1949, ORI dan berbagai uang daerah secara bertahap ditarik dan diganti dengan uang Republik Indonesia Serikat, lalu uang rupiah yang diterbitkan pemerintah dan kemudian Bank Indonesia. Kisah ORI memperlihatkan bahwa kemerdekaan tidak hanya diperjuangkan dengan senjata dan diplomasi, tetapi juga dengan membangun lembaga ekonomi. Para kolektor uang kuno kini memburu lembaran ORI sebagai saksi masa revolusi. Di daerah pendudukan Belanda, menyimpan atau memakai ORI bisa berbahaya karena dianggap mendukung Republik, sehingga sebagian orang menyembunyikannya. Sebaliknya, di daerah Republik, orang yang memakai uang NICA bisa dicurigai sebagai mata-mata. Perang mata uang ini membuat kehidupan ekonomi sehari-hari sangat rumit, terutama bagi pedagang yang bergerak di antara kedua wilayah. Para pedagang di perbatasan sering harus menyimpan dua jenis uang sekaligus dan menghitung kurs gelap yang berubah setiap hari.",
-    },
-    catatan: "Nilai tukar resmi uang Jepang ke ORI dan lokasi pencetakan berbeda menurut sumber dan daerah.",
-    sumber: ["Bank Indonesia, Sejarah Bank Indonesia: Periode sebelum 1953", "Oey Beng To, Sejarah Kebijakan Moneter Indonesia", "Wikipedia bahasa Indonesia, Oeang Republik Indonesia"],
-    kuis: {
-      tanya: "Mengapa tanggal 30 Oktober diperingati sebagai Hari Oeang?",
-      pilihan: ["Hari berdirinya Bank Indonesia", "Hari pertama ORI diedarkan pada 1946", "Hari uang rupiah pertama dicetak pada 1965", "Hari penghapusan uang Jepang pada 1942"],
-      benar: 1,
-      penjelasan: "Oeang Republik Indonesia mulai diedarkan pada 30 Oktober 1946.",
-    },
-    keputusan: {
-      peran: "Pejabat Kementerian Keuangan Republik, 1946",
-      situasi: "Belanda mengedarkan uang NICA di daerah yang dikuasainya. Rakyat Republik masih memakai uang Jepang yang nilainya terus jatuh.",
-      pilihan: [
-        { id: "a", teks: "Mencetak dan mengedarkan uang Republik sendiri.", konsekuensi: "Pilihan ini paling dekat dengan yang terjadi. Kedaulatan ditegaskan, tetapi pencetakan berlebihan memicu inflasi.", historis: true },
-        { id: "b", teks: "Tetap memakai uang Jepang sambil menunggu perundingan.", konsekuensi: "Ini skenario alternatif. Tidak ada biaya cetak, tetapi Republik tampak lemah dan nilai uang terus merosot." },
-        { id: "c", teks: "Menerima uang NICA demi kelancaran perdagangan.", konsekuensi: "Ini skenario alternatif. Perdagangan lebih mudah, tetapi sama saja mengakui kekuasaan Belanda." },
-      ],
-      hasilHistoris: "Oeang Republik Indonesia mulai beredar pada 30 Oktober 1946 dan menjadi simbol kedaulatan ekonomi Republik.",
-    },
-  },
-  {
-    id: "evt3-188", judul: "Peristiwa Cikini: granat untuk Sukarno", tahun: "1957",
-    mulai: 1957, akhir: 1957, lokasi: { nama: "Perguruan Cikini, Jakarta", lat: -6.19, lng: 106.84, presisi: "situs" },
-    kategori: "politik",
-    gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/41/Kepala_BRANI_Zulkifli_Lubis.jpg", alt: "Zulkifli Lubis", sumber: "Wikimedia Commons · domain publik" },
-    ringkas: "Pada 30 November 1957 granat dilemparkan ke arah Presiden Sukarno saat ia menghadiri acara di sekolah anaknya di Cikini; Sukarno selamat, tetapi sejumlah orang tewas dan puluhan terluka.",
-    cerita: {
-      L1: "Pada malam 30 November 1957 Presiden Sukarno menghadiri acara amal di Perguruan Cikini, Jakarta, sekolah tempat anak-anaknya belajar. Saat ia keluar, beberapa granat dilemparkan ke arahnya. Sukarno selamat, tetapi beberapa orang, termasuk anak-anak, tewas dan puluhan lainnya luka-luka. Para pelaku ditangkap dan diadili. Peristiwa ini mengejutkan seluruh negeri.",
-      L2: "Akhir 1950-an adalah masa yang tegang. Kabinet sering jatuh, daerah-daerah di Sumatra dan Sulawesi bergolak menentang pemerintah pusat, dan sejumlah perwira tentara tidak puas dengan arah politik Sukarno yang makin dekat dengan PKI. Para pelempar granat adalah pemuda yang dikaitkan dengan kelompok anti-komunis dan dengan Kolonel Zulkifli Lubis, mantan wakil kepala staf Angkatan Darat yang berselisih dengan pimpinan tentara. Setelah penyelidikan, beberapa pelaku diadili di pengadilan militer dan dijatuhi hukuman mati. Percobaan pembunuhan ini terjadi tidak lama setelah PBB menolak resolusi yang mendukung tuntutan Indonesia atas Irian Barat. Dalam suasana panas itu, beberapa hari kemudian buruh mulai mengambil alih perusahaan-perusahaan Belanda, dan pemerintah memerintahkan pengusiran banyak warga Belanda. Acara malam itu adalah bazar dan perayaan ulang tahun sekolah yang dihadiri banyak murid, orang tua, dan guru. Ketika presiden berjalan menuju mobilnya, granat meledak di tengah kerumunan. Pengawal segera melindungi Sukarno dan membawanya pergi, sementara korban luka dilarikan ke rumah sakit terdekat. Berita serangan itu dengan cepat menyebar ke seluruh negeri.",
-      L3: "Sejarawan menempatkan Peristiwa Cikini sebagai salah satu titik balik menuju Demokrasi Terpimpin. Setelah percobaan pembunuhan itu, Sukarno dan pendukungnya semakin yakin bahwa sistem parlementer gagal menjaga stabilitas, dan keadaan darurat perang yang sudah berlaku dipakai untuk memperkuat kekuasaan pusat dan tentara. Sebagian ahli, seperti Herbert Feith dan Daniel Lev, mencatat bahwa peristiwa ini juga mempertajam permusuhan antara pemerintah pusat dan para tokoh yang kemudian terlibat dalam PRRI dan Permesta, karena beberapa di antara mereka dituduh terkait dengan para pelaku. Tuduhan itu dibantah oleh sebagian pihak, dan seberapa jauh keterlibatan tokoh-tokoh tertentu masih diperdebatkan. Peristiwa Cikini adalah yang pertama dari beberapa percobaan pembunuhan terhadap Sukarno, disusul penembakan dari pesawat terbang ke Istana pada 1960 dan serangan di Makassar pada 1962. Bagi siswa, peristiwa ini menunjukkan bagaimana kekerasan politik dapat mengubah arah sejarah sebuah negara, bahkan ketika sasarannya selamat. Bagi keluarga para korban, terutama anak-anak sekolah yang tidak tahu apa-apa tentang politik, peristiwa ini meninggalkan duka mendalam. Kisah mereka jarang diceritakan dalam buku sejarah yang lebih banyak membahas dampak politiknya. Sejarawan sosial mendorong agar pengalaman para korban dan saksi juga dicatat, supaya sejarah kekerasan politik tidak hanya dilihat dari sudut para pemimpin. Wawancara dengan para saksi yang masih hidup menjadi sumber penting untuk itu.",
-    },
-    catatan: "Jumlah korban tewas dan luka berbeda dalam sumber; keterlibatan tokoh politik tertentu di balik para pelaku masih diperdebatkan.",
-    sumber: ["Herbert Feith, The Decline of Constitutional Democracy in Indonesia", "Daniel S. Lev, The Transition to Guided Democracy", "Wikipedia bahasa Indonesia, Peristiwa Cikini"],
-    kuis: {
-      tanya: "Apa yang terjadi dalam Peristiwa Cikini 1957?",
-      pilihan: ["Kebakaran pasar besar", "Percobaan pembunuhan Presiden Sukarno dengan granat", "Pemogokan buruh pelabuhan", "Penandatanganan perjanjian damai"],
-      benar: 1,
-      penjelasan: "Granat dilemparkan ke arah Sukarno di Perguruan Cikini; ia selamat tetapi sejumlah orang tewas.",
-    },
-    keputusan: {
-      peran: "Penasihat keamanan presiden, Desember 1957",
-      situasi: "Presiden baru saja selamat dari serangan granat. Ada dugaan keterlibatan perwira dan tokoh daerah yang tidak puas.",
-      pilihan: [
-        { id: "a", teks: "Memperketat keamanan dan memperkuat kekuasaan pusat dalam keadaan darurat perang.", konsekuensi: "Pilihan ini paling dekat dengan yang terjadi. Pemerintah pusat menjadi lebih kuat, tetapi ketegangan dengan daerah memuncak.", historis: true },
-        { id: "b", teks: "Mengajak tokoh-tokoh daerah yang kecewa untuk berunding.", konsekuensi: "Ini skenario alternatif. Pergolakan mungkin mereda, tetapi bisa dianggap menyerah pada kekerasan." },
-        { id: "c", teks: "Membentuk komisi penyelidik independen yang hasilnya diumumkan ke publik.", konsekuensi: "Ini skenario alternatif. Kebenaran lebih jelas, tetapi prosesnya lama di tengah suasana genting." },
-      ],
-      hasilHistoris: "Sukarno selamat dari granat di Cikini pada 30 November 1957; pelaku diadili, dan suasana politik semakin mengarah ke Demokrasi Terpimpin.",
-    },
-  },
-  {
     id: "evt3-189", judul: "Tenggelamnya KMP Tampomas II", tahun: "1981",
-    mulai: 1981, akhir: 1981, lokasi: { nama: "Perairan Kepulauan Masalembu, Laut Jawa", lat: -5.5, lng: 114.4, presisi: "kawasan" },
+    mulai: bln(1981,1), akhir: bln(1981,4), lokasi: { nama: "Perairan Kepulauan Masalembu, Laut Jawa", lat: -5.5, lng: 114.4, presisi: "kawasan" },
     kategori: "perdagangan",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/36/Pulau-masalembo.jpg", alt: "Pulau Masalembo di Laut Jawa", sumber: "Wikimedia Commons · GFDL" },
     ringkas: "Pada akhir Januari 1981 kapal penumpang Tampomas II terbakar dan tenggelam di Laut Jawa dalam pelayaran Jakarta–Ujung Pandang; ratusan orang meninggal.",
@@ -608,7 +456,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-190", judul: "KTT APEC di Bogor dan Deklarasi Bogor", tahun: "1994",
-    mulai: 1994, akhir: 1994, lokasi: { nama: "Istana Bogor", lat: -6.6, lng: 106.8, presisi: "situs" },
+    mulai: bln(1994,11), akhir: bln(1995,2), lokasi: { nama: "Istana Bogor", lat: -6.6, lng: 106.8, presisi: "situs" },
     kategori: "diplomasi",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Istana_presiden_republik_Indonesia_di_Bogor.jpg", alt: "Istana Bogor", sumber: "Nafisathallah via Wikimedia Commons · CC BY 4.0" },
     ringkas: "Pada 15 November 1994 para pemimpin negara Asia-Pasifik bertemu di Istana Bogor dan menyepakati target perdagangan dan investasi yang bebas dan terbuka.",
@@ -638,7 +486,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-191", judul: "MRT Jakarta mulai beroperasi", tahun: "2019",
-    mulai: 2013, akhir: 2019, lokasi: { nama: "Jalur Lebak Bulus–Bundaran HI, Jakarta", lat: -6.24, lng: 106.8, presisi: "kota" },
+    mulai: bln(2019,3), akhir: bln(2019,6), lokasi: { nama: "Jalur Lebak Bulus–Bundaran HI, Jakarta", lat: -6.24, lng: 106.8, presisi: "kota" },
     kategori: "perdagangan", moda: "kereta",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/3/34/MRTset3.jpg", alt: "Kereta MRT Jakarta", sumber: "Alvin Imanuel via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pada Maret 2019 kereta Mass Rapid Transit pertama Indonesia mulai beroperasi di Jakarta, menghubungkan Lebak Bulus dan Bundaran Hotel Indonesia.",
@@ -668,7 +516,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-192", judul: "KUHP nasional mulai berlaku", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Kementerian Hukum, Jakarta", lat: -6.22, lng: 106.83, presisi: "kota" },
+    mulai: bln(2026,1), akhir: bln(2026,4), lokasi: { nama: "Kementerian Hukum, Jakarta", lat: -6.22, lng: 106.83, presisi: "kota" },
     kategori: "politik", penting: true,
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/69/Anggota_Komisi_III_DPR_RI_Taufik_Basari_saat_rapat_pembahasan_RUU_KUHP.jpg", alt: "Rapat pembahasan RUU KUHP di DPR", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 2 Januari 2026 Kitab Undang-Undang Hukum Pidana buatan bangsa sendiri mulai berlaku, menggantikan kitab pidana warisan Hindia Belanda yang dipakai lebih dari seratus tahun.",
@@ -698,7 +546,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-193", judul: "PP Tunas: pembatasan media sosial untuk anak", tahun: "2026",
-    mulai: 2025, akhir: 2026, lokasi: { nama: "Kementerian Komunikasi dan Digital, Jakarta", lat: -6.18, lng: 106.82, presisi: "kota" },
+    mulai: bln(2026,3), akhir: bln(2026,6), lokasi: { nama: "Kementerian Komunikasi dan Digital, Jakarta", lat: -6.18, lng: 106.82, presisi: "kota" },
     kategori: "budaya",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Online_age_verification_laws_by_country.png", alt: "Peta negara yang mengatur verifikasi usia daring", sumber: "Anotheroneoutthere3 via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Mulai 28 Maret 2026 anak di bawah 16 tahun dibatasi memakai sejumlah platform media sosial dan gim daring berdasarkan peraturan perlindungan anak di ruang digital.",
@@ -728,7 +576,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-194", judul: "Kepala BGN dicopot di tengah kasus MBG", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Badan Gizi Nasional, Jakarta", lat: -6.23, lng: 106.83, presisi: "kota" },
+    mulai: bln(2026,6), akhir: bln(2026,9), lokasi: { nama: "Badan Gizi Nasional, Jakarta", lat: -6.23, lng: 106.83, presisi: "kota" },
     kategori: "politik",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/7/77/Kepala_Badan_Gizi_Nasional%2C_Dadan_Hindayana_%28cropped%29.png", alt: "Dadan Hindayana, Kepala Badan Gizi Nasional", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada Juni 2026 Kepala Badan Gizi Nasional Dadan Hindayana diberhentikan dan kemudian ditahan bersama dua wakilnya, di tengah kritik atas kasus keracunan program Makan Bergizi Gratis.",
@@ -758,7 +606,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-195", judul: "Rupiah anjlok, BBM naik, dan protes mahasiswa", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Kawasan Medan Merdeka, Jakarta", lat: -6.175, lng: 106.827, presisi: "kota" },
+    mulai: bln(2026,6), akhir: bln(2026,10), lokasi: { nama: "Kawasan Medan Merdeka, Jakarta", lat: -6.175, lng: 106.827, presisi: "kota" },
     kategori: "perdagangan",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/1/1e/15_June_2026_student_protest_in_Southern_Sumatra.jpg", alt: "Unjuk rasa mahasiswa di Sumatra Selatan, 15 Juni 2026", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada Juni 2026 rupiah menyentuh rekor terlemah di atas Rp18.000 per dolar, harga BBM nonsubsidi naik tajam, dan mahasiswa turun ke jalan; pada Oktober bursa saham mengalami kejatuhan harian terdalam sejak 1998.",
@@ -788,7 +636,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-196", judul: "Vonis Nadiem Makarim dalam kasus Chromebook", tahun: "2026",
-    mulai: 2025, akhir: 2026, lokasi: { nama: "Pengadilan Tipikor Jakarta Pusat", lat: -6.16, lng: 106.85, presisi: "kota" },
+    mulai: bln(2026,6), akhir: bln(2026,9), lokasi: { nama: "Pengadilan Tipikor Jakarta Pusat", lat: -6.16, lng: 106.85, presisi: "kota" },
     kategori: "politik",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nadiem_Minister.jpg", alt: "Nadiem Makarim saat menjabat menteri", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 30 Juni 2026 mantan Menteri Pendidikan Nadiem Makarim divonis sepuluh tahun penjara dalam perkara korupsi pengadaan laptop Chromebook untuk sekolah.",
@@ -818,7 +666,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-197", judul: "Gempa Flores 2026", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Lepas pantai utara Nagekeo, Flores", lat: -8.36, lng: 121.5, presisi: "kawasan" },
+    mulai: bln(2026,8), akhir: bln(2026,11), lokasi: { nama: "Lepas pantai utara Nagekeo, Flores", lat: -8.36, lng: 121.5, presisi: "kawasan" },
     kategori: "budaya", penting: true,
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/8/81/Building_Destroyed_in_the_Flores_earthquake_2026_%28cropped%29.jpg", alt: "Bangunan rusak akibat gempa Flores 2026", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada 15 Agustus 2026 gempa bermagnitudo 7,7 mengguncang Flores bagian tengah, menewaskan sekitar 135 orang dan merusak banyak bangunan di Nagekeo dan sekitarnya.",
@@ -848,7 +696,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-198", judul: "Kebakaran hutan dan kabut asap 2026", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Kalimantan Tengah", lat: -2.21, lng: 113.92, presisi: "kawasan" },
+    mulai: bln(2026,8), akhir: bln(2026,11), lokasi: { nama: "Kalimantan Tengah", lat: -2.21, lng: 113.92, presisi: "kawasan" },
     kategori: "diplomasi", penting: true,
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/d/d8/September_1%2C_2026_UTC%2C_Southeast_Asia_Haze_NOAA_Imagery.jpg", alt: "Citra satelit kabut asap di Asia Tenggara, 1 September 2026", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Dari Agustus hingga November 2026 kebakaran hutan dan lahan melanda Kalimantan, Sumatra, dan Papua Selatan; kabut asap menyebar ke negara tetangga dan ratusan ribu warga menderita infeksi saluran pernapasan.",
@@ -878,7 +726,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-199", judul: "Gibran mundur, MPR memilih wakil presiden baru", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Gedung MPR/DPR, Senayan, Jakarta", lat: -6.21, lng: 106.80, presisi: "kota" },
+    mulai: bln(2026,11), akhir: bln(2026,12), lokasi: { nama: "Gedung MPR/DPR, Senayan, Jakarta", lat: -6.21, lng: 106.80, presisi: "kota" },
     kategori: "politik", penting: true,
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/6/60/Chairman_of_the_MPR_RI_Ahmad_Muzani_received_Gibran_Rakabuming_Raka%27s_letter_of_resignation_from_the_position_of_Vice_President_of_the_Republic_of_Indonesia.jpg", alt: "Ketua MPR Ahmad Muzani menerima Gibran Rakabuming Raka", sumber: "Wikimedia Commons · domain publik" },
     ringkas: "Pada November 2026 Wakil Presiden Gibran Rakabuming Raka mengundurkan diri di tengah kontroversi ijazah SMA-nya; pada 11 Desember MPR memilih Andi Amran Sulaiman sebagai wakil presiden.",
@@ -908,7 +756,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-200", judul: "UU Perampasan Aset disahkan", tahun: "2026",
-    mulai: 2008, akhir: 2026, lokasi: { nama: "Gedung DPR, Senayan, Jakarta", lat: -6.2095, lng: 106.801, presisi: "kota" },
+    mulai: bln(2026,11), akhir: bln(2026,12), lokasi: { nama: "Gedung DPR, Senayan, Jakarta", lat: -6.2095, lng: 106.801, presisi: "kota" },
     kategori: "politik",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/5/58/DPR-MPR_building_complex.jpg", alt: "Kompleks gedung DPR/MPR di Senayan", sumber: "Puspita Nasution via Wikimedia Commons · CC BY-SA 4.0" },
     ringkas: "Pada 19 November 2026 DPR mengesahkan Undang-Undang Perampasan Aset, yang memungkinkan negara merampas harta hasil kejahatan tanpa harus menunggu putusan pidana terhadap pelakunya.",
@@ -938,7 +786,7 @@ export const EVENTS3C: SejarahEvent[] = [
   },
   {
     id: "evt3-201", judul: "Tempe diakui UNESCO", tahun: "2026",
-    mulai: 2026, akhir: 2026, lokasi: { nama: "Jawa Tengah", lat: -7.15, lng: 110.4, presisi: "pulau" },
+    mulai: bln(2026,12), akhir: bln(2026,12), lokasi: { nama: "Jawa Tengah", lat: -7.15, lng: 110.4, presisi: "pulau" },
     kategori: "budaya",
     gambar: { url: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Tempeh_%288681605421%29.jpg", alt: "Tempe", sumber: "Veganbaking.net from USA via Wikimedia Commons · CC BY-SA 2.0" },
     ringkas: "Pada 1 Desember 2026 UNESCO memasukkan budaya tempe Indonesia ke dalam daftar Warisan Budaya Takbenda Kemanusiaan.",

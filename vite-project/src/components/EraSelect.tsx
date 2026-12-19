@@ -14,10 +14,11 @@ interface Props { onBack: () => void; onSelectEra: (id: string) => void; onReady
 const eras = [
   { id: "era-1", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Candi_Bajangratu_Majapahit_%2838451474292%29.jpg/960px-Candi_Bajangratu_Majapahit_%2838451474292%29.jpg", label: "Dari Majapahit ke Perdagangan Global", description: "1200—1617 M", available: true },
   { id: "era-2", image: GALERI_MENU.kolonial, label: "Perdagangan dan Kekuasaan Kolonial", description: "1600—1800 M", available: true },
-  { id: "era-3", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Indonesia_declaration_of_independence_17_August_1945.jpg/960px-Indonesia_declaration_of_independence_17_August_1945.jpg", label: "Kolonialisme dan Zaman Modern", description: "1800—2026 M", available: true },
+  { id: "era-3", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Raden_Saleh_-_Diponegoro_arrest.jpg/960px-Raden_Saleh_-_Diponegoro_arrest.jpg", label: "Kolonialisme Abad ke-19", description: "1800—1900 M", available: true },
   { id: "era-0", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg/960px-Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg", label: "Dari Borobudur ke Kadiri", description: "800—1200 M", available: true },
   { id: "era-kuno", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Gunung_Wukir_Canggal_Main_Temple.jpg/960px-Gunung_Wukir_Canggal_Main_Temple.jpg", label: "Dari Yupa Kutai ke Sriwijaya", description: "400—800 M", available: true },
   { id: "era-merdeka", image: "https://upload.wikimedia.org/wikipedia/commons/3/34/Battle_of_Surabaya_-_British_Troops%2C_Impressions_of_the_Fight_..._in_Indonesia%2C_p16.jpg", label: "Jalan Menuju Kemerdekaan", description: "1900—1966 M", available: true },
+  { id: "era-kini", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pelantikan_Kabinet_Reformasi_Pembangunan_%281998%29.jpg/960px-Pelantikan_Kabinet_Reformasi_Pembangunan_%281998%29.jpg", label: "Orde Baru sampai Kini", description: "1967—2026 M", available: true },
 ] as const;
 
 
@@ -41,7 +42,9 @@ const MENU_SOURCES = [
   { eraIndex: 3, place: "Gapura Ratu Boko, Sleman", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ratu_Boko_front_gate_2014-03-31.jpg/960px-Ratu_Boko_front_gate_2014-03-31.jpg" },
   { eraIndex: 4, place: "Prasasti Kedukan Bukit, Palembang", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Prasasti_Kedukan_Bukit_3.jpg/960px-Prasasti_Kedukan_Bukit_3.jpg" },
   { eraIndex: 1, place: "A Famosa, Melaka", image: `https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/A_Famosa_Fortress_Melaka_2.jpg/960px-A_Famosa_Fortress_Melaka_2.jpg` },
-  { eraIndex: 2, place: "Proklamasi, Jakarta", image: eras[2].image },
+  { eraIndex: 2, place: "Penangkapan Diponegoro, Magelang", image: eras[2].image },
+  { eraIndex: 5, place: "Proklamasi, Jakarta", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Indonesia_declaration_of_independence_17_August_1945.jpg/960px-Indonesia_declaration_of_independence_17_August_1945.jpg" },
+  { eraIndex: 6, place: "Pelantikan Kabinet Reformasi, 1998", image: eras[6].image },
   { eraIndex: 5, place: "Pertempuran Surabaya, 1945", image: eras[5].image },
   { eraIndex: 0, place: "Istana Pagaruyung, Sumatera Barat", image: `https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Istana_Pagaruyung_17.jpg/960px-Istana_Pagaruyung_17.jpg` },
   { eraIndex: 1, place: "Benteng Oranje, Ternate", image: `https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/AMH-2652-NA_Fort_Oranje_and_the_eastern_coast_of_Ternate.jpg/960px-AMH-2652-NA_Fort_Oranje_and_the_eastern_coast_of_Ternate.jpg` },

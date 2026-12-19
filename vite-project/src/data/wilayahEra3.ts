@@ -333,12 +333,12 @@ const FASE: Fase[] = [
   // ——— Revolusi dan Republik Indonesia ———
   {
     id: "e3-republik", nama: "Republik Indonesia", warna: WARNA.republik, geo: "g-republik", grup: "indonesia", chip: CHIP.negara, labelPoint: [-0.6, 101.5],
-    segmen: [[1945, 2026, 0.8]],
+    segmen: [[1945, 2026.99, 0.8]],
     catatan: "Wilayah yang dikuasai Republik Indonesia setelah proklamasi 17 Agustus 1945. Agresi Militer Belanda 1947 dan 1948 merebut sebagian besar kota di Jawa dan Sumatra sebelum kedaulatan diakui pada 1949.",
   },
   {
     id: "e3-republik-lain", nama: "Republik Indonesia (Kalimantan dan wilayah timur)", warna: WARNA.republik, geo: "g-federal", grup: "indonesia", chip: CHIP.negara, tanpaLabel: true,
-    segmen: [[1945, 1945, 0.6], [1950, 2026, 0.8]],
+    segmen: [[1945, 1945, 0.6], [1950, 2026.99, 0.8]],
     catatan: "Proklamasi 1945 juga berlaku di wilayah ini, tetapi Belanda kembali menguasainya pada 1946. Setelah Republik Indonesia Serikat dibubarkan pada Agustus 1950, seluruh wilayah bergabung dalam negara kesatuan.",
   },
   {
@@ -358,29 +358,29 @@ const FASE: Fase[] = [
   },
   {
     id: "e3-irian", nama: "Irian Barat (Indonesia)", warna: WARNA.republik, geo: "g-papua", grup: "indonesia", chip: CHIP.negara, labelPoint: [-4.0, 138.0],
-    segmen: [[1963, 2026, 0.8]],
+    segmen: [[1963, 2026.99, 0.8]],
     catatan: "Indonesia mengambil alih pemerintahan pada 1 Mei 1963. Penentuan Pendapat Rakyat (Pepera) 1969 mengesahkan integrasi, tetapi caranya masih diperdebatkan.",
   },
 
   // ——— Timor ———
   {
     id: "e3-timor-portugis", nama: "Timor Portugis", warna: WARNA.portugis, geo: "timor", grup: "timor-portugis", chip: CHIP.kolonial, labelPoint: [-8.8, 125.9],
-    segmen: [[1800, 1941, 0.55], [1945, 1975, 0.55]],
+    segmen: [[1800, 1941, 0.55], [1945, 1975.84, 0.55]], // sampai November 1975
     catatan: "Portugal mempertahankan Timor bagian timur dengan pusat di Dili. Batas dengan Timor milik Belanda ditetapkan lewat perjanjian 1859 dan putusan arbitrase 1914.",
   },
   {
     id: "e3-timor-timur", nama: "Timor Timur (Indonesia)", warna: WARNA.republik, geo: "timor", grup: "indonesia", chip: CHIP.negara, labelPoint: [-8.8, 125.9],
-    segmen: [[1976, 1999, 0.7]],
+    segmen: [[1975.91, 1999.82, 0.7]], // Desember 1975 – Oktober 1999
     catatan: "Indonesia menyerbu pada Desember 1975 dan menjadikan Timor Timur provinsi ke-27 pada 1976. PBB tidak pernah mengakui penggabungan ini.",
   },
   {
     id: "e3-untaet", nama: "UNTAET (PBB)", warna: WARNA.pbb, geo: "timor", grup: "untaet", chip: CHIP.pbb, labelPoint: [-8.8, 125.9],
-    segmen: [[1999, 2002, 0.6]],
+    segmen: [[1999.83, 2002.32, 0.6]], // UNTAET resmi 25 Oktober 1999 – 20 Mei 2002; di peta per bulan
     catatan: "Setelah referendum 1999, PBB membentuk UNTAET untuk memerintah sementara sampai Timor-Leste merdeka pada 2002.",
   },
   {
     id: "e3-timor-leste", nama: "Timor-Leste", warna: "#3d7ea6", geo: "timor", grup: "timor-leste", chip: CHIP.negara, labelPoint: [-8.8, 125.9],
-    segmen: [[2002, 2026, 0.6]],
+    segmen: [[2002.333, 2026.99, 0.6]],
     catatan: "Timor-Leste merdeka pada 20 Mei 2002 setelah masa pemerintahan transisi PBB. Wilayahnya mencakup Timor bagian timur dan enklave Oecusse di Timor Barat.",
   },
 
@@ -412,7 +412,7 @@ const FASE: Fase[] = [
   },
   {
     id: "e3-malaysia", nama: "Malaysia", warna: "#2a9d8f", geo: "g-malaysia", grup: "malaysia", chip: CHIP.negara, labelPoint: [4.0, 101.6],
-    segmen: [[1963, 2026, 0.75]],
+    segmen: [[1963, 2026.99, 0.75]],
     catatan: "Malaysia dibentuk pada 16 September 1963 dari Malaya, Singapura, Sarawak, dan Sabah. Indonesia menentangnya lewat Konfrontasi (1963–1966).",
   },
   {
@@ -427,7 +427,7 @@ const FASE: Fase[] = [
   },
   {
     id: "e3-singapura", nama: "Singapura", warna: "#e07a5f", geo: "singapura", grup: "singapura", chip: CHIP.negara, labelPoint: [1.35, 103.82],
-    segmen: [[1965, 2026, 0.8]],
+    segmen: [[1965, 2026.99, 0.8]],
     catatan: "Singapura menjadi negara merdeka pada 9 Agustus 1965.",
   },
   {
@@ -457,7 +457,7 @@ const FASE: Fase[] = [
   },
   {
     id: "e3-brunei", nama: "Brunei", warna: "#c9a227", geo: "brunei", grup: "brunei", labelPoint: [4.6, 114.7],
-    segmen: [[1800, 2026, 0.45]],
+    segmen: [[1800, 2026.99, 0.45]],
     catatan: "Brunei menyusut setelah kehilangan Sarawak dan Borneo Utara. Brunei menjadi protektorat Inggris pada 1888 dan merdeka penuh pada 1 Januari 1984.",
   },
 ];

@@ -10,8 +10,9 @@ const DAFTAR_ERA: { id: string; nama: string; rentang: string }[] = [
   { id: "era-0", nama: "Borobudur ke Kadiri", rentang: "800–1200" },
   { id: "era-1", nama: "Majapahit ke Perdagangan Global", rentang: "1200–1617" },
   { id: "era-2", nama: "Perdagangan dan Kekuasaan Kolonial", rentang: "1600–1800" },
-  { id: "era-3", nama: "Kolonialisme dan Zaman Modern", rentang: "1800–2026" },
+  { id: "era-3", nama: "Kolonialisme Abad ke-19", rentang: "1800–1900" },
   { id: "era-merdeka", nama: "Jalan Menuju Kemerdekaan", rentang: "1900–1966" },
+  { id: "era-kini", nama: "Orde Baru sampai Kini", rentang: "1967–2026" },
 ];
 
 interface Props {
