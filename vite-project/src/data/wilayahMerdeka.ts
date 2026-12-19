@@ -84,7 +84,9 @@ const malayaTengah = belah(malayaUtara.sana, [2.7, 99], [2.7, 105], [3.5, 101.5]
 
 // ——— Pihak ———
 
-type Pihak = "belanda" | "jepang" | "sekutu" | "republik" | "gerilya" | "nica" | "federal" | "ris" | "inggris" | "portugis" | "lokal";
+type Pihak =
+  | "belanda" | "jepang" | "sekutu" | "republik" | "gerilya" | "nica" | "federal" | "ris" | "inggris" | "portugis" | "lokal"
+  | "ri" | "rms" | "di" | "prri" | "permesta" | "nng" | "untea" | "malaya" | "malaysia" | "singapura" | "tnku";
 
 const PIHAK: Record<Exclude<Pihak, "lokal">, { nama: string; warna: string; grup?: string; chip: string; p: number; catatan: string }> = {
   belanda: { nama: "Hindia Belanda", warna: "#e8803a", grup: "hindia-belanda", chip: "Wilayah kolonial", p: 0.8, catatan: "Diperintah pemerintah kolonial Hindia Belanda dari Batavia." },
@@ -96,6 +98,17 @@ const PIHAK: Record<Exclude<Pihak, "lokal">, { nama: string; warna: string; grup
   federal: { nama: "Negara federal bentukan Belanda", warna: "#c9a36a", grup: "nica", chip: "Negara bagian federal", p: 0.75, catatan: "Negara bagian yang dibentuk dengan dukungan Belanda sebagai bagian rencana Indonesia federal." },
   ris: { nama: "Republik Indonesia Serikat", warna: "#d64a4a", grup: "indonesia", chip: "Negara", p: 0.85, catatan: "Sejak 27 Desember 1949 Belanda mengakui kedaulatan Republik Indonesia Serikat atas bekas Hindia Belanda, kecuali Papua bagian barat." },
   inggris: { nama: "Inggris", warna: "#7d5fb8", grup: "malaya-inggris", chip: "Wilayah kolonial", p: 0.75, catatan: "Wilayah di bawah kekuasaan Inggris: Negeri-Negeri Selat, negeri Melayu, Sarawak, dan Borneo Utara." },
+  ri: { nama: "Republik Indonesia", warna: "#c8323a", grup: "indonesia", chip: "Negara", p: 0.85, catatan: "Sejak 17 Agustus 1950 RIS dibubarkan, dan seluruh negara bagian kembali menjadi Negara Kesatuan Republik Indonesia." },
+  rms: { nama: "Republik Maluku Selatan", warna: "#3b78b8", grup: "rms", chip: "Gerakan separatis", p: 0.65, catatan: "RMS diproklamasikan di Ambon pada 25 April 1950 oleh bekas pejabat NIT dan prajurit KNIL yang menolak bergabung dengan Republik." },
+  di: { nama: "Darul Islam / TII", warna: "#3f7f4a", grup: "darul-islam", chip: "Pemberontakan bersenjata", p: 0.5, catatan: "Pasukan Tentara Islam Indonesia menguasai desa-desa pegunungan dan hutan. Kota-kota tetap dipegang pemerintah, jadi daerah ini sebenarnya diperebutkan." },
+  prri: { nama: "PRRI", warna: "#93702d", grup: "prri", chip: "Pemerintah tandingan", p: 0.7, catatan: "Pemerintah Revolusioner Republik Indonesia diproklamasikan di Padang pada 15 Februari 1958 oleh para panglima daerah yang menentang pemerintah pusat dan pengaruh PKI." },
+  permesta: { nama: "Permesta", warna: "#a35d2e", grup: "permesta", chip: "Gerakan daerah bersenjata", p: 0.65, catatan: "Piagam Perjuangan Semesta (Permesta) diumumkan di Makassar pada 2 Maret 1957. Sejak Februari 1958 Permesta di Sulawesi Utara bergabung dengan PRRI dan mendapat senjata serta pesawat dari Amerika Serikat." },
+  nng: { nama: "Nugini Belanda", warna: "#d99a4e", grup: "nica", chip: "Wilayah kolonial", p: 0.7, catatan: "Konferensi Meja Bundar menunda status Papua bagian barat. Belanda memerintahnya sebagai Nederlands Nieuw-Guinea dengan ibu kota Hollandia." },
+  untea: { nama: "UNTEA (PBB)", warna: "#4b92db", grup: "untea", chip: "Pemerintahan sementara PBB", p: 0.75, catatan: "Sesuai Persetujuan New York (15 Agustus 1962), PBB memerintah Papua bagian barat melalui UNTEA sejak 1 Oktober 1962 sampai menyerahkannya kepada Indonesia pada 1 Mei 1963." },
+  malaya: { nama: "Persekutuan Tanah Melayu", warna: "#5b7cc4", grup: "malaya", chip: "Negara", p: 0.8, catatan: "Persekutuan Tanah Melayu merdeka dari Inggris pada 31 Agustus 1957." },
+  malaysia: { nama: "Malaysia", warna: "#2f4f9e", grup: "malaysia", chip: "Negara", p: 0.82, catatan: "Malaysia dibentuk pada 16 September 1963 dari Malaya, Singapura, Sarawak, dan Sabah. Indonesia menentangnya dan melancarkan Konfrontasi." },
+  singapura: { nama: "Singapura", warna: "#c94f6d", grup: "singapura", chip: "Negara", p: 0.85, catatan: "Singapura keluar dari Malaysia dan merdeka pada 9 Agustus 1965." },
+  tnku: { nama: "TNKU (pemberontakan Brunei)", warna: "#6d8f3a", grup: "tnku", chip: "Pemberontakan", p: 0.55, catatan: "Tentara Nasional Kalimantan Utara di bawah Partai Rakyat Brunei (A.M. Azahari) bangkit pada 8 Desember 1962 menentang rencana Malaysia. Pasukan Inggris dan Gurkha memadamkannya dalam beberapa hari." },
   portugis: { nama: "Timor Portugis", warna: "#4a90c8", grup: "timor-portugis", chip: "Wilayah kolonial", p: 0.75, catatan: "Bagian timur Pulau Timor tetap koloni Portugal." },
 };
 
@@ -117,6 +130,10 @@ interface Langkah {
   label?: Titik;
   /** khusus sel buatan tangan (Papua): titik asal perluasan dan lamanya (hari) */
   sapu?: [Titik, number];
+  /** langkah hanya berlaku di sel-sel ini (nama kota benih) */
+  sel?: string[];
+  /** langkah berlaku di semua sel kecuali ini */
+  kecuali?: string[];
 }
 
 interface Zona {
@@ -126,7 +143,7 @@ interface Zona {
   langkah: Langkah[];
 }
 
-const AKHIR_ERA: Tanggal = [1949, 12, 31];
+const AKHIR_ERA: Tanggal = [1966, 12, 31];
 /** Indeks kisi hari (31 per bulan, lihat lib/waktu.ts). */
 const ke = (d: Tanggal) => (d[0] * 12 + d[1] - 1) * 31 + (d[2] ?? 1) - 1;
 const HARI = 372;
@@ -177,6 +194,19 @@ function keKerajaan(z: Sel): Kerajaan[] {
 
 const L = (dari: Tanggal, pihak: Pihak, lain: Omit<Langkah, "dari" | "pihak"> = {}): Langkah => ({ dari, pihak, ...lain });
 const RIS = L([1949, 12], "ris");
+const DI_JABAR = ["Garut", "Tasikmalaya", "Ciamis", "Sumedang", "Majalengka", "Kuningan", "Sindangbarang", "Pameungpeuk"];
+const DI_ACEH = ["Sigli", "Bireuen", "Lhokseumawe", "Takengon", "Calang", "Meulaboh", "Langsa", "Tapaktuan"];
+const DI_SULSEL = ["Enrekang", "Makale", "Palopo", "Masamba", "Malili", "Sengkang", "Watansoppeng", "Watampone", "Sinjai", "Malino", "Rappang", "Bulukumba"];
+const PRRI_SUMBAR_PEDALAMAN = ["Lubuk Sikaping", "Simpang Empat", "Sijunjung", "Muara Labuh"];
+const RMS_SEL = ["Ambon", "Piru", "Masohi", "Bula", "Namlea", "Banda"];
+/** RIS dibubarkan: semua negara bagian kembali ke negara kesatuan. */
+const NKRI: Tanggal = [1950, 8, 17];
+/** Zona yang langkah terakhirnya RIS otomatis mendapat langkah negara kesatuan (lihat lengkapi()). */
+function lengkapi(z: Zona): Zona {
+  const akhir = z.langkah[z.langkah.length - 1];
+  if (!akhir || akhir.pihak !== "ris") return z;
+  return { ...z, langkah: [...z.langkah, L(NKRI, "ri", { label: akhir.label, kabar: z.id === "jateng-tengah" ? "RIS dibubarkan: Indonesia kembali menjadi negara kesatuan" : undefined })] };
+}
 
 // ——— Zona ———
 
@@ -191,6 +221,10 @@ const ZONA: Zona[] = [
       L([1942, 3, 20], "jepang"),
       L([1945, 9], "republik", { catatan: "Aceh tidak pernah diduduki kembali oleh Belanda selama revolusi dan menjadi daerah modal Republik." }),
       RIS,
+      L(NKRI, "ri"),
+      L([1953, 9, 21], "di", { sel: DI_ACEH, kabar: "Daud Beureueh menyatakan Aceh bagian dari Negara Islam Indonesia", catatan: "Kekecewaan karena Provinsi Aceh dilebur ke Sumatra Utara pada 1951 mendorong Daud Beureueh bergabung dengan DI/TII." }),
+      L([1959, 5, 26], "ri", { sel: DI_ACEH.filter((n) => n !== "Sigli"), kabar: "Aceh menjadi Daerah Istimewa; sebagian besar pasukan DI/TII turun gunung" }),
+      L([1962, 5, 9], "ri", { sel: ["Sigli"], catatan: "Daud Beureueh kembali ke masyarakat pada Mei 1962 setelah Musyawarah Kerukunan Rakyat Aceh." }),
     ],
   },
   {
@@ -214,6 +248,10 @@ const ZONA: Zona[] = [
       L([1945, 9], "republik"),
       L([1948, 12, 31], "gerilya"),
       RIS,
+      L(NKRI, "ri"),
+      L([1958, 2, 15], "prri", { sel: ["Tarutung", "Balige", "Sibolga", "Sidikalang", "Padang Sidempuan", "Panyabungan", "Barus"], catatan: "Kolonel Maludin Simbolon, yang gagal merebut Medan pada Desember 1956, memimpin PRRI di Tapanuli." }),
+      L([1958, 4, 20], "ri", { sel: ["Tarutung", "Balige", "Sibolga", "Padang Sidempuan"], kabar: "Operasi Sapta Marga: APRI merebut Tapanuli" }),
+      L([1961, 8, 1], "ri", { sel: ["Sidikalang", "Panyabungan", "Barus"] }),
     ],
   },
   {
@@ -224,6 +262,12 @@ const ZONA: Zona[] = [
       L([1945, 9], "republik", { label: [-0.7, 100.6] }),
       L([1948, 12, 31], "gerilya", { catatan: "Bukittinggi jatuh pada 22 Desember 1948. Pemerintah Darurat Republik Indonesia (PDRI) di bawah Sjafruddin Prawiranegara berpindah-pindah di pedalaman Sumatra Barat." }),
       RIS,
+      L(NKRI, "ri", { label: [-0.7, 100.6] }),
+      L([1958, 2, 15], "prri", { label: [-0.7, 100.6], kabar: "PRRI diproklamasikan di Padang" }),
+      L([1958, 4, 17], "ri", { sel: ["Padang", "Pariaman", "Painan", "Mentawai"], kabar: "Operasi 17 Agustus: APRI mendarat dan merebut Padang" }),
+      L([1958, 5, 4], "ri", { sel: ["Bukittinggi", "Solok", "Sawahlunto", "Batusangkar", "Payakumbuh"], label: [-0.7, 100.6] }),
+      L([1958, 6, 1], "prri", { sel: PRRI_SUMBAR_PEDALAMAN, nama: "Gerilya PRRI", p: 0.45 }),
+      L([1961, 6, 21], "ri", { sel: PRRI_SUMBAR_PEDALAMAN, kabar: "Ahmad Husein menyerah; perlawanan PRRI di Sumatra Barat berakhir" }),
     ],
   },
   {
@@ -234,6 +278,10 @@ const ZONA: Zona[] = [
       L([1945, 9], "republik", { catatan: "Sultan Siak, Syarif Kasim II, menyatakan bergabung dengan Republik dan menyerahkan hartanya untuk perjuangan." }),
       L([1949, 1, 15], "gerilya"),
       RIS,
+      L(NKRI, "ri"),
+      L([1958, 2, 15], "prri", { sel: ["Pekanbaru", "Bangkinang", "Siak", "Pangkalan Kerinci", "Pasir Pengaraian", "Teluk Kuantan", "Rengat", "Dumai", "Bengkalis"] }),
+      L([1958, 3, 14], "ri", { sel: ["Pekanbaru", "Bangkinang", "Siak", "Pangkalan Kerinci", "Dumai", "Bengkalis"], kabar: "Operasi Tegas: pasukan payung merebut Pekanbaru dan ladang minyak Caltex" }),
+      L([1958, 4, 20], "ri", { sel: ["Pasir Pengaraian", "Teluk Kuantan", "Rengat"] }),
     ],
   },
   {
@@ -257,6 +305,10 @@ const ZONA: Zona[] = [
       L([1945, 9], "republik"),
       L([1948, 12, 31], "gerilya"),
       RIS,
+      L(NKRI, "ri"),
+      L([1958, 2, 15], "prri", { sel: ["Muara Bungo", "Bangko", "Sungai Penuh", "Muara Tebo", "Sarolangun"] }),
+      L([1958, 6, 1], "ri", { sel: ["Muara Bungo", "Bangko", "Muara Tebo", "Sarolangun"] }),
+      L([1961, 6, 21], "ri", { sel: ["Sungai Penuh"] }),
     ],
   },
   {
@@ -318,7 +370,10 @@ const ZONA: Zona[] = [
       L([1945, 9], "republik"),
       L([1947, 8, 5], "nica", { kabar: "Agresi Militer I: Belanda merebut Jawa Barat", label: [-6.95, 107.6], nama: "Belanda (NICA)" }),
       L([1948, 2], "federal", { nama: "Negara Pasundan", label: [-6.95, 107.6], catatan: "Negara Pasundan dibentuk Belanda pada Februari 1948. Divisi Siliwangi sudah hijrah ke Jawa Tengah sesuai Perjanjian Renville." }),
-      RIS,
+      L([1949, 8, 7], "di", { sel: DI_JABAR, kabar: "Kartosuwiryo memproklamasikan Negara Islam Indonesia di Tasikmalaya", catatan: "Divisi Siliwangi yang hijrah meninggalkan kekosongan; pasukan Kartosuwiryo menguasai pegunungan Priangan dan memproklamasikan NII pada 7 Agustus 1949." }),
+      L([1949, 12], "ris", { kecuali: DI_JABAR }),
+      L(NKRI, "ri", { kecuali: DI_JABAR }),
+      L([1962, 6, 4], "ri", { sel: DI_JABAR, kabar: "Kartosuwiryo tertangkap di Gunung Geber; DI/TII Jawa Barat berakhir" }),
     ],
   },
   {
@@ -432,6 +487,9 @@ const ZONA: Zona[] = [
       L([1946, 7], "nica", { catatan: "ALRI Divisi IV di bawah Hassan Basry bergerilya melawan Belanda di pedalaman Kalimantan Selatan dan memproklamasikan wilayahnya sebagai bagian Republik pada Mei 1949." }),
       L([1948, 1], "federal", { nama: "Negara bagian Banjar" }),
       RIS,
+      L(NKRI, "ri"),
+      L([1950, 10, 1], "di", { sel: ["Kandangan", "Barabai", "Amuntai", "Tanjung", "Rantau"], nama: "Gerombolan Ibnu Hadjar (DI/TII)", catatan: "Ibnu Hadjar, bekas perwira ALRI Divisi IV, memberontak sejak Oktober 1950 (perkiraan) dan kemudian bergabung dengan DI/TII. Ia menyerah pada Juli 1963." }),
+      L([1963, 7, 1], "ri", { sel: ["Kandangan", "Barabai", "Amuntai", "Tanjung", "Rantau"] }),
     ],
   },
   {
@@ -449,7 +507,11 @@ const ZONA: Zona[] = [
   // Sulawesi
   {
     id: "sulut", daerah: "Sulawesi Utara", bentuk: geo("sulut"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 1, 16], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Utara)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 1, 16], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Utara)" }), RIS, L(NKRI, "ri"),
+      L([1958, 2, 17], "permesta", { label: [1.25, 124.85], kabar: "Permesta di Sulawesi Utara bergabung dengan PRRI" }),
+      L([1958, 6, 26], "ri", { sel: ["Manado", "Bitung", "Tahuna", "Talaud"], kabar: "Operasi Merdeka: APRI merebut Manado" }),
+      L([1958, 7, 16], "ri", { sel: ["Tomohon", "Amurang"] }),
+      L([1961, 4, 14], "ri", { sel: ["Ratahan", "Kotamobagu", "Boroko", "Bolaang Uki"], kabar: "Pasukan Permesta menyerah" })],
   },
   {
     id: "gorontalo", daerah: "Gorontalo", bentuk: geo("gorontalo"),
@@ -462,11 +524,17 @@ const ZONA: Zona[] = [
       L([1946, 7], "nica"),
       L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Gorontalo)" }),
       RIS,
+      L(NKRI, "ri"),
+      L([1958, 2, 17], "permesta", { catatan: "Nani Wartabone memimpin perlawanan rakyat Gorontalo terhadap Permesta sampai APRI tiba." }),
+      L([1958, 5, 15], "ri"),
     ],
   },
   {
     id: "sulteng", daerah: "Sulawesi Tengah", bentuk: geo("sulteng"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 3, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tengah)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tengah)" }), RIS, L(NKRI, "ri"),
+      L([1958, 2, 17], "permesta", { sel: ["Palu", "Donggala", "Parigi", "Poso", "Tentena", "Toli-Toli", "Buol"] }),
+      L([1958, 4, 20], "ri", { sel: ["Palu", "Donggala", "Parigi"] }),
+      L([1958, 6, 1], "ri", { sel: ["Poso", "Tentena", "Toli-Toli", "Buol"] })],
   },
   {
     id: "sulbar", daerah: "Sulawesi Barat", bentuk: geo("sulbar"),
@@ -483,45 +551,57 @@ const ZONA: Zona[] = [
       L([1946, 7], "nica", { nama: "Belanda (NICA)", label: [-4.0, 120.0] }),
       L([1946, 12], "federal", { nama: "Negara Indonesia Timur", label: [-4.0, 120.0], catatan: "NIT dibentuk dalam Konferensi Denpasar, Desember 1946, dengan Makassar sebagai ibu kota. Pada bulan yang sama pasukan Westerling memulai operasi kontra-gerilya di Sulawesi Selatan." }),
       RIS,
+      L(NKRI, "ri", { label: [-4.0, 120.0] }),
+      L([1951, 7, 1], "di", { sel: DI_SULSEL, kabar: "Kahar Muzakkar dan pasukannya masuk hutan Sulawesi Selatan", catatan: "Kahar Muzakkar menolak cara penyaluran bekas gerilyawan ke dalam APRIS dan masuk hutan pada pertengahan 1951 (tanggal di sini perkiraan). Pada Januari 1953 ia bergabung dengan DI/TII." }),
+      L([1965, 2, 3], "ri", { sel: DI_SULSEL, kabar: "Kahar Muzakkar tewas; DI/TII Sulawesi Selatan berakhir" }),
     ],
   },
   {
     id: "sultra", daerah: "Sulawesi Tenggara", bentuk: geo("sultra"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2, 5], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tenggara)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 5], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tenggara)" }), RIS, L(NKRI, "ri"),
+      L([1953, 1, 20], "di", { sel: ["Kolaka", "Lasusua", "Rumbia"] }), L([1965, 2, 3], "ri", { sel: ["Kolaka", "Lasusua", "Rumbia"] })],
   },
 
   // Maluku dan Papua
   {
     id: "maluku", daerah: "Maluku", bentuk: geo("maluku"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Selatan)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Selatan)" }), RIS,
+      L([1950, 4, 25], "rms", { sel: RMS_SEL, label: [-3.2, 129.0], kabar: "Republik Maluku Selatan diproklamasikan di Ambon" }),
+      L([1950, 7, 15], "ri", { sel: ["Namlea"] }),
+      L(NKRI, "ri", { kecuali: RMS_SEL }),
+      L([1950, 11, 3], "ri", { sel: ["Ambon", "Piru", "Banda"], kabar: "APRIS merebut kota Ambon; Letkol Slamet Riyadi gugur" }),
+      L([1950, 12, 1], "rms", { sel: ["Masohi", "Bula"], nama: "Gerilya RMS", p: 0.4 }),
+      L([1963, 12, 2], "ri", { sel: ["Masohi", "Bula"], catatan: "Soumokil tertangkap di Seram pada 2 Desember 1963." })],
   },
   {
     id: "malut", daerah: "Maluku Utara", bentuk: geo("malut"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 4, 15], "jepang", { catatan: "Jepang menduduki Ternate dan Halmahera pada April 1942. Tanggal per pulau dalam animasi adalah perkiraan." }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Utara)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 4, 15], "jepang", { catatan: "Jepang menduduki Ternate dan Halmahera pada April 1942. Tanggal per pulau dalam animasi adalah perkiraan." }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Utara)" }), RIS, L(NKRI, "ri"),
+      L([1958, 4, 10], "permesta", { sel: ["Morotai", "Jailolo"], catatan: "Pasukan Permesta merebut lapangan terbang Morotai dan Jailolo pada April 1958 (tanggal perkiraan)." }),
+      L([1958, 5, 20], "ri", { sel: ["Morotai", "Jailolo"] })],
   },
   // Semenanjung dan Kalimantan Utara (konteks)
   {
     id: "malaya-utara", daerah: "Malaya bagian utara", bentuk: malayaUtara.sini,
-    langkah: [L([1900, 1], "inggris"), L([1941, 12, 20], "jepang"), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1941, 12, 20], "jepang"), L([1945, 9], "inggris"), L([1957, 8, 31], "malaya"), L([1963, 9, 16], "malaysia")],
   },
   {
     id: "malaya-tengah", daerah: "Malaya bagian tengah", bentuk: malayaTengah.sini,
-    langkah: [L([1900, 1], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] }), L([1942, 1, 11], "jepang"), L([1945, 9], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] })],
+    langkah: [L([1900, 1], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] }), L([1942, 1, 11], "jepang"), L([1945, 9], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] }), L([1957, 8, 31], "malaya", { label: [3.8, 101.9], kabar: "Persekutuan Tanah Melayu merdeka" }), L([1963, 9, 16], "malaysia", { label: [3.8, 101.9], kabar: "Malaysia dibentuk; Indonesia melancarkan Konfrontasi" })],
   },
   {
     id: "malaya-selatan", daerah: "Johor", bentuk: malayaTengah.sana,
-    langkah: [L([1900, 1], "inggris"), L([1942, 1, 31], "jepang"), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1942, 1, 31], "jepang"), L([1945, 9], "inggris"), L([1957, 8, 31], "malaya"), L([1963, 9, 16], "malaysia")],
   },
   {
     id: "singapura", daerah: "Singapura", bentuk: geo("singapura"),
-    langkah: [L([1900, 1], "inggris"), L([1942, 2, 15], "jepang"), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1942, 2, 15], "jepang"), L([1945, 9], "inggris"), L([1963, 9, 16], "malaysia"), L([1965, 8, 9], "singapura", { kabar: "Singapura keluar dari Malaysia dan merdeka" })],
   },
   {
     id: "sarawak", daerah: "Sarawak", bentuk: geo("sarawak"),
-    langkah: [L([1900, 1], "inggris"), L([1941, 12, 25], "jepang"), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1941, 12, 25], "jepang"), L([1945, 9], "inggris"), L([1962, 12, 8], "tnku", { sel: ["Limbang"] }), L([1962, 12, 12], "inggris", { sel: ["Limbang"] }), L([1963, 9, 16], "malaysia")],
   },
-  { id: "brunei", daerah: "Brunei", bentuk: geo("brunei"), langkah: [L([1900, 1], "inggris"), L([1941, 12, 22], "jepang"), L([1945, 6], "sekutu"), L([1945, 10], "inggris")] },
-  { id: "sabah", daerah: "Borneo Utara", bentuk: geo("sabah"), langkah: [L([1900, 1], "inggris"), L([1942, 1, 19], "jepang"), L([1945, 9], "inggris")] },
+  { id: "brunei", daerah: "Brunei", bentuk: geo("brunei"), langkah: [L([1900, 1], "inggris"), L([1941, 12, 22], "jepang"), L([1945, 6], "sekutu"), L([1945, 10], "inggris"), L([1962, 12, 8], "tnku", { kabar: "Pemberontakan Brunei: TNKU menyerang Brunei, Seria, dan Limbang" }), L([1962, 12, 17], "inggris")] },
+  { id: "sabah", daerah: "Borneo Utara", bentuk: geo("sabah"), langkah: [L([1900, 1], "inggris"), L([1942, 1, 19], "jepang"), L([1945, 9], "inggris"), L([1963, 9, 16], "malaysia")] },
 
   // Kantong kota (digambar di atas provinsi)
   {
@@ -621,6 +701,12 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "riau@1949-1-15": [[0.53, 101.45], 27], "sumsel@1949-1-15": [T.palembang!, 27], "bengkulu@1949-1-15": [[-3.8, 102.27], 27], "lampung@1949-1-15": [[-5.43, 105.26], 27],
   // Yogyakarta kembali ke Republik, Juli 1949
   "yogya@1949-7": [-7.95, 110.6],
+  // 1950–1965: RMS, PRRI, Permesta, TNKU
+  "maluku@1950-11-3": [[-3.6, 128.1], 36],
+  "riau@1958-3-14": [[0.46, 101.45], 2], "riau@1958-4-20": [[0.53, 101.45], 30],
+  "sumbar@1958-4-17": [T.padang!, 1], "sumbar@1958-5-4": [T.padang!, 17], "sumut-barat@1958-4-20": [[2.02, 98.97], 8],
+  "sulut@1958-6-26": [T.manado!, 5], "sulteng@1958-4-20": [[-0.68, 119.74], 6],
+  "brunei@1962-12-8": [[4.89, 114.94], 1],
 };
 
 // ——— Papua: sel buatan tangan ———
@@ -630,6 +716,12 @@ const PEDALAMAN: Omit<Langkah, "dari" | "pihak"> = {
   catatan: "Pegunungan dan rawa pedalaman Papua belum dijangkau pemerintahan kolonial. Lembah Baliem baru dilihat orang luar pada 1938, dan Jepang maupun Sekutu hanya mengirim patroli kecil ke sana.",
 };
 const NICA_PAPUA = L([1945, 10], "nica", { catatan: "Belanda mempertahankan Papua bagian barat di luar pengakuan kedaulatan 1949; statusnya diselesaikan kemudian." });
+/** Nugini Belanda, UNTEA, lalu Indonesia: ditambahkan ke setiap sel Papua. */
+const PAPUA_LANJUT = (pedalaman: boolean, nama: string): Langkah[] => [
+  ...(pedalaman ? [] : [L([1949, 12, 27], "nng", nama === "Merauke" ? { label: [-7.7, 139.6] } : {})]),
+  L([1962, 10, 1], "untea", { p: pedalaman ? 0.4 : undefined, label: nama === "Lembah Baliem" ? [-4.0, 138.4] : undefined, kabar: nama === "Hollandia" ? "UNTEA mengambil alih pemerintahan Papua bagian barat dari Belanda" : undefined }),
+  L([1963, 5, 1], "ri", { p: pedalaman ? 0.45 : undefined, label: nama === "Lembah Baliem" ? [-4.0, 138.4] : undefined, kabar: nama === "Hollandia" ? "UNTEA menyerahkan Irian Barat kepada Indonesia" : undefined }),
+];
 const PESISIR_1900 = L([1900, 1], "belanda", { p: 0.5, catatan: "Kekuasaan Belanda di Papua hanya berupa pos-pos di pesisir; pedalaman belum dijangkau." });
 const pedalaman = (label?: Titik) => [L([1900, 1], "lokal", { ...PEDALAMAN, label })];
 const dudukJepang = (dari: Tanggal, asal: Titik, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "jepang", { sapu: [asal, 5], ...lain });
@@ -793,6 +885,12 @@ const PENYERBU: Partial<Record<Pihak, PihakPasukan[]>> = {
   gerilya: ["belanda"],
   belanda: ["belanda"],
   republik: ["indonesia"],
+  ri: ["indonesia"],
+  rms: ["pemberontak"],
+  di: ["pemberontak"],
+  prri: ["pemberontak"],
+  permesta: ["pemberontak"],
+  tnku: ["pemberontak"],
 };
 /** Jarak (derajat) pasukan dari sel yang masih dihitung "tiba"; menutup pesisir yang terpangkas penyederhanaan peta. */
 const TEPI_KONTAK = 0.12;
@@ -901,10 +999,16 @@ function pecahZona(z: Zona, benih: Benih[]): Sel[] {
         }
       });
     }
+    // langkah yang hanya berlaku di sebagian sel
+    if (l.sel || l.kecuali) {
+      ada.forEach((x, n) => {
+        if ((l.sel && !l.sel.includes(x.b.nama)) || l.kecuali?.includes(x.b.nama)) { hari[n]![i] = null; sapu[n]![i] = null; }
+      });
+    }
     // penundaan per sel
     ada.forEach((x, n) => {
       const t = x.b.tunda?.[kunci];
-      if (t === undefined) return;
+      if (t === undefined || hari[n]![i] === null) return;
       if (t === null) { hari[n]![i] = null; sapu[n]![i] = null; return; }
       hari[n]![i] = ke(t);
       sapu[n]![i] = s ? { asal: x.t, mulai: ke(t) - 10, akhir: ke(t) } : null;
@@ -951,10 +1055,11 @@ function selPapua(): Sel[] {
   const sel = voronoi(bentuk, PAPUA.map((b) => [b.lat, b.lng]));
   return PAPUA.flatMap((b, n) => {
     const bentukSel = sel[n]!;
+    const lokal = b.langkah[0]?.pihak === "lokal";
     if (bentukSel.length === 0) return [];
     const id = `papua~${slug(b.nama)}`;
     const sapuan: Sapuan[] = [];
-    const langkah = b.langkah.map((l, i): LangkahSel => {
+    const langkah = [...b.langkah, ...PAPUA_LANJUT(lokal, b.nama)].map((l, i): LangkahSel => {
       const hari = ke(l.dari);
       if (l.sapu && i > 0) sapuan.push(...sapuanBaru(`s-${id}-${i}`, bentukSel, l, l.sapu[0], hari - l.sapu[1], hari));
       return { ...l, hari };
@@ -963,7 +1068,7 @@ function selPapua(): Sel[] {
   });
 }
 
-const SEL: Sel[] = [...ZONA.flatMap((z) => (BENIH_ZONA[z.id] ? pecahZona(z, BENIH_ZONA[z.id]!) : [selUtuh(z)])), ...selPapua()];
+const SEL: Sel[] = [...ZONA.map(lengkapi).flatMap((z) => (BENIH_ZONA[z.id] ? pecahZona(z, BENIH_ZONA[z.id]!) : [selUtuh(z)])), ...selPapua()];
 // kantong kota digambar paling atas
 SEL.sort((a, b) => Number(a.id.startsWith("kota-") || a.id === "morotai") - Number(b.id.startsWith("kota-") || b.id === "morotai"));
 

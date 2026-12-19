@@ -5,7 +5,7 @@
  * dan penanda pertempuran muncul (dengan kabarnya) saat waktu visual tiba di tanggalnya.
  */
 import L from "leaflet";
-import type { Bentrok, EselonSatuan, JenisSatuan, Pasukan, PihakPasukan, Sapuan } from "../types";
+import type { BenderaSatuan, Bentrok, EselonSatuan, JenisSatuan, Pasukan, PihakPasukan, Sapuan } from "../types";
 import { warnaCerah } from "./warnaCerah";
 import { keadaanPasukan } from "./posisiPasukan";
 
@@ -71,13 +71,59 @@ function siapkanSapuan(s: Sapuan): SapuanSiap {
 
 // ——— Bendera kecil (SVG 30×20) ———
 const UNION = `<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/>`;
-const BENDERA: Record<PihakPasukan, string> = {
-  jepang: `<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>`,
+const KANTON_UNION = `<svg width="15" height="10" viewBox="0 0 30 20">${UNION}</svg>`;
+
+/** Matahari terbit: 16 sinar merah dari cakram di (cx, 10). */
+function matahariTerbit(cx: number): string {
+  const sinar: string[] = [];
+  for (let i = 0; i < 16; i++) {
+    const a0 = ((i * 22.5 - 5.6) * Math.PI) / 180;
+    const a1 = ((i * 22.5 + 5.6) * Math.PI) / 180;
+    const r = 40;
+    sinar.push(`M${cx} 10L${(cx + r * Math.cos(a0)).toFixed(1)} ${(10 + r * Math.sin(a0)).toFixed(1)}L${(cx + r * Math.cos(a1)).toFixed(1)} ${(10 + r * Math.sin(a1)).toFixed(1)}Z`);
+  }
+  return `<rect width="30" height="20" fill="#fff"/><path d="${sinar.join("")}" fill="#c8102e"/><circle cx="${cx}" cy="10" r="5" fill="#c8102e"/>`;
+}
+
+const garis13 = (merah: string) => [0, 2, 4, 6, 8, 10, 12].map((i) => `<rect y="${((i * 20) / 13).toFixed(2)}" width="30" height="${(20 / 13).toFixed(2)}" fill="${merah}"/>`).join("");
+function bintangAS(baris: number, kolom: number): string {
+  const t: string[] = [];
+  for (let r = 0; r < baris; r++) for (let c = 0; c < kolom; c++) t.push(`<circle cx="${(1 + c * (11 / kolom)).toFixed(2)}" cy="${(1 + r * (9.6 / baris)).toFixed(2)}" r=".42" fill="#fff"/>`);
+  return t.join("");
+}
+const BINTANG_TUJUH = (x: number, y: number, r: number, warna = "#fff") => {
+  const p: string[] = [];
+  for (let i = 0; i < 14; i++) {
+    const a = (i * Math.PI) / 7 - Math.PI / 2;
+    const rr = i % 2 ? r * 0.45 : r;
+    p.push(`${(x + rr * Math.cos(a)).toFixed(2)} ${(y + rr * Math.sin(a)).toFixed(2)}`);
+  }
+  return `<path d="M${p.join("L")}Z" fill="${warna}"/>`;
+};
+
+const BENDERA_SATUAN: Record<BenderaSatuan, string> = {
+  // Bendera perang Angkatan Darat Kekaisaran (sinar di tengah) dan panji Angkatan Laut (cakram ke arah tiang)
+  "jepang-ad": matahariTerbit(15),
+  "jepang-al": matahariTerbit(13),
   belanda: `<rect width="30" height="20" fill="#21468b"/><rect width="30" height="13.4" fill="#fff"/><rect width="30" height="6.7" fill="#ae1c28"/>`,
   indonesia: `<rect width="30" height="20" fill="#fff"/><rect width="30" height="10" fill="#e70011"/>`,
   inggris: UNION,
-  amerika: `<rect width="30" height="20" fill="#fff"/>${[0, 2, 4, 6, 8, 10, 12].map((i) => `<rect y="${(i * 20) / 13}" width="30" height="${20 / 13}" fill="#b22234"/>`).join("")}<rect width="13" height="10.8" fill="#3c3b6e"/>`,
-  australia: `<rect width="30" height="20" fill="#012169"/><svg width="15" height="10" viewBox="0 0 30 20">${UNION}</svg><path d="M7.5 13l.9 2.2 2.3-.4-1.4 1.9 1.4 1.9-2.3-.4-.9 2.2-.9-2.2-2.3.4 1.4-1.9-1.4-1.9 2.3.4z" fill="#fff"/><circle cx="23" cy="5" r="1" fill="#fff"/><circle cx="20" cy="10" r="1" fill="#fff"/><circle cx="26" cy="9" r="1" fill="#fff"/><circle cx="23" cy="16" r="1.1" fill="#fff"/>`,
+  // Panji merah India Britania dengan lencana Bintang India
+  india: `<rect width="30" height="20" fill="#c8102e"/>${KANTON_UNION}<circle cx="22" cy="13.5" r="4.2" fill="#f4f1e6"/><circle cx="22" cy="13.5" r="2.9" fill="#2a4b8d"/>${BINTANG_TUJUH(22, 13.5, 1.7, "#f4f1e6")}`,
+  "amerika-48": `<rect width="30" height="20" fill="#fff"/>${garis13("#b22234")}<rect width="12" height="10.8" fill="#3c3b6e"/>${bintangAS(6, 8)}`,
+  "amerika-50": `<rect width="30" height="20" fill="#fff"/>${garis13("#b22234")}<rect width="12" height="10.8" fill="#3c3b6e"/>${bintangAS(9, 6)}`,
+  australia: `<rect width="30" height="20" fill="#012169"/>${KANTON_UNION}${BINTANG_TUJUH(7.5, 15.2, 2.6)}${BINTANG_TUJUH(22.5, 4, 1.1)}${BINTANG_TUJUH(19.5, 9.5, 1.1)}${BINTANG_TUJUH(26, 8.5, 1.1)}${BINTANG_TUJUH(22.5, 16.2, 1.2)}`,
+  "selandia-baru": `<rect width="30" height="20" fill="#012169"/>${KANTON_UNION}${[[22.5, 4.5], [19.5, 10], [25.8, 9], [22.5, 16]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.35" fill="#fff"/><circle cx="${x}" cy="${y}" r=".9" fill="#c8102e"/>`).join("")}`,
+  malaysia: `<rect width="30" height="20" fill="#fff"/>${Array.from({ length: 7 }, (_, i) => `<rect y="${((i * 2 * 20) / 14).toFixed(2)}" width="30" height="${(20 / 14).toFixed(2)}" fill="#cc0001"/>`).join("")}<rect width="15" height="11.4" fill="#010066"/><circle cx="6" cy="5.7" r="3.6" fill="#fc0"/><circle cx="7.1" cy="5.7" r="3" fill="#010066"/><circle cx="10.6" cy="5.7" r="2" fill="#fc0"/>`,
+  pbb: `<rect width="30" height="20" fill="#4b92db"/><circle cx="15" cy="10" r="5.4" fill="none" stroke="#fff" stroke-width="1"/><path d="M15 5.2v9.6M10.4 10h9.2" stroke="#fff" stroke-width=".7"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#fff" stroke-width=".7"/>`,
+  // RMS: pita merah di sisi tiang, biru-putih-hijau mendatar; NII: bulan sabit dan bintang putih di atas merah (gambar disederhanakan)
+  rms: `<rect width="30" height="20" fill="#2a8a3e"/><rect width="30" height="13.3" fill="#fff"/><rect width="30" height="6.7" fill="#1f4fa3"/><rect width="7" height="20" fill="#c8102e"/>`,
+  nii: `<rect width="30" height="20" fill="#c8102e"/><circle cx="13" cy="10" r="5" fill="#fff"/><circle cx="14.6" cy="10" r="4" fill="#c8102e"/>${BINTANG_TUJUH(20.5, 10, 2.4)}`,
+  tanpa: "",
+  portugal: `<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe000"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/>`,
+};
+const BENDERA_PIHAK: Record<PihakPasukan, BenderaSatuan> = {
+  jepang: "jepang-ad", belanda: "belanda", indonesia: "indonesia", inggris: "inggris", amerika: "amerika-48", australia: "australia", malaysia: "malaysia", pbb: "pbb", pemberontak: "tanpa",
 };
 
 // ——— Simbol satuan (kotak 28×18, gaya APP-6/NATO yang disederhanakan) ———
@@ -90,8 +136,11 @@ const ISI_SIMBOL: Record<JenisSatuan, string> = {
   komando: `<text class="isi" x="14" y="12.6" text-anchor="middle">SF</text>`,
   laskar: SILANG,
   zeni: `<path class="tanda" d="M7.5 12.5v-7h13v7M14 5.5v7"/>`,
+  "lapis-baja": `<rect class="tanda" x="5.5" y="4.5" width="17" height="9" rx="4.5"/>`,
+  kavaleri: `<path class="tanda" d="M1 17L27 1"/>`,
+  kapal: `<path class="isi" d="M5 9h18l-3.5 4.5h-11z"/><path class="tanda" d="M14 4.5V9M11 6.5h6"/>`,
 };
-const ESELON: Record<EselonSatuan, string> = { tentara: "XXXX", korps: "XXX", divisi: "XX", brigade: "X", resimen: "III", batalion: "II", kompi: "I" };
+const ESELON: Record<EselonSatuan, string> = { tentara: "XXXX", korps: "XXX", divisi: "XX", brigade: "X", resimen: "III", batalion: "II", kompi: "I", peleton: "•••" };
 
 const simbolSatuan = (jenis: JenisSatuan = "infanteri") =>
   `<svg class="pasukan__simbol" viewBox="0 0 28 18" aria-hidden="true"><rect class="bingkai${jenis === "laskar" ? " bingkai--putus" : ""}" x="1" y="1" width="26" height="16"/>${ISI_SIMBOL[jenis]}</svg>`;
@@ -105,7 +154,14 @@ interface PasukanSiap {
   tampilAngka: number;
   /** label nama satuan sedang disembunyikan karena bertabrakan */
   sembunyi: boolean;
+  /** sedang ditandai menyerah/hancur */
+  usai: boolean;
 }
+
+/** Lama penanda satuan yang menyerah atau hancur tetap tampil (tahun). */
+const LAMA_AKHIR = 5 / 372;
+const KATA_AKHIR = { menyerah: "menyerah", hancur: "hancur" } as const;
+const akhirDitandai = (p: Pasukan): p is Pasukan & { akhir: "menyerah" | "hancur" } => p.akhir === "menyerah" || p.akhir === "hancur";
 
 type Kotak = [number, number, number, number]; // x1, y1, x2, y2 (piksel kontainer)
 const tabrak = (a: Kotak, b: Kotak) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -138,7 +194,12 @@ export function buatLapisanGerak(
 ): LapisanGerak {
   const grup = L.layerGroup();
   const daftarSapuan = sapuan.map(siapkanSapuan);
-  const daftarPasukan: PasukanSiap[] = pasukan.map((p) => ({ p, m: null, angka: null, tampilAngka: -1, sembunyi: false }));
+  const daftarPasukan: PasukanSiap[] = pasukan.map((p) => ({ p, m: null, angka: null, tampilAngka: -1, sembunyi: false, usai: false }));
+  // satuan yang menyerah/hancur ikut dikabarkan seperti pertempuran
+  const kabarAkhir = pasukan.filter(akhirDitandai).flatMap((p) => {
+    const ujung = p.titik[p.titik.length - 1];
+    return ujung ? [{ waktu: ujung[0], nama: `${p.satuan ?? p.nama} ${KATA_AKHIR[p.akhir]}` }] : [];
+  });
   const daftarBentrok: BentrokSiap[] = [...bentrok].sort((a, b) => a.waktu - b.waktu).map((b) => ({ b, m: null, sembunyi: false }));
   let terlihat = false;
   let tTerakhir = Number.NaN;
@@ -171,9 +232,8 @@ export function buatLapisanGerak(
   /** Kabar pertempuran yang terlewati saat waktu berjalan maju sedikit demi sedikit. */
   const kabarkan = (dari: number, ke: number) => {
     if (!onBentrok || Number.isNaN(dari) || ke <= dari || ke - dari > LOMPAT_MAKS) return;
-    for (const { b } of daftarBentrok) {
-      if (b.waktu > dari + 1e-6 && b.waktu <= ke + 1e-6) onBentrok(b.waktu, b.nama);
-    }
+    const lewat = [...daftarBentrok.map((d) => d.b), ...kabarAkhir].filter((b) => b.waktu > dari + 1e-6 && b.waktu <= ke + 1e-6);
+    for (const b of lewat.sort((x, y) => x.waktu - y.waktu)) onBentrok(b.waktu, b.nama);
   };
 
   const gambarSapuan = (t: number) => {
@@ -209,21 +269,27 @@ export function buatLapisanGerak(
 
   const gambarPasukan = (t: number) => {
     for (const d of daftarPasukan) {
-      const k = keadaanPasukan(d.p, t);
+      let k = keadaanPasukan(d.p, t);
+      let usai = false;
+      if (!k && akhirDitandai(d.p)) {
+        const ujung = d.p.titik[d.p.titik.length - 1];
+        if (ujung && t > ujung[0] && t <= ujung[0] + LAMA_AKHIR) { k = { lat: ujung[1], lng: ujung[2] }; usai = true; }
+      }
       if (!k) {
-        if (d.m) { grup.removeLayer(d.m); d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; }
+        if (d.m) { grup.removeLayer(d.m); d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; d.usai = false; }
         continue;
       }
       if (!d.m) {
+        const bendera = BENDERA_SATUAN[d.p.bendera ?? BENDERA_PIHAK[d.p.pihak]];
         d.m = L.marker([k.lat, k.lng], {
           icon: L.divIcon({
             className: "pasukan-shell",
             html:
               `<span class="pasukan pasukan--${d.p.pihak}" title="${SAMA(d.p.nama)}">` +
               `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
-              `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${BENDERA[d.p.pihak]}</svg>` +
+              `${bendera ? `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${bendera}</svg>` : ""}` +
               `${d.p.eselon ? `<em class="pasukan__eselon">${ESELON[d.p.eselon]}</em>` : ""}</span>` +
-              `${simbolSatuan(d.p.jenis)}<b></b></span>`,
+              `${simbolSatuan(d.p.jenis)}<b></b>${akhirDitandai(d.p) ? `<s class="pasukan__akhir">${KATA_AKHIR[d.p.akhir]}</s>` : ""}</span>`,
             iconSize: L.point(0, 0),
             iconAnchor: L.point(0, 0),
           }),
@@ -237,6 +303,10 @@ export function buatLapisanGerak(
         d.m.setLatLng([k.lat, k.lng]);
       }
       if (!d.angka) d.angka = d.m.getElement()?.querySelector("b") ?? null;
+      if (usai !== d.usai) {
+        d.usai = usai;
+        d.m.getElement()?.querySelector(".pasukan")?.classList.toggle("pasukan--usai", usai);
+      }
       const jumlah = k.jumlah === undefined ? -1 : Math.round(k.jumlah);
       if (d.angka && jumlah !== d.tampilAngka) {
         d.tampilAngka = jumlah;
@@ -318,7 +388,7 @@ export function buatLapisanGerak(
         grup.remove();
         grup.clearLayers();
         for (const d of daftarSapuan) d.poly = null;
-        for (const d of daftarPasukan) { d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; }
+        for (const d of daftarPasukan) { d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; d.usai = false; }
         for (const d of daftarBentrok) { d.m = null; d.sembunyi = false; }
       }
     },

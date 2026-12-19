@@ -86,10 +86,17 @@ export interface Sapuan {
   rAwal?: number;
 }
 
-export type JenisSatuan = "infanteri" | "lintas-udara" | "marinir" | "artileri" | "komando" | "laskar" | "zeni";
-export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen" | "batalion" | "kompi";
+export type JenisSatuan = "infanteri" | "lintas-udara" | "marinir" | "artileri" | "komando" | "laskar" | "zeni" | "lapis-baja" | "kavaleri" | "kapal";
+export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen" | "batalion" | "kompi" | "peleton";
+/** Bendera yang dikibarkan satuan (bendera militer atau negara pada masanya). */
+export type BenderaSatuan =
+  | "jepang-ad" | "jepang-al" | "belanda" | "indonesia" | "inggris" | "india" | "amerika-48" | "amerika-50"
+  | "australia" | "selandia-baru" | "malaysia" | "pbb" | "portugal" | "rms" | "nii" | "tanpa";
+/** Cara satuan meninggalkan peta: keluar dari wilayah peta, menyerah, hancur, atau melebur ke satuan lain. */
+export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "bergabung";
 
-export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia";
+/** "pemberontak": gerakan bersenjata melawan pemerintah RI (APRA, RMS, DI/TII, PRRI, Permesta, TNKU) */
+export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia" | "malaysia" | "pbb" | "pemberontak";
 
 /** Pasukan yang bergerak di peta; tiap titik: [waktu, lat, lng, jumlah?]. Jumlah adalah perkiraan. */
 export interface Pasukan {
@@ -102,6 +109,10 @@ export interface Pasukan {
   jenis?: JenisSatuan;
   /** tingkat satuan (tanda di atas simbol) */
   eselon?: EselonSatuan;
+  /** bawaan: bendera pihaknya */
+  bendera?: BenderaSatuan;
+  /** apa yang terjadi setelah titik terakhir; menyerah/hancur ditandai beberapa hari dan dikabarkan */
+  akhir?: AkhirSatuan;
   titik: [number, number, number, number?][];
 }
 

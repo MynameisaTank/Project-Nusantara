@@ -1,4 +1,4 @@
-/* Era khusus "Jalan Menuju Kemerdekaan" (1900–1949): kalender maju per bulan. */
+/* Era khusus "Jalan Menuju Kemerdekaan" (1900–1966): kalender maju per bulan, per hari saat pertempuran besar. */
 import type { Era, SejarahEvent } from "../types";
 import { bln } from "../lib/waktu";
 import { EVENTS_MERDEKA_A } from "./eventsMerdekaA";
@@ -8,12 +8,14 @@ import { EVENTS_MERDEKA_D } from "./eventsMerdekaD";
 import { EVENTS_MERDEKA_E } from "./eventsMerdekaE";
 import { EVENTS_MERDEKA_F } from "./eventsMerdekaF";
 import { EVENTS_MERDEKA_G } from "./eventsMerdekaG";
+import { EVENTS_MERDEKA_H } from "./eventsMerdekaH";
+import { EVENTS_MERDEKA_I } from "./eventsMerdekaI";
 
 export const ERA_MERDEKA: Era = {
   id: "era-merdeka",
   nama: "Jalan Menuju Kemerdekaan",
   mulai: 1900,
-  akhir: bln(1949, 12),
+  akhir: bln(1966, 12),
   tahunAwal: 1900,
   satuan: "bulan",
   // Kalender maju per hari selama pertempuran besar; di luar itu per bulan.
@@ -23,10 +25,17 @@ export const ERA_MERDEKA: Era = {
     [bln(1945, 5), bln(1946, 1)], // Tarakan, Balikpapan, proklamasi, Semarang, Surabaya, Ambarawa
     [bln(1947, 7), bln(1947, 9)], // Agresi Militer I
     [bln(1948, 12), bln(1949, 2)], // Agresi Militer II
+    [bln(1950, 1), bln(1950, 5)], // APRA, Andi Azis, proklamasi RMS
+    [bln(1950, 9), bln(1950, 12)], // Operasi Senopati ke Ambon
+    [bln(1958, 2), bln(1958, 8)], // PRRI dan Permesta: Operasi Tegas, 17 Agustus, Sapta Marga, Merdeka
+    [bln(1962, 1), bln(1962, 9)], // Trikora: Laut Aru, penerjunan, Operasi Jayawijaya
+    [bln(1962, 12), bln(1963, 1)], // pemberontakan Brunei
+    [bln(1964, 8), bln(1964, 10)], // pendaratan di Pontian dan Labis
+    [bln(1965, 3), bln(1965, 7)], // Plaman Mapu dan operasi Claret
   ],
 };
 
 export const EVENTS_MERDEKA: SejarahEvent[] = [
   ...EVENTS_MERDEKA_A, ...EVENTS_MERDEKA_B, ...EVENTS_MERDEKA_C,
-  ...EVENTS_MERDEKA_D, ...EVENTS_MERDEKA_E, ...EVENTS_MERDEKA_F, ...EVENTS_MERDEKA_G,
+  ...EVENTS_MERDEKA_D, ...EVENTS_MERDEKA_E, ...EVENTS_MERDEKA_F, ...EVENTS_MERDEKA_G, ...EVENTS_MERDEKA_H, ...EVENTS_MERDEKA_I,
 ].sort((a, b) => a.mulai - b.mulai);

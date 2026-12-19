@@ -146,6 +146,14 @@ html.ui-dark .leaflet-tooltip.garis-depan-tip { background: #2a1d12; color: #ffb
 .pasukan--jepang .pasukan__nama { background: rgba(122, 14, 32, .86); }
 .pasukan b { position: absolute; left: calc(100% + 3px); top: 50%; transform: translateY(-50%); padding: 1px 4px; border-radius: 4px; background: rgba(255, 250, 240, .92); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); font: 700 11px/1.2 var(--sans, system-ui, sans-serif); color: #1d2928; font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
 .pasukan b[hidden] { display: none; }
+.pasukan--malaysia { --isi: #dfe3f5; --garis: #1b2a78; }
+.pasukan--pbb { --isi: #dcecf9; --garis: #2c6fb5; }
+.pasukan--pemberontak { --isi: #e8e2cf; --garis: #5a4a2a; }
+/* menyerah atau hancur: simbol memudar beberapa hari, lalu hilang */
+.pasukan__akhir { display: none; position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); padding: 0 4px; border-radius: 3px; background: #f4f1e6; color: #3b3b3b; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); font: 700 9px/1.4 var(--sans, system-ui, sans-serif); text-decoration: none; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.pasukan--usai .pasukan__akhir { display: block; }
+.pasukan--usai .pasukan__simbol, .pasukan--usai .pasukan__bendera { filter: grayscale(1); opacity: .6; }
+.pasukan--usai b { display: none; }
 .pasukan--jepang b { color: #8f0f24; }
 .pasukan--indonesia b { color: #b3121f; }
 #map.map-dark .pasukan b { background: rgba(28, 30, 34, .9); color: #f3ede2; }

@@ -17,7 +17,7 @@ const eras = [
   { id: "era-3", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Indonesia_declaration_of_independence_17_August_1945.jpg/960px-Indonesia_declaration_of_independence_17_August_1945.jpg", label: "Kolonialisme dan Zaman Modern", description: "1800—2026 M", available: true },
   { id: "era-0", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg/960px-Borobudur%2C_Java%2C_Indonesia%2C_20220817_1058_8808.jpg", label: "Dari Borobudur ke Kadiri", description: "800—1200 M", available: true },
   { id: "era-kuno", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Gunung_Wukir_Canggal_Main_Temple.jpg/960px-Gunung_Wukir_Canggal_Main_Temple.jpg", label: "Dari Yupa Kutai ke Sriwijaya", description: "400—800 M", available: true },
-  { id: "era-merdeka", image: "https://upload.wikimedia.org/wikipedia/commons/3/34/Battle_of_Surabaya_-_British_Troops%2C_Impressions_of_the_Fight_..._in_Indonesia%2C_p16.jpg", label: "Jalan Menuju Kemerdekaan", description: "1900—1949 M", available: true },
+  { id: "era-merdeka", image: "https://upload.wikimedia.org/wikipedia/commons/3/34/Battle_of_Surabaya_-_British_Troops%2C_Impressions_of_the_Fight_..._in_Indonesia%2C_p16.jpg", label: "Jalan Menuju Kemerdekaan", description: "1900—1966 M", available: true },
 ] as const;
 
 
