@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { KATEGORI } from "../data/era";
 import type { Kerajaan } from "../data/kerajaan";
-import type { GarisDepan, SejarahEvent } from "../types";
+import type { GarisDepan, Pasukan, Sapuan, SejarahEvent } from "../types";
+import { buatLapisanGerak, type LapisanGerak } from "../lib/gerakPasukan";
+import { gerakDikurangi } from "./reactbits/gerak";
 import { labelWaktu } from "../lib/waktu";
 import { isUtama } from "../lib/jenis";
 import { kekuatanPadaTahun, opasitasWilayah } from "../lib/kekuasaan";
@@ -44,6 +46,10 @@ interface Props {
   bulanan?: boolean;
   /** garis depan/demarkasi era ini */
   garis?: GarisDepan[];
+  /** perebutan wilayah yang meluas dari titik pendaratan */
+  sapuan?: Sapuan[];
+  /** penanda pasukan bergerak dengan jumlahnya */
+  pasukan?: Pasukan[];
 }
 
 const RETINA_ASLI = L.Browser.retina;
@@ -258,7 +264,7 @@ function pasangAwan(map: L.Map, hemat: boolean, aktif: () => boolean): { lepas: 
   };
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis, sapuan, pasukan }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -282,6 +288,10 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   ringanRef.current = ringan;
   const bulananRef = useRef(bulanan);
   bulananRef.current = bulanan;
+  const gerakRef = useRef<LapisanGerak | null>(null);
+  const waktuVisualRef = useRef(year);
+  // Wilayah mengikuti waktu visual: di era bulanan pergantian penguasa baru tampil saat animasi tiba di bulannya.
+  const [tahunWilayah, setTahunWilayah] = useState(year);
   const garisLayerRef = useRef<{ grup: L.LayerGroup; per: Map<string, L.Layer> } | null>(null);
   const awanRef = useRef(awan);
   awanRef.current = awan;
@@ -552,22 +562,22 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
 
     const target = new Map<string, { f: number; op: number }>();
     const tahunSebelum = tahunSebelumRef.current;
-    const langkahMaju = tahunSebelum !== null && year > tahunSebelum && year - tahunSebelum <= 3;
+    const langkahMaju = tahunSebelum !== null && tahunWilayah > tahunSebelum && tahunWilayah - tahunSebelum <= 3;
     const kabar = new Map<string, string>();
     for (const k of wilayah) {
       const poly = wilayahPolyRef.current.get(k.id);
       if (!poly) continue;
-      const kekuatan = kekuatanPadaTahun(k, year);
+      const kekuatan = kekuatanPadaTahun(k, tahunWilayah);
       target.set(k.id, { f: skalaKekuatan(k, kekuatan), op: opasitasWilayah(kekuatan) });
 
       if (langkahMaju && k.kabarMuncul) {
         // kabar khusus (mis. garis depan bergeser): tampil walau wilayahnya tanpa label
         const dulu = kekuatanPadaTahun(k, tahunSebelum);
-        if (dulu <= 0 && kekuatan > 0) kabar.set(k.id, `${labelWaktu(year, bulananRef.current)}${bulananRef.current ? "" : " M"} · ${k.kabarMuncul}`);
+        if (dulu <= 0 && kekuatan > 0) kabar.set(k.id, `${labelWaktu(tahunWilayah, bulananRef.current)}${bulananRef.current ? "" : " M"} · ${k.kabarMuncul}`);
       } else if (langkahMaju && k.jenis !== "kolonial" && !k.tanpaLabel && !k.bentukTetap) {
         const dulu = kekuatanPadaTahun(k, tahunSebelum);
         const kunci = k.grup ?? k.nama;
-        const kapan = `${labelWaktu(year, bulananRef.current)}${bulananRef.current ? "" : " M"}`;
+        const kapan = `${labelWaktu(tahunWilayah, bulananRef.current)}${bulananRef.current ? "" : " M"}`;
         if (dulu <= 0 && kekuatan > 0) kabar.set(kunci, `${kapan} · ${k.nama} muncul`);
         else if (dulu > 0 && kekuatan <= 0) kabar.set(kunci, `${kapan} · ${k.nama} memudar`);
       }
@@ -581,7 +591,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       }
     }
     if (layarKecil()) tipiskanLabel(map, layer, wilayahLabelRef.current, kekuatanLabelRef.current, namaLabelRef.current);
-    tahunSebelumRef.current = year;
+    tahunSebelumRef.current = tahunWilayah;
     for (const teks of kabar.values()) tampilkanKabar(map.getContainer(), teks);
 
     const tampil = tampilRef.current;
@@ -623,7 +633,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       rafWilayahRef.current = bergerak ? requestAnimationFrame(langkah) : null;
     };
     rafWilayahRef.current = requestAnimationFrame(langkah);
-  }, [year, tampilkanWilayah, wilayah]);
+  }, [tahunWilayah, tampilkanWilayah, wilayah]);
 
   // Garis depan/demarkasi: dibuat sekali per era, lalu ditampilkan sesuai rentang waktunya.
   useEffect(() => {
@@ -663,6 +673,49 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       if (!aktif && data.grup.hasLayer(lapis)) data.grup.removeLayer(lapis);
     }
   }, [garis, year, tampilkanWilayah]);
+
+  // Pasukan dan perebutan wilayah: digambar pada "waktu visual" yang bergeser halus antarbulan.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || (!sapuan?.length && !pasukan?.length)) return;
+    const gerak = buatLapisanGerak(map, sapuan ?? [], pasukan ?? []);
+    gerakRef.current = gerak;
+    gerak.gambar(waktuVisualRef.current);
+    return () => {
+      gerak.hapus();
+      gerakRef.current = null;
+    };
+  }, [sapuan, pasukan]);
+
+  useEffect(() => {
+    gerakRef.current?.tampil(tampilkanWilayah);
+  }, [tampilkanWilayah, sapuan, pasukan]);
+
+  useEffect(() => {
+    const dari = waktuVisualRef.current;
+    const beda = year - dari;
+    const gerak = gerakRef.current;
+    if (!gerak || !bulanan || Math.abs(beda) > 0.26 || beda === 0 || gerakDikurangi()) {
+      waktuVisualRef.current = year;
+      gerak?.gambar(year);
+      setTahunWilayah(year);
+      return;
+    }
+    const mulai = performance.now();
+    const DURASI = 650;
+    let bingkai = 0;
+    const langkah = (kini: number) => {
+      const f = Math.min(1, (kini - mulai) / DURASI);
+      waktuVisualRef.current = f < 1 ? dari + beda * f : year;
+      gerak.gambar(waktuVisualRef.current);
+      // bulan penuh yang sudah dilewati (mundur langsung berganti; maju menunggu tiba)
+      const lewat = f < 1 ? Math.floor(waktuVisualRef.current * 12 + 1e-6) / 12 : year;
+      setTahunWilayah((kini) => (Math.abs(kini - lewat) < 1e-6 ? kini : lewat));
+      if (f < 1) bingkai = requestAnimationFrame(langkah);
+    };
+    bingkai = requestAnimationFrame(langkah);
+    return () => cancelAnimationFrame(bingkai);
+  }, [year, bulanan, sapuan, pasukan]);
 
   // Tabrakan label hanya berubah saat zoom, bukan saat digeser.
   useEffect(() => {

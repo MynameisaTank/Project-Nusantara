@@ -18,8 +18,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Frank Palmos, Surabaya 1945: Sakral Tanahku", "Ricklefs, A History of Modern Indonesia since c.1200", "Remy Limpach dkk., Beyond the Pale: Dutch Extreme Violence in the Indonesian War of Independence (2022)"],
     kuis: {
       tanya: "Hari besar apa yang diperingati setiap 10 November untuk mengenang Pertempuran Surabaya?",
-      pilihan: ["Hari Pahlawan", "Hari Kebangkitan Nasional", "Hari Sumpah Pemuda", "Hari Bela Negara"],
-      benar: 0,
+      pilihan: ["Hari Kebangkitan Nasional", "Hari Pahlawan", "Hari Sumpah Pemuda", "Hari Bela Negara"],
+      benar: 1,
       penjelasan: "10 November diperingati sebagai Hari Pahlawan untuk mengenang perlawanan rakyat Surabaya terhadap pasukan Inggris pada 1945.",
     },
     keputusan: {
@@ -48,8 +48,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["A.H. Nasution, Sekitar Perang Kemerdekaan Indonesia, jilid 2", "Salim Said, Genesis of Power: General Sudirman and the Indonesian Military in Politics 1945–49", "Ricklefs, A History of Modern Indonesia since c.1200"],
     kuis: {
       tanya: "Siasat apa yang dipakai Soedirman dalam Pertempuran Ambarawa?",
-      pilihan: ["Supit urang (capit udang)", "Bumi hangus", "Perang kota", "Pengepungan laut"],
-      benar: 0,
+      pilihan: ["Perang kota", "Bumi hangus", "Supit urang (capit udang)", "Pengepungan laut"],
+      benar: 2,
       penjelasan: "Soedirman memakai siasat supit urang, mengepung musuh dari dua sisi dan memutus jalur ke Semarang.",
     },
     keputusan: {
@@ -78,8 +78,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["A.H. Nasution, Memenuhi Panggilan Tugas, jilid 1", "John R.W. Smail, Bandung in the Early Revolution 1945–1946", "Ricklefs, A History of Modern Indonesia since c.1200"],
     kuis: {
       tanya: "Lagu perjuangan apa yang terkait dengan peristiwa Bandung Lautan Api?",
-      pilihan: ["Halo-Halo Bandung", "Indonesia Pusaka", "Gugur Bunga", "Maju Tak Gentar"],
-      benar: 0,
+      pilihan: ["Maju Tak Gentar", "Indonesia Pusaka", "Gugur Bunga", "Halo-Halo Bandung"],
+      benar: 3,
       penjelasan: "Lagu \"Halo-Halo Bandung\" mengenang pengungsian dan pembakaran Bandung selatan pada Maret 1946.",
     },
     keputusan: {
@@ -136,8 +136,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Geoffrey Robinson, The Dark Side of Paradise: Political Violence in Bali", "Nyoman S. Pendit, Bali Berjuang", "Ricklefs, A History of Modern Indonesia since c.1200"],
     kuis: {
       tanya: "Siapa pemimpin pasukan Ciung Wanara dalam Puputan Margarana?",
-      pilihan: ["I Gusti Ngurah Rai", "I Gusti Ketut Jelantik", "Pattimura", "Slamet Rijadi"],
-      benar: 0,
+      pilihan: ["I Gusti Ketut Jelantik", "I Gusti Ngurah Rai", "Pattimura", "Slamet Rijadi"],
+      benar: 1,
       penjelasan: "Letnan Kolonel I Gusti Ngurah Rai memimpin pasukan Ciung Wanara dan gugur di Marga pada 20 November 1946.",
     },
     keputusan: {
@@ -165,8 +165,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Remy Limpach, De brandende kampongs van Generaal Spoor", "Willem IJzereef, De Zuid-Celebes affaire", "Remy Limpach dkk., Beyond the Pale (2022)"],
     kuis: {
       tanya: "Siapa yang memimpin pasukan khusus Belanda dalam operasi di Sulawesi Selatan pada 1946–1947?",
-      pilihan: ["Raymond Westerling", "Hubertus van Mook", "Simon Spoor", "Karel Doorman"],
-      benar: 0,
+      pilihan: ["Simon Spoor", "Hubertus van Mook", "Raymond Westerling", "Karel Doorman"],
+      benar: 2,
       penjelasan: "Kapten Raymond Westerling memimpin Depot Speciale Troepen dalam operasi yang menewaskan ribuan orang di Sulawesi Selatan.",
     },
     keputusan: {
@@ -199,8 +199,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Gert Oostindie dkk., Over de grens: Nederlands extreem geweld in de Indonesische onafhankelijkheidsoorlog (2022)", "George McT. Kahin, Nationalism and Revolution in Indonesia", "A.H. Nasution, Sekitar Perang Kemerdekaan Indonesia, jilid 5"],
     kuis: {
       tanya: "Apa sebutan Belanda untuk Agresi Militer I?",
-      pilihan: ["Aksi polisionil (Operatie Product)", "Operasi Kraai", "Operasi Seroja", "Operasi Trikora"],
-      benar: 0,
+      pilihan: ["Operasi Trikora", "Operasi Kraai", "Operasi Seroja", "Aksi polisionil (Operatie Product)"],
+      benar: 3,
       penjelasan: "Belanda menyebut serangan Juli 1947 sebagai aksi polisionil dengan sandi Operatie Product.",
     },
     keputusan: {
@@ -258,8 +258,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Ann Swift, The Road to Madiun: The Indonesian Communist Uprising of 1948", "David Charles Anderson, The Military Aspects of the Madiun Affair", "Harry A. Poeze, Madiun 1948: PKI Bergerak"],
     kuis: {
       tanya: "Tokoh PKI yang kembali dari Uni Soviet dan terlibat dalam Peristiwa Madiun 1948 adalah...",
-      pilihan: ["Musso", "Tan Malaka", "Semaun", "D.N. Aidit"],
-      benar: 0,
+      pilihan: ["Tan Malaka", "Musso", "Semaun", "D.N. Aidit"],
+      benar: 1,
       penjelasan: "Musso kembali dari Uni Soviet pada Agustus 1948 dan memimpin PKI ketika Peristiwa Madiun pecah.",
     },
     keputusan: {
@@ -291,8 +291,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Mestika Zed, Somewhere in the Jungle: Pemerintah Darurat Republik Indonesia", "A.H. Nasution, Pokok-Pokok Gerilya", "George McT. Kahin, Nationalism and Revolution in Indonesia"],
     kuis: {
       tanya: "Siapa yang memimpin Pemerintahan Darurat Republik Indonesia (PDRI) di Sumatra?",
-      pilihan: ["Sjafruddin Prawiranegara", "Sutan Sjahrir", "Mohammad Natsir", "Amir Sjarifuddin"],
-      benar: 0,
+      pilihan: ["Mohammad Natsir", "Sutan Sjahrir", "Sjafruddin Prawiranegara", "Amir Sjarifuddin"],
+      benar: 2,
       penjelasan: "Sjafruddin Prawiranegara memimpin PDRI dari Sumatra Barat ketika Sukarno dan Hatta ditawan Belanda.",
     },
     keputusan: {
@@ -320,8 +320,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["Batara R. Hutagalung, Serangan Umum 1 Maret 1949", "Keppres No. 2 Tahun 2022 tentang Hari Penegakan Kedaulatan Negara", "Ricklefs, A History of Modern Indonesia since c.1200"],
     kuis: {
       tanya: "Apa tujuan utama Serangan Umum 1 Maret 1949?",
-      pilihan: ["Membuktikan kepada dunia bahwa Republik dan TNI masih ada", "Merebut Jakarta dari Belanda", "Membebaskan Sukarno dari Bangka", "Menguasai pelabuhan Semarang"],
-      benar: 0,
+      pilihan: ["Menguasai pelabuhan Semarang", "Merebut Jakarta dari Belanda", "Membebaskan Sukarno dari Bangka", "Membuktikan kepada dunia bahwa Republik dan TNI masih ada"],
+      benar: 3,
       penjelasan: "Serangan Umum bertujuan membantah klaim Belanda bahwa Republik sudah hancur, sehingga dampaknya lebih bersifat diplomatik.",
     },
     keputusan: {
@@ -379,8 +379,8 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
     sumber: ["George McT. Kahin, Nationalism and Revolution in Indonesia", "Mohammad Hatta, Memoir", "Gert Oostindie dkk., Over de grens (2022)"],
     kuis: {
       tanya: "Kapan Belanda menyerahkan kedaulatan kepada Republik Indonesia Serikat?",
-      pilihan: ["27 Desember 1949", "17 Agustus 1945", "17 Agustus 1950", "1 Mei 1963"],
-      benar: 0,
+      pilihan: ["17 Agustus 1945", "27 Desember 1949", "17 Agustus 1950", "1 Mei 1963"],
+      benar: 1,
       penjelasan: "Penyerahan kedaulatan berlangsung pada 27 Desember 1949 di Amsterdam dan Jakarta setelah Konferensi Meja Bundar.",
     },
     keputusan: {

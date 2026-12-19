@@ -18,8 +18,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["C.Th. van Deventer, \"Een eereschuld\", De Gids (1899)", "M.C. Ricklefs, A History of Modern Indonesia since c.1200", "Robert van Niel, The Emergence of the Modern Indonesian Elite"],
     kuis: {
       tanya: "Tiga program utama Politik Etis adalah...",
-      pilihan: ["Irigasi, edukasi, dan emigrasi", "Tanam paksa, pajak tanah, dan kerja rodi", "Industri, militer, dan perdagangan bebas", "Kristenisasi, pelayaran, dan perkebunan"],
-      benar: 0,
+      pilihan: ["Tanam paksa, pajak tanah, dan kerja rodi", "Irigasi, edukasi, dan emigrasi", "Industri, militer, dan perdagangan bebas", "Kristenisasi, pelayaran, dan perkebunan"],
+      benar: 1,
       penjelasan: "Politik Etis dirumuskan dalam tiga program: irigasi, edukasi (pendidikan), dan emigrasi (perpindahan penduduk).",
     },
     keputusan: {
@@ -47,8 +47,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Anthony Reid, The Contest for North Sumatra", "Paul van 't Veer, De Atjeh-oorlog", "M.H. Székely-Lulofs, Tjoet Nja Din"],
     kuis: {
       tanya: "Siapa penasihat yang menyarankan Belanda memisahkan uleebalang dari ulama dalam Perang Aceh?",
-      pilihan: ["Snouck Hurgronje", "Van den Bosch", "Daendels", "Raffles"],
-      benar: 0,
+      pilihan: ["Daendels", "Van den Bosch", "Snouck Hurgronje", "Raffles"],
+      benar: 2,
       penjelasan: "Christiaan Snouck Hurgronje, ahli Islam, menyarankan Belanda merangkul uleebalang dan menekan ulama yang memimpin perang.",
     },
     keputusan: {
@@ -77,8 +77,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Helen Creese, Bali in the Early Nineteenth Century", "Adrian Vickers, Bali: A Paradise Created", "Henk Schulte Nordholt, The Spell of Power"],
     kuis: {
       tanya: "Apa yang dimaksud dengan puputan?",
-      pilihan: ["Perang sampai titik akhir demi kehormatan", "Perjanjian damai dengan Belanda", "Upacara panen di Bali", "Pajak kapal yang kandas"],
-      benar: 0,
+      pilihan: ["Pajak kapal yang kandas", "Perjanjian damai dengan Belanda", "Upacara panen di Bali", "Perang sampai titik akhir demi kehormatan"],
+      benar: 3,
       penjelasan: "Puputan berarti perang sampai habis, ketika raja dan pengikutnya memilih mati daripada menyerah.",
     },
     keputusan: {
@@ -135,8 +135,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Akira Nagazumi, The Dawn of Indonesian Nationalism: The Early Years of the Budi Utomo, 1908–1918", "Takashi Shiraishi, An Age in Motion", "Museum Kebangkitan Nasional, Jakarta"],
     kuis: {
       tanya: "Di sekolah apa Budi Utomo didirikan?",
-      pilihan: ["STOVIA, sekolah dokter pribumi di Batavia", "Sekolah guru di Bandung", "Pesantren Tebuireng", "Universitas Leiden"],
-      benar: 0,
+      pilihan: ["Sekolah guru di Bandung", "STOVIA, sekolah dokter pribumi di Batavia", "Pesantren Tebuireng", "Universitas Leiden"],
+      benar: 1,
       penjelasan: "Budi Utomo didirikan pada 20 Mei 1908 oleh pelajar STOVIA, sekolah dokter pribumi di Batavia.",
     },
     keputusan: {
@@ -164,8 +164,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Takashi Shiraishi, An Age in Motion: Popular Radicalism in Java, 1912–1926", "A.P.E. Korver, Sarekat Islam 1912–1916", "Deliar Noer, Gerakan Modern Islam di Indonesia 1900–1942"],
     kuis: {
       tanya: "Siapa pemimpin Sarekat Islam yang dikenal sebagai orator ulung dan pernah menampung Sukarno muda?",
-      pilihan: ["H.O.S. Tjokroaminoto", "Wahidin Soedirohoesodo", "Ki Hajar Dewantara", "Douwes Dekker"],
-      benar: 0,
+      pilihan: ["Ki Hajar Dewantara", "Wahidin Soedirohoesodo", "H.O.S. Tjokroaminoto", "Douwes Dekker"],
+      benar: 2,
       penjelasan: "H.O.S. Tjokroaminoto memimpin Sarekat Islam dan rumahnya di Surabaya menjadi tempat indekos Sukarno muda.",
     },
     keputusan: {
@@ -193,8 +193,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Paul W. van der Veur, The Lion and the Gadfly: Dutch Colonialism and the Spirit of E.F.E. Douwes Dekker", "Takashi Shiraishi, An Age in Motion", "Ki Hajar Dewantara, Als ik eens Nederlander was (1913)"],
     kuis: {
       tanya: "Siapa penulis artikel \"Als ik eens Nederlander was\"?",
-      pilihan: ["Soewardi Soerjaningrat (Ki Hajar Dewantara)", "Sukarno", "Mohammad Hatta", "Tan Malaka"],
-      benar: 0,
+      pilihan: ["Tan Malaka", "Sukarno", "Mohammad Hatta", "Soewardi Soerjaningrat (Ki Hajar Dewantara)"],
+      benar: 3,
       penjelasan: "Soewardi Soerjaningrat, yang kemudian dikenal sebagai Ki Hajar Dewantara, menulis artikel itu pada 1913.",
     },
     keputusan: {
@@ -251,8 +251,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Ruth T. McVey, The Rise of Indonesian Communism", "Michael C. Williams, Communism, Religion, and Revolt in Banten", "Rudolf Mrázek, Engineers of Happy Land"],
     kuis: {
       tanya: "Ke mana banyak tahanan pemberontakan 1926–1927 dibuang?",
-      pilihan: ["Boven Digul di Papua", "Pulau Buru", "Nusakambangan", "Ende di Flores"],
-      benar: 0,
+      pilihan: ["Pulau Buru", "Boven Digul di Papua", "Nusakambangan", "Ende di Flores"],
+      benar: 1,
       penjelasan: "Pemerintah kolonial membuka kamp Boven Digul di pedalaman Papua untuk menampung tahanan pemberontakan 1926–1927.",
     },
     keputusan: {
@@ -280,8 +280,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["John Ingleson, Road to Exile: The Indonesian Nationalist Movement 1927–1934", "Sukarno, Indonesia Menggugat (1930)", "J.D. Legge, Sukarno: A Political Biography"],
     kuis: {
       tanya: "Apa yang dimaksud sikap nonkooperasi PNI?",
-      pilihan: ["Menolak bekerja sama dan duduk di lembaga kolonial", "Bekerja sama penuh dengan Belanda", "Berdagang hanya dengan Jepang", "Mendukung Volksraad"],
-      benar: 0,
+      pilihan: ["Berdagang hanya dengan Jepang", "Bekerja sama penuh dengan Belanda", "Menolak bekerja sama dan duduk di lembaga kolonial", "Mendukung Volksraad"],
+      benar: 2,
       penjelasan: "PNI menolak duduk di Volksraad dan lembaga kolonial lain sebagai cara menuntut kemerdekaan.",
     },
     keputusan: {
@@ -309,8 +309,8 @@ export const EVENTS_MERDEKA_A: SejarahEvent[] = [
     sumber: ["Keith Foulcher, \"Sumpah Pemuda: The Making and Meaning of a Symbol of Indonesian Nationhood\", Asian Studies Review (2000)", "Museum Sumpah Pemuda, Jakarta", "M.C. Ricklefs, A History of Modern Indonesia since c.1200"],
     kuis: {
       tanya: "Menurut butir ketiga putusan Kongres Pemuda II, pemuda...",
-      pilihan: ["Menjunjung bahasa persatuan, bahasa Indonesia", "Hanya boleh memakai bahasa Indonesia", "Memakai bahasa Belanda di sekolah", "Menghapus bahasa daerah"],
-      benar: 0,
+      pilihan: ["Menghapus bahasa daerah", "Hanya boleh memakai bahasa Indonesia", "Memakai bahasa Belanda di sekolah", "Menjunjung bahasa persatuan, bahasa Indonesia"],
+      benar: 3,
       penjelasan: "Butir ketiga berbunyi menjunjung bahasa persatuan, bahasa Indonesia, sehingga bahasa daerah tetap diakui.",
     },
     keputusan: {

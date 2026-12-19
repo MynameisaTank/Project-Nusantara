@@ -7,7 +7,7 @@
  * terbaca jelas. Garis depan sebenarnya berkelok mengikuti posisi pasukan, dan banyak daerah
  * di belakang garis Belanda tetap menjadi medan gerilya.
  */
-import type { GarisDepan } from "../types";
+import type { GarisDepan, Sapuan } from "../types";
 import type { Kerajaan } from "./kerajaan";
 import { GEO_ERA3 } from "./wilayahEra3Geo";
 import { bln } from "../lib/waktu";
@@ -557,6 +557,69 @@ const ZONA: Zona[] = [
     langkah: [L([1944, 9], "sekutu", { kabar: "Sekutu merebut Morotai" }), L([1945, 10], "sekutu", { p: 0 })],
   },
 ];
+
+/*
+ * Perebutan yang meluas dari titik pendaratan: kunci "zona@tahun-bulan" langkah tujuan.
+ * Nilai: titik asal, dan (opsional) lama perluasan dalam bulan sebelum bulan itu (bawaan 1).
+ * Warna baru menyebar dari titik asal; pada bulan tujuan seluruh zona sudah berganti.
+ */
+const BAWAAN_TITIK: Record<string, Titik> = {
+  kotaBharu: [6.13, 102.24], miri: [4.4, 114.0], tarakan: [3.3, 117.6], manado: [1.49, 124.84], kendari: [-3.97, 122.51],
+  balikpapan: [-1.27, 116.83], kuching: [1.55, 110.35], makassar: [-5.14, 119.42], ambon: [-3.7, 128.17], palembang: [-2.99, 104.76],
+  muntok: [-2.06, 105.17], sanur: [-8.68, 115.26], kupang: [-10.17, 123.6], dili: [-8.55, 125.58], merak: [-5.95, 106.05],
+  eretan: [-6.31, 108.04], kragan: [-6.66, 111.45], kutaraja: [5.55, 95.32], tanjungTiram: [3.22, 99.55], hollandia: [-2.53, 140.7],
+  jakarta: [-6.2, 106.84], surabaya: [-7.25, 112.75], semarang: [-6.99, 110.42], medan: [3.59, 98.67], maguwo: [-7.79, 110.43],
+  bukittinggi: [-0.3, 100.37], cirebon: [-6.73, 108.55], tegal: [-6.87, 109.14], padang: [-0.95, 100.36],
+};
+const T = BAWAAN_TITIK;
+const SAPU: Record<string, Titik | [Titik, number]> = {
+  // Serbuan Jepang 1941–1942
+  "malaya-utara@1941-12": T.kotaBharu!, "malaya-tengah@1942-1": [[4.6, 101.0], 1], "malaya-selatan@1942-1": [[2.7, 102.4], 1], "singapura@1942-2": [1.45, 103.75],
+  "sarawak@1941-12": T.miri!, "brunei@1941-12": T.miri!, "sabah@1942-1": [5.4, 115.4],
+  "kaltim@1942-1": T.tarakan!, "kalsel@1942-2": T.balikpapan!, "kalteng@1942-2": [-3.3, 114.6], "kalbar@1942-2": [T.kuching!, 2],
+  "sulut@1942-1": T.manado!, "gorontalo@1942-2": [0.5, 123.6], "sultra@1942-1": T.kendari!, "sulsel@1942-2": T.makassar!, "sulbar@1942-2": [-3.5, 119.0],
+  "sulteng@1942-3": [[0.0, 121.5], 2], "maluku@1942-2": T.ambon!, "malut@1942-4": [[0.79, 127.38], 2],
+  "bali@1942-2": T.sanur!, "ntt@1942-2": T.kupang!, "timor@1942-2": T.dili!, "ntb@1942-5": [[-8.58, 116.1], 2],
+  "sumsel@1942-2": T.palembang!, "babel@1942-2": T.muntok!, "kepri@1942-2": [1.1, 104.0],
+  "banten@1942-3": T.merak!, "jakarta@1942-3": [-6.1, 106.4], "jabar@1942-3": T.eretan!, "jateng-barat@1942-3": [-7.4, 109.9],
+  "jateng-pesisir@1942-3": T.kragan!, "jateng-tengah@1942-3": [-6.95, 110.6], "jateng-timurlaut@1942-3": T.kragan!, "yogya@1942-3": [-7.5, 110.4],
+  "jatim-barat@1942-3": [-7.1, 111.6], "jatim-timur@1942-3": [-7.05, 112.2],
+  "aceh@1942-3": T.kutaraja!, "sumut-timur@1942-3": T.tanjungTiram!, "sumut-barat@1942-3": [[2.9, 99.0], 1], "sumbar@1942-3": [[0.3, 100.2], 1],
+  "riau@1942-3": [[0.5, 101.4], 1], "jambi@1942-3": [[-1.9, 104.0], 1], "bengkulu@1942-3": [[-3.2, 102.9], 1], "lampung@1942-3": [[-4.3, 105.0], 2],
+  "papuabarat@1942-4": [-0.87, 131.25], "papua-utara@1942-4": [-1.0, 134.0],
+  // Serangan balik Sekutu 1944–1945
+  "papua-utara@1944-4": T.hollandia!, "kaltim@1945-7": [T.balikpapan!, 3],
+  // Proklamasi menyebar 1945
+  "jateng-tengah@1945-9": [T.jakarta!, 1], "jatim-barat@1945-9": [[-7.25, 112.0], 1], "jatim-timur@1945-9": T.surabaya!, "jabar@1945-9": T.jakarta!,
+  "banten@1945-9": T.jakarta!, "jateng-barat@1945-9": [-7.4, 109.3], "jateng-pesisir@1945-9": T.semarang!, "jateng-timurlaut@1945-9": [-6.8, 111.0],
+  "sumbar@1945-9": T.bukittinggi!, "sumut-timur@1945-9": T.medan!, "aceh@1945-9": T.kutaraja!,
+  // Agresi Militer I, Juli 1947
+  "jabar@1947-7": T.jakarta!, "jateng-barat@1947-7": [-6.73, 108.6], "jateng-pesisir@1947-7": T.semarang!, "jatim-timur@1947-7": T.surabaya!,
+  "sumut-timur@1947-7": T.medan!, "kota-padang-luas@1947-7": T.padang!, "kota-palembang-luas@1947-7": T.palembang!,
+  // Agresi Militer II, Desember 1948
+  "yogya@1948-12": T.maguwo!, "jateng-tengah@1948-12": T.semarang!, "jatim-barat@1948-12": [-7.6, 112.6], "jateng-timurlaut@1948-12": T.semarang!,
+  "banten@1948-12": T.jakarta!, "sumbar@1948-12": T.padang!, "sumut-barat@1948-12": T.medan!, "jambi@1948-12": [-1.6, 103.6],
+  "riau@1949-1": [0.53, 101.45], "sumsel@1949-1": T.palembang!, "bengkulu@1949-1": [-3.8, 102.27], "lampung@1949-1": [-5.43, 105.26],
+  // Yogyakarta kembali ke Republik, Juli 1949
+  "yogya@1949-7": [-7.95, 110.6],
+};
+
+function sapuanZona(z: Zona): Sapuan[] {
+  const hasil: Sapuan[] = [];
+  z.langkah.forEach((l, i) => {
+    const nilai = SAPU[`${z.id}@${l.dari[0]}-${l.dari[1]}`];
+    if (!nilai || i === 0) return;
+    const ganda = Array.isArray(nilai[0]);
+    const asal = (ganda ? nilai[0] : nilai) as Titik;
+    const lama = ganda ? (nilai[1] as number) : 1;
+    const dasar = l.pihak === "lokal" ? undefined : PIHAK[l.pihak];
+    if ((l.p ?? dasar?.p ?? 0.7) <= 0) return;
+    hasil.push({ id: `s-${z.id}-${i}`, bentuk: z.bentuk, asal, mulai: (ke(l.dari) - lama) / 12, akhir: ke(l.dari) / 12, warna: l.warna ?? dasar?.warna ?? "#999" });
+  });
+  return hasil;
+}
+
+export const SAPUAN_MERDEKA: Sapuan[] = ZONA.flatMap(sapuanZona);
 
 /** Zona yang belum dimulai sejak 1900 (kantong kota) cukup kosong sebelum langkah pertamanya. */
 export const WILAYAH_MERDEKA: Kerajaan[] = ZONA.flatMap(keKerajaan).filter((k) => k.kekuatan.some(([, p]) => p > 0));

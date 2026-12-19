@@ -72,6 +72,26 @@ export interface GarisDepan {
   warna?: string;
 }
 
+/** Perebutan wilayah yang menyebar dari titik pendaratan (warna baru meluas selama mulai→akhir). */
+export interface Sapuan {
+  id: string;
+  bentuk: [number, number][][];
+  asal: [number, number];
+  mulai: number;
+  akhir: number;
+  warna: string;
+}
+
+export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia";
+
+/** Pasukan yang bergerak di peta; tiap titik: [waktu, lat, lng, jumlah?]. Jumlah adalah perkiraan. */
+export interface Pasukan {
+  id: string;
+  nama: string;
+  pihak: PihakPasukan;
+  titik: [number, number, number, number?][];
+}
+
 export interface SejarahEvent {
   id: string;
   judul: string;

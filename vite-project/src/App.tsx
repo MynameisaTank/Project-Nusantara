@@ -408,6 +408,8 @@ export default function App() {
             onBumi={() => setBumiTerbuka(true)}
             bulanan={bulanan}
             garis={dataEra.garis}
+            sapuan={dataEra.sapuan}
+            pasukan={dataEra.pasukan}
           />
         </Suspense>
         {bumiTerbuka && (

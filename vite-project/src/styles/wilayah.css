@@ -123,3 +123,14 @@ html.grafis-ringan .jalur-dagang { animation: none; }
 }
 .leaflet-tooltip.garis-depan-tip::before { display: none; }
 html.ui-dark .leaflet-tooltip.garis-depan-tip { background: #2a1d12; color: #ffb4a8; border-color: #ff8a7a; }
+
+/* Pasukan bergerak (era bulanan): bendera kecil dan jumlah pasukan */
+.pasukan-shell { overflow: visible; }
+.pasukan { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 2px 3px; border-radius: 6px; background: rgba(255, 250, 240, .92); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); white-space: nowrap; pointer-events: none; }
+.pasukan__bendera { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); flex: none; }
+.pasukan b { font: 700 12px/1 var(--sans, system-ui, sans-serif); color: #1d2928; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.pasukan b[hidden] { display: none; }
+.pasukan--jepang b { color: #8f0f24; }
+.pasukan--indonesia b { color: #b3121f; }
+#map.map-dark .pasukan { background: rgba(28, 30, 34, .9); }
+#map.map-dark .pasukan b { color: #f3ede2; }

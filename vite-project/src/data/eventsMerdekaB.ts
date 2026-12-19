@@ -23,8 +23,8 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
     sumber: ["L. de Jong, Het Koninkrijk der Nederlanden in de Tweede Wereldoorlog, jilid 11a", "Tom Womack, The Dutch Naval Air Force Against Japan", "Ken'ichi Goto, Tensions of Empire: Japan and Southeast Asia in the Colonial and Postcolonial World"],
     kuis: {
       tanya: "Mengapa Tarakan dan Balikpapan menjadi sasaran pertama Jepang di Hindia Belanda?",
-      pilihan: ["Karena ladang dan kilang minyaknya", "Karena tambang emasnya", "Karena istana gubernur jenderal ada di sana", "Karena merupakan pelabuhan rempah"],
-      benar: 0,
+      pilihan: ["Karena tambang emasnya", "Karena ladang dan kilang minyaknya", "Karena istana gubernur jenderal ada di sana", "Karena merupakan pelabuhan rempah"],
+      benar: 1,
       penjelasan: "Jepang membutuhkan minyak untuk perangnya, sehingga ladang minyak Tarakan dan Balikpapan direbut paling awal.",
     },
     keputusan: {
@@ -53,8 +53,8 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
     sumber: ["Jeffrey R. Cox, Rising Sun, Falling Skies: The Disastrous Java Sea Campaign of World War II", "L. de Jong, Het Koninkrijk der Nederlanden in de Tweede Wereldoorlog, jilid 11a", "Samuel Eliot Morison, The Rising Sun in the Pacific"],
     kuis: {
       tanya: "Siapa laksamana Belanda yang memimpin armada Sekutu dalam Pertempuran Laut Jawa?",
-      pilihan: ["Karel Doorman", "Van Heutsz", "Van Mook", "Spoor"],
-      benar: 0,
+      pilihan: ["Van Mook", "Van Heutsz", "Karel Doorman", "Spoor"],
+      benar: 2,
       penjelasan: "Laksamana Muda Karel Doorman memimpin armada ABDA dan gugur bersama kapal De Ruyter.",
     },
     keputusan: {
@@ -87,8 +87,8 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
     sumber: ["L. de Jong, The Collapse of a Colonial Society: The Dutch in Indonesia during the Second World War", "Shigeru Sato, War, Nationalism and Peasants: Java under the Japanese Occupation 1942–1945", "M.C. Ricklefs, A History of Modern Indonesia since c.1200"],
     kuis: {
       tanya: "Di mana Belanda menyerah tanpa syarat kepada Jepang pada Maret 1942?",
-      pilihan: ["Kalijati, Subang", "Linggarjati, Kuningan", "Rengasdengklok, Karawang", "Maguwo, Yogyakarta"],
-      benar: 0,
+      pilihan: ["Maguwo, Yogyakarta", "Linggarjati, Kuningan", "Rengasdengklok, Karawang", "Kalijati, Subang"],
+      benar: 3,
       penjelasan: "Penyerahan Hindia Belanda kepada Jepang berlangsung di lapangan terbang Kalijati, Subang, pada 8–9 Maret 1942.",
     },
     keputusan: {
@@ -145,8 +145,8 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
     sumber: ["Nugroho Notosusanto, Tentara PETA pada Zaman Pendudukan Jepang di Indonesia", "Shigeru Sato, War, Nationalism and Peasants", "Joyce C. Lebra, Japanese-Trained Armies in Southeast Asia"],
     kuis: {
       tanya: "Siapa pemimpin pemberontakan PETA di Blitar yang nasibnya tetap menjadi misteri?",
-      pilihan: ["Supriyadi", "Soedirman", "Gatot Mangkoepradja", "Zainal Mustafa"],
-      benar: 0,
+      pilihan: ["Soedirman", "Supriyadi", "Gatot Mangkoepradja", "Zainal Mustafa"],
+      benar: 1,
       penjelasan: "Shodancho Supriyadi memimpin pemberontakan PETA Blitar pada 14 Februari 1945 dan menghilang setelahnya.",
     },
     keputusan: {
@@ -174,8 +174,8 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
     sumber: ["RM. A.B. Kusuma, Lahirnya Undang-Undang Dasar 1945", "Risalah Sidang BPUPKI-PPKI, Sekretariat Negara RI (1995)", "Benedict R.O'G. Anderson, Java in a Time of Revolution"],
     kuis: {
       tanya: "Siapa yang pertama kali memakai nama Pancasila dalam pidato di sidang BPUPKI pada 1 Juni 1945?",
-      pilihan: ["Sukarno", "Mohammad Hatta", "Soepomo", "Radjiman Wedyodiningrat"],
-      benar: 0,
+      pilihan: ["Soepomo", "Mohammad Hatta", "Sukarno", "Radjiman Wedyodiningrat"],
+      benar: 2,
       penjelasan: "Sukarno menamai lima dasar negara usulannya Pancasila dalam pidato 1 Juni 1945.",
     },
     keputusan: {
@@ -204,8 +204,8 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
     sumber: ["Mohammad Hatta, Memoir", "Achmad Soebardjo, Lahirnya Republik Indonesia", "Benedict R.O'G. Anderson, Java in a Time of Revolution"],
     kuis: {
       tanya: "Mengapa para pemuda membawa Sukarno dan Hatta ke Rengasdengklok?",
-      pilihan: ["Untuk mendesak proklamasi segera tanpa campur tangan Jepang", "Untuk menyerahkan mereka kepada Sekutu", "Untuk menghadiri sidang PPKI", "Untuk bersembunyi dari Belanda"],
-      benar: 0,
+      pilihan: ["Untuk bersembunyi dari Belanda", "Untuk menyerahkan mereka kepada Sekutu", "Untuk menghadiri sidang PPKI", "Untuk mendesak proklamasi segera tanpa campur tangan Jepang"],
+      benar: 3,
       penjelasan: "Para pemuda ingin kemerdekaan segera diproklamasikan tanpa menunggu Jepang, supaya tidak dianggap hadiah Jepang.",
     },
     keputusan: {

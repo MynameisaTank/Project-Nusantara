@@ -4,6 +4,10 @@ import { bln } from "../lib/waktu";
 import { EVENTS_MERDEKA_A } from "./eventsMerdekaA";
 import { EVENTS_MERDEKA_B } from "./eventsMerdekaB";
 import { EVENTS_MERDEKA_C } from "./eventsMerdekaC";
+import { EVENTS_MERDEKA_D } from "./eventsMerdekaD";
+import { EVENTS_MERDEKA_E } from "./eventsMerdekaE";
+import { EVENTS_MERDEKA_F } from "./eventsMerdekaF";
+import { EVENTS_MERDEKA_G } from "./eventsMerdekaG";
 
 export const ERA_MERDEKA: Era = {
   id: "era-merdeka",
@@ -14,4 +18,7 @@ export const ERA_MERDEKA: Era = {
   satuan: "bulan",
 };
 
-export const EVENTS_MERDEKA: SejarahEvent[] = [...EVENTS_MERDEKA_A, ...EVENTS_MERDEKA_B, ...EVENTS_MERDEKA_C];
+export const EVENTS_MERDEKA: SejarahEvent[] = [
+  ...EVENTS_MERDEKA_A, ...EVENTS_MERDEKA_B, ...EVENTS_MERDEKA_C,
+  ...EVENTS_MERDEKA_D, ...EVENTS_MERDEKA_E, ...EVENTS_MERDEKA_F, ...EVENTS_MERDEKA_G,
+].sort((a, b) => a.mulai - b.mulai);
