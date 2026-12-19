@@ -86,7 +86,7 @@ export interface Sapuan {
   rAwal?: number;
 }
 
-export type JenisSatuan = "infanteri" | "lintas-udara" | "marinir" | "artileri" | "komando" | "laskar" | "zeni" | "lapis-baja" | "kavaleri" | "kapal";
+export type JenisSatuan = "infanteri" | "lintas-udara" | "marinir" | "artileri" | "komando" | "laskar" | "zeni" | "lapis-baja" | "kavaleri" | "kapal" | "kapal-induk" | "kapal-selam" | "kapal-angkut";
 export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen" | "batalion" | "kompi" | "peleton";
 /** Bendera yang dikibarkan satuan (bendera militer atau negara pada masanya). */
 export type BenderaSatuan =

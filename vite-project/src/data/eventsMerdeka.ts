@@ -20,12 +20,18 @@ export const ERA_MERDEKA: Era = {
   satuan: "bulan",
   // Kalender maju per hari selama pertempuran besar; di luar itu per bulan.
   harian: [
+    [bln(1933, 2), bln(1933, 3)], // pemberontakan kapal De Zeven Provinciën
     [bln(1941, 12), bln(1942, 5)], // serbuan Jepang: Kota Bharu sampai Sumatra Utara dan pesisir Papua
     [bln(1944, 4), bln(1944, 10)], // Hollandia, Biak, Noemfoor, Sansapor, Morotai
     [bln(1945, 5), bln(1946, 1)], // Tarakan, Balikpapan, proklamasi, Semarang, Surabaya, Ambarawa
+    [bln(1945, 1), bln(1945, 2)], // Operasi Meridian: serangan kapal induk ke Palembang
+    [bln(1946, 4), bln(1946, 5)], // Pertempuran Laut Selat Bali
+    [bln(1947, 1), bln(1947, 2)], // Pertempuran Laut Cirebon
+    [bln(1947, 4), bln(1947, 5)], // Pertempuran Laut Sibolga
     [bln(1947, 7), bln(1947, 9)], // Agresi Militer I
     [bln(1948, 12), bln(1949, 2)], // Agresi Militer II
     [bln(1950, 1), bln(1950, 5)], // APRA, Andi Azis, proklamasi RMS
+    [bln(1950, 7), bln(1950, 8)], // Operasi Senopati: pendaratan di Buru
     [bln(1950, 9), bln(1950, 12)], // Operasi Senopati ke Ambon
     [bln(1958, 2), bln(1958, 8)], // PRRI dan Permesta: Operasi Tegas, 17 Agustus, Sapta Marga, Merdeka
     [bln(1962, 1), bln(1962, 9)], // Trikora: Laut Aru, penerjunan, Operasi Jayawijaya

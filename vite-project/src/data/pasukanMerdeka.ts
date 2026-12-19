@@ -441,6 +441,89 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [bln(1964, 6), 0.9, 110.4], [bln(1965, 4), 0.9, 110.3], [tgl(1966, 8, 11), 0.9, 110.35], [bln(1966, 10), 0.03, 109.33]] },
   { id: "id-kko-sebatik", nama: "KKO di Nunukan dan Sebatik", satuan: "KKO Sebatik", pihak: "indonesia", jenis: "marinir", eselon: "batalion", akhir: "bergabung", titik: [
     [bln(1964, 1), 4.05, 117.65], [tgl(1966, 8, 11), 4.05, 117.65], [bln(1966, 10), 3.3, 117.6]] },
+
+  // ——— Angkatan laut. Jumlah = jumlah kapal (perkiraan); rute adalah arah gerak umum di laut. ———
+  { id: "nl-zevenprovincien", nama: "HNLMS De Zeven Provinciën, diambil alih awaknya yang memberontak", satuan: "De Zeven Provinciën", pihak: "belanda", jenis: "kapal", akhir: "menyerah", titik: [
+    [tgl(1933, 2, 4), 5.6, 95.25, 1], [tgl(1933, 2, 6), 2.2, 95.8, 1], [tgl(1933, 2, 8), -2.3, 99.2, 1], [tgl(1933, 2, 10), -5.7, 104.4, 1]] },
+  // Serbuan Jepang 1941–1942
+  { id: "uk-forcez", nama: "Force Z: HMS Prince of Wales, HMS Repulse, dan empat kapal perusak", satuan: "Force Z", pihak: "inggris", jenis: "kapal", akhir: "hancur", titik: [
+    [tgl(1941, 12, 8.7), 1.45, 104.1, 6], [tgl(1941, 12, 9.4), 4.0, 105.4, 6], [tgl(1941, 12, 9.9), 5.8, 105.0, 6], [tgl(1941, 12, 10.5), 3.6, 104.45, 2]] },
+  { id: "jp-ozawa", nama: "Armada Malaya Jepang (Laksamana Madya Ozawa)", satuan: "Armada Malaya", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1941, 12, 6), 9.0, 104.0, 20], [tgl(1941, 12, 8), 7.0, 101.6, 20], [tgl(1941, 12, 14), 6.6, 103.2, 18], [tgl(1942, 1, 10), 4.2, 105.6, 18],
+    [tgl(1942, 2, 1), 3.0, 106.0, 22], [tgl(1942, 2, 13), -1.2, 105.9, 22], [tgl(1942, 2, 16), -2.0, 105.6, 22], [tgl(1942, 3, 3), 2.0, 106.2, 20],
+    [tgl(1942, 3, 20), 1.15, 103.7, 20], [tgl(1942, 3, 28), 4.0, 100.0, 20], [tgl(1942, 4, 1), 6.5, 97.3, 20]] },
+  { id: "nl-kxvi", nama: "Kapal selam Belanda K XVI", satuan: "K XVI", pihak: "belanda", jenis: "kapal-selam", akhir: "hancur", titik: [
+    [tgl(1941, 12, 18), 1.0, 107.8, 1], [tgl(1941, 12, 24), 1.85, 110.05, 1], [tgl(1941, 12, 25), 2.5, 109.0, 1]] },
+  { id: "us-desdiv59", nama: "Divisi Kapal Perusak 59 AS: John D. Ford, Pope, Parrott, Paul Jones", satuan: "Kapal perusak AS", pihak: "amerika", jenis: "kapal", akhir: "bergabung", titik: [
+    [tgl(1942, 1, 20), -10.2, 123.5, 4], [tgl(1942, 1, 22), -8.3, 117.8, 4], [tgl(1942, 1, 23), -4.0, 117.9, 4], [tgl(1942, 1, 24), -1.35, 117.0, 4],
+    [tgl(1942, 1, 25), -4.8, 116.2, 4], [tgl(1942, 1, 26), -7.15, 112.75, 4]] },
+  { id: "nl-doorman", nama: "Pasukan Pemukul Gabungan ABDA (Laksamana Muda Karel Doorman): De Ruyter, Java, dan kapal-kapal Sekutu", satuan: "Armada Doorman", pihak: "belanda", jenis: "kapal", akhir: "hancur", titik: [
+    [tgl(1942, 2, 2), -7.15, 112.75, 9], [tgl(1942, 2, 4), -7.4, 115.6, 9], [tgl(1942, 2, 5), -8.9, 115.75, 8], [tgl(1942, 2, 7), -7.8, 109.0, 8],
+    [tgl(1942, 2, 18), -7.8, 109.0, 7], [tgl(1942, 2, 19), -8.9, 113.0, 7], [tgl(1942, 2, 19.6), -8.8, 115.4, 7], [tgl(1942, 2, 20), -8.15, 114.45, 6],
+    [tgl(1942, 2, 21), -7.15, 112.75, 6], [tgl(1942, 2, 26.7), -7.15, 112.75, 14], [tgl(1942, 2, 27.3), -6.5, 112.8, 14], [tgl(1942, 2, 27.7), -5.95, 112.55, 10],
+    [tgl(1942, 2, 28), -5.9, 112.2, 2]] },
+  { id: "ab-houston-perth", nama: "USS Houston dan HMAS Perth", satuan: "Houston dan Perth", pihak: "amerika", jenis: "kapal", akhir: "hancur", titik: [
+    [tgl(1942, 2, 27.8), -6.0, 112.4, 2], [tgl(1942, 2, 28.6), -6.08, 106.88, 2], [tgl(1942, 2, 28.9), -5.95, 106.3, 2], [tgl(1942, 3, 1), -5.9, 106.0, 2]] },
+  { id: "uk-exeter", nama: "HMS Exeter, HMS Encounter, dan USS Pope", satuan: "HMS Exeter", pihak: "inggris", jenis: "kapal", akhir: "hancur", titik: [
+    [tgl(1942, 2, 27.8), -6.0, 112.45, 3], [tgl(1942, 2, 28.2), -7.15, 112.75, 3], [tgl(1942, 2, 28.9), -5.6, 112.9, 3], [tgl(1942, 3, 1.5), -4.3, 111.6, 3]] },
+  { id: "jp-takagi", nama: "Armada Timur Jepang (Laksamana Muda Takagi): Nachi, Haguro, Jintsu, dan kapal perusak", satuan: "Armada Takagi", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1942, 2, 23), -1.4, 117.1, 14], [tgl(1942, 2, 26), -4.6, 114.3, 14], [tgl(1942, 2, 27.6), -5.8, 112.7, 14], [tgl(1942, 2, 28.5), -5.2, 112.0, 14],
+    [tgl(1942, 3, 1.5), -4.35, 111.7, 14], [tgl(1942, 3, 6), -5.15, 119.3, 14], [tgl(1942, 3, 15), 0.0, 119.6, 12], [tgl(1942, 3, 22), 5.5, 120.5, 12]] },
+  { id: "jp-kurita", nama: "Armada Barat Jepang: Divisi Penjelajah 7 (Laksamana Muda Kurita)", satuan: "Armada Kurita", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1942, 2, 20), 6.0, 106.0, 12], [tgl(1942, 2, 25), 0.0, 106.5, 12], [tgl(1942, 2, 28.5), -5.4, 106.2, 12], [tgl(1942, 3, 1), -5.85, 106.05, 12],
+    [tgl(1942, 3, 3), -5.3, 106.5, 12], [tgl(1942, 3, 10), 0.0, 106.5, 12], [tgl(1942, 3, 16), 5.0, 104.5, 12]] },
+  { id: "jp-kidobutai", nama: "Kido Butai: armada kapal induk Jepang (Laksamana Madya Nagumo)", satuan: "Kido Butai", pihak: "jepang", jenis: "kapal-induk", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1942, 2, 13), 5.0, 133.0, 20], [tgl(1942, 2, 17), -4.5, 128.6, 20], [tgl(1942, 2, 19), -9.6, 129.4, 20], [tgl(1942, 2, 21), -4.2, 122.8, 20],
+    [tgl(1942, 2, 25), -4.2, 122.8, 20], [tgl(1942, 2, 26.5), -8.6, 124.8, 20], [tgl(1942, 2, 28), -11.5, 118.0, 20], [tgl(1942, 3, 3), -10.6, 110.5, 20],
+    [tgl(1942, 3, 5), -9.4, 109.2, 20], [tgl(1942, 3, 7), -11.2, 115.0, 20], [tgl(1942, 3, 9), -8.8, 124.5, 20], [tgl(1942, 3, 11), -4.2, 122.8, 20],
+    [tgl(1942, 3, 26), -4.2, 122.8, 20], [tgl(1942, 3, 27.5), -8.6, 124.8, 20], [tgl(1942, 3, 29), -11.2, 117.5, 20], [tgl(1942, 4, 1), -10.0, 104.0, 20],
+    [tgl(1942, 4, 3), -6.0, 94.5, 20]] },
+  // Serangan balik Sekutu 1944–1945
+  { id: "uk-cockpit", nama: "Armada Timur Inggris: HMS Illustrious dan USS Saratoga (Operasi Cockpit)", satuan: "Armada Timur Inggris", pihak: "inggris", jenis: "kapal-induk", akhir: "keluar", titik: [
+    [tgl(1944, 4, 17), 3.2, 92.3, 27], [tgl(1944, 4, 19), 5.0, 94.2, 27], [tgl(1944, 4, 21), 3.2, 92.3, 27]] },
+  { id: "uk-transom", nama: "Armada Timur Inggris (Operasi Transom)", satuan: "Armada Timur Inggris", pihak: "inggris", jenis: "kapal-induk", akhir: "keluar", titik: [
+    [tgl(1944, 5, 15), -14.0, 111.0, 20], [tgl(1944, 5, 17), -9.9, 112.5, 20], [tgl(1944, 5, 19), -14.0, 113.5, 20]] },
+  { id: "us-tf58", nama: "Gugus Tugas 58 AS: armada kapal induk cepat (Laksamana Muda Mitscher)", satuan: "Gugus Tugas 58", pihak: "amerika", jenis: "kapal-induk", akhir: "keluar", titik: [
+    [tgl(1944, 4, 19), 2.5, 141.5, 40], [tgl(1944, 4, 21), -1.3, 140.9, 40], [tgl(1944, 4, 24), -1.3, 140.9, 40], [tgl(1944, 4, 26), 3.0, 141.8, 40]] },
+  { id: "us-armada7", nama: "Armada Ketujuh AS (Laksamana Madya Kinkaid): gugus pendaratan amfibi", satuan: "Armada Ketujuh AS", pihak: "amerika", jenis: "kapal-angkut", akhir: "keluar", titik: [
+    [tgl(1944, 4, 20), -2.4, 141.8, 60], [tgl(1944, 4, 22), -2.45, 140.78, 60], [tgl(1944, 5, 15), -2.45, 140.78, 50], [tgl(1944, 5, 17), -1.85, 139.0, 50],
+    [tgl(1944, 5, 27), -1.25, 136.15, 50], [tgl(1944, 6, 30), -1.2, 136.1, 45], [tgl(1944, 7, 2), -0.95, 134.85, 45], [tgl(1944, 7, 30), -0.4, 132.05, 45],
+    [tgl(1944, 8, 25), -0.9, 134.5, 45], [tgl(1944, 9, 15), 2.0, 128.4, 60], [tgl(1944, 10, 12), 5.5, 129.5, 60]] },
+  { id: "jp-kon", nama: "Operasi Kon: kapal perusak Jepang membawa bala bantuan ke Biak", satuan: "Kapal perusak Jepang", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1944, 6, 7), -0.85, 131.2, 6], [tgl(1944, 6, 8.9), -0.75, 135.3, 6], [tgl(1944, 6, 10), -0.9, 131.4, 5], [tgl(1944, 6, 15), 3.0, 128.6, 5]] },
+  { id: "uk-meridian", nama: "Armada Pasifik Inggris (Operasi Meridian): empat kapal induk", satuan: "Armada Pasifik Inggris", pihak: "inggris", jenis: "kapal-induk", akhir: "keluar", titik: [
+    [tgl(1945, 1, 20), -2.5, 94.0, 26], [tgl(1945, 1, 24), -5.3, 100.6, 26], [tgl(1945, 1, 29), -5.3, 100.6, 26], [tgl(1945, 1, 31), -8.5, 98.5, 26], [tgl(1945, 2, 2), -12.5, 100.5, 26]] },
+  // Revolusi 1945–1949
+  { id: "alri-banyuwangi", nama: "ALRI Pangkalan Banyuwangi menyeberangkan pasukan ke Bali", satuan: "ALRI Banyuwangi", pihak: "indonesia", jenis: "kapal", akhir: "bergabung", titik: [
+    [tgl(1946, 4, 3), -8.2, 114.38], [tgl(1946, 4, 4), -8.27, 114.48], [tgl(1946, 4, 5), -8.33, 114.6]] },
+  { id: "nl-km-jawa", nama: "Eskader Koninklijke Marine di perairan Jawa (antara lain HNLMS Kortenaer)", satuan: "Koninklijke Marine", pihak: "belanda", jenis: "kapal", akhir: "keluar", titik: [
+    [bln(1946, 3), -6.05, 106.88, 8], [tgl(1947, 1, 3), -6.05, 106.88, 8], [tgl(1947, 1, 5), -6.55, 108.72, 8], [tgl(1947, 1, 8), -6.05, 106.88, 8],
+    [tgl(1947, 7, 18), -6.6, 112.9, 12], [tgl(1947, 7, 21), -7.6, 113.95, 12], [bln(1947, 9), -6.9, 110.42, 12], [bln(1948, 1), -6.05, 106.88, 12],
+    [tgl(1949, 12, 27), -6.05, 106.88, 10], [tgl(1950, 3, 15), -5.95, 105.85, 10], [tgl(1950, 4, 1), -8.5, 102.0, 10]] },
+  { id: "alri-gadjahmada", nama: "RI Gadjah Mada (ALRI), dipimpin Letnan Samadikun", satuan: "RI Gadjah Mada", pihak: "indonesia", jenis: "kapal", akhir: "hancur", titik: [
+    [tgl(1947, 1, 4), -6.72, 108.57, 1], [tgl(1947, 1, 5), -6.57, 108.7, 1]] },
+  { id: "nl-banckert", nama: "HNLMS Banckert di perairan Sumatra Barat", satuan: "HNLMS Banckert", pihak: "belanda", jenis: "kapal", akhir: "bergabung", titik: [
+    [tgl(1947, 4, 9), -0.95, 100.3, 1], [tgl(1947, 4, 12), 1.68, 98.7, 1], [tgl(1947, 4, 15), -0.95, 100.3, 1]] },
+  { id: "alri-sibolga", nama: "Kapal-kapal ALRI di Teluk Tapian Nauli, Sibolga", satuan: "ALRI Sibolga", pihak: "indonesia", jenis: "kapal", akhir: "bergabung", titik: [
+    [tgl(1947, 4, 10), 1.74, 98.77], [tgl(1947, 4, 12), 1.72, 98.74], [tgl(1947, 4, 20), 1.74, 98.77]] },
+  // 1950–1966
+  { id: "alri-senopati", nama: "Armada ALRI dalam Operasi Senopati", satuan: "Armada Senopati", pihak: "indonesia", jenis: "kapal-angkut", akhir: "bergabung", titik: [
+    [tgl(1950, 7, 1), -7.15, 112.75, 10], [tgl(1950, 7, 6), -5.15, 119.35, 10], [tgl(1950, 7, 13), -3.3, 127.0, 10], [tgl(1950, 9, 25), -3.45, 127.7, 12],
+    [tgl(1950, 9, 28), -3.52, 128.3, 12], [tgl(1950, 11, 3), -3.72, 128.15, 12], [tgl(1950, 11, 20), -3.72, 128.15, 8], [bln(1951, 1), -7.15, 112.75, 8]] },
+  { id: "alri-17agustus", nama: "Gugus Tugas Amfibi ALRI, Operasi 17 Agustus", satuan: "Armada 17 Agustus", pihak: "indonesia", jenis: "kapal-angkut", akhir: "bergabung", titik: [
+    [tgl(1958, 4, 12), -6.05, 106.88, 20], [tgl(1958, 4, 13), -5.95, 105.85, 20], [tgl(1958, 4, 14.5), -5.0, 102.4, 20], [tgl(1958, 4, 16), -2.4, 99.9, 20],
+    [tgl(1958, 4, 17), -0.95, 100.28, 20], [tgl(1958, 5, 5), -0.95, 100.28, 14], [tgl(1958, 5, 8), -5.0, 102.4, 14], [tgl(1958, 5, 12), -6.05, 106.88, 14]] },
+  { id: "alri-merdeka", nama: "Gugus Tugas ALRI, Operasi Merdeka", satuan: "Armada Operasi Merdeka", pihak: "indonesia", jenis: "kapal-angkut", akhir: "bergabung", titik: [
+    [tgl(1958, 6, 10), 0.6, 122.95, 12], [tgl(1958, 6, 13), 0.95, 122.85, 12], [tgl(1958, 6, 17), 1.6, 123.3, 12], [tgl(1958, 6, 24), 2.05, 124.45, 12],
+    [tgl(1958, 6, 26), 1.53, 124.8, 12], [tgl(1958, 7, 10), 1.53, 124.8, 10], [tgl(1958, 7, 20), 1.42, 125.22, 10], [bln(1958, 9), 1.42, 125.22, 10]] },
+  { id: "alri-tjakra", nama: "Kapal selam ALRI dalam Operasi Tjakra (antara lain RI Tjandrasa)", satuan: "Kapal selam ALRI", pihak: "indonesia", jenis: "kapal-selam", akhir: "bergabung", titik: [
+    [tgl(1962, 8, 2), 1.42, 125.22, 1], [tgl(1962, 8, 7), 0.6, 133.0, 1], [tgl(1962, 8, 11), -2.3, 140.3, 1], [tgl(1962, 8, 15), 0.6, 135.0, 1], [tgl(1962, 8, 22), 1.42, 125.22, 1]] },
+  { id: "uk-victorious", nama: "Kapal induk HMS Victorious dan kapal-kapal pengawalnya", satuan: "HMS Victorious", pihak: "inggris", jenis: "kapal-induk", akhir: "keluar", titik: [
+    [tgl(1964, 8, 24), 1.3, 104.1, 4], [tgl(1964, 8, 26), -2.0, 106.6, 4], [tgl(1964, 8, 28), -5.95, 105.85, 4], [tgl(1964, 8, 30), -9.5, 103.5, 4]] },
+  { id: "uk-selat-singapura", nama: "Kapal penyapu ranjau dan patroli Inggris dan Malaysia di Selat Singapura", satuan: "Patroli Selat Singapura", pihak: "inggris", jenis: "kapal", akhir: "keluar", titik: [
+    [tgl(1963, 9, 20), 1.2, 103.95, 10], [tgl(1966, 8, 11), 1.22, 104.15, 10], [bln(1966, 10), 1.22, 104.15, 10], [bln(1966, 11), 4.5, 105.5, 10]] },
+  { id: "alri-riau", nama: "Gugus tempur ALRI di Kepulauan Riau", satuan: "ALRI Riau", pihak: "indonesia", jenis: "kapal", akhir: "bergabung", titik: [
+    [bln(1963, 10), 0.92, 104.45, 8], [tgl(1966, 8, 11), 0.92, 104.45, 8], [bln(1966, 10), 0.92, 104.45, 8]] },
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -568,4 +651,22 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   { id: "b-plamanmapu", waktu: tgl(1965, 4, 27), lat: 1.11, lng: 110.33, nama: "Serangan ke pos Plaman Mapu" },
   { id: "b-koemba", waktu: tgl(1965, 6, 12), lat: 1.1, lng: 110.1, nama: "Penyergapan di Sungai Koemba (operasi Claret)" },
   { id: "b-bangkok", waktu: tgl(1966, 8, 11), lat: 0.9, lng: 110.35, nama: "Persetujuan Jakarta mengakhiri Konfrontasi", lama: 4 / 372 },
+  // Pertempuran laut
+  { id: "b-zeven", waktu: tgl(1933, 2, 10), lat: -5.7, lng: 104.4, nama: "Pesawat Belanda membom De Zeven Provinciën; awak yang memberontak menyerah" },
+  { id: "b-kuantan", waktu: tgl(1941, 12, 10.5), lat: 3.6, lng: 104.45, nama: "Prince of Wales dan Repulse ditenggelamkan pesawat Jepang di lepas Kuantan", lama: 3 / 372 },
+  { id: "b-sagiri", waktu: tgl(1941, 12, 24), lat: 1.85, lng: 110.05, nama: "K XVI menenggelamkan kapal perusak Sagiri di dekat Kuching" },
+  { id: "b-balikpapan-laut", waktu: tgl(1942, 1, 24), lat: -1.35, lng: 117.0, nama: "Kapal perusak AS menyerang konvoi Jepang di Balikpapan" },
+  { id: "b-kangean", waktu: tgl(1942, 2, 4), lat: -7.4, lng: 115.6, nama: "Pesawat Jepang merusak USS Houston dan USS Marblehead di dekat Kangean" },
+  { id: "b-darwin", waktu: tgl(1942, 2, 19), lat: -12.46, lng: 130.84, nama: "Pesawat Kido Butai membom Darwin" },
+  { id: "b-cilacap-udara", waktu: tgl(1942, 3, 5), lat: -7.73, lng: 109.0, nama: "Pesawat Kido Butai membom pelabuhan Cilacap" },
+  { id: "b-lautjawa2", waktu: tgl(1942, 3, 1.5), lat: -4.3, lng: 111.6, nama: "Pertempuran Laut Jawa Kedua: HMS Exeter tenggelam" },
+  { id: "b-sabang", waktu: tgl(1944, 4, 19), lat: 5.89, lng: 95.32, nama: "Pesawat kapal induk Sekutu menyerang Sabang" },
+  { id: "b-transom", waktu: tgl(1944, 5, 17), lat: -7.2, lng: 112.73, nama: "Pesawat kapal induk Sekutu membom pangkalan dan kilang di Surabaya" },
+  { id: "b-kon", waktu: tgl(1944, 6, 8.9), lat: -0.75, lng: 135.3, nama: "Kapal perusak Jepang dipukul mundur di lepas Biak" },
+  { id: "b-pladju", waktu: tgl(1945, 1, 24), lat: -2.98, lng: 104.82, nama: "Pesawat Armada Pasifik Inggris membom kilang Pladju dan Sungai Gerong" },
+  { id: "b-selatbali", waktu: tgl(1946, 4, 4), lat: -8.27, lng: 114.48, nama: "Pertempuran Laut Selat Bali: ALRI menyeberangkan pasukan ke Bali" },
+  { id: "b-cirebon47", waktu: tgl(1947, 1, 5), lat: -6.57, lng: 108.7, nama: "Pertempuran Laut Cirebon: RI Gadjah Mada tenggelam, Letnan Samadikun gugur" },
+  { id: "b-sibolga47", waktu: tgl(1947, 4, 12), lat: 1.7, lng: 98.72, nama: "Pertempuran Laut Sibolga" },
+  { id: "b-tjakra", waktu: tgl(1962, 8, 11), lat: -2.3, lng: 140.3, nama: "Kapal selam ALRI mendaratkan pasukan di Teluk Tanah Merah" },
+  { id: "b-victorious", waktu: tgl(1964, 8, 28), lat: -5.95, lng: 105.85, nama: "HMS Victorious melintasi Selat Sunda; Indonesia memprotes" },
 ];

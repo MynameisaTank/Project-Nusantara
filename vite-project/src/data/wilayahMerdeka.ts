@@ -902,7 +902,8 @@ interface Sampel { t: number; lat: number; lng: number }
 function sampelPasukan(pihak: PihakPasukan[], dari: number, sampai: number): Sampel[][] {
   const hasil: Sampel[][] = [];
   for (const u of PASUKAN_MERDEKA) {
-    if (!pihak.includes(u.pihak) || u.titik.length === 0) continue;
+    // kapal tidak merebut daratan; hanya pasukan yang mendarat
+    if (!pihak.includes(u.pihak) || u.titik.length === 0 || u.jenis?.startsWith("kapal")) continue;
     const awal = Math.max(dari, u.titik[0]![0] * HARI);
     const akhir = Math.min(sampai, u.titik[u.titik.length - 1]![0] * HARI);
     const jejak: Sampel[] = [];

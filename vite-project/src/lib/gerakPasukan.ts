@@ -139,6 +139,9 @@ const ISI_SIMBOL: Record<JenisSatuan, string> = {
   "lapis-baja": `<rect class="tanda" x="5.5" y="4.5" width="17" height="9" rx="4.5"/>`,
   kavaleri: `<path class="tanda" d="M1 17L27 1"/>`,
   kapal: `<path class="isi" d="M5 9h18l-3.5 4.5h-11z"/><path class="tanda" d="M14 4.5V9M11 6.5h6"/>`,
+  "kapal-induk": `<path class="isi" d="M4 8h20l-3 5h-14z"/><path class="isi" d="M17 4.5h3V8h-3z"/>`,
+  "kapal-selam": `<path class="isi" d="M5 11.5q0-2.5 4-2.5h10q4 0 4 2.5t-4 2.5h-10q-4 0-4-2.5z"/><path class="isi" d="M12 6h3.5v3h-3.5z"/>`,
+  "kapal-angkut": `<path class="tanda" d="M5 9h18l-3.5 4.5h-11z"/><path class="isi" d="M9 5h4v4h-4zM14.5 5h4v4h-4z"/>`,
 };
 const ESELON: Record<EselonSatuan, string> = { tentara: "XXXX", korps: "XXX", divisi: "XX", brigade: "X", resimen: "III", batalion: "II", kompi: "I", peleton: "•••" };
 
@@ -161,6 +164,10 @@ interface PasukanSiap {
 /** Lama penanda satuan yang menyerah atau hancur tetap tampil (tahun). */
 const LAMA_AKHIR = 5 / 372;
 const KATA_AKHIR = { menyerah: "menyerah", hancur: "hancur" } as const;
+/** Kapal: jumlahnya jumlah kapal, dan kapal yang hancur disebut tenggelam. */
+export const satuanLaut = (p: Pasukan) => p.jenis?.startsWith("kapal") ?? false;
+const kataAkhir = (p: Pasukan & { akhir: "menyerah" | "hancur" }) => (p.akhir === "hancur" && satuanLaut(p) ? "tenggelam" : KATA_AKHIR[p.akhir]);
+const teksAngka = (p: Pasukan, n: number) => formatAngka.format(n) + (satuanLaut(p) ? " kpl" : "");
 const akhirDitandai = (p: Pasukan): p is Pasukan & { akhir: "menyerah" | "hancur" } => p.akhir === "menyerah" || p.akhir === "hancur";
 
 type Kotak = [number, number, number, number]; // x1, y1, x2, y2 (piksel kontainer)
@@ -198,7 +205,7 @@ export function buatLapisanGerak(
   // satuan yang menyerah/hancur ikut dikabarkan seperti pertempuran
   const kabarAkhir = pasukan.filter(akhirDitandai).flatMap((p) => {
     const ujung = p.titik[p.titik.length - 1];
-    return ujung ? [{ waktu: ujung[0], nama: `${p.satuan ?? p.nama} ${KATA_AKHIR[p.akhir]}` }] : [];
+    return ujung ? [{ waktu: ujung[0], nama: `${p.satuan ?? p.nama} ${kataAkhir(p)}` }] : [];
   });
   const daftarBentrok: BentrokSiap[] = [...bentrok].sort((a, b) => a.waktu - b.waktu).map((b) => ({ b, m: null, sembunyi: false }));
   let terlihat = false;
@@ -289,7 +296,7 @@ export function buatLapisanGerak(
               `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
               `${bendera ? `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${bendera}</svg>` : ""}` +
               `${d.p.eselon ? `<em class="pasukan__eselon">${ESELON[d.p.eselon]}</em>` : ""}</span>` +
-              `${simbolSatuan(d.p.jenis)}<b></b>${akhirDitandai(d.p) ? `<s class="pasukan__akhir">${KATA_AKHIR[d.p.akhir]}</s>` : ""}</span>`,
+              `${simbolSatuan(d.p.jenis)}<b></b>${akhirDitandai(d.p) ? `<s class="pasukan__akhir">${kataAkhir(d.p)}</s>` : ""}</span>`,
             iconSize: L.point(0, 0),
             iconAnchor: L.point(0, 0),
           }),
@@ -310,7 +317,7 @@ export function buatLapisanGerak(
       const jumlah = k.jumlah === undefined ? -1 : Math.round(k.jumlah);
       if (d.angka && jumlah !== d.tampilAngka) {
         d.tampilAngka = jumlah;
-        d.angka.textContent = jumlah < 0 ? "" : formatAngka.format(jumlah);
+        d.angka.textContent = jumlah < 0 ? "" : teksAngka(d.p, jumlah);
         d.angka.hidden = jumlah < 0;
       }
     }
@@ -328,7 +335,7 @@ export function buatLapisanGerak(
     // simbol 28×18 berpusat di titik, jumlah di kanannya, bendera + eselon di atasnya
     for (const d of pasukanAktif) {
       const q = titik(d.m!);
-      const angka = d.tampilAngka >= 0 ? 8 + formatAngka.format(d.tampilAngka).length * 6.6 : 0;
+      const angka = d.tampilAngka >= 0 ? 8 + teksAngka(d.p, d.tampilAngka).length * 6.6 : 0;
       terpasang.push([q.x - 15, q.y - 10, q.x + 15 + angka, q.y + 10]);
       terpasang.push([q.x - 11, q.y - 33, q.x + 11, q.y - 10]);
     }
