@@ -20,13 +20,15 @@ interface Props {
   onToggleDark?: () => void;
   awan?: boolean;
   onToggleAwan?: () => void;
+  jalur?: boolean;
+  onToggleJalur?: () => void;
   onBumi?: () => void;
 }
 
 
 export function Timebar({
   era, events, year, playing, progress, speed, onYear, onTogglePlay, onSpeed,
-  wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark, awan, onToggleAwan, onBumi
+  wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark, awan, onToggleAwan, jalur, onToggleJalur, onBumi
 }: Props) {
   const span = era.akhir - era.mulai;
   const marks = useMemo(
@@ -90,6 +92,16 @@ export function Timebar({
             title="Lihat bumi 3D"
             onClick={onBumi}
           >Bumi</button>
+        )}
+        {onToggleJalur && (
+          <button
+            type="button"
+            className={"transport-button wilayah-toggle jalur-toggle" + (jalur ? " active" : "")}
+            aria-label={jalur ? "Sembunyikan jalur dagang" : "Tampilkan jalur dagang"}
+            aria-pressed={!!jalur}
+            title="Jalur dagang"
+            onClick={onToggleJalur}
+          >Jalur</button>
         )}
         {onToggleAwan && (
           <button

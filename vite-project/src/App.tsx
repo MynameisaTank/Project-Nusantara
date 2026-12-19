@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CloudTransition } from "./components/CloudTransition";
 import { Header } from "./components/Header";
 import { LoadingScreen, MIN_LOADING_MS } from "./components/LoadingScreen";
@@ -12,6 +12,10 @@ import { LevelDock } from "./components/LevelDock";
 import { LegendaEropa } from "./components/LegendaEropa";
 import { PembaruanVersi } from "./components/PembaruanVersi";
 import { PemutarMusik } from "./components/PemutarMusik";
+import { JalurKelasCard } from "./components/JalurKelasCard";
+import { bacaKelasDariHash, buatTautanKelas, hapusKelasDariHash, type JalurKelas } from "./lib/kelas";
+import "./styles/guru.css";
+import "./components/reactbits/GlareHover.css";
 
 const ERA_MIN_LOADING_MS = 4000;
 import { MainMenu } from "./components/MainMenu";
@@ -20,6 +24,7 @@ const GlobeView = lazy(() => import("./components/GlobeView").then((module) => (
 import { ScreenCurtain } from "./components/ScreenCurtain";
 const QuizMode = lazy(() => import("./components/QuizMode").then((module) => ({ default: module.QuizMode })));
 import { QuizClipTransition } from "./components/QuizClipTransition";
+const GuruScreen = lazy(() => import("./components/GuruScreen").then((module) => ({ default: module.GuruScreen })));
 const ExamReview = lazy(() => import("./components/ExamReview").then((module) => ({ default: module.ExamReview })));
 import { useScreenTransition, type Screen } from "./hooks/useScreenTransition";
 import { layarKecil } from "./lib/layar";
@@ -69,7 +74,16 @@ export default function App() {
   const dataEra = dataTermuat && dataTermuat.era.id === eraId ? dataTermuat : DATA_KOSONG;
   const eraSiap = dataEra !== DATA_KOSONG;
   const era = dataEra.era;
-  const events = dataEra.events;
+  // Mode guru: jalur kelas dari tautan (#kelas=...) atau dari layar mode guru.
+  // Selama jalur kelas aktif, siswa hanya melihat peristiwa pilihan guru.
+  const [kelas, setKelas] = useState<JalurKelas | null>(() => bacaKelasDariHash(window.location.hash));
+  const [kelasPerluMulai, setKelasPerluMulai] = useState(() => kelas !== null);
+  const kelasSudahDibuka = useRef(false);
+  const kelasAktif = kelas && kelas.era === era.id ? kelas : null;
+  const events = useMemo(
+    () => (kelasAktif ? dataEra.events.filter((ev) => kelasAktif.ids.includes(ev.id)) : dataEra.events),
+    [dataEra.events, kelasAktif]
+  );
   const eventById = useMemo(() => Object.fromEntries(events.map((ev) => [ev.id, ev])), [events]);
   const [year, setYear] = useState(ERA.tahunAwal);
   const [playing, setPlaying] = useState(false);
@@ -117,6 +131,25 @@ export default function App() {
   useEffect(() => {
     try { window.localStorage.setItem("peta-awan", awan ? "1" : "0"); } catch { /* abaikan */ }
   }, [awan]);
+  const [jalur, setJalur] = useState<boolean>(() => {
+    try { return window.localStorage.getItem("peta-jalur") !== "0"; } catch { return true; }
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem("peta-jalur", jalur ? "1" : "0"); } catch { /* abaikan */ }
+  }, [jalur]);
+  // Satu tombol untuk menyembunyikan label kerajaan, antarmuka, dan jendela (peta bersih untuk presentasi atau tangkapan layar)
+  const [uiSembunyi, setUiSembunyi] = useState(false);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("ui-sembunyi", uiSembunyi && screen === "game");
+  }, [uiSembunyi, screen]);
+  const alihUiSembunyi = () => {
+    if (!uiSembunyi) {
+      setSelectedId(null);
+      setKingdomId(null);
+      setBannerOpen(false);
+    }
+    setUiSembunyi((v) => !v);
+  };
   const wilayah = dataEra.wilayah.length > 0 ? dataEra.wilayah : TANPA_WILAYAH;
 
   const [mapMinDone, setMapMinDone] = useState(false);
@@ -225,6 +258,7 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        setUiSembunyi(false);
         setSelectedId(null);
         setKingdomId(null);
       }
@@ -233,43 +267,85 @@ export default function App() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  function bukaEra(id: string) {
+    const janji = muatEra(id);
+    if (!janji) return false;
+    setEraId(id);
+    setSelectedId(null);
+    setKingdomId(null);
+    setPlaying(false);
+    setBannerOpen(false);
+    setMapLoading(true);
+    setShowClouds(false);
+    goTo("game");
+    janji
+      .then((data) => {
+        setDataTermuat(data);
+        setYear(data.era.tahunAwal);
+      })
+      .catch((galat) => {
+        console.error("[era] data gagal diunduh:", galat);
+        setMapLoading(false);
+        window.alert("Data era belum bisa diunduh. Periksa sambungan internet, lalu coba lagi.");
+        goTo("eras");
+      });
+    return true;
+  }
+
+  // Siswa membuka tautan jalur kelas: langsung masuk ke eranya setelah grafik siap.
+  useEffect(() => {
+    if (!grafisSiap || !kelas || kelasSudahDibuka.current || screen !== "menu") return;
+    kelasSudahDibuka.current = true;
+    if (!bukaEra(kelas.era)) {
+      setKelas(null);
+      hapusKelasDariHash();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [grafisSiap, kelas, screen]);
+
+  // Setelah data era termuat, buka langkah pertama jalur kelas.
+  useEffect(() => {
+    if (!kelasPerluMulai || !kelas || !eraSiap || era.id !== kelas.era || mapLoading) return;
+    setKelasPerluMulai(false);
+    const pertama = kelas.ids.find((id) => eventById[id]);
+    if (pertama) pickEvent(pertama);
+    else { setKelas(null); hapusKelasDariHash(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kelasPerluMulai, kelas, eraSiap, era.id, mapLoading, eventById]);
+
+  // Guru mencoba jalurnya dari layar mode guru: masuk ke era seperti siswa yang membuka tautan.
+  const cobaKelas = (k: JalurKelas) => {
+    setKelas(k);
+    try { history.replaceState(null, "", buatTautanKelas(k)); } catch { /* abaikan */ }
+    setKelasPerluMulai(true);
+    kelasSudahDibuka.current = true;
+    bukaEra(k.era);
+  };
+  // Jalur kelas berakhir saat kembali ke menu utama.
+  const keluarKelas = () => {
+    setKelas(null);
+    setKelasPerluMulai(false);
+    hapusKelasDariHash();
+  };
+
   let content;
   if (screen === "menu") {
-    content = <MainMenu onStart={() => goTo("eras", "pixel")} onChooseEra={(asal) => bukaDariMenu("eras", ["PILIH", "ERA"], asal)} onOpenMateri={(asal) => bukaDariMenu("materi", ["MATERI", "UJIAN"], asal)} onOpenKuis={(asal) => setKlip({ asal, tujuan: "kuis", kata: ["MODE", "QUIZ"] })} tingkat={tingkat ?? "dasar"} mode={modeGrafis} terdeteksi={deteksi ? tingkatOtomatis(deteksi) : "dasar"} onModeChange={(m) => { setModeGrafis(m); simpanMode(m); }} diagnosis={deteksi ? ringkasanDeteksi(deteksi) : undefined} />;
+    content = <MainMenu onStart={() => goTo("eras", "pixel")} onChooseEra={(asal) => bukaDariMenu("eras", ["PILIH", "ERA"], asal)} onOpenMateri={(asal) => bukaDariMenu("materi", ["MATERI", "UJIAN"], asal)} onOpenKuis={(asal) => setKlip({ asal, tujuan: "kuis", kata: ["MODE", "QUIZ"] })} onOpenGuru={(asal) => bukaDariMenu("guru", ["MODE", "GURU"], asal)} tingkat={tingkat ?? "dasar"} mode={modeGrafis} terdeteksi={deteksi ? tingkatOtomatis(deteksi) : "dasar"} onModeChange={(m) => { setModeGrafis(m); simpanMode(m); }} diagnosis={deteksi ? ringkasanDeteksi(deteksi) : undefined} />;
   } else if (screen === "materi") {
     content = <ExamReview onBack={() => goTo("menu")} />;
+  } else if (screen === "guru") {
+    content = <GuruScreen awal={kelas} onBack={() => goTo("menu")} onCoba={cobaKelas} />;
   } else if (screen === "kuis") {
     content = <QuizMode onBack={() => goTo("menu")} />;
   } else if (screen === "eras") {
-    content = <EraSelect tingkat={tingkat ?? "dasar"} onBack={() => goTo("menu")} onReady={() => setEraReady(true)} onSelectEra={(id) => {
-      const janji = muatEra(id);
-      if (!janji) return;
-      setEraId(id);
-      setSelectedId(null);
-      setKingdomId(null);
-      setPlaying(false);
-      setBannerOpen(false);
-      setMapLoading(true);
-      setShowClouds(false);
-      goTo("game");
-      janji
-        .then((data) => {
-          setDataTermuat(data);
-          setYear(data.era.tahunAwal);
-        })
-        .catch((galat) => {
-          console.error("[era] data gagal diunduh:", galat);
-          setMapLoading(false);
-          window.alert("Data era belum bisa diunduh. Periksa sambungan internet, lalu coba lagi.");
-          goTo("eras");
-        });
-    }} />;
+    content = <EraSelect tingkat={tingkat ?? "dasar"} onBack={() => goTo("menu")} onReady={() => setEraReady(true)} onSelectEra={bukaEra} />;
   } else if (!eraSiap) {
+
     content = <LoadingScreen />;
   } else {
     content = (
     <>
-      <Header onMenu={() => { setPlaying(false); setSelectedId(null); goTo("menu"); }} />
+      <Header onMenu={() => { setPlaying(false); setSelectedId(null); setUiSembunyi(false); if (kelas) keluarKelas(); goTo("menu"); }} />
 
       <main className={"stage" + (panelEvent || kingdom ? " stage--panel" : "")}>
         <LevelDock level={level} onLevel={setLevel} />
@@ -289,6 +365,7 @@ export default function App() {
             onKingdomSelect={pickKingdom}
             darkMap={darkMap}
             awan={awan}
+            jalur={jalur}
             ringan={hemat}
             onBumi={() => setBumiTerbuka(true)}
           />
@@ -329,6 +406,28 @@ export default function App() {
           />
         )}
 
+        {kelasAktif && (
+          <JalurKelasCard kelas={kelasAktif} eventById={eventById} selectedId={panelId} selesai={selesai} onPick={pickEvent} />
+        )}
+
+        <button
+          type="button"
+          className={"ui-sembunyi-toggle glare-hover" + (uiSembunyi ? " is-aktif" : "")}
+          aria-pressed={uiSembunyi}
+          aria-label={uiSembunyi ? "Tampilkan lagi antarmuka, label, dan jendela" : "Sembunyikan label kerajaan, antarmuka, dan jendela"}
+          title={uiSembunyi ? "Tampilkan antarmuka" : "Sembunyikan label, antarmuka, dan jendela"}
+          onClick={alihUiSembunyi}
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            {uiSembunyi ? (
+              <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>
+            ) : (
+              <><path d="M3 3l18 18" /><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></>
+            )}
+          </svg>
+          <span>{uiSembunyi ? "Tampilkan" : "Sembunyikan"}</span>
+        </button>
+
         {kingdom && (
           <KingdomPanel key={kingdom.id} kerajaan={kingdom} year={year} onClose={() => setKingdomId(null)} />
         )}
@@ -361,6 +460,8 @@ export default function App() {
         onToggleDark={() => setDarkMap((v) => !v)}
         awan={awan}
         onToggleAwan={() => setAwan((v) => !v)}
+        jalur={jalur}
+        onToggleJalur={() => setJalur((v) => !v)}
         onBumi={() => setBumiTerbuka(true)}
       />
     </>

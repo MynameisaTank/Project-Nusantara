@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { KATEGORI } from "../data/era";
@@ -6,6 +6,7 @@ import type { Kerajaan } from "../data/kerajaan";
 import type { SejarahEvent } from "../types";
 import { isUtama } from "../lib/jenis";
 import { kekuatanPadaTahun, opasitasWilayah } from "../lib/kekuasaan";
+import { JALUR_DAGANG, LABEL_JENIS_JALUR, WARNA_JALUR, type JalurDagang } from "../data/jalurDagang";
 import { warnaCerah } from "../lib/warnaCerah";
 import { MODA_LABEL, MODA_SVG } from "../lib/moda";
 import { perjalananDekat } from "../lib/perjalanan";
@@ -32,6 +33,8 @@ interface Props {
   darkMap?: boolean;
   /** awan nyata dari OpenWeatherMap; false = dimatikan lewat tombol */
   awan?: boolean;
+  /** jalur dagang yang aktif pada tahun berjalan */
+  jalur?: boolean;
   /** perangkat lemah: tanpa relief dan animasi ubin, bentuk wilayah lebih sederhana */
   ringan?: boolean;
   /** dipanggil saat tombol bumi ditekan atau peta diperkecil terus-menerus */
@@ -100,6 +103,27 @@ function skalaKekuatan(k: Kerajaan, power: number): number {
   let puncak = 0.01;
   for (const [, v] of k.kekuatan) if (v > puncak) puncak = v;
   return SKALA_MIN + (1 - SKALA_MIN) * Math.sqrt(Math.min(1, power / puncak));
+}
+
+/** Jalur dagang: pane SVG sendiri (bukan kanvas) supaya garis putus-putusnya bisa dianimasikan dengan CSS. */
+function pasangJalur(map: L.Map): { grup: Map<string, L.LayerGroup>; data: JalurDagang[] } {
+  const pane = map.createPane("jalur");
+  pane.style.zIndex = "430";
+  const renderer = L.svg({ pane: "jalur" });
+  const grup = new Map<string, L.LayerGroup>();
+  for (const j of JALUR_DAGANG) {
+    const warna = WARNA_JALUR[j.jenis];
+    const g = L.layerGroup();
+    const tip = `<strong>${j.nama}</strong><br><span class="jalur-tip__jenis">${LABEL_JENIS_JALUR[j.jenis]} · ${j.mulai}–${j.akhir}</span><br>${j.barang}${j.catatan ? `<br><em>${j.catatan}</em>` : ""}`;
+    for (const garis of j.bagian) {
+      g.addLayer(L.polyline(garis, { pane: "jalur", renderer, color: "#fffaf0", weight: 6, opacity: 0.55, interactive: false, className: "jalur-alas" }));
+      const atas = L.polyline(garis, { pane: "jalur", renderer, color: warna, weight: 2.6, opacity: 0.95, dashArray: "7 9", lineCap: "round", className: `jalur-dagang jalur-dagang--${j.jenis}` });
+      atas.bindTooltip(tip, { sticky: true, className: "jalur-tip", direction: "top", offset: L.point(0, -6) });
+      g.addLayer(atas);
+    }
+    grup.set(j.id, g);
+  }
+  return { grup, data: JALUR_DAGANG };
 }
 
 interface TampilWilayah { f: number; op: number; fTerpasang: number }
@@ -229,7 +253,7 @@ function pasangAwan(map: L.Map, hemat: boolean, aktif: () => boolean): { lepas: 
   };
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, ringan = false, onBumi }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -254,6 +278,23 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   const awanRef = useRef(awan);
   awanRef.current = awan;
   const aturAwanRef = useRef<(() => void) | null>(null);
+  const jalurRef = useRef<{ grup: Map<string, L.LayerGroup>; data: JalurDagang[] } | null>(null);
+  const aturJalur = useCallback(() => {
+    const map = mapRef.current;
+    const j = jalurRef.current;
+    if (!map || !j) return;
+    for (const d of j.data) {
+      const g = j.grup.get(d.id);
+      if (!g) continue;
+      const tampak = jalurPropRef.current && tahunRef.current >= d.mulai && tahunRef.current <= d.akhir;
+      if (tampak && !map.hasLayer(g)) g.addTo(map);
+      if (!tampak && map.hasLayer(g)) g.remove();
+    }
+  }, []);
+  const jalurPropRef = useRef(jalur);
+  jalurPropRef.current = jalur;
+  const tahunRef = useRef(year);
+  tahunRef.current = year;
 
   useEffect(() => {
     const el = elRef.current;
@@ -308,6 +349,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
 
     const awanPeta = pasangAwan(map, hemat, () => awanRef.current);
     aturAwanRef.current = awanPeta.atur;
+    jalurRef.current = pasangJalur(map);
+    aturJalur();
 
     const layer = L.layerGroup().addTo(map);
     const markers = new Map<string, L.Marker>();
@@ -340,6 +383,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     const resize = () => map.invalidateSize({ pan: false });
     const timer = window.setTimeout(resize, 150);
     window.addEventListener("resize", resize);
+    // Kontainer bisa berubah ukuran tanpa jendela berubah (mis. timebar disembunyikan).
+    const amatiUkuran = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+    amatiUkuran?.observe(el);
 
     // Memperkecil peta terus-menerus di batas terkecil membuka tampilan bumi 3D.
     let hitungKeluar = 0;
@@ -366,8 +412,10 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       window.clearTimeout(waktuKeluar);
       el.removeEventListener("wheel", kePerkecil);
       window.removeEventListener("resize", resize);
+      amatiUkuran?.disconnect();
       awanPeta.lepas();
       aturAwanRef.current = null;
+      jalurRef.current = null;
       map.remove();
       mapRef.current = null;
       layerRef.current = null;
@@ -682,6 +730,10 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   useEffect(() => {
     aturAwanRef.current?.();
   }, [awan]);
+
+  useEffect(() => {
+    aturJalur();
+  }, [year, jalur, aturJalur]);
 
   return (
     <div

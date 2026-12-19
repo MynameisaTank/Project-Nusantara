@@ -26,6 +26,7 @@ interface Props {
   onChooseEra: (asal?: DOMRect) => void;
   onOpenMateri?: (asal?: DOMRect) => void;
   onOpenKuis?: (asal: DOMRect) => void;
+  onOpenGuru?: (asal?: DOMRect) => void;
   tingkat: Tingkat;
   mode: ModeGrafis;
   terdeteksi: Tingkat;
@@ -63,7 +64,7 @@ function saveShardTotal(value: number) {
   try { window.localStorage.setItem(SHARD_TOTAL_KEY, String(value)); } catch { /* abaikan */ }
 }
 
-export function MainMenu({onChooseEra, onOpenMateri, onOpenKuis, tingkat, mode, terdeteksi, onModeChange, diagnosis}:Props){
+export function MainMenu({onChooseEra, onOpenMateri, onOpenKuis, onOpenGuru, tingkat, mode, terdeteksi, onModeChange, diagnosis}:Props){
   const scrollToJejak = () => {
     const target = document.getElementById("jejak");
     if (!target) return;
@@ -291,6 +292,13 @@ export function MainMenu({onChooseEra, onOpenMateri, onOpenKuis, tingkat, mode, 
             <button type="button" className="menu-bento__fitur" onClick={(e) => onOpenKuis(e.currentTarget.getBoundingClientRect())}>
               <img src={GALERI_MENU_KECIL.kolonial} alt="" loading="lazy" decoding="async" />
               <span className="menu-bento__label">Mode kuis</span>
+            </button>
+          )}
+          {onOpenGuru && (
+            <button type="button" className="menu-bento__fitur menu-bento__fitur--lebar" onClick={(e) => onOpenGuru(e.currentTarget.getBoundingClientRect())}>
+              <img src={GALERI_MENU_KECIL.borobudur} alt="" loading="lazy" decoding="async" />
+              <span className="menu-bento__keterangan">Susun peristiwa pilihan dan bagikan tautannya ke siswa</span>
+              <span className="menu-bento__label">Mode guru</span>
             </button>
           )}
         </div>

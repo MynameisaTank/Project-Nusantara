@@ -1,0 +1,16 @@
+.step-indikator {
+  --si-belum: #efe3cf;
+  --si-aktif: #7a4a26;
+  --si-selesai: #4f7631;
+  --si-teks: #5a4330;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font: 700 10px var(--sans, system-ui, sans-serif);
+}
+.step-indikator__centang { width: 12px; height: 12px; }
+.step-indikator__titik { width: 7px; height: 7px; border-radius: 999px; background: #ffffff; }
+html.ui-dark .step-indikator { --si-belum: #2e2014; --si-teks: #e0cfae; --si-aktif: #c0913f; }

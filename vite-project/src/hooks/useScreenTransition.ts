@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export type Screen = "menu" | "eras" | "game" | "materi" | "kuis";
+export type Screen = "menu" | "eras" | "game" | "materi" | "kuis" | "guru";
 export type CurtainPhase = "idle" | "covering" | "revealing";
 export type CurtainVariant = "default" | "pixel";
 

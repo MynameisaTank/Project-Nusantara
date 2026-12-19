@@ -1,0 +1,30 @@
+/* Diadaptasi dari React Bits "GlareHover" (reactbits.dev, MIT): kilau miring melintas saat kursor di atas tombol.
+   Dipasang sebagai kelas langsung pada tombol supaya tidak perlu membungkus <button> dengan <div>. */
+.glare-hover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --gh-angle: -45deg;
+  --gh-duration: 650ms;
+  --gh-size: 250%;
+  --gh-rgba: rgba(255, 255, 255, 0.55);
+}
+
+.glare-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--gh-angle), hsla(0, 0%, 0%, 0) 60%, var(--gh-rgba) 70%, hsla(0, 0%, 0%, 0), hsla(0, 0%, 0%, 0) 100%);
+  background-size: var(--gh-size) var(--gh-size), 100% 100%;
+  background-repeat: no-repeat;
+  background-position: -100% -100%, 0 0;
+  transition: background-position var(--gh-duration) ease;
+  pointer-events: none;
+}
+
+.glare-hover:hover::before { background-position: 100% 100%, 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glare-hover::before { transition: none; }
+}

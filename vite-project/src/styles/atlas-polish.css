@@ -24,7 +24,14 @@
 
 @media (max-width: 860px) {
   .timebar { grid-template-columns: 1fr !important; }
-  .timebar-transport { grid-column: 1; grid-row: 1; justify-content: center; }
+  /* banyak sakelar (Wilayah, Bumi, Jalur, Awan, Guru, gelap): di layar sempit digeser ke samping, bukan terpotong */
+  .timebar-transport {
+    grid-column: 1; grid-row: 1; justify-content: safe center;
+    min-width: 0; overflow-x: auto; flex-wrap: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .timebar-transport::-webkit-scrollbar { display: none; }
+  .timebar-transport > * { flex: none; }
   .slider-wrap { grid-column: 1; grid-row: 2; }
   .year-badge { top: 8px; padding: 4px 14px 6px; }
   .year-badge .shuffle-parent.year-shuffle, .year-plain { font-size: 30px; }

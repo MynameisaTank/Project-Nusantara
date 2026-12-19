@@ -71,3 +71,41 @@
 @media (prefers-reduced-motion: reduce) {
   .wilayah-kabar { animation: none; transition: none; }
 }
+
+/* Jalur dagang (lihat pasangJalur di MapView): garis putus-putus yang mengalir */
+.jalur-dagang {
+  animation: jalur-alir 1.4s linear infinite;
+  cursor: help;
+}
+
+@keyframes jalur-alir {
+  to { stroke-dashoffset: -32; }
+}
+
+html.grafis-ringan .jalur-dagang { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jalur-dagang { animation: none; }
+}
+
+/* peta gelap: garis dibuat lebih terang supaya terbaca di atas laut gelap */
+#map.map-dark .jalur-alas { stroke: #1a120b; }
+#map.map-dark .jalur-dagang--umum { stroke: #e6a86a; }
+#map.map-dark .jalur-dagang--rempah { stroke: #f2c46d; }
+#map.map-dark .jalur-dagang--kolonial { stroke: #f08a76; }
+#map.map-dark .jalur-dagang--modern { stroke: #8cc3e0; }
+
+.leaflet-tooltip.jalur-tip {
+  max-width: 260px;
+  white-space: normal;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid #dac8ad;
+  background: #fffaf2;
+  color: #2c1d12;
+  font: 12px/1.4 var(--sans, system-ui, sans-serif);
+  box-shadow: 0 6px 18px rgba(60, 38, 20, 0.18);
+}
+
+.leaflet-tooltip.jalur-tip strong { font-weight: 700; }
+.jalur-tip__jenis { color: #85705a; font-size: 11px; }
