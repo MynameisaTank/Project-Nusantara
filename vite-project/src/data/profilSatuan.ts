@@ -1,6 +1,7 @@
 import type { PihakPasukan } from "../types";
 import { PROFIL_SATUAN_A } from "./profilSatuanA";
 import { PROFIL_SATUAN_B } from "./profilSatuanB";
+import { PROFIL_UDARA } from "./profilUdara";
 
 export interface ProfilSatuan {
   /** id TOKOH_MILITER, atau nama bebas bila tokohnya belum punya profil */
@@ -45,4 +46,4 @@ export interface Pertempuran {
   catatan?: string;
 }
 
-export const PROFIL_SATUAN: Record<string, ProfilSatuan> = { ...PROFIL_SATUAN_A, ...PROFIL_SATUAN_B };
+export const PROFIL_SATUAN: Record<string, ProfilSatuan> = { ...PROFIL_SATUAN_A, ...PROFIL_SATUAN_B, ...PROFIL_UDARA };

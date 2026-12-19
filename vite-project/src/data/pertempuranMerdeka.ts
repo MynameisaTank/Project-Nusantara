@@ -19,7 +19,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "Force Z berlayar tanpa pengawalan pesawat untuk mencegat pendaratan Jepang. Pesawat-pesawat torpedo Jepang dari Indocina menenggelamkan kedua kapal besar itu dalam dua jam.",
     hasil: "Kemenangan Jepang. Untuk pertama kalinya kapal tempur yang sedang berlayar ditenggelamkan oleh pesawat saja.",
     sisi: [
-      { nama: "Jepang", pihak: "jepang", satuan: [], korban: { tewas: 18 } },
+      { nama: "Jepang", pihak: "jepang", satuan: ["jp-genzan"], korban: { tewas: 18 } },
       { nama: "Inggris", pihak: "inggris", satuan: ["uk-forcez"], korban: { tewas: 840 } },
     ] },
 
@@ -77,7 +77,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Jepang merebut kota, tetapi kilangnya sudah dihancurkan para pembela.",
     sisi: [
       { nama: "Jepang", pihak: "jepang", satuan: ["jp-sakaguchi"], korban: {} },
-      { nama: "KNIL dan AS", pihak: "belanda", satuan: ["nl-balikpapan", "us-desdiv59"], korban: {} },
+      { nama: "KNIL dan AS", pihak: "belanda", satuan: ["nl-balikpapan", "us-desdiv59", "ml-knil", "us-19bg"], korban: {} },
     ],
     catatan: "Jepang kehilangan empat kapal angkut dan satu kapal patroli dalam serangan kapal perusak AS." },
 
@@ -110,7 +110,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "Pasukan payung Jepang diterjunkan di lapangan terbang Pangkalan Benteng dan kilang Pladju, lalu Divisi 38 menyusuri Sungai Musi.",
     hasil: "Kemenangan Jepang. Kilang Pladju sebagian besar jatuh utuh, sumber minyak penting bagi Jepang.",
     sisi: [
-      { nama: "Jepang", pihak: "jepang", satuan: ["jp-payung", "jp-div38"], korban: {} },
+      { nama: "Jepang", pihak: "jepang", satuan: ["jp-payung", "jp-div38", "jp-air-palembang"], korban: {} },
       { nama: "KNIL dan Inggris", pihak: "belanda", satuan: ["nl-palembang"], korban: {} },
     ] },
 
@@ -119,7 +119,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Kemenangan Jepang. Sekutu kehilangan kapal perusak Belanda Piet Hein.",
     sisi: [
       { nama: "Jepang", pihak: "jepang", satuan: ["jp-kanemura"], korban: {} },
-      { nama: "Sekutu", pihak: "belanda", satuan: ["nl-doorman"], korban: {} },
+      { nama: "Sekutu", pihak: "belanda", satuan: ["nl-doorman", "us-19bg"], korban: {} },
     ] },
 
   { id: "p-timor42", nama: "Pertempuran Timor", bentrok: ["b-kupang", "b-dili", "b-usapa"],
@@ -144,7 +144,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Armada Sekutu mundur ke Cilacap.",
     sisi: [
       { nama: "Sekutu", pihak: "belanda", satuan: ["nl-doorman"], korban: { tewas: [60, 70] } },
-      { nama: "Jepang", pihak: "jepang", satuan: [], korban: {} },
+      { nama: "Jepang", pihak: "jepang", satuan: ["jp-air-kendari"], korban: {} },
     ] },
 
   { id: "p-lautjawa", nama: "Pertempuran Laut Jawa", bentrok: ["b-lautjawa", "b-selatsunda", "b-lautjawa2"],
@@ -170,7 +170,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Kemenangan Jepang; berakhirnya kekuasaan Belanda yang berlangsung lebih dari tiga abad.",
     sisi: [
       { nama: "Jepang (Tentara ke-16)", pihak: "jepang", satuan: ["jp-div2", "jp-div2-batavia", "jp-shoji", "jp-div48", "jp-div48-malang", "jp-sakaguchi"], korban: { tewas: [250, 700] } },
-      { nama: "KNIL dan Sekutu", pihak: "belanda", satuan: ["nl-div1", "nl-bandung", "nl-div2", "nl-div3", "au-blackforce", "us-131"], korban: { tewas: [1000, 2000], tertawan: [80000, 93000] } },
+      { nama: "KNIL dan Sekutu", pihak: "belanda", satuan: ["nl-div1", "nl-bandung", "nl-div2", "nl-div3", "au-blackforce", "us-131", "ml-knil"], korban: { tewas: [1000, 2000], tertawan: [80000, 93000] } },
     ],
     catatan: "Angka tawanan mencakup sekitar 66.000–80.000 prajurit KNIL dan sekitar 5.000 prajurit Inggris, Australia, dan AS di Jawa. Banyak prajurit KNIL pribumi dibebaskan Jepang tidak lama kemudian." },
 
@@ -198,12 +198,12 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
       { nama: "Jepang", pihak: "jepang", satuan: [], korban: {} },
     ] },
 
-  { id: "p-hollandia", nama: "Pertempuran Hollandia", bentrok: ["b-tanahmerah", "b-humboldt", "b-sentani"],
+  { id: "p-hollandia", nama: "Pertempuran Hollandia", bentrok: ["b-tanahmerah", "b-humboldt", "b-sentani", "b-hollandia-udara"],
     tentang: "Operasi Reckless: dua divisi AS mendarat di Teluk Tanahmerah dan Teluk Humboldt pada 22 April 1944, melewati pangkalan Jepang di Wewak. Garnisun Hollandia yang kebanyakan pasukan pendukung tidak siap bertempur.",
     hasil: "Kemenangan Sekutu; Hollandia menjadi pangkalan besar MacArthur.",
     sisi: [
-      { nama: "Amerika Serikat", pihak: "amerika", satuan: ["us-div24", "us-div41", "us-tf58", "us-armada7"], korban: { tewas: [124, 160] } },
-      { nama: "Jepang", pihak: "jepang", satuan: ["jp-hollandia"], korban: { tewas: [3300, 5000], tertawan: [600, 650] } },
+      { nama: "Amerika Serikat", pihak: "amerika", satuan: ["us-div24", "us-div41", "us-tf58", "us-armada7", "us-5af"], korban: { tewas: [124, 160] } },
+      { nama: "Jepang", pihak: "jepang", satuan: ["jp-hollandia", "jp-air6"], korban: { tewas: [3300, 5000], tertawan: [600, 650] } },
     ],
     catatan: "Ribuan prajurit Jepang lain tewas kelaparan dan sakit saat mundur melalui hutan ke Sarmi." },
 
@@ -219,7 +219,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "Divisi 41 AS mendarat di Bosnek pada 27 Mei 1944 untuk merebut tiga lapangan terbang. Kolonel Kuzume tidak mempertahankan pantai, tetapi menunggu di gua-gua karang di atas jalan pantai. Pertempuran yang diperkirakan singkat berlangsung lebih dari dua bulan.",
     hasil: "Kemenangan Sekutu, tetapi jauh lebih lambat dan mahal dari rencana. Taktik gua Biak kemudian diterapkan Jepang di Peleliu dan Iwo Jima.",
     sisi: [
-      { nama: "Amerika Serikat", pihak: "amerika", satuan: ["us-162", "us-186", "us-163", "us-armada7"], korban: { tewas: [400, 475] } },
+      { nama: "Amerika Serikat", pihak: "amerika", satuan: ["us-162", "us-186", "us-163", "us-armada7", "us-5af"], korban: { tewas: [400, 475] } },
       { nama: "Jepang", pihak: "jepang", satuan: ["jp-biak", "jp-biak-tank", "jp-ibdi", "jp-kon"], korban: { tewas: [6100, 6200], tertawan: 460 } },
     ],
     catatan: "Lebih dari 2.000 prajurit AS terluka dan ribuan lainnya sakit. Sekitar 360 pekerja Formosa juga ditawan." },
@@ -279,7 +279,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Inggris menguasai kota, tetapi perlawanan sengit meyakinkan Inggris bahwa Republik didukung rakyat. Tanggal 10 November diperingati sebagai Hari Pahlawan.",
     sisi: [
       { nama: "Indonesia", pihak: "indonesia", satuan: ["sby-tkr", "sby-pri", "sby-bpri", "sby-polisi", "sby-trip", "sby-hizbullah", "sby-tkrlaut"], korban: { tewas: [6300, 15000] } },
-      { nama: "Inggris-India", pihak: "inggris", satuan: ["sby-6mahratta", "sby-4mahratta", "sby-rajputana", "sby-brigade9", "sby-brigade123", "sby-tank", "sby-kapal"], korban: { tewas: 295 } },
+      { nama: "Inggris-India", pihak: "inggris", satuan: ["sby-6mahratta", "sby-4mahratta", "sby-rajputana", "sby-brigade9", "sby-brigade123", "sby-tank", "sby-kapal", "raf-jawa"], korban: { tewas: 295 } },
     ],
     catatan: "Sekitar 200.000 warga mengungsi. Korban Inggris-India dari sumber yang berbeda berkisar 600–2.000 orang (tewas, luka, dan hilang)." },
 
@@ -288,7 +288,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Kemenangan Indonesia: Sekutu mundur ke Semarang pada 15 Desember. Tanggal ini diperingati sebagai Hari Juang Kartika.",
     sisi: [
       { nama: "Indonesia (TKR)", pihak: "indonesia", satuan: ["amb-kedu", "amb-banyumas", "amb-isdiman", "amb-yogya", "amb-salatiga"], korban: {} },
-      { nama: "Sekutu dan NICA", pihak: "inggris", satuan: ["amb-310gr", "amb-sekutu"], korban: {} },
+      { nama: "Sekutu dan NICA", pihak: "inggris", satuan: ["amb-310gr", "amb-sekutu", "raf-jawa"], korban: {} },
     ],
     catatan: "Jumlah korban kedua pihak tidak tercatat dengan baik. Letkol Isdiman gugur di Jambu pada 26 November 1945." },
 
@@ -352,6 +352,15 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
       { nama: "Belanda", pihak: "belanda", satuan: ["nl-banckert"], korban: {} },
     ] },
 
+  { id: "p-29juli47", nama: "Serangan Udara 29 Juli 1947", bentrok: ["b-29juli47", "b-vtcla"],
+    tentang: "Sebelum subuh 29 Juli 1947, tiga pesawat tua AURI dari Maguwo membom tangsi Belanda di Semarang, Salatiga, dan Ambarawa sebagai balasan atas Agresi Militer I. Sore harinya, pesawat pemburu Belanda menembak jatuh Dakota VT-CLA yang membawa obat-obatan Palang Merah di Ngoto, Bantul.",
+    hasil: "Serangan udara pertama AURI berhasil dan semua pesawat kembali. Gugurnya Adisutjipto, Abdulrahman Saleh, dan Adisumarmo dalam VT-CLA diperingati sebagai Hari Bakti TNI AU.",
+    sisi: [
+      { nama: "Indonesia (AURI)", pihak: "indonesia", satuan: ["auri-29juli", "vt-cla"], korban: { tewas: 8 } },
+      { nama: "Belanda (ML-KNIL)", pihak: "belanda", satuan: ["ml-knil-47"], korban: {} },
+    ],
+    catatan: "Delapan orang tewas di VT-CLA, termasuk pilot Australia Alexander Noel Constantine dan istrinya; satu penumpang selamat. Kerusakan akibat bom AURI tidak tercatat pasti." },
+
   { id: "p-product", nama: "Agresi Militer I (Operatie Product)", bentrok: ["b-product"],
     tentang: "Belanda menyerang wilayah Republik pada 21 Juli 1947 untuk merebut perkebunan, tambang, dan pelabuhan di Jawa dan Sumatra.",
     hasil: "Belanda menguasai daerah-daerah ekonomi penting, tetapi tekanan PBB memaksa gencatan senjata pada 4 Agustus 1947.",
@@ -364,7 +373,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "Pasukan payung KST merebut lapangan terbang Maguwo pada pagi 19 Desember 1948, lalu Brigade T diterbangkan untuk menduduki Yogyakarta. Soekarno, Hatta, dan para menteri ditawan.",
     hasil: "Belanda menduduki ibu kota Republik, tetapi Soedirman memimpin gerilya dan PDRI dibentuk di Sumatra.",
     sisi: [
-      { nama: "Belanda", pihak: "belanda", satuan: ["nl-kraai"], korban: {} },
+      { nama: "Belanda", pihak: "belanda", satuan: ["nl-kraai", "nl-dakota-kraai", "ml-knil-47"], korban: {} },
       { nama: "Indonesia", pihak: "indonesia", satuan: ["id-soedirman"], korban: {} },
     ] },
 
@@ -373,7 +382,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "TNI mundur sesuai rencana ketika bantuan Belanda tiba dari Magelang. Serangan ini membuktikan kepada dunia bahwa Republik dan TNI masih ada, memperkuat posisi Indonesia di PBB.",
     sisi: [
       { nama: "Indonesia (Wehrkreise III)", pihak: "indonesia", satuan: ["id-su1maret", "su-barat", "su-selatan", "su-utara", "su-kota"], korban: { tewas: 300 } },
-      { nama: "Belanda", pihak: "belanda", satuan: ["su-magelang"], korban: { tewas: 6 } },
+      { nama: "Belanda", pihak: "belanda", satuan: ["su-magelang", "ml-knil-47"], korban: { tewas: 6 } },
     ],
     catatan: "Angka dari sumber Belanda. Selain itu sekitar 53 polisi Indonesia gugur; sumber Indonesia menyebut korban Belanda jauh lebih besar." },
 
@@ -415,7 +424,7 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "Pemerintah pusat melancarkan operasi gabungan yang cepat: Operasi Tegas di Pekanbaru, Operasi 17 Agustus di Padang dan Bukittinggi, dan Operasi Sapta Marga di Tapanuli. Kota-kota PRRI jatuh dalam beberapa pekan.",
     hasil: "Kemenangan pemerintah pusat; PRRI bergerilya sampai menyerah pada 1961.",
     sisi: [
-      { nama: "Pemerintah pusat (APRI)", pihak: "indonesia", satuan: ["op-tegas", "op-17agustus", "op-17agustus-payung", "op-17agustus-kko", "op-saptamarga", "alri-17agustus"], korban: {} },
+      { nama: "Pemerintah pusat (APRI)", pihak: "indonesia", satuan: ["op-tegas", "op-17agustus", "op-17agustus-payung", "op-17agustus-kko", "op-saptamarga", "alri-17agustus", "auri-barat", "auri-tegas"], korban: {} },
       { nama: "PRRI", pihak: "pemberontak", satuan: ["prri-banteng", "prri-tapanuli"], korban: {} },
     ],
     catatan: "Korban operasi PRRI dan Permesta sering dihitung bersama; ribuan prajurit dan warga sipil tewas sampai 1961." },
@@ -424,8 +433,8 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "AURI membom Manado, lalu pasukan pusat merebut Donggala, Palu, Gorontalo, Morotai, dan Manado. Penembakan jatuh pesawat B-26 Allen Pope di Ambon membuktikan keterlibatan CIA dan membuat AS menghentikan bantuannya.",
     hasil: "Kemenangan pemerintah pusat; Permesta bergerilya di Minahasa sampai 1961.",
     sisi: [
-      { nama: "Pemerintah pusat (APRI)", pihak: "indonesia", satuan: ["op-merdeka", "op-mena", "alri-merdeka"], korban: {} },
-      { nama: "Permesta", pihak: "pemberontak", satuan: ["permesta", "permesta-morotai"], korban: { tertawan: 1 } },
+      { nama: "Pemerintah pusat (APRI)", pihak: "indonesia", satuan: ["op-merdeka", "op-mena", "alri-merdeka", "auri-timur"], korban: {} },
+      { nama: "Permesta", pihak: "pemberontak", satuan: ["permesta", "permesta-morotai", "aurev", "pope-b26"], korban: { tertawan: 1 } },
     ],
     catatan: "Tawanan yang tercatat adalah pilot AS Allen Pope, yang kemudian dibebaskan pada 1962." },
 
@@ -434,15 +443,15 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     hasil: "Kemenangan Belanda, tetapi peristiwa ini mendorong Indonesia meningkatkan operasi Trikora.",
     sisi: [
       { nama: "Indonesia", pihak: "indonesia", satuan: ["kri-macantutul", "kri-mtb"], korban: { tewas: 25, tertawan: [51, 55] } },
-      { nama: "Belanda", pihak: "belanda", satuan: ["nl-kapal-ng"], korban: { tewas: 0 } },
+      { nama: "Belanda", pihak: "belanda", satuan: ["nl-kapal-ng", "nl-neptune"], korban: { tewas: 0 } },
     ] },
 
   { id: "p-trikora", nama: "Infiltrasi Trikora", bentrok: ["b-fakfak", "b-sorong", "b-kaimana", "b-merauke", "b-tjakra", "b-gencatan62", "b-untea", "b-irianri"],
     tentang: "Komando Mandala menerjunkan dan mendaratkan ratusan prajurit di Irian Barat untuk membuka front gerilya, sambil menyiapkan serbuan besar Jayawijaya. Tekanan militer dan diplomatik AS mendorong Belanda menandatangani Persetujuan New York pada 15 Agustus 1962.",
     hasil: "Irian Barat diserahkan kepada UNTEA pada 1 Oktober 1962 lalu kepada Indonesia pada 1 Mei 1963.",
     sisi: [
-      { nama: "Indonesia (Komando Mandala)", pihak: "indonesia", satuan: ["mandala", "op-banteng-fakfak", "op-banteng-kaimana", "op-serigala", "op-naga", "alri-tjakra", "jayawijaya", "id-untea"], korban: { tewas: [94, 216], tertawan: [296, 300] } },
-      { nama: "Belanda", pihak: "belanda", satuan: ["nl-marinir-ng", "nl-pvk", "nl-kapal-ng"], korban: { tewas: [9, 10] } },
+      { nama: "Indonesia (Komando Mandala)", pihak: "indonesia", satuan: ["mandala", "op-banteng-fakfak", "op-banteng-kaimana", "op-serigala", "op-naga", "alri-tjakra", "jayawijaya", "id-untea", "auri-naga", "auri-tu16"], korban: { tewas: [94, 216], tertawan: [296, 300] } },
+      { nama: "Belanda", pihak: "belanda", satuan: ["nl-marinir-ng", "nl-pvk", "nl-kapal-ng", "nl-hunter"], korban: { tewas: [9, 10] } },
     ],
     catatan: "Angka korban Indonesia mencakup pasukan infiltrasi yang gugur di hutan; sumber berbeda-beda." },
 
@@ -467,8 +476,8 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
     tentang: "Indonesia mendaratkan pasukan di Pontian dan menerjunkan pasukan payung di Labis, Johor, pada Agustus–September 1964. Dua marinir KKO meledakkan MacDonald House di Singapura pada Maret 1965.",
     hasil: "Hampir semua penyusup tertangkap atau tewas. Malaysia membawa masalah ini ke Dewan Keamanan PBB.",
     sisi: [
-      { nama: "Indonesia", pihak: "indonesia", satuan: ["inf-pontian", "inf-labis", "alri-riau"], korban: {} },
-      { nama: "Persemakmuran dan Malaysia", pihak: "malaysia", satuan: ["nz-1rnzir", "uk-selat-singapura", "uk-victorious"], korban: {} },
+      { nama: "Indonesia", pihak: "indonesia", satuan: ["inf-pontian", "inf-labis", "alri-riau", "auri-labis"], korban: {} },
+      { nama: "Persemakmuran dan Malaysia", pihak: "malaysia", satuan: ["nz-1rnzir", "uk-selat-singapura", "uk-victorious", "raf-tengah", "raf-vbomber"], korban: {} },
     ],
     catatan: "Bom MacDonald House menewaskan 3 warga sipil. Dua pelakunya, Usman dan Harun, tertangkap dan dihukum mati di Singapura pada 1968." },
 

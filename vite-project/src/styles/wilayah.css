@@ -174,3 +174,6 @@ html.grafis-ringan .bentrok__ikon { animation: none; }
 .pasukan--klik .pasukan__simbol, .pasukan--klik .pasukan__nama, .pasukan--klik .pasukan__bendera { pointer-events: auto; cursor: pointer; }
 .pasukan--klik:hover .pasukan__simbol { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 1px 3px rgba(0, 0, 0, .6)); }
 .bentrok--klik .bentrok__ikon, .bentrok--klik .bentrok__nama { pointer-events: auto; cursor: pointer; }
+
+/* angkatan udara: bayangan jatuh lebih jauh supaya tampak melayang */
+.pasukan--udara .pasukan__simbol { filter: drop-shadow(3px 6px 2px rgba(0, 0, 0, .32)); }

@@ -43,6 +43,7 @@ const NAMA_JENIS: Record<string, string> = {
   infanteri: "Infanteri", "lintas-udara": "Lintas udara", marinir: "Marinir", artileri: "Artileri", komando: "Komando", laskar: "Laskar",
   zeni: "Zeni", "lapis-baja": "Lapis baja", kavaleri: "Kavaleri", kapal: "Kapal perang", "kapal-induk": "Kapal induk",
   "kapal-selam": "Kapal selam", "kapal-angkut": "Kapal angkut dan pendarat",
+  "pesawat-pemburu": "Pesawat pemburu", "pesawat-pembom": "Pesawat pembom", "pesawat-angkut": "Pesawat angkut", "pesawat-intai": "Pesawat intai",
 };
 const NAMA_AKHIR: Record<string, string> = {
   keluar: "Meninggalkan wilayah peta", menyerah: "Menyerah", hancur: "Hancur", bergabung: "Melebur ke satuan lain",
@@ -175,19 +176,20 @@ function SatuanView({ p, year, onTokoh, onPilih }: { p: Pasukan; year: number; o
   const k = keadaanPasukan(p, year);
   const awal = p.titik[0]?.[0], akhir = p.titik[p.titik.length - 1]?.[0];
   const laut = p.jenis?.startsWith("kapal");
+  const udara = p.jenis?.startsWith("pesawat");
   const daftar = PERTEMPURAN_MERDEKA.filter((g) => g.sisi.some((s) => s.satuan.includes(p.id)));
-  const jenis = [p.eselon ? NAMA_ESELON[p.eselon] : laut ? "Gugus kapal" : "", NAMA_JENIS[p.jenis ?? "infanteri"]].filter(Boolean).join(" · ");
+  const jenis = [p.eselon ? NAMA_ESELON[p.eselon] : laut ? "Gugus kapal" : udara ? (Math.max(0, ...p.titik.map((x) => x[3] ?? 0)) > 1 ? "Kelompok pesawat" : "") : "", NAMA_JENIS[p.jenis ?? "infanteri"]].filter(Boolean).join(" · ");
   return (
     <>
       <section>
         <p className="kingdom-stat"><span>Jenis</span><strong>{jenis}</strong></p>
         {k?.jumlah !== undefined && (
-          <p className="kingdom-stat"><span>Kekuatan sekarang</span><strong>± {angka.format(Math.round(k.jumlah))}{laut ? " kapal" : " orang"}</strong></p>
+          <p className="kingdom-stat"><span>Kekuatan sekarang</span><strong>± {angka.format(Math.round(k.jumlah))}{laut ? " kapal" : udara ? " pesawat" : " orang"}</strong></p>
         )}
         {awal !== undefined && akhir !== undefined && (
           <p className="kingdom-stat"><span>Di peta</span><strong>{labelWaktu(awal, true)} – {labelWaktu(akhir, true)}</strong></p>
         )}
-        {p.akhir && <p className="kingdom-stat"><span>Akhir</span><strong>{laut && p.akhir === "hancur" ? "Tenggelam" : NAMA_AKHIR[p.akhir]}</strong></p>}
+        {p.akhir && <p className="kingdom-stat"><span>Akhir</span><strong>{laut && p.akhir === "hancur" ? "Tenggelam" : udara && p.akhir === "hancur" && Math.max(0, ...p.titik.map((x) => x[3] ?? 0)) <= 1 ? "Ditembak jatuh" : NAMA_AKHIR[p.akhir]}</strong></p>}
       </section>
 
       {(prof?.komandan || prof?.atasan || prof?.tokohLain?.length) && (

@@ -11,6 +11,7 @@
  */
 import type { Bentrok, Pasukan } from "../types";
 import { bln, tgl } from "../lib/waktu";
+import { BENTROK_UDARA, PASUKAN_UDARA } from "./udaraMerdeka";
 
 export const PASUKAN_MERDEKA: Pasukan[] = [
   // ——— Perang kolonial awal abad ke-20 ———
@@ -628,6 +629,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "slo-nl", nama: "Garnisun Belanda di Surakarta", satuan: "Garnisun Surakarta", pihak: "belanda", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
     [tgl(1948, 12, 19), -6.99, 110.42], [tgl(1948, 12, 20), -7.33, 110.5], [tgl(1948, 12, 20.6), -7.53, 110.6], [tgl(1948, 12, 21), -7.57, 110.82], [tgl(1949, 8, 7), -7.57, 110.82], [tgl(1949, 8, 11), -7.57, 110.82], [tgl(1949, 12, 12), -7.57, 110.82], [tgl(1949, 12, 15), -6.99, 110.42],
     [bln(1950, 2), -6.99, 110.42], [tgl(1950, 2, 15), -5.0, 108.0], [tgl(1950, 3, 1), -3.0, 95.0]] },
+  ...PASUKAN_UDARA,
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -799,4 +801,5 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   { id: "b-su-mundur", waktu: tgl(1949, 3, 1.5), lat: -7.77, lng: 110.36, nama: "Bantuan Belanda dari Magelang tiba; TNI mundur" },
   { id: "b-solo49", waktu: tgl(1949, 8, 7), lat: -7.57, lng: 110.82, nama: "Serangan Umum Empat Hari di Surakarta", lama: 4 / 372 },
   { id: "b-solo-gencatan", waktu: tgl(1949, 8, 11), lat: -7.57, lng: 110.82, nama: "Gencatan senjata berlaku di Surakarta" },
+  ...BENTROK_UDARA,
 ];

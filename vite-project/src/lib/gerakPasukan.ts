@@ -143,11 +143,18 @@ const ISI_SIMBOL: Record<JenisSatuan, string> = {
   "kapal-induk": `<text class="isi" x="14" y="12" text-anchor="middle">CV</text>`,
   "kapal-selam": `<text class="isi" x="14" y="11" text-anchor="middle">SS</text>`,
   "kapal-angkut": `<text class="isi" x="14" y="12" text-anchor="middle">LS</text>`,
+  // udara (APP-6): bingkai kubah terbuka di bawah, huruf peran pesawat di dalamnya
+  "pesawat-pemburu": `<text class="isi" x="14" y="14" text-anchor="middle">F</text>`,
+  "pesawat-pembom": `<text class="isi" x="14" y="14" text-anchor="middle">B</text>`,
+  "pesawat-angkut": `<text class="isi" x="14" y="14" text-anchor="middle">C</text>`,
+  "pesawat-intai": `<text class="isi" x="14" y="14" text-anchor="middle">R</text>`,
 };
 const ESELON: Record<EselonSatuan, string> = { tentara: "XXXX", korps: "XXX", divisi: "XX", brigade: "X", resimen: "III", batalion: "II", kompi: "I", peleton: "•••" };
 
 const bingkaiSatuan = (jenis: JenisSatuan) =>
-  jenis === "kapal-selam"
+  jenis.startsWith("pesawat")
+    ? `<path class="bingkai" d="M3.5 17v-6.5a10.5 9.5 0 0 1 21 0V17"/>`
+    : jenis === "kapal-selam"
     ? `<path class="bingkai" d="M5 2v6a9 8.5 0 0 0 18 0V2"/>`
     : jenis.startsWith("kapal")
       ? `<circle class="bingkai" cx="14" cy="9" r="8"/>`
@@ -166,6 +173,27 @@ interface PasukanSiap {
   sembunyi: boolean;
   /** sedang ditandai menyerah/hancur */
   usai: boolean;
+  /** jejak terbang pesawat dari titik lepas landas terakhir */
+  jejak: L.Polyline | null;
+}
+
+/** Warna jejak terbang (peta digambar di kanvas, jadi warnanya diatur langsung, bukan lewat CSS). */
+const WARNA_JEJAK: Record<PihakPasukan, string> = {
+  jepang: "#8f1d2c", belanda: "#a4520f", indonesia: "#b3121f", inggris: "#47398a", amerika: "#1f4479",
+  australia: "#2c6537", malaysia: "#1b2a78", pbb: "#2c6fb5", pemberontak: "#5a4a2a",
+};
+
+/**
+ * Titik lepas landas ruas yang sedang atau baru saja ditempuh pesawat (ruas yang berakhir tepat pada t ikut dihitung,
+ * supaya saat waktu berhenti di hari serangan jejak dari pangkalan ke sasaran tetap terlihat); null kalau diam di pangkalan.
+ */
+function ruasTerbang(p: Pasukan, t: number): [number, number] | null {
+  const ttk = p.titik;
+  for (let i = 0; i < ttk.length - 1; i++) {
+    const a = ttk[i]!, b = ttk[i + 1]!;
+    if (t > a[0] + 1e-9 && t <= b[0] + 1e-9) return a[1] === b[1] && a[2] === b[2] ? null : [a[1], a[2]];
+  }
+  return null;
 }
 
 /** Lama penanda satuan yang menyerah atau hancur tetap tampil (tahun). */
@@ -173,8 +201,14 @@ const LAMA_AKHIR = 5 / 372;
 const KATA_AKHIR = { menyerah: "menyerah", hancur: "hancur" } as const;
 /** Kapal: jumlahnya jumlah kapal, dan kapal yang hancur disebut tenggelam. */
 export const satuanLaut = (p: Pasukan) => p.jenis?.startsWith("kapal") ?? false;
-const kataAkhir = (p: Pasukan & { akhir: "menyerah" | "hancur" }) => (p.akhir === "hancur" && satuanLaut(p) ? "tenggelam" : KATA_AKHIR[p.akhir]);
-const teksAngka = (p: Pasukan, n: number) => formatAngka.format(n) + (satuanLaut(p) ? " kpl" : "");
+/** Pesawat: jumlahnya jumlah pesawat; pesawat tunggal yang hancur disebut ditembak jatuh. */
+export const satuanUdara = (p: Pasukan) => p.jenis?.startsWith("pesawat") ?? false;
+const jumlahMaks = (p: Pasukan) => Math.max(0, ...p.titik.map((x) => x[3] ?? 0));
+const kataAkhir = (p: Pasukan & { akhir: "menyerah" | "hancur" }) =>
+  p.akhir === "hancur" && satuanLaut(p) ? "tenggelam"
+  : p.akhir === "hancur" && satuanUdara(p) && jumlahMaks(p) <= 1 ? "ditembak jatuh"
+  : KATA_AKHIR[p.akhir];
+const teksAngka = (p: Pasukan, n: number) => formatAngka.format(n) + (satuanLaut(p) ? " kpl" : satuanUdara(p) ? " pswt" : "");
 const akhirDitandai = (p: Pasukan): p is Pasukan & { akhir: "menyerah" | "hancur" } => p.akhir === "menyerah" || p.akhir === "hancur";
 
 type Kotak = [number, number, number, number]; // x1, y1, x2, y2 (piksel kontainer)
@@ -210,7 +244,7 @@ export function buatLapisanGerak(
 ): LapisanGerak {
   const grup = L.layerGroup();
   const daftarSapuan = sapuan.map(siapkanSapuan);
-  const daftarPasukan: PasukanSiap[] = pasukan.map((p) => ({ p, m: null, angka: null, tampilAngka: -1, sembunyi: false, usai: false }));
+  const daftarPasukan: PasukanSiap[] = pasukan.map((p) => ({ p, m: null, angka: null, tampilAngka: -1, sembunyi: false, usai: false, jejak: null }));
   // satuan yang menyerah/hancur ikut dikabarkan seperti pertempuran
   const kabarAkhir = pasukan.filter(akhirDitandai).flatMap((p) => {
     const ujung = p.titik[p.titik.length - 1];
@@ -292,6 +326,13 @@ export function buatLapisanGerak(
         const ujung = d.p.titik[d.p.titik.length - 1];
         if (ujung && t > ujung[0] && t <= ujung[0] + LAMA_AKHIR) { k = { lat: ujung[1], lng: ujung[2] }; usai = true; }
       }
+      const udara = satuanUdara(d.p);
+      const dari = udara && k && !usai ? ruasTerbang(d.p, t) : null;
+      if (dari && k) {
+        const garis: L.LatLngExpression[] = [dari, [k.lat, k.lng]];
+        if (d.jejak) d.jejak.setLatLngs(garis);
+        else { d.jejak = L.polyline(garis, { color: WARNA_JEJAK[d.p.pihak], opacity: 0.85, weight: 2, dashArray: "3 6", lineCap: "round", interactive: false }); grup.addLayer(d.jejak); }
+      } else if (d.jejak) { grup.removeLayer(d.jejak); d.jejak = null; }
       if (!k) {
         if (d.m) { grup.removeLayer(d.m); d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; d.usai = false; }
         continue;
@@ -302,7 +343,7 @@ export function buatLapisanGerak(
           icon: L.divIcon({
             className: "pasukan-shell",
             html:
-              `<span class="pasukan pasukan--${d.p.pihak}${onPilih ? " pasukan--klik" : ""}" title="${SAMA(d.p.nama)}">` +
+              `<span class="pasukan pasukan--${d.p.pihak}${udara ? " pasukan--udara" : ""}${onPilih ? " pasukan--klik" : ""}" title="${SAMA(d.p.nama)}">` +
               `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
               `${bendera ? `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${bendera}</svg>` : ""}` +
               `${d.p.eselon ? `<em class="pasukan__eselon">${ESELON[d.p.eselon]}</em>` : ""}</span>` +
@@ -312,7 +353,7 @@ export function buatLapisanGerak(
           }),
           interactive: !!onPilih,
           keyboard: false,
-          zIndexOffset: 500,
+          zIndexOffset: udara ? 700 : 500,
         });
         if (onPilih) { const id = d.p.id; d.m.on("click", () => onPilih("satuan", id)); }
         grup.addLayer(d.m);
@@ -406,7 +447,7 @@ export function buatLapisanGerak(
         grup.remove();
         grup.clearLayers();
         for (const d of daftarSapuan) d.poly = null;
-        for (const d of daftarPasukan) { d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; d.usai = false; }
+        for (const d of daftarPasukan) { d.m = null; d.angka = null; d.tampilAngka = -1; d.sembunyi = false; d.usai = false; d.jejak = null; }
         for (const d of daftarBentrok) { d.m = null; d.sembunyi = false; }
       }
     },
