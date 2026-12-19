@@ -138,15 +138,22 @@ const ISI_SIMBOL: Record<JenisSatuan, string> = {
   zeni: `<path class="tanda" d="M7.5 12.5v-7h13v7M14 5.5v7"/>`,
   "lapis-baja": `<rect class="tanda" x="5.5" y="4.5" width="17" height="9" rx="4.5"/>`,
   kavaleri: `<path class="tanda" d="M1 17L27 1"/>`,
-  kapal: `<path class="isi" d="M5 9h18l-3.5 4.5h-11z"/><path class="tanda" d="M14 4.5V9M11 6.5h6"/>`,
-  "kapal-induk": `<path class="isi" d="M4 8h20l-3 5h-14z"/><path class="isi" d="M17 4.5h3V8h-3z"/>`,
-  "kapal-selam": `<path class="isi" d="M5 11.5q0-2.5 4-2.5h10q4 0 4 2.5t-4 2.5h-10q-4 0-4-2.5z"/><path class="isi" d="M12 6h3.5v3h-3.5z"/>`,
-  "kapal-angkut": `<path class="tanda" d="M5 9h18l-3.5 4.5h-11z"/><path class="isi" d="M9 5h4v4h-4zM14.5 5h4v4h-4z"/>`,
+  // laut (APP-6): bingkai lingkaran untuk kapal permukaan, bingkai U untuk kapal selam, kode jenis kapal di dalamnya
+  kapal: `<path class="isi" d="M7.5 9.6h13l-2 2.6h-9z"/><path class="tanda" d="M14 5.4v4.2M11.6 7h4.8"/>`,
+  "kapal-induk": `<text class="isi" x="14" y="12" text-anchor="middle">CV</text>`,
+  "kapal-selam": `<text class="isi" x="14" y="11" text-anchor="middle">SS</text>`,
+  "kapal-angkut": `<text class="isi" x="14" y="12" text-anchor="middle">LS</text>`,
 };
 const ESELON: Record<EselonSatuan, string> = { tentara: "XXXX", korps: "XXX", divisi: "XX", brigade: "X", resimen: "III", batalion: "II", kompi: "I", peleton: "•••" };
 
+const bingkaiSatuan = (jenis: JenisSatuan) =>
+  jenis === "kapal-selam"
+    ? `<path class="bingkai" d="M5 2v6a9 8.5 0 0 0 18 0V2"/>`
+    : jenis.startsWith("kapal")
+      ? `<circle class="bingkai" cx="14" cy="9" r="8"/>`
+      : `<rect class="bingkai${jenis === "laskar" ? " bingkai--putus" : ""}" x="1" y="1" width="26" height="16"/>`;
 const simbolSatuan = (jenis: JenisSatuan = "infanteri") =>
-  `<svg class="pasukan__simbol" viewBox="0 0 28 18" aria-hidden="true"><rect class="bingkai${jenis === "laskar" ? " bingkai--putus" : ""}" x="1" y="1" width="26" height="16"/>${ISI_SIMBOL[jenis]}</svg>`;
+  `<svg class="pasukan__simbol" viewBox="0 0 28 18" aria-hidden="true">${bingkaiSatuan(jenis)}${ISI_SIMBOL[jenis]}</svg>`;
 
 const formatAngka = new Intl.NumberFormat("id-ID");
 

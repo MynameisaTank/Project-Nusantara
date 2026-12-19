@@ -25,11 +25,14 @@ export const ERA_MERDEKA: Era = {
     [bln(1944, 4), bln(1944, 10)], // Hollandia, Biak, Noemfoor, Sansapor, Morotai
     [bln(1945, 5), bln(1946, 1)], // Tarakan, Balikpapan, proklamasi, Semarang, Surabaya, Ambarawa
     [bln(1945, 1), bln(1945, 2)], // Operasi Meridian: serangan kapal induk ke Palembang
-    [bln(1946, 4), bln(1946, 5)], // Pertempuran Laut Selat Bali
+    [bln(1946, 3), bln(1946, 5)], // Bandung Lautan Api, Pertempuran Laut Selat Bali
+    [bln(1946, 7), bln(1946, 8)], // ledakan gudang mesiu Dayeuhkolot
+    [bln(1946, 11), bln(1946, 12)], // Puputan Margarana
     [bln(1947, 1), bln(1947, 2)], // Pertempuran Laut Cirebon
     [bln(1947, 4), bln(1947, 5)], // Pertempuran Laut Sibolga
     [bln(1947, 7), bln(1947, 9)], // Agresi Militer I
-    [bln(1948, 12), bln(1949, 2)], // Agresi Militer II
+    [bln(1948, 12), bln(1949, 4)], // Agresi Militer II dan Serangan Umum 1 Maret
+    [bln(1949, 8), bln(1949, 9)], // Serangan Umum Empat Hari di Surakarta
     [bln(1950, 1), bln(1950, 5)], // APRA, Andi Azis, proklamasi RMS
     [bln(1950, 7), bln(1950, 8)], // Operasi Senopati: pendaratan di Buru
     [bln(1950, 9), bln(1950, 12)], // Operasi Senopati ke Ambon

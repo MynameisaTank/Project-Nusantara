@@ -177,10 +177,9 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "us-div24", nama: "Divisi 24 AS di Teluk Tanahmerah", satuan: "Divisi 24 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
     [tgl(1944, 4, 19), -1.6, 141.4, 15000], [tgl(1944, 4, 22), -2.47, 140.3, 15000], [tgl(1944, 4, 26), -2.57, 140.45, 14800], [tgl(1944, 5, 31), -2.57, 140.48, 14800],
     [bln(1944, 9), -2.57, 140.48, 14500], [tgl(1944, 10, 10), 1.5, 134.5, 14500], [tgl(1944, 10, 15), 6.5, 131.0, 14500]] },
-  { id: "us-div41", nama: "Divisi 41 AS (Fuller)", satuan: "Divisi 41 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
+  { id: "us-div41", nama: "Divisi 41 AS (Fuller); di Biak dipecah per resimen", satuan: "Divisi 41 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
     [tgl(1944, 4, 19), -2.0, 141.6, 15000], [tgl(1944, 4, 22), -2.6, 140.75, 15000], [tgl(1944, 4, 26), -2.57, 140.56, 14900], [tgl(1944, 5, 22), -1.6, 138.0, 12500],
-    [tgl(1944, 5, 27), -1.15, 136.25, 12000], [tgl(1944, 6, 7), -1.19, 136.11, 11600], [tgl(1944, 7, 22), -1.17, 136.05, 11000], [tgl(1944, 8, 20), -1.17, 136.05, 11000],
-    [tgl(1945, 1, 25), -1.17, 136.05, 11000], [tgl(1945, 2, 3), 3.0, 132.0, 11000], [tgl(1945, 2, 8), 7.0, 128.0, 11000]] },
+    [tgl(1944, 5, 26), -1.3, 136.42, 12000]] },
   { id: "jp-hollandia", nama: "Garnisun Jepang Hollandia (kebanyakan pasukan pendukung)", satuan: "Garnisun Hollandia", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "hancur", titik: [
     [tgl(1944, 4, 1), -2.57, 140.55, 11000], [tgl(1944, 4, 22), -2.57, 140.55, 11000], [tgl(1944, 4, 26), -2.45, 140.1, 9000], [tgl(1944, 5, 20), -2.05, 139.2, 5000],
     [tgl(1944, 6, 15), -1.95, 138.7, 1000], [tgl(1944, 6, 20), -1.95, 138.7, 1000]] },
@@ -232,17 +231,6 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1945, 7, 31), -1.0, 116.9, 1000], [tgl(1945, 9, 8), -0.6, 116.9, 1000]] },
 
   // ——— Revolusi 1945–1949 ———
-  { id: "jp-kido", nama: "Batalion Kido Butai (Jepang)", satuan: "Kido Butai", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "menyerah", titik: [
-    [tgl(1945, 10, 1), -7.04, 110.42], [tgl(1945, 10, 14), -7.04, 110.42], [tgl(1945, 10, 16), -6.99, 110.41], [tgl(1945, 10, 20), -7.0, 110.41],
-    [tgl(1945, 10, 31), -7.0, 110.41]] },
-  { id: "id-semarang", nama: "Pemuda AMRI dan rakyat Semarang", satuan: "Pemuda Semarang", pihak: "indonesia", jenis: "laskar", akhir: "bergabung", titik: [
-    [tgl(1945, 10, 1), -6.96, 110.39], [tgl(1945, 10, 14), -6.97, 110.4], [tgl(1945, 10, 16), -7.01, 110.42], [tgl(1945, 10, 19), -7.06, 110.4],
-    [tgl(1945, 10, 31), -7.06, 110.4]] },
-  { id: "uk-ambarawa", nama: "Pasukan Sekutu di Magelang dan Ambarawa", satuan: "Sekutu (Ambarawa)", pihak: "inggris", jenis: "infanteri", eselon: "brigade", akhir: "keluar", bendera: "india", titik: [
-    [tgl(1945, 10, 20), -6.99, 110.42], [tgl(1945, 10, 26), -7.48, 110.22], [tgl(1945, 11, 21), -7.26, 110.4], [tgl(1945, 12, 15), -7.1, 110.42],
-    [bln(1946, 1), -6.99, 110.42], [tgl(1946, 5, 15), -6.99, 110.42], [tgl(1946, 5, 25), -5.0, 108.0], [tgl(1946, 6, 5), -2.0, 96.0]] },
-  { id: "id-ambarawa", nama: "TKR di bawah Kolonel Soedirman", satuan: "TKR Soedirman", pihak: "indonesia", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
-    [tgl(1945, 11, 15), -7.42, 109.23], [tgl(1945, 11, 26), -7.3, 110.36], [tgl(1945, 12, 15), -7.26, 110.4], [bln(1946, 1), -7.26, 110.4]] },
   { id: "nl-agresi1-barat", nama: "Divisi C Belanda (Jawa Barat)", satuan: "Divisi C", pihak: "belanda", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
     [tgl(1947, 7, 20), -6.2, 106.84], [tgl(1947, 7, 21), -6.3, 107.0], [tgl(1947, 7, 28), -6.73, 108.2], [tgl(1947, 8, 5), -6.87, 109.0],
     [bln(1947, 9), -6.87, 109.0], [bln(1948, 12), -6.87, 109.0], [bln(1949, 8), -6.87, 109.0], [bln(1950, 3), -6.1, 106.88],
@@ -267,8 +255,8 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "id-soedirman", nama: "Rombongan gerilya Panglima Soedirman", satuan: "Soedirman", pihak: "indonesia", jenis: "infanteri", eselon: "kompi", akhir: "bergabung", titik: [
     [tgl(1948, 12, 19), -7.8, 110.36], [bln(1949, 1), -7.95, 111.1], [tgl(1949, 1, 31), -7.82, 111.95], [bln(1949, 2), -8.07, 111.2],
     [bln(1949, 6), -8.07, 111.2], [tgl(1949, 7, 10), -7.8, 110.36]] },
-  { id: "id-su1maret", nama: "Pasukan Wehrkreise III (Serangan Umum)", satuan: "Wehrkreise III", pihak: "indonesia", jenis: "infanteri", eselon: "brigade", akhir: "bergabung", titik: [
-    [bln(1949, 2), -7.95, 110.45, 2500], [bln(1949, 3), -7.8, 110.37, 2500], [bln(1949, 4), -7.95, 110.3, 2300], [tgl(1949, 6, 29), -7.8, 110.37, 2300]] },
+  { id: "id-su1maret", nama: "Komando Wehrkreise III (Letkol Soeharto), induk Serangan Umum 1 Maret", satuan: "Wehrkreise III", pihak: "indonesia", jenis: "infanteri", eselon: "brigade", akhir: "bergabung", titik: [
+    [bln(1949, 2), -7.9, 110.42, 2500], [tgl(1949, 3, 1.25), -7.83, 110.39, 2500], [tgl(1949, 3, 1.5), -7.83, 110.39, 2500], [bln(1949, 4), -7.95, 110.3, 2300], [tgl(1949, 6, 29), -7.8, 110.37, 2300]] },
 
   // ——— Pertempuran Surabaya, 25 Oktober – 29 November 1945, per batalion ———
   // Susunan batalion Inggris-India mengikuti sumber umum (Brigade 49 India, lalu Brigade 9 dan 123 dari Divisi 5 India);
@@ -524,6 +512,122 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1963, 9, 20), 1.2, 103.95, 10], [tgl(1966, 8, 11), 1.22, 104.15, 10], [bln(1966, 10), 1.22, 104.15, 10], [bln(1966, 11), 4.5, 105.5, 10]] },
   { id: "alri-riau", nama: "Gugus tempur ALRI di Kepulauan Riau", satuan: "ALRI Riau", pihak: "indonesia", jenis: "kapal", akhir: "bergabung", titik: [
     [bln(1963, 10), 0.92, 104.45, 8], [tgl(1966, 8, 11), 0.92, 104.45, 8], [bln(1966, 10), 0.92, 104.45, 8]] },
+
+  // ——— Biak, Mei – Agustus 1944, per resimen ———
+  { id: "us-162", nama: "Resimen Infanteri 162 AS (Divisi 41): jalan pantai Bosnek – Parai – Ibdi", satuan: "Resimen 162 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
+    [tgl(1944, 5, 26), -1.3, 136.45, 4000], [tgl(1944, 5, 27), -1.15, 136.25, 4000], [tgl(1944, 5, 29), -1.18, 136.16, 3800], [tgl(1944, 6, 1), -1.16, 136.21, 3700],
+    [tgl(1944, 6, 10), -1.18, 136.15, 3600], [tgl(1944, 7, 22), -1.17, 136.18, 3300], [tgl(1944, 8, 20), -1.17, 136.15, 3300], [tgl(1945, 1, 25), -1.17, 136.15, 3300],
+    [tgl(1945, 2, 3), 3.0, 132.0, 3300], [tgl(1945, 2, 8), 7.0, 128.0, 3300]] },
+  { id: "us-186", nama: "Resimen Infanteri 186 AS (Divisi 41): jalur dataran tinggi ke Mokmer dan Gua Barat", satuan: "Resimen 186 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
+    [tgl(1944, 5, 26), -1.3, 136.4, 4000], [tgl(1944, 5, 27), -1.15, 136.24, 4000], [tgl(1944, 6, 2), -1.15, 136.15, 3900], [tgl(1944, 6, 7), -1.19, 136.11, 3800],
+    [tgl(1944, 6, 22), -1.165, 136.075, 3600], [tgl(1944, 6, 28), -1.17, 136.02, 3550], [tgl(1944, 7, 22), -1.17, 136.03, 3500], [tgl(1945, 1, 25), -1.17, 136.05, 3500],
+    [tgl(1945, 2, 3), 3.2, 132.2, 3500], [tgl(1945, 2, 8), 7.2, 128.2, 3500]] },
+  { id: "jp-biak-tank", nama: "Kompi tank Resimen 222 Jepang (tank ringan Tipe 95)", satuan: "Tank Jepang Biak", pihak: "jepang", jenis: "lapis-baja", eselon: "kompi", akhir: "hancur", titik: [
+    [tgl(1944, 5, 20), -1.17, 136.1, 9], [tgl(1944, 5, 27), -1.17, 136.1, 9], [tgl(1944, 5, 29), -1.18, 136.16, 2]] },
+  { id: "jp-ibdi", nama: "Kantong pertahanan Jepang di Ibdi", satuan: "Kantong Ibdi", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "hancur", titik: [
+    [tgl(1944, 5, 29), -1.17, 136.18, 800], [tgl(1944, 6, 20), -1.17, 136.18, 600], [tgl(1944, 7, 22), -1.17, 136.18, 50]] },
+
+  // ——— Pertempuran Lima Hari di Semarang, 14–19 Oktober 1945 ———
+  { id: "smg-kido", nama: "Batalion Kido Butai (Mayor Kido Shinichiro) dari tangsi Jatingaleh", satuan: "Btl. Kido", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "menyerah", titik: [
+    [tgl(1945, 10, 1), -7.035, 110.42, 1500], [tgl(1945, 10, 14.8), -7.035, 110.42, 1500], [tgl(1945, 10, 15.3), -7.0, 110.415, 1500], [tgl(1945, 10, 16), -6.985, 110.41, 1450],
+    [tgl(1945, 10, 18), -6.99, 110.42, 1400], [tgl(1945, 10, 20), -7.0, 110.42, 1400], [tgl(1945, 10, 31), -7.0, 110.42, 1400]] },
+  { id: "smg-jepang-kota", nama: "Kempeitai dan pasukan Jepang di kota bawah dan pelabuhan Semarang", satuan: "Jepang (kota)", pihak: "jepang", jenis: "infanteri", eselon: "kompi", akhir: "menyerah", titik: [
+    [tgl(1945, 10, 1), -6.965, 110.42, 400], [tgl(1945, 10, 15), -6.965, 110.42, 400], [tgl(1945, 10, 17), -6.975, 110.415, 350], [tgl(1945, 10, 31), -6.975, 110.415, 350]] },
+  { id: "smg-tkr", nama: "BKR/TKR Semarang", satuan: "TKR Semarang", pihak: "indonesia", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1945, 10, 1), -6.99, 110.42], [tgl(1945, 10, 14), -6.99, 110.42], [tgl(1945, 10, 15.5), -6.995, 110.415], [tgl(1945, 10, 17), -7.02, 110.43],
+    [tgl(1945, 10, 19), -7.06, 110.41], [tgl(1945, 10, 26), -7.14, 110.41], [bln(1945, 12), -7.14, 110.41]] },
+  { id: "smg-amri", nama: "Angkatan Muda Republik Indonesia (AMRI) dan pemuda kampung Semarang", satuan: "AMRI", pihak: "indonesia", jenis: "laskar", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1945, 10, 1), -6.975, 110.4], [tgl(1945, 10, 14), -6.98, 110.4], [tgl(1945, 10, 15.5), -6.984, 110.41], [tgl(1945, 10, 17), -6.99, 110.405],
+    [tgl(1945, 10, 19), -7.03, 110.39], [tgl(1945, 10, 26), -7.1, 110.38], [bln(1945, 12), -7.1, 110.38]] },
+  { id: "smg-polisi", nama: "Polisi Istimewa Semarang", satuan: "Polisi Istimewa", pihak: "indonesia", jenis: "infanteri", eselon: "kompi", akhir: "bergabung", titik: [
+    [tgl(1945, 10, 1), -6.97, 110.425], [tgl(1945, 10, 15), -6.972, 110.425], [tgl(1945, 10, 17), -6.98, 110.43], [tgl(1945, 10, 19), -7.02, 110.45], [bln(1945, 12), -7.02, 110.45]] },
+
+  // ——— Magelang dan Palagan Ambarawa, 20 Oktober – 15 Desember 1945 ———
+  { id: "amb-310gr", nama: "Batalion 3, Resimen Gurkha 10 dan pasukan Sekutu (Brigadir Bethell)", satuan: "Btl. 3/10 Gurkha", pihak: "inggris", jenis: "infanteri", eselon: "batalion", bendera: "india", akhir: "keluar", titik: [
+    [tgl(1945, 10, 19), -6.9, 110.42, 900], [tgl(1945, 10, 20), -6.99, 110.42, 900], [tgl(1945, 10, 26), -7.48, 110.22, 900], [tgl(1945, 11, 2), -7.48, 110.22, 880],
+    [tgl(1945, 11, 21), -7.48, 110.22, 850], [tgl(1945, 11, 22), -7.32, 110.32, 850], [tgl(1945, 11, 23), -7.26, 110.4, 830], [tgl(1945, 12, 12), -7.26, 110.4, 780],
+    [tgl(1945, 12, 15), -7.14, 110.41, 760], [tgl(1945, 12, 17), -6.99, 110.42, 760], [tgl(1946, 5, 15), -6.99, 110.42, 760], [tgl(1946, 5, 25), -5.0, 108.0, 760],
+    [tgl(1946, 6, 5), -2.0, 96.0, 760]] },
+  { id: "amb-sekutu", nama: "Pasukan Sekutu dan NICA di Ambarawa (artileri, tank, dan bekas tawanan Belanda yang dipersenjatai)", satuan: "Sekutu Ambarawa", pihak: "inggris", jenis: "artileri", eselon: "kompi", bendera: "india", akhir: "keluar", titik: [
+    [tgl(1945, 10, 22), -6.99, 110.42], [tgl(1945, 11, 1), -7.26, 110.4], [tgl(1945, 12, 12), -7.26, 110.4], [tgl(1945, 12, 15), -7.14, 110.41], [tgl(1945, 12, 17), -6.99, 110.42],
+    [tgl(1946, 5, 15), -6.99, 110.42], [tgl(1946, 5, 25), -5.0, 108.2], [tgl(1946, 6, 5), -2.0, 96.2]] },
+  { id: "amb-kedu", nama: "Resimen Kedu Tengah (Letkol M. Sarbini)", satuan: "Resimen Kedu Tengah", pihak: "indonesia", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1945, 10, 20), -7.5, 110.25], [tgl(1945, 10, 28), -7.46, 110.23], [tgl(1945, 11, 21), -7.45, 110.24], [tgl(1945, 11, 23), -7.33, 110.32],
+    [tgl(1945, 12, 12), -7.28, 110.36], [tgl(1945, 12, 15), -7.26, 110.4], [bln(1946, 2), -7.48, 110.22]] },
+  { id: "amb-banyumas", nama: "Resimen Banyumas, Divisi V (Kolonel Soedirman)", satuan: "Resimen Banyumas", pihak: "indonesia", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1945, 11, 15), -7.42, 109.23], [tgl(1945, 11, 22), -7.4, 110.0], [tgl(1945, 11, 26), -7.29, 110.36], [tgl(1945, 12, 11), -7.3, 110.37],
+    [tgl(1945, 12, 12), -7.27, 110.39], [tgl(1945, 12, 15), -7.26, 110.4], [bln(1946, 2), -7.42, 109.23]] },
+  { id: "amb-isdiman", nama: "Batalion Letkol Isdiman (Resimen Banyumas)", satuan: "Btl. Isdiman", pihak: "indonesia", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1945, 11, 18), -7.42, 109.23], [tgl(1945, 11, 23), -7.35, 110.25], [tgl(1945, 11, 26), -7.29, 110.355], [tgl(1945, 12, 12), -7.28, 110.38], [tgl(1945, 12, 16), -7.29, 110.37]] },
+  { id: "amb-yogya", nama: "Resimen Yogyakarta dan laskar dari Yogyakarta", satuan: "Resimen Yogyakarta", pihak: "indonesia", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1945, 11, 20), -7.8, 110.36], [tgl(1945, 11, 26), -7.45, 110.4], [tgl(1945, 12, 11), -7.31, 110.42], [tgl(1945, 12, 12), -7.27, 110.41],
+    [tgl(1945, 12, 15), -7.25, 110.41], [bln(1946, 2), -7.8, 110.36]] },
+  { id: "amb-salatiga", nama: "TKR dan laskar dari Salatiga dan Solo", satuan: "TKR Salatiga", pihak: "indonesia", jenis: "laskar", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1945, 11, 22), -7.33, 110.5], [tgl(1945, 12, 11), -7.27, 110.45], [tgl(1945, 12, 12), -7.255, 110.42], [tgl(1945, 12, 16), -7.2, 110.42], [bln(1946, 2), -7.33, 110.5]] },
+
+  // ——— Medan Area, Oktober 1945 – 1947 ———
+  { id: "mdn-26div", nama: "Brigade Inggris-India di Medan (Divisi 26 India, Brigadir T.E.D. Kelly) bersama NICA", satuan: "Brigade Medan", pihak: "inggris", jenis: "infanteri", eselon: "brigade", bendera: "india", akhir: "keluar", titik: [
+    [tgl(1945, 10, 9), 4.2, 98.9, 3000], [tgl(1945, 10, 10), 3.78, 98.69, 3000], [tgl(1945, 10, 12), 3.59, 98.67, 3000], [tgl(1945, 12, 10), 3.6, 98.7, 3000],
+    [tgl(1946, 4, 10), 3.58, 98.72, 2900], [bln(1946, 10), 3.59, 98.67, 2900], [tgl(1946, 11, 28), 3.78, 98.69, 2900], [tgl(1946, 12, 5), 5.5, 97.0, 2900]] },
+  { id: "mdn-tkr", nama: "TKR Divisi IV dan Resimen Medan (Achmad Tahir)", satuan: "TKR Medan", pihak: "indonesia", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1945, 10, 10), 3.58, 98.66], [tgl(1945, 10, 13), 3.585, 98.665], [tgl(1945, 12, 10), 3.56, 98.7], [tgl(1946, 4, 10), 3.5, 98.8],
+    [bln(1946, 6), 3.33, 99.16], [bln(1947, 7), 3.33, 99.16], [tgl(1947, 8, 5), 2.96, 99.06]] },
+  { id: "mdn-laskar", nama: "Resimen Laskar Rakyat Medan Area (Pesindo, Napindo, Hizbullah)", satuan: "Laskar Medan Area", pihak: "indonesia", jenis: "laskar", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1945, 10, 10), 3.6, 98.69], [tgl(1945, 10, 13), 3.59, 98.68], [tgl(1945, 12, 10), 3.62, 98.74], [tgl(1946, 4, 10), 3.6, 98.78],
+    [bln(1946, 8), 3.6, 98.76], [bln(1947, 7), 3.6, 98.76], [tgl(1947, 7, 28), 3.33, 99.16]] },
+
+  // ——— Bandung Lautan Api, 24 Maret 1946 ———
+  { id: "bdg-inggris", nama: "Brigade Inggris-India di Bandung (Divisi 23 India)", satuan: "Brigade Bandung", pihak: "inggris", jenis: "infanteri", eselon: "brigade", bendera: "india", akhir: "keluar", titik: [
+    [tgl(1945, 10, 12), -6.9, 107.6, 2500], [bln(1946, 3), -6.9, 107.6, 2500], [tgl(1946, 3, 25), -6.93, 107.61, 2500], [bln(1946, 10), -6.92, 107.61, 2500],
+    [tgl(1946, 11, 20), -6.2, 106.85, 2500], [tgl(1946, 11, 30), -3.0, 100.0, 2500]] },
+  { id: "bdg-tri", nama: "Divisi III TRI (Kolonel A.H. Nasution)", satuan: "Divisi III TRI", pihak: "indonesia", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
+    [bln(1946, 3), -6.94, 107.61], [tgl(1946, 3, 24), -6.95, 107.61], [tgl(1946, 3, 25), -7.03, 107.62], [tgl(1946, 3, 28), -7.04, 107.7], [bln(1947, 7), -7.04, 107.7]] },
+  { id: "bdg-mp3", nama: "Laskar Majelis Persatuan Perjuangan Priangan (MP3)", satuan: "Laskar MP3", pihak: "indonesia", jenis: "laskar", eselon: "resimen", akhir: "bergabung", titik: [
+    [bln(1946, 3), -6.945, 107.6], [tgl(1946, 3, 24), -6.95, 107.6], [tgl(1946, 3, 25), -7.02, 107.55], [tgl(1946, 3, 28), -7.03, 107.52], [bln(1947, 7), -7.03, 107.52]] },
+  { id: "bdg-toha", nama: "Pasukan Barisan Rakyat Indonesia (Muhammad Toha) di Dayeuhkolot", satuan: "Pasukan Toha", pihak: "indonesia", jenis: "laskar", eselon: "peleton", akhir: "hancur", titik: [
+    [tgl(1946, 7, 1), -7.03, 107.62], [tgl(1946, 7, 10), -6.995, 107.63]] },
+
+  // ——— Puputan Margarana, 20 November 1946 ———
+  { id: "bali-ciungwanara", nama: "Pasukan Ciung Wanara (Letkol I Gusti Ngurah Rai)", satuan: "Ciung Wanara", pihak: "indonesia", jenis: "infanteri", eselon: "kompi", akhir: "hancur", titik: [
+    [tgl(1946, 4, 5), -8.33, 114.6, 200], [bln(1946, 5), -8.3, 115.1, 200], [bln(1946, 7), -8.34, 115.45, 200], [bln(1946, 10), -8.4, 115.2, 150],
+    [tgl(1946, 11, 18), -8.45, 115.16, 96], [tgl(1946, 11, 20), -8.47, 115.17, 96]] },
+  { id: "bali-knil", nama: "Pasukan KNIL dan NICA di Bali, didukung pesawat", satuan: "KNIL Bali", pihak: "belanda", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
+    [bln(1946, 3), -8.65, 115.22], [bln(1946, 7), -8.5, 115.35], [tgl(1946, 11, 19), -8.54, 115.12], [tgl(1946, 11, 20), -8.475, 115.165], [bln(1946, 12), -8.54, 115.12]] },
+
+  // ——— Pertempuran Lima Hari Lima Malam di Palembang, 1–5 Januari 1947 ———
+  { id: "plg-nl", nama: "Pasukan Belanda di Palembang (KNIL dan Koninklijke Landmacht)", satuan: "Belanda Palembang", pihak: "belanda", jenis: "infanteri", eselon: "brigade", akhir: "bergabung", titik: [
+    [bln(1946, 11), -2.985, 104.745, 2500], [tgl(1947, 1, 1), -2.985, 104.745, 2500], [tgl(1947, 1, 3), -2.99, 104.755, 2400], [tgl(1947, 1, 6), -2.99, 104.755, 2350],
+    [bln(1947, 7), -2.99, 104.755, 2350]] },
+  { id: "plg-kapal", nama: "Kapal-kapal Belanda di Sungai Musi", satuan: "Kapal Belanda (Musi)", pihak: "belanda", jenis: "kapal", akhir: "bergabung", titik: [
+    [tgl(1946, 12, 30), -2.9, 104.95, 3], [tgl(1947, 1, 1), -2.995, 104.79, 3], [tgl(1947, 1, 6), -2.995, 104.79, 3], [bln(1947, 2), -2.9, 104.95, 3]] },
+  { id: "plg-tri", nama: "Divisi II TRI Sumatra Selatan (Kolonel Bambang Utoyo)", satuan: "Divisi II TRI", pihak: "indonesia", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
+    [bln(1946, 11), -2.995, 104.765], [tgl(1947, 1, 1), -2.995, 104.765], [tgl(1947, 1, 3), -2.993, 104.76], [tgl(1947, 1, 6), -3.0, 104.77],
+    [tgl(1947, 1, 10), -3.15, 104.72], [bln(1947, 7), -3.15, 104.72]] },
+  { id: "plg-laskar", nama: "Laskar Napindo, Pesindo, dan Hizbullah Palembang", satuan: "Laskar Palembang", pihak: "indonesia", jenis: "laskar", eselon: "resimen", akhir: "bergabung", titik: [
+    [bln(1946, 11), -2.975, 104.75], [tgl(1947, 1, 1), -2.978, 104.75], [tgl(1947, 1, 4), -3.0, 104.78], [tgl(1947, 1, 10), -3.1, 104.85], [bln(1947, 7), -3.1, 104.85]] },
+
+  // ——— Serangan Umum 1 Maret 1949 di Yogyakarta, per sektor ———
+  { id: "su-barat", nama: "Sektor Barat Serangan Umum (Mayor Ventje Sumual)", satuan: "Sektor Barat", pihak: "indonesia", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1949, 2, 28), -7.77, 110.29], [tgl(1949, 3, 1.25), -7.79, 110.34], [tgl(1949, 3, 1.35), -7.795, 110.36], [tgl(1949, 3, 1.5), -7.795, 110.36], [tgl(1949, 3, 2), -7.77, 110.29]] },
+  { id: "su-selatan", nama: "Sektor Selatan dan Timur Serangan Umum (Mayor Sardjono)", satuan: "Sektor Selatan-Timur", pihak: "indonesia", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1949, 2, 28), -7.89, 110.36], [tgl(1949, 3, 1.25), -7.82, 110.37], [tgl(1949, 3, 1.35), -7.805, 110.37], [tgl(1949, 3, 1.5), -7.805, 110.37], [tgl(1949, 3, 2), -7.89, 110.36]] },
+  { id: "su-utara", nama: "Sektor Utara Serangan Umum (Mayor Kusno)", satuan: "Sektor Utara", pihak: "indonesia", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1949, 2, 28), -7.7, 110.38], [tgl(1949, 3, 1.25), -7.77, 110.37], [tgl(1949, 3, 1.35), -7.785, 110.367], [tgl(1949, 3, 1.5), -7.785, 110.367], [tgl(1949, 3, 2), -7.7, 110.38]] },
+  { id: "su-kota", nama: "Sektor Kota Serangan Umum (Letnan Amir Murtono dan Letnan Masduki)", satuan: "Sektor Kota", pihak: "indonesia", jenis: "infanteri", eselon: "kompi", akhir: "bergabung", titik: [
+    [tgl(1949, 2, 28), -7.8, 110.375], [tgl(1949, 3, 1.25), -7.8, 110.37], [tgl(1949, 3, 1.35), -7.8, 110.366], [tgl(1949, 3, 1.5), -7.8, 110.366], [tgl(1949, 3, 2), -7.81, 110.38]] },
+  { id: "su-magelang", nama: "Pasukan bantuan Belanda dari Magelang", satuan: "Bantuan Belanda", pihak: "belanda", jenis: "lapis-baja", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1949, 3, 1.3), -7.48, 110.22], [tgl(1949, 3, 1.5), -7.77, 110.36], [tgl(1949, 3, 1.6), -7.795, 110.365], [tgl(1949, 3, 5), -7.795, 110.365]] },
+
+  // ——— Serangan Umum Empat Hari di Surakarta, 7–10 Agustus 1949 ———
+  { id: "slo-riyadi", nama: "Brigade V/Panembahan Senopati (Letkol Slamet Riyadi)", satuan: "Brigade Slamet Riyadi", pihak: "indonesia", jenis: "infanteri", eselon: "brigade", akhir: "bergabung", titik: [
+    [tgl(1949, 8, 1), -7.68, 110.76], [tgl(1949, 8, 7), -7.6, 110.8], [tgl(1949, 8, 8), -7.575, 110.815], [tgl(1949, 8, 10), -7.575, 110.815],
+    [tgl(1949, 8, 12), -7.6, 110.8], [tgl(1949, 12, 12), -7.57, 110.82]] },
+  { id: "slo-tp", nama: "Detasemen II Brigade 17 Tentara Pelajar (Mayor Achmadi)", satuan: "Tentara Pelajar", pihak: "indonesia", jenis: "laskar", eselon: "batalion", akhir: "bergabung", titik: [
+    [tgl(1949, 8, 1), -7.5, 110.9], [tgl(1949, 8, 7), -7.55, 110.84], [tgl(1949, 8, 8), -7.565, 110.825], [tgl(1949, 8, 10), -7.565, 110.825], [tgl(1949, 8, 12), -7.55, 110.84],
+    [tgl(1949, 12, 12), -7.57, 110.82]] },
+  { id: "slo-nl", nama: "Garnisun Belanda di Surakarta", satuan: "Garnisun Surakarta", pihak: "belanda", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+    [tgl(1948, 12, 19), -6.99, 110.42], [tgl(1948, 12, 20), -7.33, 110.5], [tgl(1948, 12, 20.6), -7.53, 110.6], [tgl(1948, 12, 21), -7.57, 110.82], [tgl(1949, 8, 7), -7.57, 110.82], [tgl(1949, 8, 11), -7.57, 110.82], [tgl(1949, 12, 12), -7.57, 110.82], [tgl(1949, 12, 15), -6.99, 110.42],
+    [bln(1950, 2), -6.99, 110.42], [tgl(1950, 2, 15), -5.0, 108.0], [tgl(1950, 3, 1), -3.0, 95.0]] },
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -669,4 +773,30 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   { id: "b-sibolga47", waktu: tgl(1947, 4, 12), lat: 1.7, lng: 98.72, nama: "Pertempuran Laut Sibolga" },
   { id: "b-tjakra", waktu: tgl(1962, 8, 11), lat: -2.3, lng: 140.3, nama: "Kapal selam ALRI mendaratkan pasukan di Teluk Tanah Merah" },
   { id: "b-victorious", waktu: tgl(1964, 8, 28), lat: -5.95, lng: 105.85, nama: "HMS Victorious melintasi Selat Sunda; Indonesia memprotes" },
+  // Rincian pertempuran penting
+  { id: "b-parai", waktu: tgl(1944, 5, 29), lat: -1.18, lng: 136.16, nama: "Pertempuran tank di Parai: tank Jepang dihancurkan" },
+  { id: "b-guabarat", waktu: tgl(1944, 6, 22), lat: -1.165, lng: 136.075, nama: "Pengepungan Gua Barat; Kolonel Kuzume tewas (tanggal perkiraan)" },
+  { id: "b-ibdi", waktu: tgl(1944, 7, 22), lat: -1.17, lng: 136.18, nama: "Kantong Ibdi dibersihkan; Biak dikuasai Sekutu" },
+  { id: "b-kariadi", waktu: tgl(1945, 10, 14.8), lat: -7.0, lng: 110.415, nama: "dr. Kariadi gugur dalam perjalanan memeriksa tandon air Siranda" },
+  { id: "b-jatingaleh", waktu: tgl(1945, 10, 15.2), lat: -7.03, lng: 110.42, nama: "Batalion Kido bergerak dari Jatingaleh menyerbu kota" },
+  { id: "b-lawangsewu", waktu: tgl(1945, 10, 16), lat: -6.984, lng: 110.41, nama: "Pertempuran di Lawang Sewu dan Tugu Muda" },
+  { id: "b-smg-gencatan", waktu: tgl(1945, 10, 19), lat: -6.99, lng: 110.42, nama: "Gencatan senjata; Brigade Bethell mendarat di Semarang" },
+  { id: "b-magelang45", waktu: tgl(1945, 10, 31), lat: -7.48, lng: 110.22, nama: "TKR mengepung pasukan Sekutu di Magelang" },
+  { id: "b-magelang-mundur", waktu: tgl(1945, 11, 21), lat: -7.4, lng: 110.27, nama: "Sekutu mundur dari Magelang ke Ambarawa sambil dihadang TKR" },
+  { id: "b-jambu", waktu: tgl(1945, 11, 26), lat: -7.29, lng: 110.355, nama: "Letkol Isdiman gugur diserang pesawat di Jambu" },
+  { id: "b-ambarawa-mundur", waktu: tgl(1945, 12, 15), lat: -7.2, lng: 110.41, nama: "Sekutu mundur dari Ambarawa ke Semarang" },
+  { id: "b-medan-bali", waktu: tgl(1945, 10, 13), lat: 3.585, lng: 98.67, nama: "Insiden Jalan Bali: awal Pertempuran Medan Area" },
+  { id: "b-medan-des", waktu: tgl(1945, 12, 10), lat: 3.6, lng: 98.72, nama: "Inggris menyerbu kantong-kantong Republik di Medan Area" },
+  { id: "b-medan-apr", waktu: tgl(1946, 4, 10), lat: 3.56, lng: 98.75, nama: "TRI terdesak keluar dari kota Medan" },
+  { id: "b-bandung-api", waktu: tgl(1946, 3, 24), lat: -6.94, lng: 107.61, nama: "Bandung Lautan Api: Bandung selatan dibakar dan dikosongkan", lama: 3 / 372 },
+  { id: "b-dayeuhkolot", waktu: tgl(1946, 7, 10), lat: -6.995, lng: 107.63, nama: "Muhammad Toha meledakkan gudang mesiu Dayeuhkolot" },
+  { id: "b-margarana", waktu: tgl(1946, 11, 20), lat: -8.47, lng: 115.17, nama: "Puputan Margarana: Ngurah Rai dan pasukannya gugur", lama: 3 / 372 },
+  { id: "b-plg-charitas", waktu: tgl(1947, 1, 1), lat: -2.98, lng: 104.75, nama: "Pertempuran Lima Hari Lima Malam dimulai di sekitar Charitas" },
+  { id: "b-plg-kutobesak", waktu: tgl(1947, 1, 3), lat: -2.993, lng: 104.76, nama: "Pertempuran di sekitar Benteng Kuto Besak" },
+  { id: "b-plg-ulu", waktu: tgl(1947, 1, 4), lat: -3.0, lng: 104.78, nama: "Kapal Belanda menembaki Seberang Ulu" },
+  { id: "b-plg-gencatan", waktu: tgl(1947, 1, 6), lat: -3.0, lng: 104.77, nama: "Gencatan senjata; TRI mundur 20 km dari kota" },
+  { id: "b-su1maret", waktu: tgl(1949, 3, 1.25), lat: -7.8, lng: 110.366, nama: "Serangan Umum 1 Maret: TNI menduduki Yogyakarta selama enam jam", lama: 2 / 372 },
+  { id: "b-su-mundur", waktu: tgl(1949, 3, 1.5), lat: -7.77, lng: 110.36, nama: "Bantuan Belanda dari Magelang tiba; TNI mundur" },
+  { id: "b-solo49", waktu: tgl(1949, 8, 7), lat: -7.57, lng: 110.82, nama: "Serangan Umum Empat Hari di Surakarta", lama: 4 / 372 },
+  { id: "b-solo-gencatan", waktu: tgl(1949, 8, 11), lat: -7.57, lng: 110.82, nama: "Gencatan senjata berlaku di Surakarta" },
 ];
