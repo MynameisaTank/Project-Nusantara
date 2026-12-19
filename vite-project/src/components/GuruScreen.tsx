@@ -40,11 +40,7 @@ export function GuruScreen({ awal, onBack, onCoba }: Props) {
     <div className="guru-layar">
       <header className="guru-layar__kepala">
         <button type="button" className="guru-layar__kembali" onClick={onBack}>← Menu</button>
-        <div>
-          <p className="guru-panel__kicker">Mode guru</p>
-          <h1><SplitText>Buat jalur kelas</SplitText></h1>
-          <p className="guru-layar__sub">Pilih era dan peristiwa. Siswa yang membuka tautannya langsung masuk ke era itu dan hanya melihat peristiwa pilihanmu.</p>
-        </div>
+        <h1><SplitText>Buat jalur kelas</SplitText></h1>
       </header>
 
       <div className="guru-layar__era">
@@ -54,7 +50,7 @@ export function GuruScreen({ awal, onBack, onCoba }: Props) {
           value={eraId}
           defaultValue={eraId}
           onChange={(v: string) => setEraId(v)}
-          ariaLabel="Pilih era"
+          ariaLabel={`Pilih era · ${DAFTAR_ERA.find((e) => e.id === eraId)?.nama ?? ""}`}
           chipColor="#efe3cf"
           activeColor="#7a4a26"
           textColor="#5a4330"
@@ -62,14 +58,13 @@ export function GuruScreen({ awal, onBack, onCoba }: Props) {
           size="md"
           gap={8}
         />
-        <span className="guru-layar__era-nama">{DAFTAR_ERA.find((e) => e.id === eraId)?.nama}</span>
       </div>
 
       <div className="guru-layar__isi">
         {galat ? (
-          <p className="guru-layar__pesan">Data era belum bisa diunduh. Periksa sambungan internet, lalu pilih era lagi.</p>
+          <p className="guru-layar__pesan">Gagal memuat era. Periksa internet, lalu pilih lagi.</p>
         ) : !data || data.era.id !== eraId ? (
-          <p className="guru-layar__pesan">Memuat peristiwa…</p>
+          <p className="guru-layar__pesan">Memuat…</p>
         ) : (
           <GuruPanel key={eraId} eraId={eraId} eraNama={data.era.nama} events={data.events} awal={awal} onClose={onBack} onCoba={onCoba} layar />
         )}

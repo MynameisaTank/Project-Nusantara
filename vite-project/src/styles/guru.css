@@ -394,7 +394,7 @@ html.ui-dark .jalur-kelas__daftar button { color: #f4e8d0; }
 .ui-sembunyi-toggle {
   position: absolute;
   z-index: 1250;
-  right: 62px;
+  left: 20px;
   bottom: 20px;
   display: inline-flex;
   align-items: center;
@@ -414,7 +414,7 @@ html.ui-dark .jalur-kelas__daftar button { color: #f4e8d0; }
 html.ui-dark .ui-sembunyi-toggle:not(.is-aktif) { background: #1b130c; border-color: #3d2b1a; color: #f4e8d0; }
 
 @media (max-width: 860px) {
-  .ui-sembunyi-toggle { right: 12px; bottom: auto; top: 66px; width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .ui-sembunyi-toggle { left: auto; right: 12px; bottom: auto; top: 66px; width: 38px; height: 38px; padding: 0; justify-content: center; }
   .ui-sembunyi-toggle span { display: none; }
 }
 
@@ -455,3 +455,44 @@ html.ui-sembunyi :is(.year-badge, .wilayah-label-shell, .event-explorer, .jalur-
 /* Baris timebar dilipat supaya peta mengisi seluruh layar, bukan menyisakan pita kosong. */
 html.ui-sembunyi #root { grid-template-rows: minmax(0, 1fr) 0; }
 html.ui-sembunyi .timebar { display: none; }
+
+/* Tahun panjang (mis. "tiba di Sulawesi pada masa ...") dipotong satu baris; teks utuh di tooltip. */
+.guru-panel__pilih .guru-panel__tahun { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Catatan guru per langkah */
+.guru-panel__urut li { flex-wrap: wrap; }
+.guru-panel__aksi .guru-panel__catat { font-size: 13px; }
+.guru-panel__aksi .guru-panel__catat.is-ada { background: var(--accent, #7a4a26); border-color: var(--accent, #7a4a26); color: #fff; }
+.guru-panel__urut li.is-sunting .guru-panel__catat { border-color: var(--accent, #7a4a26); }
+.guru-panel__catatan { flex-basis: 100%; overflow: hidden; padding-left: 30px; }
+.guru-panel__catatan textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  font: 13px/1.4 var(--sans);
+  resize: vertical;
+}
+.guru-panel__catatan textarea:focus { outline: 2px solid var(--accent, #7a4a26); outline-offset: 1px; }
+.guru-panel__sisa { display: block; margin-top: 2px; text-align: right; color: var(--muted); font: 10px var(--sans); }
+html.ui-dark .guru-panel__catatan textarea { background: #1b130c; color: #f4e8d0; border-color: #3d2b1a; }
+
+/* Catatan guru di kartu siswa */
+.jalur-kelas__catatan {
+  margin: 0 12px 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent, #7a4a26);
+  border-radius: 0 8px 8px 0;
+  background: var(--pc-sekunder-muda, #f8eed9);
+  color: var(--ink);
+  font: 13px/1.45 var(--sans);
+  overflow: hidden;
+}
+.jalur-kelas__catatan strong { display: block; margin-bottom: 2px; color: var(--accent, #7a4a26); font: 700 10px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.jalur-kelas__catatan p { margin: 0; white-space: pre-line; }
+.jalur-kelas__daftar .jalur-kelas__ikon-catatan { flex: none; margin-left: auto; color: var(--accent, #7a4a26); font-size: 12px; }
+html.ui-dark .jalur-kelas__catatan { background: #2a1d12; color: #f4e8d0; }

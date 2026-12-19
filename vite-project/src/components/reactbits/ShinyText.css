@@ -1,0 +1,28 @@
+/* Diadaptasi dari React Bits "ShinyText" (reactbits.dev, DavidHDev/react-bits, MIT):
+   kilau menyapu teks lewat gradien yang dipotong ke bentuk huruf. Dipakai sebagai kelas. */
+.shiny-text {
+  --shiny-dasar: currentColor;
+  --shiny-kilau: rgba(255, 255, 255, 0.95);
+  background-image: linear-gradient(120deg, transparent 38%, var(--shiny-kilau) 50%, transparent 62%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: inherit;
+  text-shadow: none;
+  animation: shiny-sapu 3.2s linear infinite;
+  /* huruf dasar tetap terlihat di bawah kilau */
+  -webkit-text-stroke: 0;
+  background-color: var(--shiny-dasar);
+}
+
+@keyframes shiny-sapu {
+  0% { background-position: 160% 0; }
+  60%, 100% { background-position: -60% 0; }
+}
+
+html.grafis-ringan .shiny-text { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text { animation: none; }
+}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { SejarahEvent } from "../types";
 import { isUtama } from "../lib/jenis";
+import CountUp from "./reactbits/CountUp";
 
 interface Props {
   active: SejarahEvent[];
@@ -50,7 +51,7 @@ export function NowList({ active, events, year, era, done, selectedId, onPick, o
       >
         <span className="explorer-kicker">INDEKS WAKTU</span>
         <span className="explorer-heading-main">
-          <strong>{active.length}</strong>
+          <strong><CountUp to={active.length} /></strong>
           <span>peristiwa pada tahun ini</span>
         </span>
         <span className={`explorer-chevron${open ? " is-open" : ""}`} aria-hidden="true">⌄</span>

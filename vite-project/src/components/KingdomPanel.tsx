@@ -6,6 +6,7 @@ import type { Kerajaan } from "../data/kerajaan";
 import { kekuatanPadaTahun } from "../lib/kekuasaan";
 import { Icon } from "./Icon";
 import { CometCard } from "./ui/comet-card";
+import BlurText from "./reactbits/BlurText";
 import "../styles/kingdom-panel.css";
 import "../styles/panel-card.css";
 
@@ -40,7 +41,7 @@ export function KingdomPanel({ kerajaan: k, year, onClose }: Props) {
             <Icon name="tutup" size={16} />
           </button>
           <span className="chip" style={{ "--c": k.warna } as CSSProperties}>{k.chip ?? (isKolonial ? "Wilayah kolonial" : "Kerajaan")}</span>
-          <h2>{k.nama}</h2>
+          <h2><BlurText key={k.id} text={k.nama} /></h2>
           <p className="meta">{detail?.tahunDidirikan ? `Berdiri: ${detail.tahunDidirikan}` : "Tahun berdiri belum tercatat"}</p>
         </div>
 

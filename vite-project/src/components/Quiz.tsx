@@ -1,4 +1,5 @@
 import type { Kuis } from "../types";
+import ClickSpark from "./reactbits/ClickSpark";
 
 interface Props {
   kuis: Kuis;
@@ -14,7 +15,7 @@ export function Quiz({ kuis: q, done, wrong, onAnswer }: Props) {
         <span className="no">2</span> Uji pemahamanmu
       </h3>
       <p className="q">{q.tanya}</p>
-      <div className="opts">
+      <ClickSpark className="opts" saring="button.opt:not(:disabled)">
         {q.pilihan.map((txt, i) => {
           const isWrong = wrong.includes(i);
           const cls = "opt" + (done && i === q.benar ? " right" : isWrong ? " wrong" : "");
@@ -30,7 +31,7 @@ export function Quiz({ kuis: q, done, wrong, onAnswer }: Props) {
             </button>
           );
         })}
-      </div>
+      </ClickSpark>
       {done ? (
         <p className="feedback ok">
           <strong>Benar.</strong> {q.penjelasan}

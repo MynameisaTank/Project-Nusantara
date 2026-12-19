@@ -7,6 +7,7 @@ import { Icon } from "./Icon";
 import { Quiz } from "./Quiz";
 import { Story } from "./Story";
 import { CometCard } from "./ui/comet-card";
+import BlurText from "./reactbits/BlurText";
 import "../styles/panel-card.css";
 
 const PRESISI = { pulau: "tingkat pulau", kawasan: "tingkat kawasan (perkiraan)", kota: "tingkat kota", situs: "situs spesifik" } as const;
@@ -44,7 +45,7 @@ export function StoryPanel({
             <Icon name={ev.kategori} size={14} /> {k.label}
           </span>
           {ev.penting && <span className="penting-tag">Peristiwa penting</span>}
-          <h2>{ev.judul}</h2>
+          <h2><BlurText key={ev.id} text={ev.judul} /></h2>
           <p className="meta">
             {ev.tahun} · {ev.lokasi.nama}
           </p>

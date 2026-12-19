@@ -6,11 +6,14 @@ export interface JalurKelas {
   era: string;
   judul: string;
   ids: string[];
+  /** catatan guru per peristiwa (id → teks), opsional */
+  catatan?: Record<string, string>;
 }
 
 const KUNCI = "kelas";
 const MAKS_PERISTIWA = 40;
 const MAKS_JUDUL = 80;
+export const MAKS_CATATAN = 240;
 
 function keBase64Url(teks: string): string {
   const bita = new TextEncoder().encode(teks);
@@ -26,7 +29,11 @@ function dariBase64Url(kode: string): string {
 }
 
 export function buatTautanKelas(kelas: JalurKelas): string {
-  const isi = keBase64Url(JSON.stringify({ v: 1, e: kelas.era, j: kelas.judul.slice(0, MAKS_JUDUL), p: kelas.ids.slice(0, MAKS_PERISTIWA) }));
+  const ids = kelas.ids.slice(0, MAKS_PERISTIWA);
+  // Catatan disimpan sejajar dengan urutan peristiwa; yang kosong jadi "" dan ekor kosong dibuang.
+  const c = ids.map((id) => (kelas.catatan?.[id] ?? "").trim().slice(0, MAKS_CATATAN));
+  while (c.length > 0 && !c[c.length - 1]) c.pop();
+  const isi = keBase64Url(JSON.stringify({ v: 1, e: kelas.era, j: kelas.judul.slice(0, MAKS_JUDUL), p: ids, ...(c.length ? { c } : {}) }));
   const { origin, pathname } = window.location;
   return `${origin}${pathname}#${KUNCI}=${isi}`;
 }
@@ -38,13 +45,20 @@ export function bacaKelasDariHash(hash: string): JalurKelas | null {
   try {
     const data: unknown = JSON.parse(dariBase64Url(cocok[1]));
     if (!data || typeof data !== "object") return null;
-    const { e, j, p } = data as { e?: unknown; j?: unknown; p?: unknown };
+    const { e, j, p, c } = data as { e?: unknown; j?: unknown; p?: unknown; c?: unknown };
     if (typeof e !== "string" || !/^era-[\w-]+$/.test(e)) return null;
     if (!Array.isArray(p)) return null;
-    const ids = p.filter((x): x is string => typeof x === "string" && /^[\w-]{1,40}$/.test(x)).slice(0, MAKS_PERISTIWA);
+    const ids: string[] = [];
+    const catatan: Record<string, string> = {};
+    p.forEach((x, i) => {
+      if (typeof x !== "string" || !/^[\w-]{1,40}$/.test(x) || ids.length >= MAKS_PERISTIWA) return;
+      ids.push(x);
+      const teks = Array.isArray(c) ? c[i] : undefined;
+      if (typeof teks === "string" && teks.trim()) catatan[x] = teks.trim().slice(0, MAKS_CATATAN);
+    });
     if (ids.length === 0) return null;
     const judul = typeof j === "string" && j.trim() ? j.trim().slice(0, MAKS_JUDUL) : "Jalur kelas";
-    return { era: e, judul, ids };
+    return Object.keys(catatan).length ? { era: e, judul, ids, catatan } : { era: e, judul, ids };
   } catch {
     return null;
   }
