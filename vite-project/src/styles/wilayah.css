@@ -124,20 +124,33 @@ html.grafis-ringan .jalur-dagang { animation: none; }
 .leaflet-tooltip.garis-depan-tip::before { display: none; }
 html.ui-dark .leaflet-tooltip.garis-depan-tip { background: #2a1d12; color: #ffb4a8; border-color: #ff8a7a; }
 
-/* Pasukan bergerak (era bulanan): bendera kecil dan jumlah pasukan */
+/* Pasukan bergerak (era bulanan): simbol satuan ala peta militer, berpusat di posisi pasukan */
 .pasukan-shell { overflow: visible; }
-.pasukan { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 2px 3px; border-radius: 6px; background: rgba(255, 250, 240, .92); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); white-space: nowrap; pointer-events: none; }
-.pasukan__bendera { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); flex: none; }
-.pasukan b { font: 700 12px/1 var(--sans, system-ui, sans-serif); color: #1d2928; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.pasukan { --isi: #f3ead8; --garis: #2b2f33; position: absolute; left: -14px; top: -9px; width: 28px; height: 18px; pointer-events: none; }
+.pasukan--jepang { --isi: #f6d9d9; --garis: #8f1d2c; }
+.pasukan--belanda { --isi: #fde3c6; --garis: #a4520f; }
+.pasukan--indonesia { --isi: #ffdcdc; --garis: #b3121f; }
+.pasukan--inggris { --isi: #e1dbf3; --garis: #47398a; }
+.pasukan--amerika { --isi: #d9e6f7; --garis: #1f4479; }
+.pasukan--australia { --isi: #dcefd8; --garis: #2c6537; }
+.pasukan__simbol { display: block; width: 28px; height: 18px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+.pasukan__simbol .bingkai { fill: var(--isi); stroke: var(--garis); stroke-width: 1.7; }
+.pasukan__simbol .bingkai--putus { stroke-dasharray: 3.2 2; }
+.pasukan__simbol .tanda { fill: none; stroke: var(--garis); stroke-width: 1.4; stroke-linejoin: round; }
+.pasukan__simbol .isi { fill: var(--garis); font: 800 8.5px/1 var(--sans, system-ui, sans-serif); }
+/* bendera, tanda eselon (XX = divisi, X = brigade, III = resimen, II = batalion, I = kompi), nama satuan */
+.pasukan__atas { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.pasukan__bendera { width: 18px; height: 12px; border-radius: 1.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .3); flex: none; }
+.pasukan__eselon { margin-top: 1px; color: var(--garis); font: 800 8.5px/9px var(--sans, system-ui, sans-serif); font-style: normal; letter-spacing: -.02em; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; white-space: nowrap; }
+.pasukan__nama { margin-bottom: 2px; padding: 1px 5px; border-radius: 4px; background: rgba(29, 41, 40, .82); color: #fbf5ea; font: 600 10px/1.2 var(--sans, system-ui, sans-serif); font-style: normal; letter-spacing: .01em; white-space: nowrap; }
+.pasukan--jepang .pasukan__nama { background: rgba(122, 14, 32, .86); }
+.pasukan b { position: absolute; left: calc(100% + 3px); top: 50%; transform: translateY(-50%); padding: 1px 4px; border-radius: 4px; background: rgba(255, 250, 240, .92); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); font: 700 11px/1.2 var(--sans, system-ui, sans-serif); color: #1d2928; font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
 .pasukan b[hidden] { display: none; }
 .pasukan--jepang b { color: #8f0f24; }
 .pasukan--indonesia b { color: #b3121f; }
-#map.map-dark .pasukan { background: rgba(28, 30, 34, .9); }
-#map.map-dark .pasukan b { color: #f3ede2; }
-/* Nama satuan di atas bendera */
-.pasukan__nama { position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); padding: 1px 5px; border-radius: 4px; background: rgba(29, 41, 40, .82); color: #fbf5ea; font: 600 10px/1.2 var(--sans, system-ui, sans-serif); font-style: normal; letter-spacing: .01em; white-space: nowrap; }
-.pasukan--jepang .pasukan__nama { background: rgba(122, 14, 32, .86); }
+#map.map-dark .pasukan b { background: rgba(28, 30, 34, .9); color: #f3ede2; }
 #map.map-dark .pasukan__nama { background: rgba(245, 238, 226, .9); color: #1d2928; }
+#map.map-dark .pasukan__eselon { color: #f3ede2; text-shadow: 0 0 2px #000, 0 0 3px #000; }
 /* Penanda pertempuran: muncul saat pasukan tiba, berdenyut beberapa hari */
 .bentrok-shell { overflow: visible; }
 .bentrok { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }

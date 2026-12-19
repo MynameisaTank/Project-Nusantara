@@ -82,7 +82,12 @@ export interface Sapuan {
   mulai: number;
   akhir: number;
   warna: string;
+  /** jari-jari awal (derajat, bujur dikali cos lintang asal) bila asal berada di luar bentuk */
+  rAwal?: number;
 }
+
+export type JenisSatuan = "infanteri" | "lintas-udara" | "marinir" | "artileri" | "komando" | "laskar" | "zeni";
+export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen" | "batalion" | "kompi";
 
 export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia";
 
@@ -93,6 +98,10 @@ export interface Pasukan {
   pihak: PihakPasukan;
   /** nama singkat yang tampil di atas bendera, mis. "Divisi 48" */
   satuan?: string;
+  /** jenis satuan untuk simbol peta militer; bawaan infanteri */
+  jenis?: JenisSatuan;
+  /** tingkat satuan (tanda di atas simbol) */
+  eselon?: EselonSatuan;
   titik: [number, number, number, number?][];
 }
 

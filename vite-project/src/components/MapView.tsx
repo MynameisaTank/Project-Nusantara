@@ -491,7 +491,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       const kolonial = k.jenis === "kolonial";
       const poly = L.polygon(k.wilayah, {
         color: warnaCerah(k.warna),
-        weight: kolonial ? 2 : 1,
+        weight: kolonial ? 2 : k.garisTipis ? 0.6 : 1,
         dashArray: kolonial ? "4 3" : undefined,
         opacity: 0,
         fillColor: warnaCerah(k.warna),
@@ -499,8 +499,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
         interactive: true,
         smoothFactor: ringanRef.current ? 2.5 : 1
       });
+      // poligon tak terlihat tidak dipasang (era 3 punya ribuan potongan); `terapkan` memasangnya saat muncul
       polys.set(k.id, poly);
-      layer.addLayer(poly);
 
       poly.on("click", () => onKingdomRef.current(k.id));
       if (!kolonial && !k.tanpaLabel) {
@@ -559,7 +559,12 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
         poly.setLatLngs(skalaBentuk(k.wilayah, s.f));
         s.fTerpasang = s.f;
       }
-      poly.setStyle({ fillOpacity: s.op, opacity: s.op > 0 ? Math.min(0.7, s.op + 0.22) : 0 });
+      const tampak = s.op > 0.001;
+      if (tampak !== layer.hasLayer(poly)) {
+        if (tampak) layer.addLayer(poly);
+        else layer.removeLayer(poly);
+      }
+      if (tampak) poly.setStyle({ fillOpacity: s.op, opacity: k.garisTipis ? s.op * 0.35 : Math.min(0.7, s.op + 0.22) });
     };
 
     const target = new Map<string, { f: number; op: number }>();

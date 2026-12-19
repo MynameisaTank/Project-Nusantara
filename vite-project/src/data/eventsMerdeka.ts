@@ -18,7 +18,7 @@ export const ERA_MERDEKA: Era = {
   satuan: "bulan",
   // Kalender maju per hari selama pertempuran besar; di luar itu per bulan.
   harian: [
-    [bln(1941, 12), bln(1942, 4)], // serbuan Jepang: Kota Bharu sampai Sumatra Utara
+    [bln(1941, 12), bln(1942, 5)], // serbuan Jepang: Kota Bharu sampai Sumatra Utara dan pesisir Papua
     [bln(1944, 4), bln(1944, 10)], // Hollandia, Biak, Noemfoor, Sansapor, Morotai
     [bln(1945, 5), bln(1946, 1)], // Tarakan, Balikpapan, proklamasi, Semarang, Surabaya, Ambarawa
     [bln(1947, 7), bln(1947, 9)], // Agresi Militer I

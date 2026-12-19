@@ -1,11 +1,13 @@
 /*
  * Lapisan gerak untuk era bulanan: wilayah yang direbut meluas dari titik pendaratan,
- * penanda pasukan (nama satuan + bendera + jumlah) bergerak mengikuti waktu visual yang dianimasikan,
+ * penanda pasukan (simbol satuan ala peta militer: kotak berisi tanda jenis, tanda eselon dan bendera
+ * di atasnya, nama satuan paling atas, jumlah di kanan) bergerak mengikuti waktu visual yang dianimasikan,
  * dan penanda pertempuran muncul (dengan kabarnya) saat waktu visual tiba di tanggalnya.
  */
 import L from "leaflet";
-import type { Bentrok, Pasukan, PihakPasukan, Sapuan } from "../types";
+import type { Bentrok, EselonSatuan, JenisSatuan, Pasukan, PihakPasukan, Sapuan } from "../types";
 import { warnaCerah } from "./warnaCerah";
+import { keadaanPasukan } from "./posisiPasukan";
 
 type XY = [number, number];
 
@@ -78,6 +80,22 @@ const BENDERA: Record<PihakPasukan, string> = {
   australia: `<rect width="30" height="20" fill="#012169"/><svg width="15" height="10" viewBox="0 0 30 20">${UNION}</svg><path d="M7.5 13l.9 2.2 2.3-.4-1.4 1.9 1.4 1.9-2.3-.4-.9 2.2-.9-2.2-2.3.4 1.4-1.9-1.4-1.9 2.3.4z" fill="#fff"/><circle cx="23" cy="5" r="1" fill="#fff"/><circle cx="20" cy="10" r="1" fill="#fff"/><circle cx="26" cy="9" r="1" fill="#fff"/><circle cx="23" cy="16" r="1.1" fill="#fff"/>`,
 };
 
+// ——— Simbol satuan (kotak 28×18, gaya APP-6/NATO yang disederhanakan) ———
+const SILANG = `<path class="tanda" d="M1 1L27 17M27 1L1 17"/>`;
+const ISI_SIMBOL: Record<JenisSatuan, string> = {
+  infanteri: SILANG,
+  "lintas-udara": `${SILANG}<path class="tanda" d="M8.5 15q2.75-4 5.5 0q2.75-4 5.5 0"/>`,
+  marinir: `${SILANG}<path class="tanda" d="M6 13.2q2-1.8 4 0t4 0t4 0t4 0"/>`,
+  artileri: `<circle class="isi" cx="14" cy="9" r="3.4"/>`,
+  komando: `<text class="isi" x="14" y="12.6" text-anchor="middle">SF</text>`,
+  laskar: SILANG,
+  zeni: `<path class="tanda" d="M7.5 12.5v-7h13v7M14 5.5v7"/>`,
+};
+const ESELON: Record<EselonSatuan, string> = { tentara: "XXXX", korps: "XXX", divisi: "XX", brigade: "X", resimen: "III", batalion: "II", kompi: "I" };
+
+const simbolSatuan = (jenis: JenisSatuan = "infanteri") =>
+  `<svg class="pasukan__simbol" viewBox="0 0 28 18" aria-hidden="true"><rect class="bingkai${jenis === "laskar" ? " bingkai--putus" : ""}" x="1" y="1" width="26" height="16"/>${ISI_SIMBOL[jenis]}</svg>`;
+
 const formatAngka = new Intl.NumberFormat("id-ID");
 
 interface PasukanSiap {
@@ -91,35 +109,6 @@ interface PasukanSiap {
 
 type Kotak = [number, number, number, number]; // x1, y1, x2, y2 (piksel kontainer)
 const tabrak = (a: Kotak, b: Kotak) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-
-/** Posisi dan jumlah pasukan pada waktu t; null kalau pasukan belum/tidak lagi bergerak. */
-function keadaanPasukan(p: Pasukan, t: number): { lat: number; lng: number; jumlah?: number } | null {
-  const ttk = p.titik;
-  if (ttk.length === 0) return null;
-  const awal = ttk[0]!;
-  const akhir = ttk[ttk.length - 1]!;
-  if (t < awal[0] - 1e-6 || t > akhir[0] + 1e-6) return null;
-  // jumlah terakhir yang diketahui sampai titik i
-  const jumlahSampai = (i: number) => {
-    for (let j = i; j >= 0; j--) if (ttk[j]![3] !== undefined) return ttk[j]![3];
-    return undefined;
-  };
-  for (let i = 0; i < ttk.length - 1; i++) {
-    const a = ttk[i]!;
-    const b = ttk[i + 1]!;
-    if (t <= b[0] + 1e-9) {
-      const f = b[0] > a[0] ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 1;
-      const ja = jumlahSampai(i);
-      const jb = b[3] ?? ja;
-      return {
-        lat: a[1] + (b[1] - a[1]) * f,
-        lng: a[2] + (b[2] - a[2]) * f,
-        jumlah: ja === undefined || jb === undefined ? ja ?? jb : ja + (jb - ja) * f,
-      };
-    }
-  }
-  return { lat: akhir[1], lng: akhir[2], jumlah: jumlahSampai(ttk.length - 1) };
-}
 
 export interface LapisanGerak {
   gambar: (t: number) => void;
@@ -196,7 +185,8 @@ export function buatLapisanGerak(
         continue;
       }
       const f = (t - s.mulai) / (s.akhir - s.mulai);
-      const r = d.rMaks * Math.pow(f, 0.75);
+      const r0 = s.rAwal ?? 0;
+      const r = r0 + (d.rMaks - r0) * Math.pow(f, 0.75);
       const klip = LINGKARAN.map(([cx, cy]): XY => [d.ax + cx * r, d.ay + cy * r]);
       const hasil: [number, number][][] = [];
       for (const c of d.cincin) {
@@ -228,7 +218,12 @@ export function buatLapisanGerak(
         d.m = L.marker([k.lat, k.lng], {
           icon: L.divIcon({
             className: "pasukan-shell",
-            html: `<span class="pasukan pasukan--${d.p.pihak}" title="${SAMA(d.p.nama)}">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${BENDERA[d.p.pihak]}</svg><b></b></span>`,
+            html:
+              `<span class="pasukan pasukan--${d.p.pihak}" title="${SAMA(d.p.nama)}">` +
+              `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
+              `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${BENDERA[d.p.pihak]}</svg>` +
+              `${d.p.eselon ? `<em class="pasukan__eselon">${ESELON[d.p.eselon]}</em>` : ""}</span>` +
+              `${simbolSatuan(d.p.jenis)}<b></b></span>`,
             iconSize: L.point(0, 0),
             iconAnchor: L.point(0, 0),
           }),
@@ -260,10 +255,12 @@ export function buatLapisanGerak(
     const terpasang: Kotak[] = [];
     const titik = (m: L.Marker) => map.latLngToContainerPoint(m.getLatLng());
     const pasukanAktif = daftarPasukan.filter((d) => d.m);
+    // simbol 28×18 berpusat di titik, jumlah di kanannya, bendera + eselon di atasnya
     for (const d of pasukanAktif) {
       const q = titik(d.m!);
-      const lebar = 34 + (d.tampilAngka >= 0 ? String(d.tampilAngka).length * 7.5 : 0);
-      terpasang.push([q.x - lebar / 2, q.y - 10, q.x + lebar / 2, q.y + 10]);
+      const angka = d.tampilAngka >= 0 ? 8 + formatAngka.format(d.tampilAngka).length * 6.6 : 0;
+      terpasang.push([q.x - 15, q.y - 10, q.x + 15 + angka, q.y + 10]);
+      terpasang.push([q.x - 11, q.y - 33, q.x + 11, q.y - 10]);
     }
     const bentrokAktif = daftarBentrok.filter((d) => d.m);
     for (const d of bentrokAktif) {
@@ -287,7 +284,7 @@ export function buatLapisanGerak(
     for (const d of [...pasukanAktif].filter((d) => d.p.satuan).sort((a, b) => b.tampilAngka - a.tampilAngka)) {
       const q = titik(d.m!);
       const w = d.p.satuan!.length * 5.6 + 12;
-      const kotak: Kotak = [q.x - w / 2, q.y - 27, q.x + w / 2, q.y - 12];
+      const kotak: Kotak = [q.x - w / 2, q.y - 49, q.x + w / 2, q.y - 34];
       const sembunyi = terpasang.some((k) => tabrak(k, kotak));
       if (!sembunyi) terpasang.push(kotak);
       if (sembunyi !== d.sembunyi) {

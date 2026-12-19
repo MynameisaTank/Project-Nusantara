@@ -18,6 +18,8 @@ export interface Kerajaan {
   chip?: string;
   /** bentuk tidak menyusut mengikuti kekuatan; dipakai untuk garis depan yang harus tegas */
   bentukTetap?: boolean;
+  /** garis tepi tipis dan samar: potongan kecil (sel kabupaten) yang bersebelahan dengan warna sama */
+  garisTipis?: boolean;
   /** kabar singkat yang muncul saat wilayah ini mulai dikuasai, mis. "Jepang merebut Tarakan" */
   kabarMuncul?: string;
 }
