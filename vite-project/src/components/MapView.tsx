@@ -52,6 +52,10 @@ interface Props {
   bentrok?: Bentrok[];
   /** penanda pasukan bergerak dengan jumlahnya */
   pasukan?: Pasukan[];
+  /** klik penanda satuan atau pertempuran */
+  onPilihMiliter?: (jenis: "satuan" | "bentrok", id: string) => void;
+  /** permintaan zoom ke medan tempur; n berubah tiap permintaan */
+  fokus?: { batas: [[number, number], [number, number]]; n: number };
 }
 
 const RETINA_ASLI = L.Browser.retina;
@@ -266,7 +270,7 @@ function pasangAwan(map: L.Map, hemat: boolean, aktif: () => boolean): { lepas: 
   };
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis, sapuan, pasukan, bentrok }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis, sapuan, pasukan, bentrok, onPilihMiliter, fokus }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -291,6 +295,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   const bulananRef = useRef(bulanan);
   bulananRef.current = bulanan;
   const gerakRef = useRef<LapisanGerak | null>(null);
+  const onPilihMiliterRef = useRef(onPilihMiliter);
+  onPilihMiliterRef.current = onPilihMiliter;
   const waktuVisualRef = useRef(year);
   // Wilayah mengikuti waktu visual: di era bulanan pergantian penguasa baru tampil saat animasi tiba di bulannya.
   const [tahunWilayah, setTahunWilayah] = useState(year);
@@ -686,7 +692,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     const map = mapRef.current;
     if (!map || (!sapuan?.length && !pasukan?.length)) return;
     const gerak = buatLapisanGerak(map, sapuan ?? [], pasukan ?? [], bentrok ?? [], (waktu, nama) =>
-      tampilkanKabar(map.getContainer(), `${labelWaktu(waktu, true)} · ${nama}`)
+      tampilkanKabar(map.getContainer(), `${labelWaktu(waktu, true)} · ${nama}`),
+      (jenis, id) => onPilihMiliterRef.current?.(jenis, id)
     );
     gerakRef.current = gerak;
     gerak.gambar(waktuVisualRef.current);
@@ -695,6 +702,19 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       gerakRef.current = null;
     };
   }, [sapuan, pasukan, bentrok]);
+
+  // Battle zoom: dekatkan peta ke medan tempur, sisakan ruang untuk panel di kanan.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !fokus) return;
+    const desktop = window.innerWidth > 860;
+    map.flyToBounds(fokus.batas, {
+      maxZoom: 11,
+      duration: gerakDikurangi() ? 0 : 1.1,
+      paddingTopLeft: L.point(40, 90),
+      paddingBottomRight: L.point(desktop ? 460 : 40, desktop ? 140 : window.innerHeight * 0.45),
+    });
+  }, [fokus]);
 
   useEffect(() => {
     gerakRef.current?.tampil(tampilkanWilayah);

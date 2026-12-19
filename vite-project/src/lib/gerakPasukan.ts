@@ -204,7 +204,9 @@ export function buatLapisanGerak(
   sapuan: Sapuan[],
   pasukan: Pasukan[],
   bentrok: Bentrok[] = [],
-  onBentrok?: (waktu: number, nama: string) => void
+  onBentrok?: (waktu: number, nama: string) => void,
+  /** klik penanda satuan atau pertempuran; tanpa ini penanda tidak bisa diklik */
+  onPilih?: (jenis: "satuan" | "bentrok", id: string) => void
 ): LapisanGerak {
   const grup = L.layerGroup();
   const daftarSapuan = sapuan.map(siapkanSapuan);
@@ -230,14 +232,15 @@ export function buatLapisanGerak(
         d.m = L.marker([b.lat, b.lng], {
           icon: L.divIcon({
             className: "bentrok-shell",
-            html: `<span class="bentrok"><span class="bentrok__ikon">${IKON_BENTROK}</span><span class="bentrok__nama">${SAMA(b.nama)}</span></span>`,
+            html: `<span class="bentrok${onPilih ? " bentrok--klik" : ""}"><span class="bentrok__ikon">${IKON_BENTROK}</span><span class="bentrok__nama">${SAMA(b.nama)}</span></span>`,
             iconSize: L.point(0, 0),
             iconAnchor: L.point(0, 0),
           }),
-          interactive: false,
+          interactive: !!onPilih,
           keyboard: false,
           zIndexOffset: 400,
         });
+        if (onPilih) d.m.on("click", () => onPilih("bentrok", b.id));
         grup.addLayer(d.m);
       }
     }
@@ -299,7 +302,7 @@ export function buatLapisanGerak(
           icon: L.divIcon({
             className: "pasukan-shell",
             html:
-              `<span class="pasukan pasukan--${d.p.pihak}" title="${SAMA(d.p.nama)}">` +
+              `<span class="pasukan pasukan--${d.p.pihak}${onPilih ? " pasukan--klik" : ""}" title="${SAMA(d.p.nama)}">` +
               `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
               `${bendera ? `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${bendera}</svg>` : ""}` +
               `${d.p.eselon ? `<em class="pasukan__eselon">${ESELON[d.p.eselon]}</em>` : ""}</span>` +
@@ -307,10 +310,11 @@ export function buatLapisanGerak(
             iconSize: L.point(0, 0),
             iconAnchor: L.point(0, 0),
           }),
-          interactive: false,
+          interactive: !!onPilih,
           keyboard: false,
           zIndexOffset: 500,
         });
+        if (onPilih) { const id = d.p.id; d.m.on("click", () => onPilih("satuan", id)); }
         grup.addLayer(d.m);
         d.angka = d.m.getElement()?.querySelector("b") ?? null;
       } else {

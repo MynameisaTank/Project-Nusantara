@@ -357,7 +357,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1958, 4, 6), 1.5, 126.0], [tgl(1958, 4, 10), 2.05, 128.3], [tgl(1958, 5, 20), 2.05, 128.32]] },
   { id: "op-mena", nama: "Operasi Mena: KKO dan PGT merebut Morotai", satuan: "Operasi Mena", pihak: "indonesia", jenis: "marinir", eselon: "batalion", akhir: "bergabung", titik: [
     [tgl(1958, 5, 15), -0.5, 127.9], [tgl(1958, 5, 20), 2.02, 128.3], [bln(1958, 7), 2.05, 128.3]] },
-  { id: "op-merdeka", nama: "Komando Operasi Merdeka (Letkol Rukminto Hendraningrat)", satuan: "Operasi Merdeka", pihak: "indonesia", jenis: "infanteri", eselon: "brigade", akhir: "bergabung", titik: [
+  { id: "op-merdeka", nama: "Komando Operasi Merdeka (Letkol Rukmito Hendraningrat)", satuan: "Operasi Merdeka", pihak: "indonesia", jenis: "infanteri", eselon: "brigade", akhir: "bergabung", titik: [
     [tgl(1958, 4, 15), -1.5, 119.0], [tgl(1958, 4, 20), -0.68, 119.74], [tgl(1958, 5, 10), 0.3, 122.0], [tgl(1958, 5, 15), 0.54, 123.06], [tgl(1958, 6, 10), 0.54, 123.06], [tgl(1958, 6, 13), 0.95, 122.85], [tgl(1958, 6, 17), 1.6, 123.3],
     [tgl(1958, 6, 24), 2.05, 124.45], [tgl(1958, 6, 26), 1.49, 124.84], [tgl(1958, 7, 16), 1.32, 124.83], [bln(1959, 6), 1.32, 124.83], [tgl(1961, 4, 14), 1.2, 124.8]] },
 

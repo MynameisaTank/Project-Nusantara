@@ -31,8 +31,11 @@ const GuruScreen = lazy(() => import("./components/GuruScreen").then((module) =>
 const ExamReview = lazy(() => import("./components/ExamReview").then((module) => ({ default: module.ExamReview })));
 import { useScreenTransition, type Screen } from "./hooks/useScreenTransition";
 import { layarKecil } from "./lib/layar";
+import { saatSenggang } from "./lib/senggang";
 const MapView = lazy(() => import("./components/MapView").then((module) => ({ default: module.MapView })));
 import { KingdomPanel } from "./components/KingdomPanel";
+import type { PilihanMiliter } from "./components/ProfilMiliter";
+const ProfilMiliter = lazy(() => import("./components/ProfilMiliter").then((module) => ({ default: module.ProfilMiliter })));
 import { NowList } from "./components/NowList";
 import { TimelineDrawer } from "./components/TimelineDrawer";
 import { StoryPanel } from "./components/StoryPanel";
@@ -97,6 +100,9 @@ export default function App() {
   const [speed, setSpeed] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [kingdomId, setKingdomId] = useState<string | null>(null);
+  // profil satuan / pertempuran (era dengan pasukan) dan permintaan battle zoom ke peta
+  const [militer, setMiliter] = useState<PilihanMiliter | null>(null);
+  const [fokusPeta, setFokusPeta] = useState<{ batas: [[number, number], [number, number]]; n: number } | undefined>(undefined);
   const [wrong, setWrong] = useState<Record<string, number[]>>({});
   const [bannerOpen, setBannerOpen] = useState(false);
   const [hasilTerbuka, setHasilTerbuka] = useState(false);
@@ -156,6 +162,7 @@ export default function App() {
     if (!uiSembunyi) {
       setSelectedId(null);
       setKingdomId(null);
+      setMiliter(null);
       setBannerOpen(false);
     }
     setUiSembunyi((v) => !v);
@@ -234,11 +241,13 @@ export default function App() {
     const ev = eventById[id];
     if (ev && !isActive(ev, year)) { setPlaying(false); setYear(ev.mulai); }
     setKingdomId(null);
+    setMiliter(null);
     setSelectedId(id);
   };
 
   const pickKingdom = (id: string) => {
     setSelectedId(null);
+    setMiliter(null);
     setKingdomId(id);
   };
 
@@ -253,6 +262,20 @@ export default function App() {
   };
 
   const kingdom = kingdomId ? wilayah.find((k) => k.id === kingdomId) : undefined;
+  // muat panel profil militer lebih dulu supaya klik pertama pada pasukan langsung terbuka
+  const adaPasukan = !!dataEra.pasukan?.length;
+  useEffect(() => {
+    if (adaPasukan) saatSenggang(() => void import("./components/ProfilMiliter"), 6000);
+  }, [adaPasukan]);
+  const pilihMiliter = (p: PilihanMiliter) => {
+    setSelectedId(null);
+    setKingdomId(null);
+    setMiliter(p);
+  };
+  const zoomPertempuran = (batas: [[number, number], [number, number]], waktu?: number) => {
+    if (waktu !== undefined && Math.abs(waktu - year) > 1e-6) changeYear(waktu);
+    setFokusPeta((f) => ({ batas, n: (f?.n ?? 0) + 1 }));
+  };
   const kunciBelajar = `${era.id}|${kelasAktif?.ids.join(",") ?? ""}`;
   useEffect(() => { setMulaiBelajar(Date.now()); setHasilTerbuka(false); }, [kunciBelajar]);
   const langkahHasil = useMemo(
@@ -303,6 +326,7 @@ export default function App() {
         setUiSembunyi(false);
         setSelectedId(null);
         setKingdomId(null);
+        setMiliter(null);
       }
     };
     document.addEventListener("keydown", onKey);
@@ -315,6 +339,7 @@ export default function App() {
     setEraId(id);
     setSelectedId(null);
     setKingdomId(null);
+    setMiliter(null);
     setPlaying(false);
     setBannerOpen(false);
     setMapLoading(true);
@@ -389,7 +414,7 @@ export default function App() {
     <>
       <Header onMenu={() => { setPlaying(false); setSelectedId(null); setUiSembunyi(false); if (kelas) keluarKelas(); goTo("menu"); }} />
 
-      <main className={"stage" + (panelEvent || kingdom ? " stage--panel" : "")}>
+      <main className={"stage" + (panelEvent || kingdom || militer ? " stage--panel" : "")}>
         <LevelDock level={level} onLevel={setLevel} />
         {wilayah.some((k) => k.jenis === "kolonial") && <LegendaEropa wilayah={wilayah} />}
         {mapLoading && <LoadingScreen />}
@@ -415,6 +440,8 @@ export default function App() {
             sapuan={dataEra.sapuan}
             bentrok={dataEra.bentrok}
             pasukan={dataEra.pasukan}
+            onPilihMiliter={dataEra.pasukan?.length ? (jenis, id) => pilihMiliter({ jenis, id }) : undefined}
+            fokus={fokusPeta}
           />
         </Suspense>
         {bumiTerbuka && (
@@ -475,6 +502,20 @@ export default function App() {
           </svg>
           <span>{uiSembunyi ? "Tampilkan" : "Sembunyikan"}</span>
         </button>
+
+        {militer && dataEra.pasukan && (
+          <Suspense fallback={null}>
+            <ProfilMiliter
+              pilihan={militer}
+              year={year}
+              pasukan={dataEra.pasukan}
+              bentrok={dataEra.bentrok ?? []}
+              onClose={() => setMiliter(null)}
+              onPilih={pilihMiliter}
+              onZoom={zoomPertempuran}
+            />
+          </Suspense>
+        )}
 
         {kingdom && (
           <KingdomPanel key={kingdom.id} kerajaan={kingdom} year={year} onClose={() => setKingdomId(null)} tersedia={kerajaanTersedia} onPilihKerajaan={pilihKerajaanSilsilah} />

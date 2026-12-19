@@ -1,0 +1,350 @@
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import type { Bentrok, Pasukan, PihakPasukan } from "../types";
+import { PROFIL_SATUAN, type AngkaKorban, type KorbanSisi, type Pertempuran } from "../data/profilSatuan";
+import { PERTEMPURAN_MERDEKA } from "../data/pertempuranMerdeka";
+import { TOKOH_MILITER } from "../data/tokohMiliter";
+import { FOTO_TOKOH } from "../data/fotoTokoh";
+import { inisialNama } from "../data/penguasaDetail";
+import { keadaanPasukan } from "../lib/posisiPasukan";
+import { labelWaktu } from "../lib/waktu";
+import { gambarResponsif, cadanganGambar } from "../lib/gambar";
+import { FotoUtuh } from "./FotoUtuh";
+import { Icon } from "./Icon";
+import { CometCard } from "./ui/comet-card";
+import "../styles/kingdom-panel.css";
+import "../styles/panel-card.css";
+import "../styles/militer.css";
+
+export type PilihanMiliter = { jenis: "satuan" | "bentrok" | "pertempuran"; id: string };
+
+interface Props {
+  pilihan: PilihanMiliter;
+  year: number;
+  pasukan: Pasukan[];
+  bentrok: Bentrok[];
+  onClose: () => void;
+  onPilih: (p: PilihanMiliter) => void;
+  /** zoom peta ke pertempuran; waktu diisi bila peta perlu melompat ke tanggal pertempuran */
+  onZoom: (batas: [[number, number], [number, number]], waktu?: number) => void;
+}
+
+const NAMA_PIHAK: Record<PihakPasukan, string> = {
+  jepang: "Jepang", belanda: "Belanda", inggris: "Inggris dan Persemakmuran", amerika: "Amerika Serikat", australia: "Australia",
+  indonesia: "Indonesia", malaysia: "Malaysia", pbb: "PBB", pemberontak: "Gerakan bersenjata",
+};
+const WARNA_PIHAK: Record<PihakPasukan, string> = {
+  jepang: "#8f1d2c", belanda: "#a4520f", indonesia: "#b3121f", inggris: "#47398a", amerika: "#1f4479",
+  australia: "#2c6537", malaysia: "#1b2a78", pbb: "#2c6fb5", pemberontak: "#5a4a2a",
+};
+const NAMA_ESELON: Record<string, string> = {
+  tentara: "Tentara", korps: "Korps", divisi: "Divisi", brigade: "Brigade", resimen: "Resimen", batalion: "Batalion", kompi: "Kompi", peleton: "Peleton",
+};
+const NAMA_JENIS: Record<string, string> = {
+  infanteri: "Infanteri", "lintas-udara": "Lintas udara", marinir: "Marinir", artileri: "Artileri", komando: "Komando", laskar: "Laskar",
+  zeni: "Zeni", "lapis-baja": "Lapis baja", kavaleri: "Kavaleri", kapal: "Kapal perang", "kapal-induk": "Kapal induk",
+  "kapal-selam": "Kapal selam", "kapal-angkut": "Kapal angkut dan pendarat",
+};
+const NAMA_AKHIR: Record<string, string> = {
+  keluar: "Meninggalkan wilayah peta", menyerah: "Menyerah", hancur: "Hancur", bergabung: "Melebur ke satuan lain",
+};
+
+const angka = new Intl.NumberFormat("id-ID");
+const teksKorban = (n?: AngkaKorban) => (n === undefined ? "–" : typeof n === "number" ? angka.format(n) : `${angka.format(n[0])}–${angka.format(n[1])}`);
+function totalKorban(k: KorbanSisi): AngkaKorban | undefined {
+  const isi = [k.tewas, k.hilang, k.tertawan].filter((n): n is AngkaKorban => n !== undefined);
+  if (isi.length === 0) return undefined;
+  const lo = isi.reduce<number>((s, n) => s + (typeof n === "number" ? n : n[0]), 0);
+  const hi = isi.reduce<number>((s, n) => s + (typeof n === "number" ? n : n[1]), 0);
+  return lo === hi ? lo : [lo, hi];
+}
+
+const pertempuranBentrok = new Map<string, Pertempuran>();
+for (const g of PERTEMPURAN_MERDEKA) for (const b of g.bentrok) pertempuranBentrok.set(b, g);
+
+/** Kotak batas pertempuran dengan jarak minimum supaya zoom tidak terlalu dekat. */
+function batasPertempuran(bs: Bentrok[]): [[number, number], [number, number]] | null {
+  if (bs.length === 0) return null;
+  let s = 90, w = 180, n = -90, e = -180;
+  for (const b of bs) { s = Math.min(s, b.lat); n = Math.max(n, b.lat); w = Math.min(w, b.lng); e = Math.max(e, b.lng); }
+  const pad = 0.12;
+  const tl = Math.max(0, 0.35 - (n - s)) / 2, tb = Math.max(0, 0.35 - (e - w)) / 2;
+  return [[s - pad - tl, w - pad - tb], [n + pad + tl, e + pad + tb]];
+}
+
+export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPilih, onZoom }: Props) {
+  const [tokoh, setTokoh] = useState<string | null>(null);
+  useEffect(() => setTokoh(null), [pilihan.jenis, pilihan.id]);
+
+  const pasukanById = useMemo(() => new Map(pasukan.map((p) => [p.id, p])), [pasukan]);
+  const bentrokById = useMemo(() => new Map(bentrok.map((b) => [b.id, b])), [bentrok]);
+
+  const satuan = pilihan.jenis === "satuan" ? pasukanById.get(pilihan.id) : undefined;
+  const pertempuran =
+    pilihan.jenis === "bentrok" ? pertempuranBentrok.get(pilihan.id)
+    : pilihan.jenis === "pertempuran" ? PERTEMPURAN_MERDEKA.find((g) => g.id === pilihan.id)
+    : undefined;
+  const bentrokTunggal = pilihan.jenis === "bentrok" && !pertempuran ? bentrokById.get(pilihan.id) : undefined;
+
+  const bentrokGrup = useMemo(
+    () => (pertempuran ? pertempuran.bentrok.map((id) => bentrokById.get(id)).filter((b): b is Bentrok => !!b).sort((a, b) => a.waktu - b.waktu) : bentrokTunggal ? [bentrokTunggal] : []),
+    [pertempuran, bentrokTunggal, bentrokById]
+  );
+
+  const zoomKe = (bs: Bentrok[], lompat: boolean) => {
+    const batas = batasPertempuran(bs);
+    if (batas) onZoom(batas, lompat ? bs[0]?.waktu : undefined);
+  };
+  // battle zoom: buka pertempuran = peta langsung mendekat ke medan tempurnya
+  useEffect(() => {
+    if (pilihan.jenis !== "satuan") zoomKe(bentrokGrup, pilihan.jenis === "pertempuran");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pilihan.jenis, pilihan.id]);
+
+  let pihak: PihakPasukan = "indonesia";
+  let chip = "Pertempuran";
+  let judul = bentrokTunggal?.nama ?? "";
+  let meta = "";
+  if (satuan) {
+    pihak = satuan.pihak;
+    chip = `Profil satuan · ${NAMA_PIHAK[satuan.pihak]}`;
+    judul = satuan.satuan ?? satuan.nama;
+    meta = satuan.nama;
+  } else if (pertempuran) {
+    pihak = pertempuran.sisi[0].pihak;
+    judul = pertempuran.nama;
+  }
+  if (bentrokGrup.length) {
+    const a = bentrokGrup[0]!.waktu, z = bentrokGrup[bentrokGrup.length - 1]!.waktu;
+    if (!satuan) meta = labelWaktu(a, true, true) + (z - a > 1 / 372 ? ` – ${labelWaktu(z, true, true)}` : "");
+  }
+
+  return (
+    <CometCard className="panel-card">
+      <aside className="panel kingdom-panel militer-panel" aria-label={`Detail ${judul}`}>
+        <div className="panel-head">
+          <button type="button" className="close" aria-label="Tutup" onClick={onClose}>
+            <Icon name="tutup" size={16} />
+          </button>
+          <span className="chip" style={{ "--c": WARNA_PIHAK[pihak] } as CSSProperties}>{chip}</span>
+          <h2>{judul}</h2>
+          {meta && <p className="meta">{meta}</p>}
+        </div>
+        <div className="panel-body">
+          {tokoh ? (
+            <TokohView id={tokoh} onKembali={() => setTokoh(null)} kembaliKe={judul} />
+          ) : satuan ? (
+            <SatuanView p={satuan} year={year} onTokoh={setTokoh} onPilih={onPilih} />
+          ) : pertempuran || bentrokTunggal ? (
+            <PertempuranView g={pertempuran} bentrok={bentrokGrup} pasukanById={pasukanById} onPilih={onPilih} onZoom={() => zoomKe(bentrokGrup, false)} />
+          ) : (
+            <p className="kingdom-ringkas">Data belum tersedia.</p>
+          )}
+        </div>
+      </aside>
+    </CometCard>
+  );
+}
+
+function KartuTokoh({ kunci, peran, onTokoh }: { kunci: string; peran: string; onTokoh: (id: string) => void }) {
+  const t = TOKOH_MILITER[kunci];
+  const nama = t?.nama ?? kunci;
+  const foto = t ? FOTO_TOKOH[kunci] : undefined;
+  const isi = (
+    <>
+      {foto ? (
+        <img className="militer-tokoh__foto" src={gambarResponsif(foto.src, 56)} alt="" loading="lazy" decoding="async" onError={cadanganGambar(foto.src)} />
+      ) : (
+        <span className="militer-tokoh__foto militer-tokoh__inisial" aria-hidden="true">{inisialNama(nama)}</span>
+      )}
+      <span className="militer-tokoh__teks">
+        <small>{peran}</small>
+        <strong>{nama}</strong>
+        {t && <em>{t.pangkat}</em>}
+      </span>
+    </>
+  );
+  return t ? (
+    <button type="button" className="militer-tokoh" onClick={() => onTokoh(kunci)}>{isi}</button>
+  ) : (
+    <div className="militer-tokoh militer-tokoh--polos">{isi}</div>
+  );
+}
+
+function SatuanView({ p, year, onTokoh, onPilih }: { p: Pasukan; year: number; onTokoh: (id: string) => void; onPilih: (x: PilihanMiliter) => void }) {
+  const prof = PROFIL_SATUAN[p.id];
+  const k = keadaanPasukan(p, year);
+  const awal = p.titik[0]?.[0], akhir = p.titik[p.titik.length - 1]?.[0];
+  const laut = p.jenis?.startsWith("kapal");
+  const daftar = PERTEMPURAN_MERDEKA.filter((g) => g.sisi.some((s) => s.satuan.includes(p.id)));
+  const jenis = [p.eselon ? NAMA_ESELON[p.eselon] : laut ? "Gugus kapal" : "", NAMA_JENIS[p.jenis ?? "infanteri"]].filter(Boolean).join(" · ");
+  return (
+    <>
+      <section>
+        <p className="kingdom-stat"><span>Jenis</span><strong>{jenis}</strong></p>
+        {k?.jumlah !== undefined && (
+          <p className="kingdom-stat"><span>Kekuatan sekarang</span><strong>± {angka.format(Math.round(k.jumlah))}{laut ? " kapal" : " orang"}</strong></p>
+        )}
+        {awal !== undefined && akhir !== undefined && (
+          <p className="kingdom-stat"><span>Di peta</span><strong>{labelWaktu(awal, true)} – {labelWaktu(akhir, true)}</strong></p>
+        )}
+        {p.akhir && <p className="kingdom-stat"><span>Akhir</span><strong>{laut && p.akhir === "hancur" ? "Tenggelam" : NAMA_AKHIR[p.akhir]}</strong></p>}
+      </section>
+
+      {(prof?.komandan || prof?.atasan || prof?.tokohLain?.length) && (
+        <section className="step">
+          <h3>Komando</h3>
+          <div className="militer-tokoh-daftar">
+            {prof.komandan && <KartuTokoh kunci={prof.komandan} peran="Komandan" onTokoh={onTokoh} />}
+            {prof.atasan && <KartuTokoh kunci={prof.atasan} peran="Panglima di atasnya" onTokoh={onTokoh} />}
+            {prof.tokohLain?.map((t) => <KartuTokoh key={t} kunci={t} peran="Tokoh lain" onTokoh={onTokoh} />)}
+          </div>
+        </section>
+      )}
+
+      {prof && (
+        <>
+          <section className="step">
+            <h3>Tentang</h3>
+            <p className="kingdom-ringkas">{prof.tentang}</p>
+          </section>
+          <section className="step">
+            <h3>Komposisi</h3>
+            <ul className="kingdom-sorotan">
+              {prof.komposisi.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </section>
+        </>
+      )}
+
+      {daftar.length > 0 && (
+        <section className="step">
+          <h3>Pertempuran</h3>
+          <ul className="militer-daftar">
+            {daftar.map((g) => (
+              <li key={g.id}>
+                <button type="button" className="kingdom-ruler-btn" onClick={() => onPilih({ jenis: "pertempuran", id: g.id })}>{g.nama}</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {prof?.catatan && <p className="kingdom-note">{prof.catatan}</p>}
+      <p className="kingdom-note">Jumlah pasukan dan susunan satuan adalah perkiraan.</p>
+    </>
+  );
+}
+
+function PertempuranView({ g, bentrok, pasukanById, onPilih, onZoom }: {
+  g?: Pertempuran; bentrok: Bentrok[]; pasukanById: Map<string, Pasukan>; onPilih: (x: PilihanMiliter) => void; onZoom: () => void;
+}) {
+  const baris: [string, keyof KorbanSisi | "total"][] = [["Gugur/tewas (KIA)", "tewas"], ["Hilang (MIA)", "hilang"], ["Tertawan", "tertawan"], ["Total", "total"]];
+  return (
+    <>
+      <button type="button" className="militer-zoom" onClick={onZoom}>Dekatkan peta ke pertempuran</button>
+      {g && (
+        <>
+          <section className="step militer-step-awal">
+            <h3>Tentang</h3>
+            <p className="kingdom-ringkas">{g.tentang}</p>
+          </section>
+          <section className="step">
+            <h3>Hasil</h3>
+            <p className="kingdom-ringkas">{g.hasil}</p>
+          </section>
+          <section className="step">
+            <h3>Korban</h3>
+            <table className="militer-korban">
+              <thead>
+                <tr>
+                  <th scope="col"><span className="sr-only">Jenis korban</span></th>
+                  {g.sisi.map((s) => <th key={s.nama} scope="col" style={{ "--c": WARNA_PIHAK[s.pihak] } as CSSProperties}>{s.nama}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {baris.map(([label, kunci]) => (
+                  <tr key={kunci} className={kunci === "total" ? "militer-korban__total" : undefined}>
+                    <th scope="row">{label}</th>
+                    {g.sisi.map((s) => {
+                      const n = kunci === "total" ? totalKorban(s.korban) : s.korban[kunci];
+                      return <td key={s.nama}>{n === undefined ? <span className="militer-korban__kosong" title="Tidak tercatat">–</span> : teksKorban(n)}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="kingdom-note">Angka korban adalah perkiraan dan berbeda-beda menurut sumber. Tanda – berarti tidak tercatat.</p>
+          </section>
+          <section className="step">
+            <h3>Pasukan yang terlibat</h3>
+            <div className="militer-sisi">
+              {g.sisi.map((s) => (
+                <div key={s.nama} style={{ "--c": WARNA_PIHAK[s.pihak] } as CSSProperties}>
+                  <h4>{s.nama}</h4>
+                  <ul className="militer-daftar">
+                    {s.satuan.map((id) => {
+                      const p = pasukanById.get(id);
+                      return p ? (
+                        <li key={id}>
+                          <button type="button" className="kingdom-ruler-btn" onClick={() => onPilih({ jenis: "satuan", id })}>{p.satuan ?? p.nama}</button>
+                        </li>
+                      ) : null;
+                    })}
+                    {s.satuan.length === 0 && <li className="militer-korban__kosong">Tidak ditampilkan di peta</li>}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+      {bentrok.length > 0 && (
+        <section className="step">
+          <h3>Rangkaian peristiwa</h3>
+          <ol className="militer-rangkaian">
+            {bentrok.map((b) => (
+              <li key={b.id}><time>{labelWaktu(b.waktu, true)}</time>{b.nama}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {g?.catatan && <p className="kingdom-note">{g.catatan}</p>}
+    </>
+  );
+}
+
+function TokohView({ id, onKembali, kembaliKe }: { id: string; onKembali: () => void; kembaliKe: string }) {
+  const t = TOKOH_MILITER[id];
+  const foto = FOTO_TOKOH[id];
+  if (!t) return null;
+  return (
+    <>
+      <button type="button" className="kingdom-back" onClick={onKembali}>← Kembali ke {kembaliKe}</button>
+      <section>
+        {foto ? (
+          <figure className="kingdom-foto">
+            <FotoUtuh src={foto.src} alt={t.nama} lebar={340} />
+            <figcaption>
+              {foto.keterangan}
+              <span className="kingdom-foto-sumber">
+                {foto.lisensi} · {foto.penulis} · <a href={foto.halaman} target="_blank" rel="noreferrer">Wikimedia Commons</a>
+              </span>
+            </figcaption>
+          </figure>
+        ) : (
+          <div className="kingdom-foto-kosong" aria-hidden="true">
+            <span>{inisialNama(t.nama)}</span>
+            <small>Foto belum tersedia</small>
+          </div>
+        )}
+        <p className="kingdom-ruler-nama">{t.nama}</p>
+        <p className="kingdom-ruler-gelar">{t.pangkat}</p>
+        {t.hidup && <p className="kingdom-ruler-masa">{t.hidup}</p>}
+      </section>
+      <section className="step">
+        <h3>Tentang</h3>
+        <p className="kingdom-ringkas">{t.tentang}</p>
+      </section>
+    </>
+  );
+}
