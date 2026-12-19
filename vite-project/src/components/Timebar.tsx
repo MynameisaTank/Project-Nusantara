@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Icon } from "./Icon";
+import { labelWaktu, langkahWaktu } from "../lib/waktu";
 
 export const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 
@@ -23,13 +24,17 @@ interface Props {
   jalur?: boolean;
   onToggleJalur?: () => void;
   onBumi?: () => void;
+  /** kalender bulanan: tombol dan penggeser maju per bulan */
+  bulanan?: boolean;
 }
 
 
 export function Timebar({
   era, events, year, playing, progress, speed, onYear, onTogglePlay, onSpeed,
-  wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark, awan, onToggleAwan, jalur, onToggleJalur, onBumi
+  wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark, awan, onToggleAwan, jalur, onToggleJalur, onBumi, bulanan = false
 }: Props) {
+  const langkah = langkahWaktu(bulanan);
+  const satuan = bulanan ? "bulan" : "tahun";
   const span = era.akhir - era.mulai;
   const marks = useMemo(
     () => events.map((event) => ({
@@ -48,8 +53,8 @@ export function Timebar({
         <button
           type="button"
           className="transport-button"
-          aria-label="Mundur satu tahun"
-          onClick={() => onYear(Math.max(era.mulai, year - 1))}
+          aria-label={`Mundur satu ${satuan}`}
+          onClick={() => onYear(Math.max(era.mulai, year - langkah))}
           disabled={year <= era.mulai}
         >−</button>
         <button
@@ -63,8 +68,8 @@ export function Timebar({
         <button
           type="button"
           className="transport-button"
-          aria-label="Maju satu tahun"
-          onClick={() => onYear(Math.min(era.akhir, year + 1))}
+          aria-label={`Maju satu ${satuan}`}
+          onClick={() => onYear(Math.min(era.akhir, year + langkah))}
           disabled={year >= era.akhir}
         >+</button>
         <button
@@ -138,17 +143,18 @@ export function Timebar({
         <input
           id="yearSlider"
           type="range"
-          step={1}
+          step={bulanan ? "any" : 1}
           min={era.mulai}
           max={era.akhir}
           value={year}
-          aria-label="Pilih tahun dalam linimasa"
+          aria-label={bulanan ? "Pilih bulan dalam linimasa" : "Pilih tahun dalam linimasa"}
+          aria-valuetext={labelWaktu(year, bulanan, true)}
           onChange={(event) => onYear(Number(event.target.value))}
         />
         <div className="range-ends">
-          <span>{era.mulai}</span>
+          <span>{labelWaktu(era.mulai, bulanan)}</span>
           <span className="progress">{progress}</span>
-          <span>{era.akhir}</span>
+          <span>{labelWaktu(era.akhir, bulanan)}</span>
         </div>
       </div>
     </footer>

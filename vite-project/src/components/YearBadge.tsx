@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import Shuffle from "./reactbits/Shuffle";
+import { labelWaktu } from "../lib/waktu";
 import "../styles/atlas-polish.css";
 
 interface Props {
   year: number;
   playing: boolean;
+  /** era bulanan: tampil "Mar 1942" */
+  bulanan?: boolean;
 }
 
-export function YearBadge({ year, playing }: Props) {
+export function YearBadge({ year, playing, bulanan = false }: Props) {
   const [settled, setSettled] = useState(year);
 
   useEffect(() => {
@@ -21,13 +24,13 @@ export function YearBadge({ year, playing }: Props) {
   }, [year, playing]);
 
   return (
-    <div className="year-badge" role="status" aria-label={`Tahun ${year} M`}>
+    <div className={"year-badge" + (bulanan ? " year-badge--bulan" : "")} role="status" aria-label={bulanan ? labelWaktu(year, true, true) : `Tahun ${year} M`}>
       {playing ? (
-        <span className="year-plain">{year}</span>
+        <span className="year-plain">{labelWaktu(year, bulanan)}</span>
       ) : (
         <Shuffle
           key={settled}
-          text={String(settled)}
+          text={labelWaktu(settled, bulanan)}
           tag="span"
           className="year-shuffle"
           effect="slide"
@@ -36,7 +39,7 @@ export function YearBadge({ year, playing }: Props) {
           shuffleTimes={2}
           animationMode="sequence"
           stagger={0.04}
-          scrambleCharset="0123456789"
+          scrambleCharset={bulanan ? "0123456789ABDEFGJLMNOPSTU" : "0123456789"}
           threshold={0}
           rootMargin="0px"
           triggerOnce
@@ -45,7 +48,7 @@ export function YearBadge({ year, playing }: Props) {
           textAlign="left"
         />
       )}
-      <span className="year-badge-suffix" aria-hidden="true">M</span>
+      {!bulanan && <span className="year-badge-suffix" aria-hidden="true">M</span>}
     </div>
   );
 }

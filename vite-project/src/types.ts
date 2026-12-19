@@ -9,6 +9,8 @@ export interface Era {
   akhir: number;
   /** tahun saat game dibuka */
   tahunAwal: number;
+  /** "bulan": kalender maju per bulan (nilai waktu pecahan 1/12, lihat lib/waktu.ts) */
+  satuan?: "bulan";
 }
 
 export interface Kategori {
@@ -57,6 +59,17 @@ export interface GambarEvent {
   url: string;
   alt: string;
   sumber: string;
+}
+
+/** Garis depan atau garis demarkasi yang digambar di peta selama rentang waktunya. */
+export interface GarisDepan {
+  id: string;
+  nama: string;
+  mulai: number;
+  akhir: number;
+  /** satu atau lebih potongan garis [lat, lng] */
+  titik: [number, number][][];
+  warna?: string;
 }
 
 export interface SejarahEvent {

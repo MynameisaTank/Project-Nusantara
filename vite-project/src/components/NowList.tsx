@@ -7,6 +7,7 @@ interface Props {
   active: SejarahEvent[];
   events: SejarahEvent[];
   year: number;
+  bulanan?: boolean;
   era: { mulai: number; akhir: number };
   done: Record<string, true>;
   selectedId: string | null;
@@ -16,7 +17,8 @@ interface Props {
 
 const BELUM_TERJADI = "Kejadian ini belum terjadi";
 
-export function NowList({ active, events, year, era, done, selectedId, onPick, onYear }: Props) {
+export function NowList({ active, events, year, era, bulanan, done, selectedId, onPick, onYear }: Props) {
+  const kini = bulanan ? "bulan ini" : "tahun ini";
   const [open, setOpen] = useState(() => window.innerWidth > 860);
   const [query, setQuery] = useState("");
 
@@ -52,7 +54,7 @@ export function NowList({ active, events, year, era, done, selectedId, onPick, o
         <span className="explorer-kicker">INDEKS WAKTU</span>
         <span className="explorer-heading-main">
           <strong><CountUp to={active.length} /></strong>
-          <span>peristiwa pada tahun ini</span>
+          <span>peristiwa pada {kini}</span>
         </span>
         <span className={`explorer-chevron${open ? " is-open" : ""}`} aria-hidden="true">⌄</span>
       </button>
@@ -72,7 +74,7 @@ export function NowList({ active, events, year, era, done, selectedId, onPick, o
 
           <div className="event-list-meta">
             <span>{searching ? `${filtered.length} hasil di seluruh era` : `${filtered.length} ditampilkan`}</span>
-            <span>{era.mulai}–{era.akhir} M</span>
+            <span>{Math.floor(era.mulai)}–{Math.floor(era.akhir)} M</span>
           </div>
 
           <ul className="event-list">
@@ -81,7 +83,7 @@ export function NowList({ active, events, year, era, done, selectedId, onPick, o
                 {searching
                   ? "Tidak ada peristiwa yang cocok dengan pencarian."
                   : active.length === 0
-                    ? "Tidak ada peristiwa aktif pada tahun ini. Geser linimasa untuk menjelajah."
+                    ? `Tidak ada peristiwa aktif pada ${kini}. Geser linimasa untuk menjelajah.`
                     : "Tidak ada peristiwa yang cocok dengan pencarian."}
               </li>
             )}

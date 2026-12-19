@@ -11,6 +11,7 @@ const DAFTAR_ERA: { id: string; nama: string; rentang: string }[] = [
   { id: "era-1", nama: "Majapahit ke Perdagangan Global", rentang: "1200–1617" },
   { id: "era-2", nama: "Perdagangan dan Kekuasaan Kolonial", rentang: "1600–1800" },
   { id: "era-3", nama: "Kolonialisme dan Zaman Modern", rentang: "1800–2026" },
+  { id: "era-merdeka", nama: "Jalan Menuju Kemerdekaan", rentang: "1900–1949" },
 ];
 
 interface Props {

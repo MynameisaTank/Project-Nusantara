@@ -11,7 +11,9 @@ export function useAutoplay(
 ): void {
   useEffect(() => {
     if (!playing) return;
-    const t = window.setInterval(() => setYear((y) => Math.min(max, y + step)), intervalMs);
+    // langkah pecahan (bulanan) dibulatkan ke kisi 1/12 supaya tidak menumpuk galat
+    const maju = (y: number) => (step < 1 ? Math.round((y + step) * 12) / 12 : y + step);
+    const t = window.setInterval(() => setYear((y) => Math.min(max, maju(y))), intervalMs);
     return () => window.clearInterval(t);
   }, [playing, max, intervalMs, step, setYear]);
 

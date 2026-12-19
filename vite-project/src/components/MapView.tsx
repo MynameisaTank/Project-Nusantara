@@ -3,7 +3,8 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { KATEGORI } from "../data/era";
 import type { Kerajaan } from "../data/kerajaan";
-import type { SejarahEvent } from "../types";
+import type { GarisDepan, SejarahEvent } from "../types";
+import { labelWaktu } from "../lib/waktu";
 import { isUtama } from "../lib/jenis";
 import { kekuatanPadaTahun, opasitasWilayah } from "../lib/kekuasaan";
 import { JALUR_DAGANG, LABEL_JENIS_JALUR, WARNA_JALUR, type JalurDagang } from "../data/jalurDagang";
@@ -39,6 +40,10 @@ interface Props {
   ringan?: boolean;
   /** dipanggil saat tombol bumi ditekan atau peta diperkecil terus-menerus */
   onBumi?: () => void;
+  /** era bulanan: kabar dan label memakai nama bulan */
+  bulanan?: boolean;
+  /** garis depan/demarkasi era ini */
+  garis?: GarisDepan[];
 }
 
 const RETINA_ASLI = L.Browser.retina;
@@ -99,7 +104,7 @@ function skalaBentuk(bentuk: [number, number][][], f: number): [number, number][
 }
 
 function skalaKekuatan(k: Kerajaan, power: number): number {
-  if (k.jenis === "kolonial") return 1;
+  if (k.jenis === "kolonial" || k.bentukTetap) return 1;
   let puncak = 0.01;
   for (const [, v] of k.kekuatan) if (v > puncak) puncak = v;
   return SKALA_MIN + (1 - SKALA_MIN) * Math.sqrt(Math.min(1, power / puncak));
@@ -253,7 +258,7 @@ function pasangAwan(map: L.Map, hemat: boolean, aktif: () => boolean): { lepas: 
   };
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -275,6 +280,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   // Dibaca saat peta dibuat.
   const ringanRef = useRef(ringan);
   ringanRef.current = ringan;
+  const bulananRef = useRef(bulanan);
+  bulananRef.current = bulanan;
+  const garisLayerRef = useRef<{ grup: L.LayerGroup; per: Map<string, L.Layer> } | null>(null);
   const awanRef = useRef(awan);
   awanRef.current = awan;
   const aturAwanRef = useRef<(() => void) | null>(null);
@@ -552,11 +560,16 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       const kekuatan = kekuatanPadaTahun(k, year);
       target.set(k.id, { f: skalaKekuatan(k, kekuatan), op: opasitasWilayah(kekuatan) });
 
-      if (langkahMaju && k.jenis !== "kolonial" && !k.tanpaLabel) {
+      if (langkahMaju && k.kabarMuncul) {
+        // kabar khusus (mis. garis depan bergeser): tampil walau wilayahnya tanpa label
+        const dulu = kekuatanPadaTahun(k, tahunSebelum);
+        if (dulu <= 0 && kekuatan > 0) kabar.set(k.id, `${labelWaktu(year, bulananRef.current)}${bulananRef.current ? "" : " M"} · ${k.kabarMuncul}`);
+      } else if (langkahMaju && k.jenis !== "kolonial" && !k.tanpaLabel && !k.bentukTetap) {
         const dulu = kekuatanPadaTahun(k, tahunSebelum);
         const kunci = k.grup ?? k.nama;
-        if (dulu <= 0 && kekuatan > 0) kabar.set(kunci, `${year} M · ${k.nama} muncul`);
-        else if (dulu > 0 && kekuatan <= 0) kabar.set(kunci, `${year} M · ${k.nama} memudar`);
+        const kapan = `${labelWaktu(year, bulananRef.current)}${bulananRef.current ? "" : " M"}`;
+        if (dulu <= 0 && kekuatan > 0) kabar.set(kunci, `${kapan} · ${k.nama} muncul`);
+        else if (dulu > 0 && kekuatan <= 0) kabar.set(kunci, `${kapan} · ${k.nama} memudar`);
       }
 
       const label = wilayahLabelRef.current.get(k.id);
@@ -611,6 +624,45 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     };
     rafWilayahRef.current = requestAnimationFrame(langkah);
   }, [year, tampilkanWilayah, wilayah]);
+
+  // Garis depan/demarkasi: dibuat sekali per era, lalu ditampilkan sesuai rentang waktunya.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const grup = L.layerGroup();
+    const per = new Map<string, L.Layer>();
+    for (const g of garis ?? []) {
+      const warna = g.warna ?? "#b3261e";
+      const garisAlas = L.polyline(g.titik, { color: "#fff8ec", weight: 6, opacity: 0.85, interactive: false });
+      const garisAtas = L.polyline(g.titik, { color: warna, weight: 3, opacity: 1, dashArray: "9 6", interactive: false });
+      const satu = L.featureGroup([garisAlas, garisAtas]);
+      if (g.nama) garisAtas.bindTooltip(g.nama, { permanent: true, direction: "center", className: "garis-depan-tip", opacity: 1 });
+      per.set(g.id, satu);
+    }
+    garisLayerRef.current = { grup, per };
+    return () => {
+      grup.remove();
+      garisLayerRef.current = null;
+    };
+  }, [garis]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const data = garisLayerRef.current;
+    if (!map || !data) return;
+    if (!tampilkanWilayah || !garis?.length) {
+      data.grup.remove();
+      return;
+    }
+    if (!map.hasLayer(data.grup)) data.grup.addTo(map);
+    for (const g of garis) {
+      const lapis = data.per.get(g.id);
+      if (!lapis) continue;
+      const aktif = year >= g.mulai - 1e-6 && year <= g.akhir + 1e-6;
+      if (aktif && !data.grup.hasLayer(lapis)) data.grup.addLayer(lapis);
+      if (!aktif && data.grup.hasLayer(lapis)) data.grup.removeLayer(lapis);
+    }
+  }, [garis, year, tampilkanWilayah]);
 
   // Tabrakan label hanya berubah saat zoom, bukan saat digeser.
   useEffect(() => {

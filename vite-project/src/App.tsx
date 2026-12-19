@@ -48,6 +48,7 @@ const DATA_KOSONG: DataEra = { era: ERA, events: [], wilayah: TANPA_WILAYAH };
 import { useAutoplay } from "./hooks/useAutoplay";
 import { useProgress } from "./hooks/useProgress";
 import { isActive } from "./lib/events";
+import { bulatkanWaktu, labelWaktu, langkahWaktu } from "./lib/waktu";
 
 export default function App() {
   const { screen, goTo, cut, curtainPhase, curtainVariant } = useScreenTransition("menu");
@@ -77,6 +78,7 @@ export default function App() {
   const dataEra = dataTermuat && dataTermuat.era.id === eraId ? dataTermuat : DATA_KOSONG;
   const eraSiap = dataEra !== DATA_KOSONG;
   const era = dataEra.era;
+  const bulanan = era.satuan === "bulan";
   // Mode guru: jalur kelas dari tautan (#kelas=...) atau dari layar mode guru.
   // Selama jalur kelas aktif, siswa hanya melihat peristiwa pilihan guru.
   const [kelas, setKelas] = useState<JalurKelas | null>(() => bacaKelasDariHash(window.location.hash));
@@ -216,11 +218,12 @@ export default function App() {
 
   const stop = useCallback(() => setPlaying(false), []);
   // 1x = 1 tahun per 2 detik; 0.25x = 8 detik, 8x = 4 tahun per detik
-  useAutoplay(playing, year, era.akhir, setYear, stop, 2000 / speed, 1);
+  // era bulanan: 1 bulan per 0,7 detik pada 1x
+  useAutoplay(playing, year, era.akhir, setYear, stop, (bulanan ? 700 : 2000) / speed, langkahWaktu(bulanan));
 
   const changeYear = (y: number) => {
     setPlaying(false);
-    setYear(Math.max(era.mulai, Math.min(era.akhir, Math.round(y))));
+    setYear(Math.max(era.mulai, Math.min(era.akhir, bulatkanWaktu(y, bulanan))));
   };
 
   const pickEvent = (id: string) => {
@@ -403,6 +406,8 @@ export default function App() {
             jalur={jalur}
             ringan={hemat}
             onBumi={() => setBumiTerbuka(true)}
+            bulanan={bulanan}
+            garis={dataEra.garis}
           />
         </Suspense>
         {bumiTerbuka && (
@@ -410,6 +415,7 @@ export default function App() {
             <GlobeView
               active={active}
               year={year}
+              labelTahun={labelWaktu(year, bulanan)}
               done={selesai}
               hemat={hemat}
               onPick={(id) => {
@@ -420,8 +426,8 @@ export default function App() {
             />
           </Suspense>
         )}
-        <NowList active={active} events={events} year={year} era={era} done={selesai} selectedId={panelId} onPick={pickEvent} onYear={changeYear} />
-        <YearBadge year={year} playing={playing} />
+        <NowList active={active} events={events} year={year} era={era} bulanan={bulanan} done={selesai} selectedId={panelId} onPick={pickEvent} onYear={changeYear} />
+        <YearBadge year={year} playing={playing} bulanan={bulanan} />
         <TimelineDrawer events={events} year={year} selectedId={panelId} onPick={pickEvent} />
 
         {panelEvent && (
@@ -493,6 +499,7 @@ export default function App() {
 
       <Timebar
         era={era}
+        bulanan={bulanan}
         events={events}
         year={year}
         playing={playing}

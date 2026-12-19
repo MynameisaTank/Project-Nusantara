@@ -109,3 +109,17 @@ html.grafis-ringan .jalur-dagang { animation: none; }
 
 .leaflet-tooltip.jalur-tip strong { font-weight: 700; }
 .jalur-tip__jenis { color: #85705a; font-size: 11px; }
+
+/* Garis depan / garis demarkasi (era kemerdekaan) */
+.leaflet-tooltip.garis-depan-tip {
+  padding: 2px 8px;
+  border: 1px solid #b3261e;
+  border-radius: 999px;
+  background: #fff8ec;
+  color: #8c1d16;
+  font: 700 11px var(--sans, system-ui);
+  box-shadow: 0 2px 6px rgba(60, 20, 10, 0.18);
+  white-space: nowrap;
+}
+.leaflet-tooltip.garis-depan-tip::before { display: none; }
+html.ui-dark .leaflet-tooltip.garis-depan-tip { background: #2a1d12; color: #ffb4a8; border-color: #ff8a7a; }

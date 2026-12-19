@@ -1,11 +1,13 @@
 /** Data tiap era cukup besar, jadi baru diunduh saat era dipilih lalu disimpan. */
-import type { Era, SejarahEvent } from "../types";
+import type { Era, GarisDepan, SejarahEvent } from "../types";
 import type { Kerajaan } from "./kerajaan";
 
 export interface DataEra {
   era: Era;
   events: SejarahEvent[];
   wilayah: Kerajaan[];
+  /** garis depan/demarkasi (hanya era tertentu) */
+  garis?: GarisDepan[];
 }
 
 const PEMUAT: Record<string, () => Promise<DataEra>> = {
@@ -29,6 +31,10 @@ const PEMUAT: Record<string, () => Promise<DataEra>> = {
   "era-2": async () => {
     const [{ ERA2, EVENTS2 }, { WILAYAH_ERA2 }] = await Promise.all([import("./events2"), import("./wilayahEra2")]);
     return { era: ERA2, events: EVENTS2, wilayah: WILAYAH_ERA2 };
+  },
+  "era-merdeka": async () => {
+    const [{ ERA_MERDEKA, EVENTS_MERDEKA }, { WILAYAH_MERDEKA, GARIS_MERDEKA }] = await Promise.all([import("./eventsMerdeka"), import("./wilayahMerdeka")]);
+    return { era: ERA_MERDEKA, events: EVENTS_MERDEKA, wilayah: WILAYAH_MERDEKA, garis: GARIS_MERDEKA };
   },
   "era-3": async () => {
     const [{ ERA3, EVENTS3 }, { WILAYAH_ERA3 }] = await Promise.all([import("./events3"), import("./wilayahEra3")]);

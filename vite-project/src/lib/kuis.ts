@@ -3,8 +3,8 @@ import type { SejarahEvent } from "../types";
 import { isUtama } from "./jenis";
 
 /** 4 = era kuno (400–800), 0 = era awal (800–1200) */
-export type NomorEra = 0 | 1 | 2 | 3 | 4;
-export const NAMA_ERA: Record<NomorEra, string> = { 4: "Era Kuno", 0: "Era Awal", 1: "Era I", 2: "Era II", 3: "Era III" };
+export type NomorEra = 0 | 1 | 2 | 3 | 4 | 5;
+export const NAMA_ERA: Record<NomorEra, string> = { 4: "Era Kuno", 0: "Era Awal", 1: "Era I", 2: "Era II", 3: "Era III", 5: "Jalan Kemerdekaan" };
 
 /** Kuis dibagi per 200 tahun. Nilainya tahun awal periode; periode terakhir berakhir di 2026. */
 export const PERIODE_AWAL = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000] as const;
@@ -65,14 +65,15 @@ let janjiBank: Promise<void> | null = null;
 const pendengarBank = new Set<() => void>();
 
 export function muatBankSoal(): Promise<void> {
-  janjiBank ??= Promise.all([import("../data/eventsKuno"), import("../data/events0"), import("../data/events"), import("../data/events2"), import("../data/events3")])
-    .then(([kuno, awal, satu, dua, tiga]) => {
+  janjiBank ??= Promise.all([import("../data/eventsKuno"), import("../data/events0"), import("../data/events"), import("../data/events2"), import("../data/events3"), import("../data/eventsMerdeka")])
+    .then(([kuno, awal, satu, dua, tiga, merdeka]) => {
       bank = [
         ...kuno.EVENTS_KUNO.map((ev) => dariEvent(ev, 4)),
         ...awal.EVENTS0.map((ev) => dariEvent(ev, 0)),
         ...satu.EVENTS.map((ev) => dariEvent(ev, 1)),
         ...dua.EVENTS2.map((ev) => dariEvent(ev, 2)),
         ...tiga.EVENTS3.map((ev) => dariEvent(ev, 3)),
+        ...merdeka.EVENTS_MERDEKA.map((ev) => dariEvent(ev, 5)),
       ];
       bankSiap = true;
       pendengarBank.forEach((beri) => beri());

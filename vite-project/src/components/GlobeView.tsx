@@ -51,6 +51,8 @@ const PUTARAN_AWAL = (() => {
 interface Props {
   active: SejarahEvent[];
   year: number;
+  /** teks waktu siap tampil (mis. "Mar 1942" di era bulanan) */
+  labelTahun?: string;
   done: Record<string, true>;
   hemat: boolean;
   onPick: (id: string) => void;
@@ -231,7 +233,7 @@ function adaWebGL(): boolean {
 }
 
 /** Tampilan bumi 3D di atas peta. Peta mengecil saat bumi dibuka, dan kembali membesar saat ditutup. */
-export function GlobeView({ active, year, done, hemat, onPick, onClose }: Props) {
+export function GlobeView({ active, year, labelTahun, done, hemat, onPick, onClose }: Props) {
   const [webgl] = useState(adaWebGL);
   const kecil = useLayarKecil();
   const [fase, setFase] = useState<Fase>("masuk");
@@ -364,7 +366,7 @@ export function GlobeView({ active, year, done, hemat, onPick, onClose }: Props)
         <button type="button" className="globe__kembali" onClick={() => tutup()}>← Kembali ke peta</button>
         <div className="globe__info">
           <strong>Bumi</strong>
-          <span>{active.length} peristiwa pada {year} · {sudahSelesai} selesai</span>
+          <span>{active.length} peristiwa pada {labelTahun ?? year} · {sudahSelesai} selesai</span>
         </div>
       </header>
 
