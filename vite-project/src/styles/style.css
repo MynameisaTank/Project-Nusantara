@@ -87,8 +87,8 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   background: #e7eeeb;
 }
 .leaflet-container { background: #e7eeeb; font-family: var(--sans); }
-/* World_Topo_Map aslinya pucat: hijau daratan hampir hilang dan laut biru sangat terang. Diperkaya untuk mode terang. */
-.leaflet-tile-pane { filter: brightness(0.86) saturate(1.5) contrast(1.15) hue-rotate(8deg); }
+/* World_Topo_Map aslinya pucat: hijau daratan hampir hilang dan laut biru sangat terang. Diperkaya kuat untuk mode terang supaya hijau dan biru laut lebih pekat. */
+.leaflet-tile-pane { filter: brightness(0.78) saturate(2) contrast(1.26) hue-rotate(8deg); }
 /* Awan sudah diputihkan dan dipertebal per ubin (putihkanAwan di lib/awanOwm.ts); di sini hanya dihaluskan.
    --awan-blur diatur MapView sesuai zoom, karena di atas zoom 5 ubin diperbesar. */
 .leaflet-awan-pane { filter: blur(var(--awan-blur, 2px)); }

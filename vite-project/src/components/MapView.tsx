@@ -30,6 +30,8 @@ interface Props {
   tampilkanWilayah: boolean;
   onKingdomSelect: (id: string) => void;
   darkMap?: boolean;
+  /** awan nyata dari OpenWeatherMap; false = dimatikan lewat tombol */
+  awan?: boolean;
   /** perangkat lemah: tanpa relief dan animasi ubin, bentuk wilayah lebih sederhana */
   ringan?: boolean;
   /** dipanggil saat tombol bumi ditekan atau peta diperkecil terus-menerus */
@@ -147,7 +149,7 @@ class LapisanAwan extends L.GridLayer {
  * di bawah penanda (600), dan tidak ikut dibalik warnanya oleh mode gelap (filter hanya pada tile pane).
  * Mengembalikan fungsi pembersih.
  */
-function pasangAwan(map: L.Map, hemat: boolean): () => void {
+function pasangAwan(map: L.Map, hemat: boolean, aktif: () => boolean): { lepas: () => void; atur: () => void } {
   const pane = map.createPane("awan");
   pane.style.zIndex = "450";
   pane.style.pointerEvents = "none";
@@ -160,7 +162,7 @@ function pasangAwan(map: L.Map, hemat: boolean): () => void {
   });
   const atur = () => {
     const zoom = map.getZoom();
-    const opasitas = opasitasAwan(zoom);
+    const opasitas = aktif() ? opasitasAwan(zoom) : 0;
     if (opasitas === 0) {
       // dilepas, bukan cuma disembunyikan, supaya tidak meminta ubin yang tidak terlihat
       if (map.hasLayer(lapisan)) lapisan.remove();
@@ -172,13 +174,16 @@ function pasangAwan(map: L.Map, hemat: boolean): () => void {
   };
   map.on("zoomend", atur);
   atur();
-  return () => {
-    map.off("zoomend", atur);
-    lapisan.remove();
+  return {
+    atur,
+    lepas: () => {
+      map.off("zoomend", atur);
+      lapisan.remove();
+    }
   };
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, ringan = false, onBumi }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, ringan = false, onBumi }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -197,6 +202,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   // Dibaca saat peta dibuat.
   const ringanRef = useRef(ringan);
   ringanRef.current = ringan;
+  const awanRef = useRef(awan);
+  awanRef.current = awan;
+  const aturAwanRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const el = elRef.current;
@@ -249,7 +257,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       ).addTo(map);
     }
 
-    const lepasAwan = pasangAwan(map, hemat);
+    const awanPeta = pasangAwan(map, hemat, () => awanRef.current);
+    aturAwanRef.current = awanPeta.atur;
 
     const layer = L.layerGroup().addTo(map);
     const markers = new Map<string, L.Marker>();
@@ -308,7 +317,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       window.clearTimeout(waktuKeluar);
       el.removeEventListener("wheel", kePerkecil);
       window.removeEventListener("resize", resize);
-      lepasAwan();
+      awanPeta.lepas();
+      aturAwanRef.current = null;
       map.remove();
       mapRef.current = null;
       layerRef.current = null;
@@ -553,6 +563,10 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       layer.remove();
     };
   }, [selectedId, events, aktifKey]);
+
+  useEffect(() => {
+    aturAwanRef.current?.();
+  }, [awan]);
 
   return (
     <div

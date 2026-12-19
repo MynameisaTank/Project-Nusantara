@@ -111,6 +111,12 @@ export default function App() {
     try { window.localStorage.setItem("peta-gelap", darkMap ? "1" : "0"); } catch { /* abaikan */ }
     document.documentElement.classList.toggle("ui-dark", darkMap);
   }, [darkMap]);
+  const [awan, setAwan] = useState<boolean>(() => {
+    try { return window.localStorage.getItem("peta-awan") !== "0"; } catch { return true; }
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem("peta-awan", awan ? "1" : "0"); } catch { /* abaikan */ }
+  }, [awan]);
   const wilayah = dataEra.wilayah.length > 0 ? dataEra.wilayah : TANPA_WILAYAH;
 
   const [mapMinDone, setMapMinDone] = useState(false);
@@ -282,6 +288,7 @@ export default function App() {
             tampilkanWilayah={tampilkanWilayah}
             onKingdomSelect={pickKingdom}
             darkMap={darkMap}
+            awan={awan}
             ringan={hemat}
             onBumi={() => setBumiTerbuka(true)}
           />
@@ -352,6 +359,8 @@ export default function App() {
         onToggleWilayah={() => setTampilkanWilayah((v) => !v)}
         darkMap={darkMap}
         onToggleDark={() => setDarkMap((v) => !v)}
+        awan={awan}
+        onToggleAwan={() => setAwan((v) => !v)}
         onBumi={() => setBumiTerbuka(true)}
       />
     </>
