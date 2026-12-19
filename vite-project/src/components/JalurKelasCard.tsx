@@ -11,10 +11,12 @@ interface Props {
   selectedId: string | null;
   selesai: Record<string, true>;
   onPick: (id: string) => void;
+  /** buka halaman hasil; tombolnya muncul setelah semua langkah selesai */
+  onHasil?: () => void;
 }
 
 /** Kartu jalur kelas untuk siswa: daftar peristiwa pilihan guru, dibuka berurutan. */
-export function JalurKelasCard({ kelas, eventById, selectedId, selesai, onPick }: Props) {
+export function JalurKelasCard({ kelas, eventById, selectedId, selesai, onPick, onHasil }: Props) {
   const [terbuka, setTerbuka] = useState(true);
   const langkah = kelas.ids.map((id) => eventById[id]).filter((e): e is SejarahEvent => !!e);
   if (langkah.length === 0) return null;
@@ -75,6 +77,11 @@ export function JalurKelasCard({ kelas, eventById, selectedId, selesai, onPick }
               </motion.div>
             )}
           </AnimatePresence>
+          {onHasil && jumlahSelesai === langkah.length && (
+            <div className="jalur-kelas__selesai">
+              <button type="button" className="jalur-kelas__hasil" onClick={onHasil}>Lihat hasil</button>
+            </div>
+          )}
           <div className="jalur-kelas__nav">
             <button type="button" onClick={() => ke(idx - 1)} disabled={!aktif || idx === 0}>← Sebelumnya</button>
             <span>{aktif ? `Langkah ${idx + 1} dari ${langkah.length}` : "Pilih langkah"}</span>

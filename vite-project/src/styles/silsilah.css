@@ -1,0 +1,106 @@
+/* Pohon silsilah kerajaan (dibuka dari panel kerajaan). */
+.silsilah-latar {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(34, 22, 12, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.silsilah {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(86vh, 820px);
+  border: 1px solid var(--line, #e4d6bf);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8, #f6eddd);
+  box-shadow: 0 24px 60px rgba(40, 25, 10, 0.28);
+  color: var(--ink, #2b1d12);
+  overflow: hidden;
+}
+
+.silsilah__kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 8px 20px; }
+.silsilah__kepala h2 { margin: 0; font: 400 24px/1.1 var(--serif, Georgia, serif); }
+.silsilah__kepala .close {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border: 1px solid var(--line, #e4d6bf); border-radius: 999px; background: #fff; color: inherit; cursor: pointer;
+}
+
+.silsilah__gulir { flex: 1; min-height: 0; overflow: auto; padding: 8px 16px 16px; }
+.silsilah__pohon { position: relative; display: flex; flex-direction: column; align-items: center; gap: 30px; min-width: max-content; padding: 6px 4px; margin: 0 auto; }
+.silsilah__garis { position: absolute; inset: 0 auto auto 0; overflow: visible; pointer-events: none; }
+.silsilah__garis path, .silsilah__legenda path { fill: none; stroke: #a07a52; stroke-width: 1.6; stroke-linecap: round; }
+.silsilah__garis .silsilah__garis--taklukan, .silsilah__legenda .silsilah__garis--taklukan { stroke: #b4553c; }
+
+.silsilah__baris { display: flex; justify-content: center; gap: 16px; }
+
+.silsilah__simpul {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 132px;
+  max-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong, #d6c3a4);
+  border-radius: 10px;
+  background: #fffaf1;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.silsilah__simpul strong { font: 600 13px/1.25 var(--sans, system-ui); }
+.silsilah__simpul span { color: var(--muted, #8a7660); font: 11px var(--sans, system-ui); font-variant-numeric: tabular-nums; }
+
+/* titik kecil = ada di peta era ini */
+.silsilah__simpul.is-ada::after,
+.silsilah__titik {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--good, #4f8a4b);
+}
+.silsilah__simpul.is-ada::after { position: absolute; top: 6px; right: 6px; }
+
+button.silsilah__simpul { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+button.silsilah__simpul:hover { transform: translateY(-2px); border-color: var(--accent, #7a4a26); box-shadow: 0 6px 14px rgba(90, 55, 25, 0.16); }
+button.silsilah__simpul:focus-visible { outline: 2px solid var(--accent, #7a4a26); outline-offset: 2px; }
+
+.silsilah__simpul.is-aktif { border-color: var(--accent, #7a4a26); background: var(--accent, #7a4a26); color: #fff; box-shadow: 0 6px 16px rgba(90, 55, 25, 0.25); }
+.silsilah__simpul.is-aktif span { color: rgba(255, 255, 255, 0.8); }
+.silsilah__simpul.is-aktif::after { background: #fff; }
+
+.silsilah__legenda {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px;
+  padding: 10px 16px 12px; border-top: 1px solid var(--line, #e4d6bf);
+  color: var(--muted, #8a7660); font: 11px var(--sans, system-ui);
+}
+.silsilah__legenda span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Tombol pembuka di panel kerajaan */
+.kingdom-silsilah-btn {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 11px;
+  border: 1px solid var(--line-strong, #d6c3a4); border-radius: 999px; background: #fff;
+  color: var(--ink, #2b1d12); font: 600 12px var(--sans, system-ui); cursor: pointer;
+}
+.kingdom-silsilah-btn:hover { border-color: var(--accent, #7a4a26); }
+
+html.ui-dark .silsilah { background: linear-gradient(180deg, #22180f, #1a120b); border-color: #3d2b1a; color: #f4e8d0; }
+html.ui-dark .silsilah__simpul { background: #2a1d12; border-color: #4a3522; }
+html.ui-dark .silsilah__simpul.is-aktif { background: #c8913f; border-color: #c8913f; color: #1a120b; }
+html.ui-dark .silsilah__kepala .close, html.ui-dark .kingdom-silsilah-btn { background: #2a1d12; border-color: #4a3522; color: #f4e8d0; }
+
+@media (max-width: 560px) {
+  .silsilah-latar { padding: 10px; align-items: end; }
+  .silsilah { max-height: 88vh; }
+  .silsilah__simpul { min-width: 112px; padding: 7px 9px; }
+  .silsilah__baris { gap: 10px; }
+}

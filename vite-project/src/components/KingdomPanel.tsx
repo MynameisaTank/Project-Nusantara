@@ -7,6 +7,8 @@ import { kekuatanPadaTahun } from "../lib/kekuasaan";
 import { Icon } from "./Icon";
 import { CometCard } from "./ui/comet-card";
 import BlurText from "./reactbits/BlurText";
+import { SilsilahKerajaan } from "./SilsilahKerajaan";
+import { cariSilsilah } from "../data/silsilahKerajaan";
 import "../styles/kingdom-panel.css";
 import "../styles/panel-card.css";
 
@@ -14,6 +16,9 @@ interface Props {
   kerajaan: Kerajaan;
   year: number;
   onClose: () => void;
+  /** id/grup kerajaan di peta era ini → id kerajaan, untuk simpul silsilah yang bisa dibuka */
+  tersedia?: Map<string, string>;
+  onPilihKerajaan?: (id: string) => void;
 }
 
 function labelKekuatan(p: number): string {
@@ -23,7 +28,7 @@ function labelKekuatan(p: number): string {
   return "Kuat";
 }
 
-export function KingdomPanel({ kerajaan: k, year, onClose }: Props) {
+export function KingdomPanel({ kerajaan: k, year, onClose, tersedia, onPilihKerajaan }: Props) {
   const isKolonial = k.jenis === "kolonial";
   // potongan wilayah era 3 berbagi detail lewat `grup`
   const detailId = k.grup ?? k.id;
@@ -32,6 +37,8 @@ export function KingdomPanel({ kerajaan: k, year, onClose }: Props) {
   const kekuatan = kekuatanPadaTahun(k, year);
   const penguasa = penguasaPadaTahun(detail, year);
   const [terpilih, setTerpilih] = useState<Penguasa | null>(null);
+  const silsilah = cariSilsilah(k.id, k.grup);
+  const [silsilahTerbuka, setSilsilahTerbuka] = useState(false);
 
   return (
     <CometCard className="panel-card">
@@ -43,6 +50,24 @@ export function KingdomPanel({ kerajaan: k, year, onClose }: Props) {
           <span className="chip" style={{ "--c": k.warna } as CSSProperties}>{k.chip ?? (isKolonial ? "Wilayah kolonial" : "Kerajaan")}</span>
           <h2><BlurText key={k.id} text={k.nama} /></h2>
           <p className="meta">{detail?.tahunDidirikan ? `Berdiri: ${detail.tahunDidirikan}` : "Tahun berdiri belum tercatat"}</p>
+          {silsilah && (
+            <button type="button" className="kingdom-silsilah-btn" onClick={() => setSilsilahTerbuka(true)} aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="9" y="2.5" width="6" height="5" rx="1" /><rect x="2.5" y="16.5" width="6" height="5" rx="1" /><rect x="15.5" y="16.5" width="6" height="5" rx="1" />
+                <path d="M12 7.5v4.5M5.5 16.5V12h13v4.5" />
+              </svg>
+              Silsilah
+            </button>
+          )}
+          {silsilah && silsilahTerbuka && (
+            <SilsilahKerajaan
+              silsilah={silsilah.silsilah}
+              kunciAktif={silsilah.kunci}
+              tersedia={tersedia ?? new Map()}
+              onPilih={(id) => { setSilsilahTerbuka(false); onPilihKerajaan?.(id); }}
+              onClose={() => setSilsilahTerbuka(false)}
+            />
+          )}
         </div>
 
         <div className="panel-body">

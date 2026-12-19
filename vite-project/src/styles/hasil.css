@@ -1,0 +1,108 @@
+/* Halaman hasil belajar (jalur kelas atau era selesai). */
+.hasilb-latar {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(34, 22, 12, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.hasilb {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(560px, 100%);
+  max-height: min(88vh, 820px);
+  padding: 18px 20px 14px;
+  border: 1px solid var(--line, #e4d6bf);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8, #f6eddd);
+  box-shadow: 0 24px 60px rgba(40, 25, 10, 0.28);
+  color: var(--ink, #2b1d12);
+  overflow: hidden;
+}
+
+.hasilb__kepala { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hasilb__kicker { margin: 0 0 2px; color: var(--accent, #7a4a26); font: 700 10px var(--sans, system-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.hasilb__kepala h2 { margin: 0; font: 400 24px/1.15 var(--serif, Georgia, serif); }
+.hasilb__kepala .close {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+  border: 1px solid var(--line, #e4d6bf); border-radius: 999px; background: #fff; color: inherit; cursor: pointer;
+}
+
+.hasilb__skor { display: flex; align-items: center; gap: 20px; }
+.hasilb__cincin {
+  --p: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  background: conic-gradient(var(--accent, #7a4a26) calc(var(--p) * 1%), rgba(122, 74, 38, 0.14) 0);
+}
+.hasilb__cincin > span {
+  display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 999px;
+  background: #fffaf1; font: 400 26px var(--serif, Georgia, serif);
+}
+
+.hasilb__angka { flex: 1; display: grid; gap: 6px; margin: 0; }
+.hasilb__angka div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line, #e4d6bf); }
+.hasilb__angka div:last-child { border-bottom: 0; }
+.hasilb__angka dt { color: var(--ink-soft, #5a4330); font: 13px var(--sans, system-ui); }
+.hasilb__angka dd { margin: 0; font: 600 18px var(--sans, system-ui); font-variant-numeric: tabular-nums; }
+
+.hasilb__rinci { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; counter-reset: hasil; }
+.hasilb__rinci li {
+  counter-increment: hasil;
+  display: grid;
+  grid-template-columns: 22px 1fr 30px 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--line, #e4d6bf);
+  font: 13px/1.35 var(--sans, system-ui);
+}
+.hasilb__rinci li::before { content: counter(hasil); color: var(--muted, #8a7660); font-size: 11px; text-align: center; }
+.hasilb__tanda {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px;
+  font: 700 12px var(--sans, system-ui); background: rgba(122, 74, 38, 0.08); color: var(--muted, #8a7660);
+}
+.hasilb__tanda.is-baik { background: var(--good, #4f8a4b); color: #fff; }
+.hasilb__tanda.is-sedang { background: #d9a441; color: #2b1d12; }
+.hasilb__tanda.is-beda { background: #b4553c; color: #fff; }
+
+.hasilb__kaki { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hasilb__kaki input {
+  flex: 1; min-width: 140px; padding: 8px 12px; border: 1px solid var(--line-strong, #d6c3a4);
+  border-radius: 999px; background: #fffaf1; color: inherit; font: 13px var(--sans, system-ui);
+}
+.hasilb__tombol { display: flex; }
+.hasilb__status { color: var(--good, #4f8a4b); font: 600 12px var(--sans, system-ui); }
+.hasilb__legenda { display: flex; justify-content: center; gap: 14px; margin: -4px 0 0; color: var(--muted, #8a7660); font: 11px var(--sans, system-ui); }
+
+/* Tombol pemicu di kartu jalur kelas dan banner era selesai */
+.jalur-kelas__hasil, .banner .banner__hasil {
+  border: 1px solid var(--accent, #7a4a26); border-radius: 999px; background: var(--accent, #7a4a26);
+  color: #fff; font: 600 12px var(--sans, system-ui); padding: 5px 12px; cursor: pointer;
+}
+.banner .banner__hasil { margin-left: 8px; }
+
+html.ui-dark .hasilb { background: linear-gradient(180deg, #22180f, #1a120b); border-color: #3d2b1a; color: #f4e8d0; }
+html.ui-dark .hasilb__cincin > span, html.ui-dark .hasilb__kaki input { background: #2a1d12; color: #f4e8d0; border-color: #4a3522; }
+html.ui-dark .hasilb__kepala .close { background: #2a1d12; border-color: #4a3522; color: #f4e8d0; }
+
+@media (max-width: 560px) {
+  .hasilb-latar { padding: 10px; align-items: end; }
+  .hasilb { padding: 14px; }
+  .hasilb__skor { gap: 14px; }
+  .hasilb__cincin { width: 84px; height: 84px; }
+  .hasilb__cincin > span { width: 64px; height: 64px; font-size: 21px; }
+}
+.jalur-kelas__selesai { display: flex; justify-content: center; padding: 0 12px 10px; }
+
+/* .close global berposisi absolut (untuk panel); di dialog ini ikut alur header. */
+.hasilb__kepala .close, .silsilah__kepala .close { position: static; inset: auto; flex: none; }

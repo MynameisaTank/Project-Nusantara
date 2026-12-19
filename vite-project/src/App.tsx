@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { SejarahEvent } from "./types";
 import { CloudTransition } from "./components/CloudTransition";
 import { Header } from "./components/Header";
 import { LoadingScreen, MIN_LOADING_MS } from "./components/LoadingScreen";
@@ -12,7 +13,9 @@ import { LevelDock } from "./components/LevelDock";
 import { LegendaEropa } from "./components/LegendaEropa";
 import { PembaruanVersi } from "./components/PembaruanVersi";
 import { PemutarMusik } from "./components/PemutarMusik";
+import { kekuatanPadaTahun } from "./lib/kekuasaan";
 import { JalurKelasCard } from "./components/JalurKelasCard";
+import { HasilBelajar } from "./components/HasilBelajar";
 import { bacaKelasDariHash, buatTautanKelas, hapusKelasDariHash, type JalurKelas } from "./lib/kelas";
 import "./styles/guru.css";
 import "./components/reactbits/GlareHover.css";
@@ -92,6 +95,9 @@ export default function App() {
   const [kingdomId, setKingdomId] = useState<string | null>(null);
   const [wrong, setWrong] = useState<Record<string, number[]>>({});
   const [bannerOpen, setBannerOpen] = useState(false);
+  const [hasilTerbuka, setHasilTerbuka] = useState(false);
+  // Awal belajar untuk lama waktu di halaman hasil; diulang tiap ganti era atau jalur kelas.
+  const [mulaiBelajar, setMulaiBelajar] = useState(() => Date.now());
   const [mapLoading, setMapLoading] = useState(false);
   const [showClouds, setShowClouds] = useState(false);
   const [eraReady, setEraReady] = useState(false);
@@ -229,7 +235,32 @@ export default function App() {
     setKingdomId(id);
   };
 
+  // Dari silsilah: buka kerajaan lain; kalau belum/tidak aktif pada tahun ini, geser ke tahun ia berkuasa.
+  const pilihKerajaanSilsilah = (id: string) => {
+    const k = wilayah.find((w) => w.id === id);
+    if (k && kekuatanPadaTahun(k, year) <= 0) {
+      const awal = k.kekuatan.find(([, p]) => p > 0)?.[0];
+      if (awal !== undefined) changeYear(awal);
+    }
+    pickKingdom(id);
+  };
+
   const kingdom = kingdomId ? wilayah.find((k) => k.id === kingdomId) : undefined;
+  const kunciBelajar = `${era.id}|${kelasAktif?.ids.join(",") ?? ""}`;
+  useEffect(() => { setMulaiBelajar(Date.now()); setHasilTerbuka(false); }, [kunciBelajar]);
+  const langkahHasil = useMemo(
+    () => (kelasAktif ? kelasAktif.ids.map((id) => eventById[id]).filter((e): e is SejarahEvent => !!e) : [...events].sort((a, b) => a.mulai - b.mulai)),
+    [kelasAktif, eventById, events],
+  );
+  // Untuk silsilah: id dan grup kerajaan di peta era ini → id potongan pertamanya.
+  const kerajaanTersedia = useMemo(() => {
+    const peta = new Map<string, string>();
+    for (const k of wilayah) {
+      if (!peta.has(k.id)) peta.set(k.id, k.id);
+      if (k.grup && !peta.has(k.grup)) peta.set(k.grup, k.id);
+    }
+    return peta;
+  }, [wilayah]);
 
   const togglePlay = () => {
     if (playing) { setPlaying(false); return; }
@@ -252,7 +283,11 @@ export default function App() {
   const decide = (pilihanId: string) => {
     if (!panelEvent || !done[panelEvent.id] || choices[panelEvent.id]) return;
     choose(panelEvent.id, pilihanId);
-    if (selesaiCount + 1 === events.length) setBannerOpen(true);
+    if (selesaiCount + 1 === events.length) {
+      setBannerOpen(true);
+      // Jalur kelas selesai: langsung tampilkan hasil untuk disalin ke guru.
+      if (kelasAktif) setHasilTerbuka(true);
+    }
   };
 
   useEffect(() => {
@@ -407,7 +442,7 @@ export default function App() {
         )}
 
         {kelasAktif && (
-          <JalurKelasCard kelas={kelasAktif} eventById={eventById} selectedId={panelId} selesai={selesai} onPick={pickEvent} />
+          <JalurKelasCard kelas={kelasAktif} eventById={eventById} selectedId={panelId} selesai={selesai} onPick={pickEvent} onHasil={() => setHasilTerbuka(true)} />
         )}
 
         <button
@@ -429,17 +464,30 @@ export default function App() {
         </button>
 
         {kingdom && (
-          <KingdomPanel key={kingdom.id} kerajaan={kingdom} year={year} onClose={() => setKingdomId(null)} />
+          <KingdomPanel key={kingdom.id} kerajaan={kingdom} year={year} onClose={() => setKingdomId(null)} tersedia={kerajaanTersedia} onPilihKerajaan={pilihKerajaanSilsilah} />
         )}
 
         {bannerOpen && (
           <div className="banner">
             <strong>Era selesai.</strong> Kamu sudah menyelesaikan semua misi di era “{era.nama}”.
             Keputusanmu sejalan dengan sejarah pada {sejalanCount} dari {events.length} peristiwa.
+            <button type="button" className="banner__hasil" onClick={() => setHasilTerbuka(true)}>Lihat hasil</button>
             <button type="button" className="x" aria-label="Tutup" onClick={() => setBannerOpen(false)}>
               <Icon name="tutup" size={14} />
             </button>
           </div>
+        )}
+
+        {hasilTerbuka && screen === "game" && langkahHasil.length > 0 && (
+          <HasilBelajar
+            judul={kelasAktif?.judul ?? era.nama}
+            langkah={langkahHasil}
+            done={done}
+            wrong={wrong}
+            choices={choices}
+            mulai={mulaiBelajar}
+            onClose={() => setHasilTerbuka(false)}
+          />
         )}
       </main>
 
