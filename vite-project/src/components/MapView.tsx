@@ -3,10 +3,10 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { KATEGORI } from "../data/era";
 import type { Kerajaan } from "../data/kerajaan";
-import type { GarisDepan, Pasukan, Sapuan, SejarahEvent } from "../types";
+import type { Bentrok, GarisDepan, Pasukan, Sapuan, SejarahEvent } from "../types";
 import { buatLapisanGerak, type LapisanGerak } from "../lib/gerakPasukan";
 import { gerakDikurangi } from "./reactbits/gerak";
-import { labelWaktu } from "../lib/waktu";
+import { KISI_HARI, labelWaktu } from "../lib/waktu";
 import { isUtama } from "../lib/jenis";
 import { kekuatanPadaTahun, opasitasWilayah } from "../lib/kekuasaan";
 import { JALUR_DAGANG, LABEL_JENIS_JALUR, WARNA_JALUR, type JalurDagang } from "../data/jalurDagang";
@@ -48,6 +48,8 @@ interface Props {
   garis?: GarisDepan[];
   /** perebutan wilayah yang meluas dari titik pendaratan */
   sapuan?: Sapuan[];
+  /** pertempuran/pendaratan yang kabarnya muncul saat pasukan tiba */
+  bentrok?: Bentrok[];
   /** penanda pasukan bergerak dengan jumlahnya */
   pasukan?: Pasukan[];
 }
@@ -264,7 +266,7 @@ function pasangAwan(map: L.Map, hemat: boolean, aktif: () => boolean): { lepas: 
   };
 }
 
-export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis, sapuan, pasukan }: Props) {
+export function MapView({ active, events, year, done, selectedId, onSelect, wilayah, tampilkanWilayah, onKingdomSelect, darkMap, awan = true, jalur = true, ringan = false, onBumi, bulanan = false, garis, sapuan, pasukan, bentrok }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -678,18 +680,20 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   useEffect(() => {
     const map = mapRef.current;
     if (!map || (!sapuan?.length && !pasukan?.length)) return;
-    const gerak = buatLapisanGerak(map, sapuan ?? [], pasukan ?? []);
+    const gerak = buatLapisanGerak(map, sapuan ?? [], pasukan ?? [], bentrok ?? [], (waktu, nama) =>
+      tampilkanKabar(map.getContainer(), `${labelWaktu(waktu, true)} · ${nama}`)
+    );
     gerakRef.current = gerak;
     gerak.gambar(waktuVisualRef.current);
     return () => {
       gerak.hapus();
       gerakRef.current = null;
     };
-  }, [sapuan, pasukan]);
+  }, [sapuan, pasukan, bentrok]);
 
   useEffect(() => {
     gerakRef.current?.tampil(tampilkanWilayah);
-  }, [tampilkanWilayah, sapuan, pasukan]);
+  }, [tampilkanWilayah, sapuan, pasukan, bentrok]);
 
   useEffect(() => {
     const dari = waktuVisualRef.current;
@@ -702,20 +706,22 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       return;
     }
     const mulai = performance.now();
-    const DURASI = 650;
+    // langkah harian lebih pendek supaya putaran otomatis tetap mengalir tanpa tersendat
+    const DURASI = Math.abs(beda) < 2 / KISI_HARI ? 240 : 650;
     let bingkai = 0;
     const langkah = (kini: number) => {
-      const f = Math.min(1, (kini - mulai) / DURASI);
+      // stempel waktu bingkai bisa sedikit sebelum "mulai"; jangan biarkan waktu visual mundur
+      const f = Math.max(0, Math.min(1, (kini - mulai) / DURASI));
       waktuVisualRef.current = f < 1 ? dari + beda * f : year;
       gerak.gambar(waktuVisualRef.current);
-      // bulan penuh yang sudah dilewati (mundur langsung berganti; maju menunggu tiba)
-      const lewat = f < 1 ? Math.floor(waktuVisualRef.current * 12 + 1e-6) / 12 : year;
+      // hari penuh yang sudah dilewati (mundur langsung berganti; maju menunggu tiba)
+      const lewat = f < 1 ? Math.floor(waktuVisualRef.current * KISI_HARI + 1e-6) / KISI_HARI : year;
       setTahunWilayah((kini) => (Math.abs(kini - lewat) < 1e-6 ? kini : lewat));
       if (f < 1) bingkai = requestAnimationFrame(langkah);
     };
     bingkai = requestAnimationFrame(langkah);
     return () => cancelAnimationFrame(bingkai);
-  }, [year, bulanan, sapuan, pasukan]);
+  }, [year, bulanan, sapuan, pasukan, bentrok]);
 
   // Tabrakan label hanya berubah saat zoom, bukan saat digeser.
   useEffect(() => {

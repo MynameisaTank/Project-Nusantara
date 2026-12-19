@@ -1,12 +1,12 @@
 /* Era kemerdekaan, bagian B: invasi dan pendudukan Jepang sampai proklamasi (1942–1945). */
 import type { SejarahEvent } from "../types";
-import { bln } from "../lib/waktu";
+import { bln, tgl } from "../lib/waktu";
 import { GAMBAR_MERDEKA as G } from "./gambarMerdeka";
 
 export const EVENTS_MERDEKA_B: SejarahEvent[] = [
   {
     id: "mrd-13", judul: "Jepang menyerbu Tarakan, Manado, dan Kendari", tahun: "Januari 1942",
-    mulai: bln(1942, 1), akhir: bln(1942, 4), lokasi: { nama: "Tarakan, Kalimantan Timur", lat: 3.3, lng: 117.6, presisi: "kota" },
+    mulai: tgl(1942, 1, 11), akhir: bln(1942, 4), lokasi: { nama: "Tarakan, Kalimantan Timur", lat: 3.3, lng: 117.6, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-uap",
     rute: [
       { nama: "Konvoi Jepang dari Davao ke Tarakan", titik: [[7.07, 125.61], [5.2, 121.5], [3.3, 117.6]], kepastian: "perkiraan" },
@@ -40,7 +40,7 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
   },
   {
     id: "mrd-14", judul: "Pertempuran Laut Jawa", tahun: "27 Februari 1942",
-    mulai: bln(1942, 2), akhir: bln(1942, 4), lokasi: { nama: "Laut Jawa di dekat Pulau Bawean", lat: -5.8, lng: 112.6, presisi: "kawasan" },
+    mulai: tgl(1942, 2, 27), akhir: bln(1942, 4), lokasi: { nama: "Laut Jawa di dekat Pulau Bawean", lat: -5.8, lng: 112.6, presisi: "kawasan" },
     kategori: "perang", penting: false, moda: "kapal-uap", gambar: G["evt3-161"],
     rute: [{ nama: "Armada ABDA keluar dari Surabaya mencari konvoi Jepang", titik: [[-7.2, 112.73], [-6.6, 112.7], [-5.9, 112.6]], kepastian: "perkiraan" }],
     ringkas: "Armada gabungan Sekutu di bawah Laksamana Karel Doorman hancur saat mencoba menghentikan konvoi Jepang menuju Jawa.",
@@ -70,7 +70,7 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
   },
   {
     id: "mrd-15", judul: "Jepang mendarat di Jawa dan Belanda menyerah di Kalijati", tahun: "1–8 Maret 1942",
-    mulai: bln(1942, 3), akhir: bln(1942, 9), lokasi: { nama: "Lapangan terbang Kalijati, Subang", lat: -6.53, lng: 107.66, presisi: "situs" },
+    mulai: tgl(1942, 3, 1), akhir: bln(1942, 9), lokasi: { nama: "Lapangan terbang Kalijati, Subang", lat: -6.53, lng: 107.66, presisi: "situs" },
     kategori: "perang", penting: true, moda: "kapal-uap", gambar: G["evt3-032"],
     rute: [
       { nama: "Konvoi barat Jepang ke Teluk Banten dan Merak", titik: [[11.9, 109.2], [4.0, 107.0], [-2.5, 106.3], [-5.95, 106.1]], kepastian: "perkiraan" },
@@ -162,7 +162,7 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
   },
   {
     id: "mrd-18", judul: "Sidang BPUPKI dan pidato lahirnya Pancasila", tahun: "29 Mei – 1 Juni 1945",
-    mulai: bln(1945, 5), akhir: bln(1945, 8), lokasi: { nama: "Gedung Chuo Sangi In (Gedung Pancasila), Jakarta", lat: -6.17, lng: 106.83, presisi: "situs" },
+    mulai: tgl(1945, 5, 29), akhir: bln(1945, 8), lokasi: { nama: "Gedung Chuo Sangi In (Gedung Pancasila), Jakarta", lat: -6.17, lng: 106.83, presisi: "situs" },
     kategori: "politik", penting: true, gambar: G["evt3-034"],
     ringkas: "Badan bentukan Jepang membahas dasar negara Indonesia merdeka; Sukarno mengusulkan lima sila yang ia namai Pancasila.",
     cerita: {
@@ -191,7 +191,7 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
   },
   {
     id: "mrd-19", judul: "Peristiwa Rengasdengklok", tahun: "16 Agustus 1945",
-    mulai: bln(1945, 8), akhir: bln(1945, 9), lokasi: { nama: "Rengasdengklok, Karawang", lat: -6.16, lng: 107.29, presisi: "situs" },
+    mulai: tgl(1945, 8, 16), akhir: bln(1945, 9), lokasi: { nama: "Rengasdengklok, Karawang", lat: -6.16, lng: 107.29, presisi: "situs" },
     kategori: "politik", penting: false, gambar: G["evt3-162"],
     rute: [{ nama: "Sukarno dan Hatta dibawa pemuda dari Jakarta ke Rengasdengklok", titik: [[-6.2, 106.84], [-6.25, 107.0], [-6.16, 107.29]], kepastian: "perkiraan" }],
     ringkas: "Para pemuda membawa Sukarno dan Hatta ke luar Jakarta untuk mendesak proklamasi segera tanpa menunggu Jepang.",
@@ -221,7 +221,7 @@ export const EVENTS_MERDEKA_B: SejarahEvent[] = [
   },
   {
     id: "mrd-20", judul: "Proklamasi Kemerdekaan Indonesia", tahun: "17 Agustus 1945",
-    mulai: bln(1945, 8), akhir: bln(1946, 2), lokasi: { nama: "Jalan Pegangsaan Timur 56, Jakarta", lat: -6.2, lng: 106.85, presisi: "situs" },
+    mulai: tgl(1945, 8, 17), akhir: bln(1946, 2), lokasi: { nama: "Jalan Pegangsaan Timur 56, Jakarta", lat: -6.2, lng: 106.85, presisi: "situs" },
     kategori: "politik", penting: true, gambar: G["evt3-035"],
     ringkas: "Sukarno dan Hatta memproklamasikan kemerdekaan Indonesia di halaman rumah Sukarno pada Jumat pagi, 17 Agustus 1945.",
     cerita: {

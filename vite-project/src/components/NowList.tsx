@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { SejarahEvent } from "../types";
 import { isUtama } from "../lib/jenis";
+import { satuanLangkah } from "../lib/waktu";
 import CountUp from "./reactbits/CountUp";
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
 const BELUM_TERJADI = "Kejadian ini belum terjadi";
 
 export function NowList({ active, events, year, era, bulanan, done, selectedId, onPick, onYear }: Props) {
-  const kini = bulanan ? "bulan ini" : "tahun ini";
+  const kini = bulanan ? `${satuanLangkah(year, true)} ini` : "tahun ini";
   const [open, setOpen] = useState(() => window.innerWidth > 860);
   const [query, setQuery] = useState("");
 

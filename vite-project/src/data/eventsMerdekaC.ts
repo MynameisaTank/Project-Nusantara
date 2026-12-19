@@ -1,12 +1,12 @@
 /* Era kemerdekaan, bagian C: revolusi fisik dan diplomasi (1945–1949). */
 import type { SejarahEvent } from "../types";
-import { bln } from "../lib/waktu";
+import { bln, tgl } from "../lib/waktu";
 import { GAMBAR_MERDEKA as G } from "./gambarMerdeka";
 
 export const EVENTS_MERDEKA_C: SejarahEvent[] = [
   {
     id: "mrd-21", judul: "Pertempuran Surabaya", tahun: "Oktober – November 1945",
-    mulai: bln(1945, 10), akhir: bln(1946, 1), lokasi: { nama: "Surabaya", lat: -7.25, lng: 112.75, presisi: "kota" },
+    mulai: tgl(1945, 10, 25), akhir: bln(1946, 1), lokasi: { nama: "Surabaya", lat: -7.25, lng: 112.75, presisi: "kota" },
     kategori: "perang", penting: true, gambar: G["evt3-036"],
     ringkas: "Rakyat Surabaya melawan pasukan Inggris selama tiga minggu; 10 November kemudian diperingati sebagai Hari Pahlawan.",
     cerita: {
@@ -35,7 +35,7 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
   },
   {
     id: "mrd-22", judul: "Pertempuran Ambarawa", tahun: "November – Desember 1945",
-    mulai: bln(1945, 11), akhir: bln(1946, 2), lokasi: { nama: "Ambarawa, Kabupaten Semarang", lat: -7.26, lng: 110.4, presisi: "kota" },
+    mulai: tgl(1945, 11, 20), akhir: bln(1946, 2), lokasi: { nama: "Ambarawa, Kabupaten Semarang", lat: -7.26, lng: 110.4, presisi: "kota" },
     kategori: "perang", penting: false, gambar: G["evt3-060"],
     rute: [{ nama: "Pasukan Sekutu mundur dari Magelang dan Ambarawa ke Semarang", titik: [[-7.48, 110.22], [-7.26, 110.4], [-7.0, 110.42]], kepastian: "perkiraan" }],
     ringkas: "TKR di bawah Kolonel Soedirman memaksa pasukan Sekutu mundur dari Ambarawa ke Semarang.",
@@ -182,7 +182,7 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
   },
   {
     id: "mrd-27", judul: "Agresi Militer Belanda I", tahun: "21 Juli – 5 Agustus 1947",
-    mulai: bln(1947, 7), akhir: bln(1947, 12), lokasi: { nama: "Jawa Barat, Jawa Timur, dan Sumatra", lat: -7.0, lng: 109.0, presisi: "kawasan" },
+    mulai: tgl(1947, 7, 21), akhir: bln(1947, 12), lokasi: { nama: "Jawa Barat, Jawa Timur, dan Sumatra", lat: -7.0, lng: 109.0, presisi: "kawasan" },
     kategori: "perang", penting: true, gambar: G["operatie-product"],
     rute: [
       { nama: "Serbuan Belanda dari Jakarta dan Bandung ke Priangan dan Cirebon", titik: [[-6.2, 106.84], [-6.92, 107.61], [-6.73, 108.55]], kepastian: "perkiraan" },
@@ -275,7 +275,7 @@ export const EVENTS_MERDEKA_C: SejarahEvent[] = [
   },
   {
     id: "mrd-30", judul: "Agresi Militer Belanda II dan PDRI", tahun: "19 Desember 1948",
-    mulai: bln(1948, 12), akhir: bln(1949, 7), lokasi: { nama: "Yogyakarta", lat: -7.8, lng: 110.36, presisi: "kota" },
+    mulai: tgl(1948, 12, 19), akhir: bln(1949, 7), lokasi: { nama: "Yogyakarta", lat: -7.8, lng: 110.36, presisi: "kota" },
     kategori: "perang", penting: true, moda: "pesawat", gambar: G["sjafruddin"],
     rute: [
       { nama: "Pasukan payung Belanda dari Semarang ke lapangan terbang Maguwo", titik: [[-6.97, 110.38], [-7.4, 110.4], [-7.79, 110.43]], kepastian: "perkiraan" },

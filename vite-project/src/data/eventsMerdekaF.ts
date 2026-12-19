@@ -1,11 +1,11 @@
 /* Era kemerdekaan, bagian F: tambahan 1942–1944 (invasi Jepang dan masa pendudukan). */
 import type { SejarahEvent } from "../types";
-import { bln } from "../lib/waktu";
+import { bln, tgl } from "../lib/waktu";
 
 export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   {
     id: "mrd-76", judul: "Nani Wartabone memproklamasikan kemerdekaan di Gorontalo", tahun: "23 Januari 1942",
-    mulai: bln(1942, 1), akhir: bln(1942, 6), lokasi: { nama: "Gorontalo", lat: 0.54, lng: 123.06, presisi: "kota" },
+    mulai: tgl(1942, 1, 23), akhir: bln(1942, 6), lokasi: { nama: "Gorontalo", lat: 0.54, lng: 123.06, presisi: "kota" },
     kategori: "politik", penting: false,
     ringkas: "Sebelum Jepang tiba, pemuda Gorontalo menangkap pejabat Belanda dan mengibarkan Merah Putih.",
     cerita: {
@@ -29,7 +29,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-77", judul: "Jatuhnya Ambon dan pembantaian Laha", tahun: "30 Januari – 20 Februari 1942",
-    mulai: bln(1942, 1), akhir: bln(1942, 4), lokasi: { nama: "Laha, Ambon", lat: -3.71, lng: 128.09, presisi: "situs" },
+    mulai: tgl(1942, 1, 30), akhir: bln(1942, 4), lokasi: { nama: "Laha, Ambon", lat: -3.71, lng: 128.09, presisi: "situs" },
     kategori: "perang", penting: false,
     ringkas: "Pasukan Australia dan KNIL kalah di Ambon dalam empat hari; ratusan tawanan dieksekusi di lapangan terbang Laha.",
     cerita: {
@@ -53,7 +53,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-78", judul: "Pasukan payung Jepang merebut Palembang", tahun: "14–16 Februari 1942",
-    mulai: bln(1942, 2), akhir: bln(1942, 3), lokasi: { nama: "Pladju, Palembang", lat: -3.0, lng: 104.82, presisi: "situs" },
+    mulai: tgl(1942, 2, 14), akhir: bln(1942, 3), lokasi: { nama: "Pladju, Palembang", lat: -3.0, lng: 104.82, presisi: "situs" },
     kategori: "perang", penting: false, moda: "pesawat",
     rute: [{ nama: "Penerbangan pasukan payung dari Malaya ke Palembang", titik: [[2.4, 103.0], [0.5, 104.0], [-1.5, 104.5], [-2.9, 104.7]], kepastian: "perkiraan" }],
     ringkas: "Ratusan penerjun Jepang menyerbu lapangan terbang dan kilang minyak Palembang, sumber minyak terpenting Asia Tenggara.",
@@ -78,7 +78,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-79", judul: "Singapura jatuh ke tangan Jepang", tahun: "15 Februari 1942",
-    mulai: bln(1942, 2), akhir: bln(1942, 3), lokasi: { nama: "Singapura", lat: 1.29, lng: 103.85, presisi: "kota" },
+    mulai: tgl(1942, 2, 15), akhir: bln(1942, 3), lokasi: { nama: "Singapura", lat: 1.29, lng: 103.85, presisi: "kota" },
     kategori: "perang", penting: false,
     ringkas: "Benteng Inggris terkuat di Asia menyerah kepada pasukan Yamashita; jalan ke Sumatra dan Jawa terbuka.",
     cerita: {
@@ -102,7 +102,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-80", judul: "Pemberontakan PUSA melawan Belanda di Aceh", tahun: "Februari – Maret 1942",
-    mulai: bln(1942, 2), akhir: bln(1942, 4), lokasi: { nama: "Seulimeum, Aceh Besar", lat: 5.37, lng: 95.57, presisi: "kawasan" },
+    mulai: tgl(1942, 2, 23), akhir: bln(1942, 4), lokasi: { nama: "Seulimeum, Aceh Besar", lat: 5.37, lng: 95.57, presisi: "kawasan" },
     kategori: "perang", penting: false,
     ringkas: "Ulama Aceh dan pemuda PUSA bangkit melawan Belanda sebelum Jepang mendarat, dibantu kontak rahasia Jepang.",
     cerita: {
@@ -126,7 +126,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-81", judul: "Pertempuran Timor dan gerilya Sparrow Force", tahun: "Februari 1942 – Februari 1943",
-    mulai: bln(1942, 2), akhir: bln(1943, 2), lokasi: { nama: "Kupang, Timor", lat: -10.18, lng: 123.6, presisi: "kota" },
+    mulai: tgl(1942, 2, 20), akhir: bln(1943, 2), lokasi: { nama: "Kupang, Timor", lat: -10.18, lng: 123.6, presisi: "kota" },
     kategori: "perang", penting: false,
     ringkas: "Jepang merebut Timor; satu kompi komando Australia bergerilya setahun dibantu penduduk Timor.",
     cerita: {
@@ -198,7 +198,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-84", judul: "Hollandia dan Biak: Sekutu kembali ke Papua", tahun: "April – Agustus 1944",
-    mulai: bln(1944, 4), akhir: bln(1944, 8), lokasi: { nama: "Hollandia (Jayapura)", lat: -2.53, lng: 140.7, presisi: "kota" },
+    mulai: tgl(1944, 4, 22), akhir: bln(1944, 8), lokasi: { nama: "Hollandia (Jayapura)", lat: -2.53, lng: 140.7, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-uap",
     rute: [{ nama: "Armada pendaratan Sekutu dari Papua Nugini ke Hollandia lalu Biak", titik: [[-5.2, 145.8], [-3.2, 142.5], [-2.53, 140.7], [-1.18, 136.08]], kepastian: "perkiraan" }],
     ringkas: "Pasukan MacArthur mendarat di Hollandia dan Biak, wilayah Hindia pertama yang direbut kembali Sekutu.",
@@ -247,7 +247,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-86", judul: "Janji Koiso dan pendaratan Sekutu di Morotai", tahun: "September 1944",
-    mulai: bln(1944, 9), akhir: bln(1945, 2), lokasi: { nama: "Morotai", lat: 2.05, lng: 128.3, presisi: "kawasan" },
+    mulai: tgl(1944, 9, 7), akhir: bln(1945, 2), lokasi: { nama: "Morotai", lat: 2.05, lng: 128.3, presisi: "kawasan" },
     kategori: "diplomasi", penting: false, moda: "kapal-uap",
     rute: [{ nama: "Armada Sekutu dari Papua ke Morotai", titik: [[-0.9, 134.0], [0.5, 131.5], [1.5, 129.5], [2.05, 128.3]], kepastian: "perkiraan" }],
     ringkas: "Perdana Menteri Jepang menjanjikan kemerdekaan Hindia di kemudian hari; seminggu kemudian Sekutu mendarat di Morotai.",
@@ -272,7 +272,7 @@ export const EVENTS_MERDEKA_F: SejarahEvent[] = [
   },
   {
     id: "mrd-87", judul: "Tenggelamnya Junyo Maru", tahun: "18 September 1944",
-    mulai: bln(1944, 9), akhir: bln(1944, 12), lokasi: { nama: "Lepas pantai Mukomuko, Bengkulu", lat: -2.6, lng: 101.0, presisi: "kawasan" },
+    mulai: tgl(1944, 9, 18), akhir: bln(1944, 12), lokasi: { nama: "Lepas pantai Mukomuko, Bengkulu", lat: -2.6, lng: 101.0, presisi: "kawasan" },
     kategori: "perang", penting: false, moda: "kapal-uap",
     rute: [{ nama: "Junyo Maru dari Batavia menuju Padang", titik: [[-6.1, 106.8], [-6.5, 105.0], [-5.0, 102.8], [-2.6, 101.0]], kepastian: "perkiraan" }],
     ringkas: "Kapal pengangkut romusha dan tawanan perang ditorpedo kapal selam Inggris; lebih dari 5.000 orang tewas.",

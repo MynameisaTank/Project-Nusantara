@@ -1,5 +1,5 @@
 /** Data tiap era cukup besar, jadi baru diunduh saat era dipilih lalu disimpan. */
-import type { Era, GarisDepan, Pasukan, Sapuan, SejarahEvent } from "../types";
+import type { Bentrok, Era, GarisDepan, Pasukan, Sapuan, SejarahEvent } from "../types";
 import type { Kerajaan } from "./kerajaan";
 
 export interface DataEra {
@@ -11,6 +11,7 @@ export interface DataEra {
   /** perebutan wilayah yang meluas dan pasukan bergerak (era bulanan) */
   sapuan?: Sapuan[];
   pasukan?: Pasukan[];
+  bentrok?: Bentrok[];
 }
 
 const PEMUAT: Record<string, () => Promise<DataEra>> = {
@@ -36,12 +37,12 @@ const PEMUAT: Record<string, () => Promise<DataEra>> = {
     return { era: ERA2, events: EVENTS2, wilayah: WILAYAH_ERA2 };
   },
   "era-merdeka": async () => {
-    const [{ ERA_MERDEKA, EVENTS_MERDEKA }, { WILAYAH_MERDEKA, GARIS_MERDEKA, SAPUAN_MERDEKA }, { PASUKAN_MERDEKA }] = await Promise.all([
+    const [{ ERA_MERDEKA, EVENTS_MERDEKA }, { WILAYAH_MERDEKA, GARIS_MERDEKA, SAPUAN_MERDEKA }, { PASUKAN_MERDEKA, BENTROK_MERDEKA }] = await Promise.all([
       import("./eventsMerdeka"),
       import("./wilayahMerdeka"),
       import("./pasukanMerdeka"),
     ]);
-    return { era: ERA_MERDEKA, events: EVENTS_MERDEKA, wilayah: WILAYAH_MERDEKA, garis: GARIS_MERDEKA, sapuan: SAPUAN_MERDEKA, pasukan: PASUKAN_MERDEKA };
+    return { era: ERA_MERDEKA, events: EVENTS_MERDEKA, wilayah: WILAYAH_MERDEKA, garis: GARIS_MERDEKA, sapuan: SAPUAN_MERDEKA, pasukan: PASUKAN_MERDEKA, bentrok: BENTROK_MERDEKA };
   },
   "era-3": async () => {
     const [{ ERA3, EVENTS3 }, { WILAYAH_ERA3 }] = await Promise.all([import("./events3"), import("./wilayahEra3")]);

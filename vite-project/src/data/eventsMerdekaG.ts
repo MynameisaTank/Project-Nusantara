@@ -1,12 +1,12 @@
 /* Era kemerdekaan, bagian G: tambahan 1945–1949 (akhir perang dan revolusi). */
 import type { SejarahEvent } from "../types";
-import { bln } from "../lib/waktu";
+import { bln, tgl } from "../lib/waktu";
 import { GAMBAR_MERDEKA as G } from "./gambarMerdeka";
 
 export const EVENTS_MERDEKA_G: SejarahEvent[] = [
   {
     id: "mrd-88", judul: "Australia merebut Tarakan dan Balikpapan", tahun: "1 Mei – Juli 1945",
-    mulai: bln(1945, 5), akhir: bln(1945, 8), lokasi: { nama: "Balikpapan", lat: -1.27, lng: 116.83, presisi: "kota" },
+    mulai: tgl(1945, 5, 1), akhir: bln(1945, 8), lokasi: { nama: "Balikpapan", lat: -1.27, lng: 116.83, presisi: "kota" },
     kategori: "perang", penting: false, moda: "kapal-uap",
     rute: [{ nama: "Armada Australia dari Morotai ke Tarakan dan Balikpapan", titik: [[2.05, 128.3], [3.3, 125.0], [3.3, 117.6], [1.0, 118.5], [-1.27, 116.83]], kepastian: "perkiraan" }],
     ringkas: "Pasukan Australia mendarat di Tarakan dan Balikpapan untuk merebut kembali ladang minyak Kalimantan.",
@@ -31,7 +31,7 @@ export const EVENTS_MERDEKA_G: SejarahEvent[] = [
   },
   {
     id: "mrd-89", judul: "Pertempuran Lima Hari di Semarang", tahun: "15–19 Oktober 1945",
-    mulai: bln(1945, 10), akhir: bln(1945, 11), lokasi: { nama: "Tugu Muda, Semarang", lat: -6.98, lng: 110.41, presisi: "situs" },
+    mulai: tgl(1945, 10, 15), akhir: bln(1945, 11), lokasi: { nama: "Tugu Muda, Semarang", lat: -6.98, lng: 110.41, presisi: "situs" },
     kategori: "perang", penting: false, gambar: G["evt3-059"],
     ringkas: "Pemuda Semarang bertempur melawan pasukan Jepang yang menolak menyerahkan senjata; dr. Kariadi gugur di awal pertempuran.",
     cerita: {

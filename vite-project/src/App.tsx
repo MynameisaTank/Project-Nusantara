@@ -48,7 +48,7 @@ const DATA_KOSONG: DataEra = { era: ERA, events: [], wilayah: TANPA_WILAYAH };
 import { useAutoplay } from "./hooks/useAutoplay";
 import { useProgress } from "./hooks/useProgress";
 import { isActive } from "./lib/events";
-import { bulatkanWaktu, labelWaktu, langkahWaktu } from "./lib/waktu";
+import { aturRentangHarian, bulatkanWaktu, jedaLangkahMs, labelWaktu, majuWaktu } from "./lib/waktu";
 
 export default function App() {
   const { screen, goTo, cut, curtainPhase, curtainVariant } = useScreenTransition("menu");
@@ -79,6 +79,8 @@ export default function App() {
   const eraSiap = dataEra !== DATA_KOSONG;
   const era = dataEra.era;
   const bulanan = era.satuan === "bulan";
+  // kalender harian dibaca modul waktu (label, langkah, pembulatan) sebelum anak-anaknya dirender
+  aturRentangHarian(bulanan ? era.harian : undefined);
   // Mode guru: jalur kelas dari tautan (#kelas=...) atau dari layar mode guru.
   // Selama jalur kelas aktif, siswa hanya melihat peristiwa pilihan guru.
   const [kelas, setKelas] = useState<JalurKelas | null>(() => bacaKelasDariHash(window.location.hash));
@@ -219,7 +221,9 @@ export default function App() {
   const stop = useCallback(() => setPlaying(false), []);
   // 1x = 1 tahun per 2 detik; 0.25x = 8 detik, 8x = 4 tahun per detik
   // era bulanan: 1 bulan per 0,7 detik pada 1x
-  useAutoplay(playing, year, era.akhir, setYear, stop, (bulanan ? 700 : 2000) / speed, langkahWaktu(bulanan));
+  // rentang harian: 1 hari per 0,26 detik, jadi sebulan pertempuran berjalan sekitar 8 detik
+  const majuPutar = useCallback((y: number) => majuWaktu(y, bulanan), [bulanan]);
+  useAutoplay(playing, year, era.akhir, setYear, stop, jedaLangkahMs(year, bulanan) / speed, majuPutar);
 
   const changeYear = (y: number) => {
     setPlaying(false);
@@ -409,6 +413,7 @@ export default function App() {
             bulanan={bulanan}
             garis={dataEra.garis}
             sapuan={dataEra.sapuan}
+            bentrok={dataEra.bentrok}
             pasukan={dataEra.pasukan}
           />
         </Suspense>

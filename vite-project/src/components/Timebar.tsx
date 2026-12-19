@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Icon } from "./Icon";
-import { labelWaktu, langkahWaktu } from "../lib/waktu";
+import { labelWaktu, majuWaktu, mundurWaktu, satuanLangkah } from "../lib/waktu";
 
 export const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 
@@ -33,8 +33,7 @@ export function Timebar({
   era, events, year, playing, progress, speed, onYear, onTogglePlay, onSpeed,
   wilayahTersedia, tampilkanWilayah, onToggleWilayah, darkMap, onToggleDark, awan, onToggleAwan, jalur, onToggleJalur, onBumi, bulanan = false
 }: Props) {
-  const langkah = langkahWaktu(bulanan);
-  const satuan = bulanan ? "bulan" : "tahun";
+  const satuan = satuanLangkah(year, bulanan);
   const span = era.akhir - era.mulai;
   const marks = useMemo(
     () => events.map((event) => ({
@@ -54,7 +53,7 @@ export function Timebar({
           type="button"
           className="transport-button"
           aria-label={`Mundur satu ${satuan}`}
-          onClick={() => onYear(Math.max(era.mulai, year - langkah))}
+          onClick={() => onYear(Math.max(era.mulai, mundurWaktu(year, bulanan)))}
           disabled={year <= era.mulai}
         >−</button>
         <button
@@ -69,7 +68,7 @@ export function Timebar({
           type="button"
           className="transport-button"
           aria-label={`Maju satu ${satuan}`}
-          onClick={() => onYear(Math.min(era.akhir, year + langkah))}
+          onClick={() => onYear(Math.min(era.akhir, majuWaktu(year, bulanan)))}
           disabled={year >= era.akhir}
         >+</button>
         <button

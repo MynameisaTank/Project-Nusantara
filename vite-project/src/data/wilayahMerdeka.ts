@@ -1,7 +1,9 @@
 /*
  * Wilayah era "Jalan Menuju Kemerdekaan" (1900–1949), per bulan.
  * Tiap zona (provinsi modern, potongan provinsi, atau kotak kota) punya garis waktu penguasa.
- * Satu langkah berlaku sejak bulannya sampai sebulan sebelum langkah berikutnya.
+ * Satu langkah berlaku sejak tanggalnya (atau awal bulannya) sampai sehari sebelum langkah berikutnya.
+ * Serbuan Jepang 1941–1942 dan serangan balik Sekutu 1944–1945 memakai tanggal supaya
+ * pergantian warna mengikuti pasukan di kalender harian.
  *
  * Batas zona adalah perkiraan: provinsi modern dipotong garis lurus supaya garis depan 1947–1948
  * terbaca jelas. Garis depan sebenarnya berkelok mengikuti posisi pasukan, dan banyak daerah
@@ -91,8 +93,11 @@ const PIHAK: Record<Exclude<Pihak, "lokal">, { nama: string; warna: string; grup
   portugis: { nama: "Timor Portugis", warna: "#4a90c8", grup: "timor-portugis", chip: "Wilayah kolonial", p: 0.75, catatan: "Bagian timur Pulau Timor tetap koloni Portugal." },
 };
 
+/** [tahun, bulan] atau [tahun, bulan, hari] */
+type Tanggal = [number, number] | [number, number, number];
+
 interface Langkah {
-  dari: [number, number];
+  dari: Tanggal;
   pihak: Pihak;
   /** nama khusus, mis. "Negara Pasundan" atau kerajaan lokal */
   nama?: string;
@@ -113,8 +118,10 @@ interface Zona {
   langkah: Langkah[];
 }
 
-const AKHIR_ERA: [number, number] = [1949, 12];
-const ke = (d: [number, number]) => d[0] * 12 + d[1] - 1;
+const AKHIR_ERA: Tanggal = [1949, 12, 31];
+/** Indeks kisi hari (31 per bulan, lihat lib/waktu.ts). */
+const ke = (d: Tanggal) => (d[0] * 12 + d[1] - 1) * 31 + (d[2] ?? 1) - 1;
+const HARI = 372;
 
 function keKerajaan(z: Zona): Kerajaan[] {
   return z.langkah.map((l, i) => {
@@ -127,7 +134,7 @@ function keKerajaan(z: Zona): Kerajaan[] {
       nama: l.label ? l.nama ?? dasar?.nama ?? z.daerah : nama,
       warna: l.warna ?? dasar?.warna ?? "#999",
       wilayah: z.bentuk,
-      kekuatan: [[ke(l.dari) / 12, p], [sampai / 12, p]],
+      kekuatan: [[ke(l.dari) / HARI, p], [sampai / HARI, p]],
       grup: l.grup ?? dasar?.grup,
       chip: l.chip ?? dasar?.chip,
       catatan: l.catatan ?? `${z.daerah}: ${dasar?.catatan ?? ""}`.trim(),
@@ -139,7 +146,7 @@ function keKerajaan(z: Zona): Kerajaan[] {
   });
 }
 
-const L = (dari: [number, number], pihak: Pihak, lain: Omit<Langkah, "dari" | "pihak"> = {}): Langkah => ({ dari, pihak, ...lain });
+const L = (dari: Tanggal, pihak: Pihak, lain: Omit<Langkah, "dari" | "pihak"> = {}): Langkah => ({ dari, pihak, ...lain });
 const RIS = L([1949, 12], "ris");
 
 // ——— Zona ———
@@ -152,7 +159,7 @@ const ZONA: Zona[] = [
       L([1900, 1], "lokal", { nama: "Aceh (Perang Aceh)", warna: "#9e3a2f", grup: "aceh", chip: "Wilayah perlawanan", p: 0.6, label: [4.6, 96.8],
         catatan: "Perang Aceh sejak 1873 masih berlangsung. Pasukan marsose Belanda memburu para pemimpin perlawanan di pedalaman." }),
       L([1904, 1], "belanda", { catatan: "Sultan Muhammad Daud Syah menyerah pada 1903, dan Belanda menganggap Aceh takluk sekitar 1904. Perlawanan gerilya tetap muncul sampai 1910-an." }),
-      L([1942, 3], "jepang", { kabar: "Jepang mendarat di Aceh" }),
+      L([1942, 3, 20], "jepang"),
       L([1945, 9], "republik", { catatan: "Aceh tidak pernah diduduki kembali oleh Belanda selama revolusi dan menjadi daerah modal Republik." }),
       RIS,
     ],
@@ -161,7 +168,7 @@ const ZONA: Zona[] = [
     id: "sumut-timur", daerah: "Sumatra Timur", bentuk: sumut.sini,
     langkah: [
       L([1900, 1], "belanda", { catatan: "Pesisir timur menjadi kawasan perkebunan tembakau, karet, dan kelapa sawit dengan Medan sebagai pusatnya." }),
-      L([1942, 3], "jepang", { kabar: "Jepang menguasai Medan" }),
+      L([1942, 3, 14], "jepang"),
       L([1945, 9], "republik"),
       L([1947, 7], "nica", { kabar: "Agresi Militer I: Belanda merebut perkebunan Sumatra Timur" }),
       L([1947, 12], "federal", { nama: "Negara Sumatera Timur", label: [3.2, 99.3] }),
@@ -174,7 +181,7 @@ const ZONA: Zona[] = [
       L([1900, 1], "lokal", { nama: "Tanah Batak (Sisingamangaraja XII)", warna: "#9a7fb5", chip: "Wilayah perlawanan", p: 0.55,
         catatan: "Sisingamangaraja XII memimpin perlawanan di pedalaman Tanah Batak sejak 1878." }),
       L([1907, 7], "belanda", { kabar: "Sisingamangaraja XII gugur; Tanah Batak dikuasai Belanda" }),
-      L([1942, 3], "jepang"),
+      L([1942, 3, 28], "jepang"),
       L([1945, 9], "republik"),
       L([1948, 12], "gerilya"),
       RIS,
@@ -184,7 +191,7 @@ const ZONA: Zona[] = [
     id: "sumbar", daerah: "Sumatra Barat", bentuk: geo("sumbar"),
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 3], "jepang", { kabar: "Jepang memasuki Padang", label: [-0.7, 100.6] }),
+      L([1942, 3, 18], "jepang", { label: [-0.7, 100.6] }),
       L([1945, 9], "republik", { label: [-0.7, 100.6] }),
       L([1948, 12], "gerilya", { catatan: "Bukittinggi jatuh pada 22 Desember 1948. Pemerintah Darurat Republik Indonesia (PDRI) di bawah Sjafruddin Prawiranegara berpindah-pindah di pedalaman Sumatra Barat." }),
       RIS,
@@ -194,7 +201,7 @@ const ZONA: Zona[] = [
     id: "riau", daerah: "Riau", bentuk: geo("riau"),
     langkah: [
       L([1900, 1], "belanda", { catatan: "Kesultanan Siak menjadi swapraja di bawah Hindia Belanda." }),
-      L([1942, 3], "jepang"),
+      L([1942, 3, 20], "jepang"),
       L([1945, 9], "republik", { catatan: "Sultan Siak, Syarif Kasim II, menyatakan bergabung dengan Republik dan menyerahkan hartanya untuk perjuangan." }),
       L([1949, 1], "gerilya"),
       RIS,
@@ -205,7 +212,7 @@ const ZONA: Zona[] = [
     langkah: [
       L([1900, 1], "lokal", { nama: "Riau-Lingga (swapraja)", warna: "#ec9a5c", grup: "riau-lingga", chip: "Kerajaan di bawah Hindia Belanda", p: 0.6 }),
       L([1911, 2], "belanda", { catatan: "Belanda menurunkan Sultan Riau-Lingga pada Februari 1911 dan kemudian menghapus kesultanan." }),
-      L([1942, 2], "jepang"),
+      L([1942, 2, 20], "jepang"),
       L([1945, 10], "sekutu"),
       L([1946, 7], "nica"),
       RIS,
@@ -217,7 +224,7 @@ const ZONA: Zona[] = [
       L([1900, 1], "lokal", { nama: "Jambi (perlawanan Sultan Thaha)", warna: "#8c7a3e", grup: "jambi", chip: "Wilayah perlawanan", p: 0.55,
         catatan: "Sultan Thaha Syaifuddin bertahan di pedalaman Jambi dan menolak perjanjian dengan Belanda." }),
       L([1904, 5], "belanda", { kabar: "Sultan Thaha gugur; pedalaman Jambi dikuasai Belanda" }),
-      L([1942, 3], "jepang"),
+      L([1942, 3, 5], "jepang"),
       L([1945, 9], "republik"),
       L([1948, 12], "gerilya"),
       RIS,
@@ -227,7 +234,7 @@ const ZONA: Zona[] = [
     id: "sumsel", daerah: "Sumatra Selatan", bentuk: geo("sumsel"),
     langkah: [
       L([1900, 1], "belanda", { catatan: "Kilang minyak Plaju dan Sungai Gerong di dekat Palembang menjadi salah satu sasaran utama Jepang pada 1942." }),
-      L([1942, 2], "jepang", { kabar: "Pasukan payung Jepang merebut Palembang" }),
+      L([1942, 2, 20], "jepang"),
       L([1945, 9], "republik"),
       L([1949, 1], "gerilya"),
       RIS,
@@ -237,7 +244,7 @@ const ZONA: Zona[] = [
     id: "babel", daerah: "Bangka-Belitung", bentuk: geo("babel"),
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 2], "jepang"),
+      L([1942, 2, 20], "jepang"),
       L([1945, 10], "sekutu"),
       L([1946, 7], "nica", { catatan: "Setelah Agresi Militer II, Sukarno, Hatta, dan pemimpin Republik lain diasingkan ke Muntok dan Menumbing di Bangka." }),
       RIS,
@@ -245,11 +252,11 @@ const ZONA: Zona[] = [
   },
   {
     id: "bengkulu", daerah: "Bengkulu", bentuk: geo("bengkulu"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 3], "jepang"), L([1945, 9], "republik"), L([1949, 1], "gerilya"), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 20], "jepang"), L([1945, 9], "republik"), L([1949, 1], "gerilya"), RIS],
   },
   {
     id: "lampung", daerah: "Lampung", bentuk: geo("lampung"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 3], "jepang"), L([1945, 9], "republik"), L([1949, 1], "gerilya"), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 10], "jepang"), L([1945, 9], "republik"), L([1949, 1], "gerilya"), RIS],
   },
 
   // Jawa
@@ -257,7 +264,7 @@ const ZONA: Zona[] = [
     id: "banten", daerah: "Banten", bentuk: geo("banten"),
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 3], "jepang", { kabar: "Jepang mendarat di Teluk Banten" }),
+      L([1942, 3, 3], "jepang"),
       L([1945, 9], "republik", { catatan: "Banten tetap dipegang Republik sampai Agresi Militer II, termasuk setelah Perjanjian Renville." }),
       L([1948, 12], "gerilya"),
       RIS,
@@ -267,7 +274,7 @@ const ZONA: Zona[] = [
     id: "jakarta", daerah: "Batavia/Jakarta", bentuk: geo("jakarta"),
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 3], "jepang", { kabar: "Batavia diduduki Jepang dan berganti nama menjadi Jakarta" }),
+      L([1942, 3, 5], "jepang"),
       L([1945, 9], "republik", { catatan: "Proklamasi dibacakan di Jalan Pegangsaan Timur 56. Rapat raksasa di Lapangan Ikada digelar pada 19 September 1945." }),
       L([1945, 10], "sekutu", { kabar: "Pasukan Inggris mendarat di Jakarta", catatan: "Pasukan Inggris tiba pada akhir September 1945, disusul NICA. Pemerintah Republik pindah ke Yogyakarta pada Januari 1946." }),
       L([1946, 12], "nica"),
@@ -278,7 +285,7 @@ const ZONA: Zona[] = [
     id: "jabar", daerah: "Jawa Barat", bentuk: geo("jabar"),
     langkah: [
       L([1900, 1], "belanda", { nama: "Hindia Belanda", label: [-6.95, 107.6] }),
-      L([1942, 3], "jepang", { kabar: "Jepang mendarat di Eretan Wetan dan merebut Kalijati" }),
+      L([1942, 3, 8], "jepang"),
       L([1945, 9], "republik"),
       L([1947, 7], "nica", { kabar: "Agresi Militer I: Belanda merebut Jawa Barat", label: [-6.95, 107.6], nama: "Belanda (NICA)" }),
       L([1948, 2], "federal", { nama: "Negara Pasundan", label: [-6.95, 107.6], catatan: "Negara Pasundan dibentuk Belanda pada Februari 1948. Divisi Siliwangi sudah hijrah ke Jawa Tengah sesuai Perjanjian Renville." }),
@@ -287,13 +294,13 @@ const ZONA: Zona[] = [
   },
   {
     id: "jateng-barat", daerah: "Banyumas dan Tegal", bentuk: jateng.sini,
-    langkah: [L([1900, 1], "belanda"), L([1942, 3], "jepang"), L([1945, 9], "republik"), L([1947, 7], "nica"), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 9], "jepang"), L([1945, 9], "republik"), L([1947, 7], "nica"), RIS],
   },
   {
     id: "jateng-pesisir", daerah: "Pesisir Pekalongan–Semarang", bentuk: jatengPesisir.sini,
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 3], "jepang", { kabar: "Jepang mendarat di Kragan, Rembang" }),
+      L([1942, 3, 6], "jepang"),
       L([1945, 9], "republik"),
       L([1947, 7], "nica"),
       RIS,
@@ -303,7 +310,7 @@ const ZONA: Zona[] = [
     id: "jateng-tengah", daerah: "Jawa Tengah", bentuk: jatengUtara.sana,
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 3], "jepang", { label: [-7.35, 110.1] }),
+      L([1942, 3, 7], "jepang", { label: [-7.35, 110.1] }),
       L([1945, 9], "republik", { label: [-7.35, 110.1], kabar: "Republik Indonesia menegakkan pemerintahannya di Jawa dan Sumatra" }),
       L([1948, 12], "gerilya", { label: [-7.35, 110.1] }),
       L([1949, 12], "ris", { label: [-7.35, 110.1], kabar: "Pengakuan kedaulatan: lahir Republik Indonesia Serikat" }),
@@ -311,13 +318,13 @@ const ZONA: Zona[] = [
   },
   {
     id: "jateng-timurlaut", daerah: "Kudus, Pati, dan Rembang", bentuk: jatengPesisir.sana,
-    langkah: [L([1900, 1], "belanda"), L([1942, 3], "jepang"), L([1945, 9], "republik"), L([1948, 12], "gerilya"), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 3], "jepang"), L([1945, 9], "republik"), L([1948, 12], "gerilya"), RIS],
   },
   {
     id: "yogya", daerah: "Yogyakarta", bentuk: geo("yogya"),
     langkah: [
       L([1900, 1], "lokal", { nama: "Kesultanan Yogyakarta", warna: "#ec9a5c", grup: "yogyakarta", chip: "Kerajaan di bawah Hindia Belanda", p: 0.65 }),
-      L([1942, 3], "jepang", { catatan: "Jepang memerintah Yogyakarta sebagai Kooti (daerah kerajaan) dan tetap mengakui Sultan Hamengkubuwono IX." }),
+      L([1942, 3, 7], "jepang", { catatan: "Jepang memerintah Yogyakarta sebagai Kooti (daerah kerajaan) dan tetap mengakui Sultan Hamengkubuwono IX." }),
       L([1945, 9], "republik", { catatan: "Pada 5 September 1945 Hamengkubuwono IX dan Paku Alam VIII menyatakan Yogyakarta bagian dari Republik. Sejak Januari 1946 Yogyakarta menjadi ibu kota." }),
       L([1948, 12], "gerilya", { kabar: "Agresi Militer II: Yogyakarta jatuh, Sukarno dan Hatta ditawan" }),
       L([1949, 7], "republik", { kabar: "Belanda keluar dari Yogyakarta; pemerintah Republik kembali" }),
@@ -326,13 +333,13 @@ const ZONA: Zona[] = [
   },
   {
     id: "jatim-barat", daerah: "Kediri dan Madiun", bentuk: jatim.sini,
-    langkah: [L([1900, 1], "belanda"), L([1942, 3], "jepang"), L([1945, 9], "republik"), L([1948, 12], "gerilya"), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 8], "jepang"), L([1945, 9], "republik"), L([1948, 12], "gerilya"), RIS],
   },
   {
     id: "jatim-timur", daerah: "Jawa Timur bagian timur dan Madura", bentuk: jatim.sana,
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 3], "jepang"),
+      L([1942, 3, 9], "jepang"),
       L([1945, 9], "republik"),
       L([1947, 7], "nica", { kabar: "Agresi Militer I: Belanda merebut Malang, Besuki, dan Madura" }),
       L([1948, 2], "federal", { nama: "Negara Madura dan Jawa Timur", label: [-7.75, 113.3], catatan: "Negara Madura dibentuk Februari 1948 dan Negara Jawa Timur November 1948." }),
@@ -347,7 +354,7 @@ const ZONA: Zona[] = [
       L([1900, 1], "lokal", { nama: "Kerajaan-kerajaan Bali", warna: "#c0643f", grup: "klungkung", chip: "Kerajaan", p: 0.6,
         catatan: "Buleleng dan Jembrana sudah dikuasai Belanda sejak 1849, tetapi Badung, Tabanan, dan Klungkung masih merdeka." }),
       L([1908, 5], "belanda", { kabar: "Puputan Klungkung: seluruh Bali dikuasai Belanda" }),
-      L([1942, 2], "jepang", { kabar: "Jepang mendarat di Sanur, Bali" }),
+      L([1942, 2, 22], "jepang"),
       L([1945, 9], "republik", { p: 0.6, catatan: "Republik menunjuk I Gusti Ketut Pudja sebagai gubernur Sunda Kecil, tetapi tentara Jepang masih berjaga sampai Belanda datang." }),
       L([1946, 3], "nica", { kabar: "Belanda mendarat kembali di Bali" }),
       L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Bali)" }),
@@ -360,13 +367,13 @@ const ZONA: Zona[] = [
   },
   {
     id: "ntt", daerah: "Nusa Tenggara Timur", bentuk: geo("ntt"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2], "jepang", { kabar: "Jepang mendarat di Kupang dan Dili" }), L([1945, 9], "sekutu"), L([1946, 3], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Timor)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 1], "jepang"), L([1945, 9], "sekutu"), L([1946, 3], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Timor)" }), RIS],
   },
   {
     id: "timor", daerah: "Timor Portugis", bentuk: geo("timor"),
     langkah: [
       L([1900, 1], "portugis", { label: [-8.8, 125.9] }),
-      L([1942, 2], "jepang", { catatan: "Jepang mendarat di Dili pada Februari 1942. Pasukan komando Australia bergerilya di pegunungan Timor sampai awal 1943." }),
+      L([1942, 3, 1], "jepang", { catatan: "Jepang mendarat di Dili pada Februari 1942. Pasukan komando Australia bergerilya di pegunungan Timor sampai awal 1943." }),
       L([1945, 9], "portugis", { label: [-8.8, 125.9] }),
     ],
   },
@@ -374,13 +381,13 @@ const ZONA: Zona[] = [
   // Kalimantan
   {
     id: "kalbar", daerah: "Kalimantan Barat", bentuk: geo("kalbar"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2], "jepang", { kabar: "Jepang memasuki Pontianak" }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1947, 5], "federal", { nama: "Daerah Istimewa Kalimantan Barat" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 15], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1947, 5], "federal", { nama: "Daerah Istimewa Kalimantan Barat" }), RIS],
   },
   {
     id: "kalteng", daerah: "Kalimantan Tengah", bentuk: geo("kalteng"),
     langkah: [
       L([1900, 1], "belanda", { nama: "Hindia Belanda", label: [-1.6, 113.5] }),
-      L([1942, 2], "jepang", { nama: "Pendudukan Jepang", label: [-1.6, 113.5] }),
+      L([1942, 3, 8], "jepang", { nama: "Pendudukan Jepang", label: [-1.6, 113.5] }),
       L([1945, 10], "sekutu"),
       L([1946, 7], "nica", { nama: "Belanda (NICA)", label: [-1.6, 113.5] }),
       L([1947, 5], "federal", { nama: "Negara bagian Kalimantan" }),
@@ -391,7 +398,7 @@ const ZONA: Zona[] = [
     id: "kalsel", daerah: "Kalimantan Selatan", bentuk: geo("kalsel"),
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 2], "jepang", { kabar: "Jepang merebut Banjarmasin" }),
+      L([1942, 2, 10], "jepang"),
       L([1945, 10], "sekutu"),
       L([1946, 7], "nica", { catatan: "ALRI Divisi IV di bawah Hassan Basry bergerilya melawan Belanda di pedalaman Kalimantan Selatan dan memproklamasikan wilayahnya sebagai bagian Republik pada Mei 1949." }),
       L([1948, 1], "federal", { nama: "Negara bagian Banjar" }),
@@ -402,8 +409,8 @@ const ZONA: Zona[] = [
     id: "kaltim", daerah: "Kalimantan Timur", bentuk: geo("kaltim"),
     langkah: [
       L([1900, 1], "belanda", { catatan: "Ladang minyak Tarakan dan Balikpapan menjadikan Kalimantan Timur sasaran pertama Jepang." }),
-      L([1942, 1], "jepang", { kabar: "Jepang merebut Tarakan dan Balikpapan" }),
-      L([1945, 7], "sekutu", { kabar: "Australia mendarat di Balikpapan", p: 0.65, catatan: "Pasukan Australia mendarat di Tarakan (Mei 1945) dan Balikpapan (Juli 1945). Pedalaman masih dipegang Jepang sampai menyerah." }),
+      L([1942, 1, 25], "jepang"),
+      L([1945, 7, 21], "sekutu", { kabar: "Australia menguasai Balikpapan dan pesisir Kalimantan Timur", p: 0.65, catatan: "Pasukan Australia mendarat di Tarakan (Mei 1945) dan Balikpapan (Juli 1945). Pedalaman masih dipegang Jepang sampai menyerah." }),
       L([1946, 7], "nica"),
       L([1947, 8], "federal", { nama: "Federasi Kalimantan Timur" }),
       RIS,
@@ -413,15 +420,15 @@ const ZONA: Zona[] = [
   // Sulawesi
   {
     id: "sulut", daerah: "Sulawesi Utara", bentuk: geo("sulut"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 1], "jepang", { kabar: "Jepang mendarat di Manado dan menerjunkan pasukan payung di Langoan" }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Utara)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 1, 16], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Utara)" }), RIS],
   },
   {
     id: "gorontalo", daerah: "Gorontalo", bentuk: geo("gorontalo"),
     langkah: [
       L([1900, 1], "belanda"),
-      L([1942, 1], "lokal", { nama: "Gorontalo (proklamasi Nani Wartabone)", warna: "#cf3b3b", chip: "Pemerintahan rakyat", p: 0.7, kabar: "Nani Wartabone memproklamasikan kemerdekaan Gorontalo",
+      L([1942, 1, 23], "lokal", { nama: "Gorontalo (proklamasi Nani Wartabone)", warna: "#cf3b3b", chip: "Pemerintahan rakyat", p: 0.7, kabar: "Nani Wartabone memproklamasikan kemerdekaan Gorontalo",
         catatan: "Pada 23 Januari 1942, ketika Belanda bersiap mundur, Nani Wartabone dan para pemuda menangkap pejabat Belanda dan mengibarkan Merah Putih. Jepang tiba sebulan kemudian." }),
-      L([1942, 2], "jepang"),
+      L([1942, 2, 26], "jepang"),
       L([1945, 10], "sekutu"),
       L([1946, 7], "nica"),
       L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Gorontalo)" }),
@@ -430,11 +437,11 @@ const ZONA: Zona[] = [
   },
   {
     id: "sulteng", daerah: "Sulawesi Tengah", bentuk: geo("sulteng"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 3], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tengah)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 3, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tengah)" }), RIS],
   },
   {
     id: "sulbar", daerah: "Sulawesi Barat", bentuk: geo("sulbar"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2], "jepang"), L([1945, 9], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Mandar)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 28], "jepang"), L([1945, 9], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Mandar)" }), RIS],
   },
   {
     id: "sulsel", daerah: "Sulawesi Selatan", bentuk: geo("sulsel"),
@@ -442,7 +449,7 @@ const ZONA: Zona[] = [
       L([1900, 1], "lokal", { nama: "Bone dan Gowa", warna: "#b0573a", grup: "bone", chip: "Kerajaan", p: 0.6,
         catatan: "Bone dan Gowa masih memerintah sendiri walau terikat perjanjian dengan Belanda." }),
       L([1905, 8], "belanda", { kabar: "Ekspedisi Belanda menaklukkan Bone" }),
-      L([1942, 2], "jepang", { kabar: "Jepang mendarat di Makassar" }),
+      L([1942, 2, 20], "jepang"),
       L([1945, 9], "sekutu", { nama: "Pasukan Sekutu (Australia)", label: [-4.0, 120.0], catatan: "Pasukan Australia tiba di Makassar pada September 1945 untuk menerima penyerahan Jepang, disusul pejabat NICA." }),
       L([1946, 7], "nica", { nama: "Belanda (NICA)", label: [-4.0, 120.0] }),
       L([1946, 12], "federal", { nama: "Negara Indonesia Timur", label: [-4.0, 120.0], catatan: "NIT dibentuk dalam Konferensi Denpasar, Desember 1946, dengan Makassar sebagai ibu kota. Pada bulan yang sama pasukan Westerling memulai operasi kontra-gerilya di Sulawesi Selatan." }),
@@ -451,13 +458,13 @@ const ZONA: Zona[] = [
   },
   {
     id: "sultra", daerah: "Sulawesi Tenggara", bentuk: geo("sultra"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 1], "jepang", { kabar: "Jepang merebut lapangan terbang Kendari" }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tenggara)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 5], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Sulawesi Tenggara)" }), RIS],
   },
 
   // Maluku dan Papua
   {
     id: "maluku", daerah: "Maluku", bentuk: geo("maluku"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2], "jepang", { kabar: "Ambon jatuh ke tangan Jepang" }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Selatan)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Selatan)" }), RIS],
   },
   {
     id: "malut", daerah: "Maluku Utara", bentuk: geo("malut"),
@@ -476,7 +483,7 @@ const ZONA: Zona[] = [
     langkah: [
       L([1900, 1], "belanda", { p: 0.5 }),
       L([1942, 4], "jepang"),
-      L([1944, 4], "sekutu", { kabar: "Sekutu mendarat di Hollandia (Jayapura)", label: [-3.0, 138.0], catatan: "Pasukan Amerika di bawah Jenderal MacArthur mendarat di Hollandia pada 22 April 1944 dan menjadikannya pangkalan besar." }),
+      L([1944, 8, 20], "sekutu", { kabar: "Sekutu menguasai pesisir utara Papua", label: [-3.0, 138.0], catatan: "Pasukan Amerika di bawah Jenderal MacArthur mendarat di Hollandia pada 22 April 1944 dan menjadikannya pangkalan besar." }),
       L([1945, 10], "nica"),
     ],
   },
@@ -490,26 +497,26 @@ const ZONA: Zona[] = [
   // Semenanjung dan Kalimantan Utara (konteks)
   {
     id: "malaya-utara", daerah: "Malaya bagian utara", bentuk: malayaUtara.sini,
-    langkah: [L([1900, 1], "inggris"), L([1941, 12], "jepang", { kabar: "Jepang mendarat di Kota Bharu dan Thailand selatan" }), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1941, 12, 20], "jepang"), L([1945, 9], "inggris")],
   },
   {
     id: "malaya-tengah", daerah: "Malaya bagian tengah", bentuk: malayaTengah.sini,
-    langkah: [L([1900, 1], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] }), L([1942, 1], "jepang", { kabar: "Kuala Lumpur jatuh" }), L([1945, 9], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] })],
+    langkah: [L([1900, 1], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] }), L([1942, 1, 11], "jepang"), L([1945, 9], "inggris", { nama: "Malaya (Inggris)", label: [3.8, 101.9] })],
   },
   {
     id: "malaya-selatan", daerah: "Johor", bentuk: malayaTengah.sana,
-    langkah: [L([1900, 1], "inggris"), L([1942, 1], "jepang"), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1942, 1, 31], "jepang"), L([1945, 9], "inggris")],
   },
   {
     id: "singapura", daerah: "Singapura", bentuk: geo("singapura"),
-    langkah: [L([1900, 1], "inggris"), L([1942, 2], "jepang", { kabar: "Singapura jatuh ke tangan Jepang" }), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1942, 2, 15], "jepang"), L([1945, 9], "inggris")],
   },
   {
     id: "sarawak", daerah: "Sarawak", bentuk: geo("sarawak"),
-    langkah: [L([1900, 1], "inggris"), L([1941, 12], "jepang", { kabar: "Jepang mendarat di Miri dan Kuching" }), L([1945, 9], "inggris")],
+    langkah: [L([1900, 1], "inggris"), L([1941, 12, 25], "jepang"), L([1945, 9], "inggris")],
   },
-  { id: "brunei", daerah: "Brunei", bentuk: geo("brunei"), langkah: [L([1900, 1], "inggris"), L([1941, 12], "jepang"), L([1945, 6], "sekutu"), L([1945, 10], "inggris")] },
-  { id: "sabah", daerah: "Borneo Utara", bentuk: geo("sabah"), langkah: [L([1900, 1], "inggris"), L([1942, 1], "jepang"), L([1945, 9], "inggris")] },
+  { id: "brunei", daerah: "Brunei", bentuk: geo("brunei"), langkah: [L([1900, 1], "inggris"), L([1941, 12, 22], "jepang"), L([1945, 6], "sekutu"), L([1945, 10], "inggris")] },
+  { id: "sabah", daerah: "Borneo Utara", bentuk: geo("sabah"), langkah: [L([1900, 1], "inggris"), L([1942, 1, 19], "jepang"), L([1945, 9], "inggris")] },
 
   // Kantong kota (digambar di atas provinsi)
   {
@@ -554,14 +561,18 @@ const ZONA: Zona[] = [
   },
   {
     id: "morotai", daerah: "Morotai", bentuk: kotak(2.35, 128.45, 0.3),
-    langkah: [L([1944, 9], "sekutu", { kabar: "Sekutu merebut Morotai" }), L([1945, 10], "sekutu", { p: 0 })],
+    langkah: [L([1944, 9, 15], "sekutu"), L([1945, 10], "sekutu", { p: 0 })],
+  },
+  {
+    id: "kota-tarakan", daerah: "Tarakan", bentuk: kotak(3.33, 117.58, 0.2),
+    langkah: [L([1945, 6, 24], "sekutu", { kabar: "Tarakan dikuasai Australia" }), L([1946, 7], "sekutu", { p: 0 })],
   },
 ];
 
 /*
- * Perebutan yang meluas dari titik pendaratan: kunci "zona@tahun-bulan" langkah tujuan.
- * Nilai: titik asal, dan (opsional) lama perluasan dalam bulan sebelum bulan itu (bawaan 1).
- * Warna baru menyebar dari titik asal; pada bulan tujuan seluruh zona sudah berganti.
+ * Perebutan yang meluas dari titik pendaratan: kunci "zona@tahun-bulan[-hari]" langkah tujuan.
+ * Nilai: titik asal, dan (opsional) lama perluasan dalam hari sebelum tanggal itu (bawaan 31).
+ * Warna baru mulai menyebar saat pasukan mendarat; pada tanggal tujuan seluruh zona sudah berganti.
  */
 const BAWAAN_TITIK: Record<string, Titik> = {
   kotaBharu: [6.13, 102.24], miri: [4.4, 114.0], tarakan: [3.3, 117.6], manado: [1.49, 124.84], kendari: [-3.97, 122.51],
@@ -569,28 +580,32 @@ const BAWAAN_TITIK: Record<string, Titik> = {
   muntok: [-2.06, 105.17], sanur: [-8.68, 115.26], kupang: [-10.17, 123.6], dili: [-8.55, 125.58], merak: [-5.95, 106.05],
   eretan: [-6.31, 108.04], kragan: [-6.66, 111.45], kutaraja: [5.55, 95.32], tanjungTiram: [3.22, 99.55], hollandia: [-2.53, 140.7],
   jakarta: [-6.2, 106.84], surabaya: [-7.25, 112.75], semarang: [-6.99, 110.42], medan: [3.59, 98.67], maguwo: [-7.79, 110.43],
-  bukittinggi: [-0.3, 100.37], cirebon: [-6.73, 108.55], tegal: [-6.87, 109.14], padang: [-0.95, 100.36],
+  bukittinggi: [-0.3, 100.37], cirebon: [-6.73, 108.55], tegal: [-6.87, 109.14], padang: [-0.95, 100.36], blora: [-6.97, 111.42],
 };
 const T = BAWAAN_TITIK;
 const SAPU: Record<string, Titik | [Titik, number]> = {
-  // Serbuan Jepang 1941–1942
-  "malaya-utara@1941-12": T.kotaBharu!, "malaya-tengah@1942-1": [[4.6, 101.0], 1], "malaya-selatan@1942-1": [[2.7, 102.4], 1], "singapura@1942-2": [1.45, 103.75],
-  "sarawak@1941-12": T.miri!, "brunei@1941-12": T.miri!, "sabah@1942-1": [5.4, 115.4],
-  "kaltim@1942-1": T.tarakan!, "kalsel@1942-2": T.balikpapan!, "kalteng@1942-2": [-3.3, 114.6], "kalbar@1942-2": [T.kuching!, 2],
-  "sulut@1942-1": T.manado!, "gorontalo@1942-2": [0.5, 123.6], "sultra@1942-1": T.kendari!, "sulsel@1942-2": T.makassar!, "sulbar@1942-2": [-3.5, 119.0],
-  "sulteng@1942-3": [[0.0, 121.5], 2], "maluku@1942-2": T.ambon!, "malut@1942-4": [[0.79, 127.38], 2],
-  "bali@1942-2": T.sanur!, "ntt@1942-2": T.kupang!, "timor@1942-2": T.dili!, "ntb@1942-5": [[-8.58, 116.1], 2],
-  "sumsel@1942-2": T.palembang!, "babel@1942-2": T.muntok!, "kepri@1942-2": [1.1, 104.0],
-  "banten@1942-3": T.merak!, "jakarta@1942-3": [-6.1, 106.4], "jabar@1942-3": T.eretan!, "jateng-barat@1942-3": [-7.4, 109.9],
-  "jateng-pesisir@1942-3": T.kragan!, "jateng-tengah@1942-3": [-6.95, 110.6], "jateng-timurlaut@1942-3": T.kragan!, "yogya@1942-3": [-7.5, 110.4],
-  "jatim-barat@1942-3": [-7.1, 111.6], "jatim-timur@1942-3": [-7.05, 112.2],
-  "aceh@1942-3": T.kutaraja!, "sumut-timur@1942-3": T.tanjungTiram!, "sumut-barat@1942-3": [[2.9, 99.0], 1], "sumbar@1942-3": [[0.3, 100.2], 1],
-  "riau@1942-3": [[0.5, 101.4], 1], "jambi@1942-3": [[-1.9, 104.0], 1], "bengkulu@1942-3": [[-3.2, 102.9], 1], "lampung@1942-3": [[-4.3, 105.0], 2],
+  // Serbuan Jepang 1941–1942 (lama = hari sejak pendaratan)
+  "malaya-utara@1941-12-20": [T.kotaBharu!, 12], "malaya-tengah@1942-1-11": [[4.6, 101.0], 20], "malaya-selatan@1942-1-31": [[2.7, 102.4], 19],
+  "singapura@1942-2-15": [[1.43, 103.7], 7],
+  "sarawak@1941-12-25": [T.miri!, 9], "brunei@1941-12-22": [T.miri!, 6], "sabah@1942-1-19": [[5.3, 115.2], 18],
+  "kaltim@1942-1-25": [T.tarakan!, 14], "kalsel@1942-2-10": [T.balikpapan!, 14], "kalteng@1942-3-8": [[-3.3, 114.6], 24], "kalbar@1942-2-15": [T.kuching!, 22],
+  "sulut@1942-1-16": [T.manado!, 5], "gorontalo@1942-2-26": [[0.54, 123.06], 4], "sultra@1942-2-5": [T.kendari!, 12],
+  "sulsel@1942-2-20": [T.makassar!, 11], "sulbar@1942-2-28": [[-3.5, 119.0], 16], "sulteng@1942-3-20": [[0.0, 121.5], 38],
+  "maluku@1942-2-20": [T.ambon!, 21], "malut@1942-4": [[0.79, 127.38], 62],
+  "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-3-1": [T.kupang!, 9], "timor@1942-3-1": [T.dili!, 9], "ntb@1942-5": [[-8.58, 116.1], 62],
+  "sumsel@1942-2-20": [T.palembang!, 6], "babel@1942-2-20": [T.muntok!, 5], "kepri@1942-2-20": [[1.1, 104.0], 10],
+  "banten@1942-3-3": [T.merak!, 2], "jakarta@1942-3-5": [[-6.1, 106.4], 2], "jabar@1942-3-8": [T.eretan!, 7],
+  "jateng-barat@1942-3-9": [[-7.71, 110.0], 3], "jateng-pesisir@1942-3-6": [T.kragan!, 5], "jateng-tengah@1942-3-7": [T.blora!, 5],
+  "jateng-timurlaut@1942-3-3": [T.kragan!, 2], "yogya@1942-3-7": [[-7.6, 110.6], 2],
+  "jatim-barat@1942-3-8": [[-7.15, 111.88], 5], "jatim-timur@1942-3-9": [[-7.47, 112.43], 4],
+  "aceh@1942-3-20": [T.kutaraja!, 8], "sumut-timur@1942-3-14": [T.tanjungTiram!, 2], "sumut-barat@1942-3-28": [[2.9, 99.0], 14],
+  "sumbar@1942-3-18": [[0.3, 100.2], 4], "riau@1942-3-20": [[0.5, 101.4], 8], "jambi@1942-3-5": [[-1.9, 104.0], 13],
+  "bengkulu@1942-3-20": [[-3.2, 102.9], 15], "lampung@1942-3-10": [[-4.3, 105.0], 18],
   "papuabarat@1942-4": [-0.87, 131.25], "papua-utara@1942-4": [-1.0, 134.0],
-  // Serangan balik Sekutu 1944–1945
-  "papua-utara@1944-4": T.hollandia!, "kaltim@1945-7": [T.balikpapan!, 3],
+  // Serangan balik Sekutu 1944–1945: Hollandia (22 Apr) sampai Biak dan Sansapor (Agustus)
+  "papua-utara@1944-8-20": [T.hollandia!, 120], "kaltim@1945-7-21": [T.balikpapan!, 20], "kota-tarakan@1945-6-24": [[3.29, 117.59], 54],
   // Proklamasi menyebar 1945
-  "jateng-tengah@1945-9": [T.jakarta!, 1], "jatim-barat@1945-9": [[-7.25, 112.0], 1], "jatim-timur@1945-9": T.surabaya!, "jabar@1945-9": T.jakarta!,
+  "jateng-tengah@1945-9": T.jakarta!, "jatim-barat@1945-9": [-7.25, 112.0], "jatim-timur@1945-9": T.surabaya!, "jabar@1945-9": T.jakarta!,
   "banten@1945-9": T.jakarta!, "jateng-barat@1945-9": [-7.4, 109.3], "jateng-pesisir@1945-9": T.semarang!, "jateng-timurlaut@1945-9": [-6.8, 111.0],
   "sumbar@1945-9": T.bukittinggi!, "sumut-timur@1945-9": T.medan!, "aceh@1945-9": T.kutaraja!,
   // Agresi Militer I, Juli 1947
@@ -607,14 +622,14 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
 function sapuanZona(z: Zona): Sapuan[] {
   const hasil: Sapuan[] = [];
   z.langkah.forEach((l, i) => {
-    const nilai = SAPU[`${z.id}@${l.dari[0]}-${l.dari[1]}`];
+    const nilai = SAPU[`${z.id}@${l.dari.join("-")}`];
     if (!nilai || i === 0) return;
     const ganda = Array.isArray(nilai[0]);
     const asal = (ganda ? nilai[0] : nilai) as Titik;
-    const lama = ganda ? (nilai[1] as number) : 1;
+    const lama = ganda ? (nilai[1] as number) : 31;
     const dasar = l.pihak === "lokal" ? undefined : PIHAK[l.pihak];
     if ((l.p ?? dasar?.p ?? 0.7) <= 0) return;
-    hasil.push({ id: `s-${z.id}-${i}`, bentuk: z.bentuk, asal, mulai: (ke(l.dari) - lama) / 12, akhir: ke(l.dari) / 12, warna: l.warna ?? dasar?.warna ?? "#999" });
+    hasil.push({ id: `s-${z.id}-${i}`, bentuk: z.bentuk, asal, mulai: (ke(l.dari) - lama) / HARI, akhir: ke(l.dari) / HARI, warna: l.warna ?? dasar?.warna ?? "#999" });
   });
   return hasil;
 }

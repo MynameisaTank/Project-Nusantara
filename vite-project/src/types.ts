@@ -11,6 +11,8 @@ export interface Era {
   tahunAwal: number;
   /** "bulan": kalender maju per bulan (nilai waktu pecahan 1/12, lihat lib/waktu.ts) */
   satuan?: "bulan";
+  /** rentang [mulai, akhir) yang kalendernya maju per hari (hanya era bulanan) */
+  harian?: [number, number][];
 }
 
 export interface Kategori {
@@ -89,7 +91,20 @@ export interface Pasukan {
   id: string;
   nama: string;
   pihak: PihakPasukan;
+  /** nama singkat yang tampil di atas bendera, mis. "Divisi 48" */
+  satuan?: string;
   titik: [number, number, number, number?][];
+}
+
+/** Pertempuran atau pendaratan: kabar muncul saat waktu animasi tiba, penanda tampil beberapa hari di titiknya. */
+export interface Bentrok {
+  id: string;
+  waktu: number;
+  lat: number;
+  lng: number;
+  nama: string;
+  /** lama penanda tampil (tahun); bawaan 3 hari */
+  lama?: number;
 }
 
 export interface SejarahEvent {
