@@ -29,3 +29,45 @@
   background: rgba(23, 30, 28, 0.92);
   transform: translate(-50%, -50%) scale(1.06);
 }
+
+/* Kabar singkat saat kerajaan muncul atau memudar ketika waktu berjalan (lihat tampilkanKabar di MapView) */
+.wilayah-kabar-tumpuk {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.wilayah-kabar {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(58, 40, 24, 0.86);
+  border: 1px solid #d8b78c;
+  color: #f7efe1;
+  font: 600 12px var(--sans, system-ui, sans-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(40, 26, 12, 0.25);
+  animation: wilayah-kabar-masuk 0.35s ease-out;
+  transition: opacity 0.45s, transform 0.45s;
+}
+
+.wilayah-kabar.is-pergi {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@keyframes wilayah-kabar-masuk {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wilayah-kabar { animation: none; transition: none; }
+}

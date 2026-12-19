@@ -80,6 +80,52 @@ function centroid(ring: [number, number][]): [number, number] {
   return [lat / ring.length, lng / ring.length];
 }
 
+/*
+ * Animasi perbatasan: bentuk wilayah mengembang dari pusatnya saat kekuatan naik dan menyusut saat turun.
+ * Bentuk penuh = wilayah terluas yang digambar; ukuran di antaranya hanya perkiraan visual dari angka kekuatan.
+ */
+const SKALA_MIN = 0.42;
+const LAMA_TWEEN_MS = 320;
+
+function skalaBentuk(bentuk: [number, number][][], f: number): [number, number][][] {
+  if (f >= 0.999) return bentuk;
+  return bentuk.map((ring) => {
+    const [cy, cx] = centroid(ring);
+    return ring.map(([a, b]) => [cy + (a - cy) * f, cx + (b - cx) * f] as [number, number]);
+  });
+}
+
+function skalaKekuatan(k: Kerajaan, power: number): number {
+  if (k.jenis === "kolonial") return 1;
+  let puncak = 0.01;
+  for (const [, v] of k.kekuatan) if (v > puncak) puncak = v;
+  return SKALA_MIN + (1 - SKALA_MIN) * Math.sqrt(Math.min(1, power / puncak));
+}
+
+interface TampilWilayah { f: number; op: number; fTerpasang: number }
+
+function geraklahPelan(): boolean {
+  return typeof window !== "undefined" && (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+}
+
+/** Kabar singkat di atas peta saat kerajaan muncul atau memudar selama waktu berjalan. */
+function tampilkanKabar(wadah: HTMLElement, teks: string) {
+  let tumpuk = wadah.querySelector<HTMLDivElement>(".wilayah-kabar-tumpuk");
+  if (!tumpuk) {
+    tumpuk = document.createElement("div");
+    tumpuk.className = "wilayah-kabar-tumpuk";
+    tumpuk.setAttribute("aria-live", "polite");
+    wadah.appendChild(tumpuk);
+  }
+  while (tumpuk.children.length >= 3) tumpuk.firstElementChild?.remove();
+  const el = document.createElement("div");
+  el.className = "wilayah-kabar";
+  el.textContent = teks;
+  tumpuk.appendChild(el);
+  window.setTimeout(() => el.classList.add("is-pergi"), 3200);
+  window.setTimeout(() => el.remove(), 3700);
+}
+
 const EVENT_SYMBOLS: Record<string, string> = {
   politik: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13 16 6l11 7H5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 26h18M9 14v10m5-10v10m4-10v10m5-10v10M6 27h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   perang: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m8 5 3 1 13 17-2 3L6 9l2-4Zm16 0-3 1L8 23l2 3L26 9l-2-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m5 7 3-3 3 3M21 25l3 3 3-3M24 7l3-3 3 3M5 25l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -193,6 +239,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
   const wilayahLabelRef = useRef<Map<string, L.Marker>>(new Map());
   const kekuatanLabelRef = useRef<Map<string, number>>(new Map());
   const namaLabelRef = useRef<Map<string, string>>(new Map());
+  const tampilRef = useRef<Map<string, TampilWilayah>>(new Map());
+  const rafWilayahRef = useRef<number | null>(null);
+  const tahunSebelumRef = useRef<number | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const onKingdomRef = useRef(onKingdomSelect);
@@ -411,6 +460,10 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     kekuatanLabelRef.current = new Map();
 
     return () => {
+      if (rafWilayahRef.current !== null) cancelAnimationFrame(rafWilayahRef.current);
+      rafWilayahRef.current = null;
+      tampilRef.current = new Map();
+      tahunSebelumRef.current = null;
       layer.remove();
       wilayahLayerRef.current = null;
       wilayahPolyRef.current = new Map();
@@ -431,12 +484,32 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     }
     if (!map.hasLayer(layer)) layer.addTo(map);
 
+    const terapkan = (k: Kerajaan, s: TampilWilayah) => {
+      const poly = wilayahPolyRef.current.get(k.id);
+      if (!poly) return;
+      if (Math.abs(s.f - s.fTerpasang) > 0.002) {
+        poly.setLatLngs(skalaBentuk(k.wilayah, s.f));
+        s.fTerpasang = s.f;
+      }
+      poly.setStyle({ fillOpacity: s.op, opacity: s.op > 0 ? Math.min(0.7, s.op + 0.22) : 0 });
+    };
+
+    const target = new Map<string, { f: number; op: number }>();
+    const tahunSebelum = tahunSebelumRef.current;
+    const langkahMaju = tahunSebelum !== null && year > tahunSebelum && year - tahunSebelum <= 3;
+    const kabar = new Map<string, string>();
     for (const k of wilayah) {
       const poly = wilayahPolyRef.current.get(k.id);
       if (!poly) continue;
       const kekuatan = kekuatanPadaTahun(k, year);
-      const fillOpacity = opasitasWilayah(kekuatan);
-      poly.setStyle({ fillOpacity, opacity: fillOpacity > 0 ? Math.min(0.7, fillOpacity + 0.22) : 0 });
+      target.set(k.id, { f: skalaKekuatan(k, kekuatan), op: opasitasWilayah(kekuatan) });
+
+      if (langkahMaju && k.jenis !== "kolonial" && !k.tanpaLabel) {
+        const dulu = kekuatanPadaTahun(k, tahunSebelum);
+        const kunci = k.grup ?? k.nama;
+        if (dulu <= 0 && kekuatan > 0) kabar.set(kunci, `${year} M · ${k.nama} muncul`);
+        else if (dulu > 0 && kekuatan <= 0) kabar.set(kunci, `${year} M · ${k.nama} memudar`);
+      }
 
       const label = wilayahLabelRef.current.get(k.id);
       if (label) {
@@ -447,6 +520,48 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       }
     }
     if (layarKecil()) tipiskanLabel(map, layer, wilayahLabelRef.current, kekuatanLabelRef.current, namaLabelRef.current);
+    tahunSebelumRef.current = year;
+    for (const teks of kabar.values()) tampilkanKabar(map.getContainer(), teks);
+
+    const tampil = tampilRef.current;
+    const langsung = ringanRef.current || geraklahPelan();
+    for (const k of wilayah) {
+      const t = target.get(k.id);
+      if (!t) continue;
+      let s = tampil.get(k.id);
+      if (!s || langsung) {
+        // pertama kali digambar (atau gerak dikurangi): langsung ke bentuk tujuan
+        s = { f: t.f, op: t.op, fTerpasang: s?.fTerpasang ?? 1 };
+        tampil.set(k.id, s);
+        terapkan(k, s);
+      }
+    }
+    if (langsung) return;
+
+    if (rafWilayahRef.current !== null) cancelAnimationFrame(rafWilayahRef.current);
+    let terakhir = performance.now();
+    const langkah = (sekarang: number) => {
+      const alfa = 1 - Math.exp(-(sekarang - terakhir) / LAMA_TWEEN_MS);
+      terakhir = sekarang;
+      let bergerak = false;
+      for (const k of wilayah) {
+        const t = target.get(k.id);
+        const s = tampil.get(k.id);
+        if (!t || !s) continue;
+        if (Math.abs(t.f - s.f) < 0.002 && Math.abs(t.op - s.op) < 0.003) {
+          if (s.f === t.f && s.op === t.op) continue;
+          s.f = t.f;
+          s.op = t.op;
+        } else {
+          s.f += (t.f - s.f) * alfa;
+          s.op += (t.op - s.op) * alfa;
+          bergerak = true;
+        }
+        terapkan(k, s);
+      }
+      rafWilayahRef.current = bergerak ? requestAnimationFrame(langkah) : null;
+    };
+    rafWilayahRef.current = requestAnimationFrame(langkah);
   }, [year, tampilkanWilayah, wilayah]);
 
   // Tabrakan label hanya berubah saat zoom, bukan saat digeser.
