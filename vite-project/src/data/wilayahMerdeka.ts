@@ -16,6 +16,7 @@
 import type { GarisDepan, PihakPasukan, Sapuan } from "../types";
 import type { Kerajaan } from "./kerajaan";
 import { GEO_ERA3 } from "./wilayahEra3Geo";
+import { GEO_PASIFIK } from "./geoPasifik";
 import { bln } from "../lib/waktu";
 import { keadaanPasukan } from "../lib/posisiPasukan";
 import { PASUKAN_MERDEKA } from "./pasukanMerdeka";
@@ -86,7 +87,9 @@ const malayaTengah = belah(malayaUtara.sana, [2.7, 99], [2.7, 105], [3.5, 101.5]
 
 type Pihak =
   | "belanda" | "jepang" | "sekutu" | "republik" | "gerilya" | "nica" | "federal" | "ris" | "inggris" | "portugis" | "lokal"
-  | "ri" | "rms" | "di" | "prri" | "permesta" | "nng" | "untea" | "malaya" | "malaysia" | "singapura" | "tnku";
+  | "ri" | "rms" | "di" | "prri" | "permesta" | "nng" | "untea" | "malaya" | "malaysia" | "singapura" | "tnku"
+  // Filipina dan Nugini timur
+  | "as" | "revfil" | "persemakmuran" | "filipina" | "gerfil" | "huk" | "jerman" | "australia";
 
 const PIHAK: Record<Exclude<Pihak, "lokal">, { nama: string; warna: string; grup?: string; chip: string; p: number; catatan: string }> = {
   belanda: { nama: "Hindia Belanda", warna: "#e8803a", grup: "hindia-belanda", chip: "Wilayah kolonial", p: 0.8, catatan: "Diperintah pemerintah kolonial Hindia Belanda dari Batavia." },
@@ -108,6 +111,14 @@ const PIHAK: Record<Exclude<Pihak, "lokal">, { nama: string; warna: string; grup
   malaya: { nama: "Persekutuan Tanah Melayu", warna: "#5b7cc4", grup: "malaya", chip: "Negara", p: 0.8, catatan: "Persekutuan Tanah Melayu merdeka dari Inggris pada 31 Agustus 1957." },
   malaysia: { nama: "Malaysia", warna: "#2f4f9e", grup: "malaysia", chip: "Negara", p: 0.82, catatan: "Malaysia dibentuk pada 16 September 1963 dari Malaya, Singapura, Sarawak, dan Sabah. Indonesia menentangnya dan melancarkan Konfrontasi." },
   singapura: { nama: "Singapura", warna: "#c94f6d", grup: "singapura", chip: "Negara", p: 0.85, catatan: "Singapura keluar dari Malaysia dan merdeka pada 9 Agustus 1965." },
+  as: { nama: "Filipina (Amerika Serikat)", warna: "#3e8e9e", grup: "filipina-as", chip: "Wilayah kolonial", p: 0.75, catatan: "Lewat Perjanjian Paris 1898 Spanyol menyerahkan Filipina kepada Amerika Serikat. Washington memerintah lewat Komisi Filipina dan seorang gubernur jenderal di Manila." },
+  revfil: { nama: "Republik Filipina Pertama", warna: "#a8406a", grup: "revfil", chip: "Perang kemerdekaan", p: 0.55, catatan: "Pasukan Republik Filipina pimpinan Emilio Aguinaldo melawan pendudukan Amerika sejak Februari 1899, lalu beralih ke perang gerilya. Kota-kota dipegang Amerika, desa dan pegunungan dikuasai gerilya." },
+  persemakmuran: { nama: "Persemakmuran Filipina", warna: "#2f9b78", grup: "persemakmuran", chip: "Pemerintahan peralihan", p: 0.8, catatan: "Sejak 15 November 1935 Filipina memerintah urusan dalam negerinya sendiri di bawah Presiden Manuel Quezon. Undang-Undang Tydings-McDuffie menjanjikan kemerdekaan penuh setelah sepuluh tahun." },
+  filipina: { nama: "Republik Filipina", warna: "#e0b23a", grup: "filipina", chip: "Negara", p: 0.85, catatan: "Amerika Serikat mengakui kemerdekaan Republik Filipina pada 4 Juli 1946. Manuel Roxas menjadi presiden pertamanya." },
+  gerfil: { nama: "Daerah gerilya Filipina", warna: "#5c8a6e", grup: "gerfil", chip: "Perang gerilya", p: 0.5, catatan: "Jepang memegang kota-kota pelabuhan, tetapi pedalaman dikuasai gerilyawan Filipina dan Amerika yang menolak menyerah. Mereka menerima senjata dan radio dari kapal selam Sekutu." },
+  huk: { nama: "Gerakan Huk", warna: "#7a3434", grup: "huk", chip: "Pemberontakan bersenjata", p: 0.5, catatan: "Hukbalahap, tentara rakyat anti-Jepang yang dipimpin komunis, menolak dibubarkan setelah perang. Para petani penggarap di Luzon Tengah mendukung mereka. Kota-kota tetap dipegang pemerintah." },
+  jerman: { nama: "Nugini Jerman", warna: "#9c8a5a", grup: "jerman", chip: "Wilayah kolonial", p: 0.55, catatan: "Deutsch-Neuguinea diperintah dari Rabaul. Kekuasaan Jerman hanya berupa pos pesisir dan perkebunan kopra; pedalaman belum dijangkau." },
+  australia: { nama: "Australia", warna: "#4f9a5c", grup: "australia", chip: "Wilayah kolonial", p: 0.7, catatan: "Diperintah Australia: Teritori Papua sejak 1906, dan bekas Nugini Jerman sebagai wilayah mandat Liga Bangsa-Bangsa sejak 1921." },
   tnku: { nama: "TNKU (pemberontakan Brunei)", warna: "#6d8f3a", grup: "tnku", chip: "Pemberontakan", p: 0.55, catatan: "Tentara Nasional Kalimantan Utara di bawah Partai Rakyat Brunei (A.M. Azahari) bangkit pada 8 Desember 1962 menentang rencana Malaysia. Pasukan Inggris dan Gurkha memadamkannya dalam beberapa hari." },
   portugis: { nama: "Timor Portugis", warna: "#4a90c8", grup: "timor-portugis", chip: "Wilayah kolonial", p: 0.75, catatan: "Bagian timur Pulau Timor tetap koloni Portugal." },
 };
@@ -707,6 +718,27 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "sumbar@1958-4-17": [T.padang!, 1], "sumbar@1958-5-4": [T.padang!, 17], "sumut-barat@1958-4-20": [[2.02, 98.97], 8],
   "sulut@1958-6-26": [T.manado!, 5], "sulteng@1958-4-20": [[-0.68, 119.74], 6],
   "brunei@1962-12-8": [[4.89, 114.94], 1],
+  // Filipina: serbuan Jepang 1941–1942
+  "ph-cagayan@1941-12-31": [[18.36, 121.64], 21], "ph-ilocos@1941-12-28": [[17.57, 120.39], 18], "ph-luzon-tengah@1942-1-2": [[16.05, 120.33], 11],
+  "ph-cordillera@1942-1-15": [[16.4, 120.6], 20], "ph-manila@1942-1-2": [[14.65, 121.05], 1], "ph-calabarzon@1942-1-2": [[14.0, 121.6], 9],
+  "ph-bicol@1941-12-20": [[13.14, 123.75], 8], "ph-davao@1942-1-10": [[7.07, 125.61], 21], "ph-zamboanga@1942-3-2": [[6.9, 122.08], 2],
+  "ph-moro@1942-5-3": [[6.05, 121.0], 40], "ph-mindanao-utara@1942-5-10": [[8.48, 124.65], 7], "ph-visayas-tengah@1942-4-10": [[10.3, 123.9], 3],
+  "ph-visayas-barat@1942-4-20": [[10.7, 122.56], 6], "ph-visayas-timur@1942-5-25": [[11.24, 125.0], 5], "ph-mimaropa@1942-3-5": [[13.4, 121.18], 6],
+  // Filipina: pembebasan 1944–1945
+  "ph-visayas-timur@1944-12-31": [[11.0, 125.05], 72], "ph-luzon-tengah@1945-2-20": [[16.05, 120.33], 42], "ph-ilocos@1945-4-1": [[16.05, 120.33], 82],
+  "ph-manila@1945-3-3": [[14.66, 121.0], 28], "kota-corregidor@1945-2-26": [[14.385, 120.575], 10], "ph-calabarzon@1945-4-30": [[14.3, 120.85], 60],
+  "ph-bicol@1945-4-30": [[13.14, 123.75], 29], "ph-mimaropa@1945-3-31": [[12.35, 121.07], 106], "ph-visayas-barat@1945-4-15": [[10.7, 122.56], 28],
+  "ph-visayas-tengah@1945-4-20": [[10.3, 123.9], 25], "ph-zamboanga@1945-3-31": [[6.9, 122.08], 21], "ph-moro@1945-5-31": [[7.2, 124.2], 45],
+  "ph-davao@1945-6-10": [[7.2, 124.25], 54], "ph-mindanao-utara@1945-6-15": [[8.48, 124.65], 36], "ph-cagayan@1945-6-26": [[16.1, 121.0], 30],
+  // Nugini timur: Australia 1914, Jepang 1942, Sekutu 1943–1945
+  "png-britania-timur@1914-9-21": [[-4.35, 152.25], 10],
+  "png-britania-timur@1942-1-23": [[-4.2, 152.17], 2], "png-irlandia@1942-1-23": [[-2.58, 150.8], 3], "png-britania-barat@1942-2-28": [[-6.3, 150.33], 20],
+  "png-morobe@1942-3-8": [[-6.73, 147.0], 2], "png-bougainville@1942-7-31": [[-5.43, 154.67], 120], "png-manus@1942-4-8": [[-2.03, 147.27], 2],
+  "png-madang@1942-12-31": [[-5.22, 145.8], 13], "png-sepik-timur@1942-12-31": [[-3.55, 143.63], 13], "png-sepik-barat@1943-1-31": [[-3.15, 142.35], 40],
+  "png-oro@1942-8-13": [[-8.66, 148.4], 23], "png-oro@1943-1-22": [[-8.88, 147.74], 80],
+  "png-morobe@1943-9-16": [[-6.73, 147.0], 5], "png-madang@1944-4-24": [[-5.8, 146.2], 110], "png-britania-barat@1944-4-30": [[-5.45, 148.43], 125],
+  "png-manus@1944-3-25": [[-2.03, 147.4], 25], "png-sepik-barat@1944-6-15": [[-3.15, 142.35], 54], "png-sepik-timur@1945-5-11": [[-3.2, 143.0], 180],
+  "png-bougainville@1943-11-1": [[-6.23, 155.05], 2],
 };
 
 // ——— Papua: sel buatan tangan ———
@@ -883,6 +915,7 @@ const PENYERBU: Partial<Record<Pihak, PihakPasukan[]>> = {
   sekutu: ["amerika", "australia", "inggris"],
   nica: ["belanda"],
   gerilya: ["belanda"],
+  australia: ["australia"],
   belanda: ["belanda"],
   republik: ["indonesia"],
   ri: ["indonesia"],
@@ -1069,7 +1102,236 @@ function selPapua(): Sel[] {
   });
 }
 
-const SEL: Sel[] = [...ZONA.map(lengkapi).flatMap((z) => (BENIH_ZONA[z.id] ? pecahZona(z, BENIH_ZONA[z.id]!) : [selUtuh(z)])), ...selPapua()];
+// ——— Filipina dan Nugini timur ———
+
+const geoP = (kunci: string): Bentuk => GEO_PASIFIK[kunci] ?? [];
+const JP_FIL = "Di bawah pemerintahan militer Tentara ke-14 Jepang. Kota-kota dan jalan utama dijaga, tetapi gerilya tetap aktif di banyak pulau.";
+const JP_NUG = "Diduduki Tentara ke-8 dan Armada Wilayah Tenggara Jepang yang bermarkas di Rabaul. Pangkalan ini menjadi benteng terbesar Jepang di Pasifik selatan.";
+const REPUBLIK_KEDUA = "Republik Filipina Kedua (di bawah Jepang)";
+const CAT_REPUBLIK_KEDUA = "Pada 14 Oktober 1943 Jepang memberi Filipina kemerdekaan resmi di bawah Presiden José P. Laurel. Tentara Jepang tetap berkuasa, dan pemerintahan Persemakmuran di pengasingan di Washington tidak mengakuinya.";
+const BEBAS: Omit<Langkah, "dari" | "pihak"> = { catatan: "Direbut kembali oleh pasukan Amerika dan gerilyawan Filipina. Pemerintahan sipil Persemakmuran dipulihkan setelah pertempuran usai." };
+const PERSEMAKMURAN_PULIH = (dari: Tanggal = [1945, 7, 5], label?: Titik) =>
+  L(dari, "persemakmuran", { label, catatan: "Pemerintahan Persemakmuran dipulihkan di Manila pada 27 Februari 1945. MacArthur mengumumkan seluruh Filipina dibebaskan pada 5 Juli 1945, walaupun pasukan Yamashita di pegunungan Luzon utara baru menyerah pada 2 September.", kabar: label ? "MacArthur mengumumkan Filipina telah dibebaskan" : undefined });
+const MERDEKA_FIL = (label?: Titik) => L([1946, 7, 4], "filipina", { label, kabar: label ? "Republik Filipina merdeka; Manuel Roxas menjadi presiden" : undefined });
+const SEMAKMUR = (label?: Titik) => L([1935, 11, 15], "persemakmuran", { label, kabar: label ? "Persemakmuran Filipina diresmikan; Manuel Quezon menjadi presiden" : undefined });
+const AS = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "as", lain);
+const MORO: Omit<Langkah, "dari" | "pihak"> = {
+  nama: "Kesultanan Sulu dan para datu Moro", warna: "#6f8f5a", grup: "moro", chip: "Kesultanan lokal", p: 0.5,
+  catatan: "Perjanjian Bates (1899) mengakui Sultan Jamalul Kiram II di Sulu asal ia tidak melawan Amerika. Di Mindanao para datu dan sultan Maguindanao serta Lanao tetap memerintah rakyatnya sendiri.",
+};
+const PROVINSI_MORO = (dari: Tanggal, label?: Titik) => AS(dari, {
+  nama: "Provinsi Moro (pemerintahan militer AS)", label, p: 0.65,
+  catatan: "Sejak Juni 1903 Mindanao dan Sulu diperintah perwira Angkatan Darat AS sebagai Provinsi Moro. Perlawanan di Bud Dajo (1906) dan Bud Bagsak (1913) dipadamkan dengan korban besar di pihak Moro.",
+  kabar: label ? "Amerika membentuk Provinsi Moro di bawah pemerintahan militer" : undefined,
+});
+const MINDANAO_SIPIL = AS([1914, 1], { catatan: "Provinsi Moro dibubarkan pada akhir 1913 dan diganti Departemen Mindanao dan Sulu yang dipimpin gubernur sipil." });
+const pedalamanNugini = (nama: string, catatan: string, label?: Titik) =>
+  L([1900, 1], "lokal", { nama, warna: "#8f9a6e", grup: "papua-pedalaman", chip: "Belum dijangkau pemerintahan", p: 0.35, catatan, label });
+const NUGINI_JERMAN = (lain: Omit<Langkah, "dari" | "pihak"> = {}) => L([1900, 1], "jerman", lain);
+const PAPUA_INGGRIS = (label?: Titik) => L([1900, 1], "inggris", { nama: "Nugini Britania", p: 0.55, label, catatan: "Nugini Britania menjadi protektorat Inggris pada 1884 dan koloni pada 1888. Biaya pemerintahannya dibayar koloni-koloni Australia." });
+const PAPUA_AUSTRALIA = (label?: Titik) => L([1906, 9, 1], "australia", { nama: "Teritori Papua (Australia)", p: 0.6, label, kabar: label ? "Nugini Britania diserahkan kepada Australia menjadi Teritori Papua" : undefined });
+const DUDUK_AUSTRALIA = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) =>
+  L(dari, "australia", { nama: "Nugini (pendudukan militer Australia)", p: 0.55, catatan: "Pasukan Ekspedisi Laut dan Militer Australia merebut Nugini Jerman pada September 1914 dan memerintahnya dengan pemerintahan militer sampai 1921.", ...lain });
+const MANDAT = (label?: Titik) => L([1921, 5, 9], "australia", { nama: "Wilayah Mandat Nugini (Australia)", p: 0.6, label, catatan: "Liga Bangsa-Bangsa menyerahkan bekas Nugini Jerman kepada Australia sebagai wilayah mandat kelas C. Ibu kotanya Rabaul, lalu dipindah ke Lae pada 1941.", kabar: label ? "Australia menerima Nugini sebagai wilayah mandat Liga Bangsa-Bangsa" : undefined });
+const JP_NUGINI = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "jepang", { catatan: JP_NUG, ...lain });
+const JP_FILIPINA = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "jepang", { catatan: JP_FIL, ...lain });
+const SEKUTU_NUGINI = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "sekutu", { catatan: "Direbut kembali pasukan Australia dan Amerika. ANGAU (Unit Administrasi Nugini Australia) memerintah penduduk dan merekrut buruh angkut.", ...lain });
+const PEMERINTAHAN_SEMENTARA = L([1945, 10, 30], "australia", { nama: "Pemerintahan Sementara Papua-Nugini", p: 0.6, catatan: "Pemerintahan sipil Australia menggantikan ANGAU pada 30 Oktober 1945 dan memerintah Papua dan Nugini sebagai satu wilayah." });
+const TPNG = (label?: Titik) => L([1949, 7, 1], "australia", { nama: "Teritori Papua dan Nugini", p: 0.65, label, kabar: label ? "Undang-Undang Papua dan Nugini menyatukan kedua wilayah di bawah Australia" : undefined, catatan: "Undang-Undang Papua dan Nugini 1949 menyatukan Teritori Papua dan wilayah perwalian PBB Nugini dalam satu pemerintahan yang beribu kota di Port Moresby." });
+const PASCA_PERANG = (label?: Titik) => [PEMERINTAHAN_SEMENTARA, TPNG(label)];
+
+const ZONA_PASIFIK: Zona[] = [
+  // Luzon
+  {
+    id: "ph-luzon-tengah", daerah: "Luzon Tengah", bentuk: geoP("ph-luzon-tengah"),
+    langkah: [
+      L([1900, 1], "revfil", { label: [15.6, 120.75], kabar: "Perang Filipina-Amerika: Republik Filipina beralih ke perang gerilya" }),
+      AS([1901, 4, 19], { label: [15.6, 120.75], kabar: "Aguinaldo yang tertangkap menyerukan rakyat Filipina menerima kekuasaan Amerika" }),
+      SEMAKMUR([15.6, 120.75]),
+      JP_FILIPINA([1942, 1, 2], { kabar: "Jepang memasuki Manila; USAFFE bertahan di Bataan" }),
+      L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, label: [15.6, 120.75], catatan: CAT_REPUBLIK_KEDUA, kabar: "Jepang memproklamasikan Republik Filipina di bawah Presiden Laurel", kecuali: ["Bataan", "Mariveles"] }),
+      L([1945, 2, 20], "sekutu", { ...BEBAS, label: [15.6, 120.75] }),
+      PERSEMAKMURAN_PULIH([1945, 7, 5], [15.6, 120.75]),
+      MERDEKA_FIL([15.6, 120.75]),
+      L([1946, 8, 24], "huk", { sel: ["Pampanga", "Tarlac", "Nueva Ecija", "Bulacan"], label: [15.25, 120.75], kabar: "Huk kembali mengangkat senjata setelah pemimpin petani Juan Feleo dibunuh" }),
+      L([1954, 5, 17], "filipina", { sel: ["Pampanga", "Tarlac", "Nueva Ecija", "Bulacan"], kabar: "Luis Taruc menyerah; pemberontakan Huk surut" }),
+    ],
+  },
+  {
+    id: "ph-manila", daerah: "Manila", bentuk: geoP("ph-manila"),
+    langkah: [AS([1900, 1], { catatan: "Manila dipegang Angkatan Darat AS sejak Agustus 1898 dan menjadi pusat Pemerintahan Insular." }), SEMAKMUR(), JP_FILIPINA([1942, 1, 2]), L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, catatan: CAT_REPUBLIK_KEDUA }),
+      L([1945, 3, 3], "sekutu", { ...BEBAS, kabar: "Pertempuran Manila berakhir; kota hancur dan sekitar 100.000 warga sipil tewas" }), L([1945, 7, 5], "persemakmuran"), MERDEKA_FIL()],
+  },
+  {
+    id: "kota-corregidor", daerah: "Corregidor", bentuk: kotak(14.385, 120.575, 0.05),
+    langkah: [AS([1900, 1], { catatan: "Pulau benteng di mulut Teluk Manila. Angkatan Darat AS membangun Fort Mills dan terowongan Malinta di sini." }), SEMAKMUR(),
+      JP_FILIPINA([1942, 5, 6], { kabar: "Corregidor menyerah; Jenderal Wainwright menyerahkan seluruh pasukan di Filipina" }),
+      L([1945, 2, 26], "sekutu", { ...BEBAS, kabar: "Corregidor direbut kembali oleh pasukan payung dan pendaratan laut" }), L([1945, 7, 5], "persemakmuran"), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-ilocos", daerah: "Ilocos dan Pangasinan", bentuk: geoP("ph-ilocos"),
+    langkah: [L([1900, 1], "revfil"), AS([1901, 5]), SEMAKMUR(), JP_FILIPINA([1941, 12, 28]), L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, catatan: CAT_REPUBLIK_KEDUA }),
+      L([1945, 4, 1], "sekutu", { ...BEBAS, catatan: "Divisi Amerika mendarat di Teluk Lingayen pada 9 Januari 1945. Pesisir Ilocos dibebaskan gerilyawan USAFIP-NL pimpinan Kolonel Volckmann." }), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-cordillera", daerah: "Cordillera", bentuk: geoP("ph-cordillera"),
+    langkah: [AS([1900, 1], { p: 0.5, catatan: "Pegunungan Cordillera dihuni suku-suku Igorot yang belum pernah ditaklukkan Spanyol. Amerika membentuk Provinsi Pegunungan pada 1908." }), SEMAKMUR(),
+      JP_FILIPINA([1942, 1, 15]), L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, catatan: CAT_REPUBLIK_KEDUA }),
+      L([1945, 9, 2], "sekutu", { ...BEBAS, kabar: "Jenderal Yamashita menyerah di Kiangan, Ifugao" }), PERSEMAKMURAN_PULIH([1945, 10]), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-cagayan", daerah: "Lembah Cagayan", bentuk: geoP("ph-cagayan"),
+    langkah: [L([1900, 1], "revfil"), AS([1901, 3, 23], { kabar: "Aguinaldo tertangkap di Palanan, Isabela" }), SEMAKMUR(), JP_FILIPINA([1941, 12, 31]), L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, catatan: CAT_REPUBLIK_KEDUA }),
+      L([1945, 6, 26], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-calabarzon", daerah: "Tagalog Selatan", bentuk: geoP("ph-calabarzon"),
+    langkah: [L([1900, 1], "revfil"), AS([1902, 4, 16], { kabar: "Jenderal Miguel Malvar menyerah di Batangas" }), SEMAKMUR(), JP_FILIPINA([1942, 1, 2]), L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, catatan: CAT_REPUBLIK_KEDUA }),
+      L([1945, 4, 30], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-bicol", daerah: "Bicol", bentuk: geoP("ph-bicol"),
+    langkah: [L([1900, 1], "revfil"), AS([1901, 7]), SEMAKMUR(), JP_FILIPINA([1941, 12, 20]), L([1943, 10, 14], "jepang", { nama: REPUBLIK_KEDUA, catatan: CAT_REPUBLIK_KEDUA }),
+      L([1945, 4, 30], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-mimaropa", daerah: "Mindoro dan Palawan", bentuk: geoP("ph-mimaropa"),
+    langkah: [L([1900, 1], "revfil", { p: 0.45 }), AS([1901, 6]), SEMAKMUR(), JP_FILIPINA([1942, 3, 5]),
+      L([1945, 3, 31], "sekutu", { ...BEBAS, catatan: "Pasukan Amerika mendarat di Mindoro pada 15 Desember 1944 dan di Puerto Princesa, Palawan, pada 28 Februari 1945." }), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  // Visayas
+  {
+    id: "ph-visayas-barat", daerah: "Panay dan Negros", bentuk: geoP("ph-visayas-barat"),
+    langkah: [L([1900, 1], "revfil"), AS([1901, 2]), SEMAKMUR(), JP_FILIPINA([1942, 4, 20]),
+      L([1943, 1], "gerfil", { catatan: "Gerilyawan Kolonel Macario Peralta menguasai sebagian besar pedalaman Panay; Jepang hanya memegang kota-kota pesisir." }),
+      L([1945, 4, 15], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-visayas-tengah", daerah: "Cebu dan Bohol", bentuk: geoP("ph-visayas-tengah"),
+    langkah: [L([1900, 1], "revfil"), AS([1901, 10]), SEMAKMUR(), JP_FILIPINA([1942, 4, 10]),
+      L([1945, 4, 20], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-visayas-timur", daerah: "Leyte dan Samar", bentuk: geoP("ph-visayas-timur"),
+    langkah: [L([1900, 1], "revfil"), AS([1902, 4, 27], { kabar: "Gerilya Samar menyerah setelah kampanye hukuman Jenderal Jacob Smith" }), SEMAKMUR(), JP_FILIPINA([1942, 5, 25]),
+      L([1943, 6], "gerfil", { catatan: "Gerilyawan Kolonel Ruperto Kangleon menguasai pedalaman Leyte dan mengirim kabar tentang kekuatan Jepang kepada MacArthur." }),
+      L([1944, 12, 31], "sekutu", { ...BEBAS, kabar: "Kampanye Leyte selesai; Tentara ke-8 AS mengambil alih pembersihan" }), L([1945, 3], "persemakmuran", { catatan: "Presiden Osmeña memulihkan pemerintahan Persemakmuran di Tacloban sejak 23 Oktober 1944." }), MERDEKA_FIL()],
+  },
+  // Mindanao dan Sulu
+  {
+    id: "ph-mindanao-utara", daerah: "Mindanao Utara", bentuk: geoP("ph-mindanao-utara"),
+    langkah: [L([1900, 1], "revfil", { p: 0.45 }), AS([1901, 3]), SEMAKMUR(), JP_FILIPINA([1942, 5, 10]),
+      L([1943, 1], "gerfil", { label: [8.2, 125.0], catatan: "Wendell Fertig, insinyur Amerika yang menolak menyerah, menyatukan gerilyawan Mindanao. Pada 1944 mereka menguasai sebagian besar pulau di luar kota-kota pelabuhan." }),
+      L([1945, 6, 15], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-zamboanga", daerah: "Zamboanga", bentuk: geoP("ph-zamboanga"),
+    langkah: [AS([1900, 1], { p: 0.6 }), PROVINSI_MORO([1903, 6, 1]), MINDANAO_SIPIL, SEMAKMUR(), JP_FILIPINA([1942, 3, 2]), L([1943, 1], "gerfil"),
+      L([1945, 3, 31], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-moro", daerah: "Lanao, Maguindanao, dan Sulu", bentuk: geoP("ph-moro"),
+    langkah: [L([1900, 1], "lokal", { ...MORO, label: [6.6, 121.5] }), PROVINSI_MORO([1903, 6, 1], [7.0, 124.0]),
+      L([1906, 3, 8], "as", { nama: "Provinsi Moro (pemerintahan militer AS)", p: 0.65, kabar: "Pembantaian Bud Dajo: ratusan warga Tausug tewas di kawah gunung Jolo" }),
+      L([1913, 6, 15], "as", { nama: "Provinsi Moro (pemerintahan militer AS)", p: 0.65, kabar: "Pertempuran Bud Bagsak mengakhiri perlawanan bersenjata Moro di Jolo" }),
+      MINDANAO_SIPIL, SEMAKMUR(), JP_FILIPINA([1942, 5, 3]), L([1943, 6], "gerfil"),
+      L([1945, 5, 31], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+  {
+    id: "ph-davao", daerah: "Davao dan Cotabato", bentuk: geoP("ph-davao"),
+    langkah: [L([1900, 1], "lokal", MORO), PROVINSI_MORO([1903, 6, 1]), MINDANAO_SIPIL, SEMAKMUR(),
+      JP_FILIPINA([1942, 1, 10], { catatan: "Jepang mendarat di Davao pada 20 Desember 1941. Kota ini sudah lama dihuni hampir 20.000 orang Jepang yang bekerja di perkebunan abaka." }),
+      L([1945, 6, 10], "sekutu", BEBAS), PERSEMAKMURAN_PULIH(), MERDEKA_FIL()],
+  },
+
+  // Papua (selatan) — Nugini Britania, lalu Teritori Papua
+  {
+    id: "png-papua-selatan", daerah: "Papua selatan (Port Moresby)", bentuk: geoP("png-papua-selatan"),
+    langkah: [PAPUA_INGGRIS([-8.4, 144.6]), PAPUA_AUSTRALIA([-8.4, 144.6]),
+      L([1942, 2], "australia", { nama: "Papua (pemerintahan militer ANGAU)", p: 0.6, catatan: "Sejak Februari 1942 pemerintahan sipil Papua dihentikan dan diganti pemerintahan militer. Port Moresby menjadi pangkalan utama Sekutu di Nugini." }),
+      ...PASCA_PERANG([-8.4, 144.6])],
+  },
+  {
+    id: "png-oro", daerah: "Oro (Buna dan Kokoda)", bentuk: geoP("png-oro"),
+    langkah: [PAPUA_INGGRIS(), PAPUA_AUSTRALIA(),
+      JP_NUGINI([1942, 8, 13], { sel: ["Buna", "Gona", "Kokoda", "Popondetta", "Sanananda"], kabar: "Detasemen Laut Selatan mendarat di Buna dan Gona, lalu bergerak ke Kokoda" }),
+      SEKUTU_NUGINI([1943, 1, 22], { sel: ["Buna", "Gona", "Kokoda", "Popondetta", "Sanananda"], kabar: "Sanananda jatuh; Jepang tersingkir dari Papua" }),
+      ...PASCA_PERANG()],
+  },
+  {
+    id: "png-milne", daerah: "Teluk Milne", bentuk: geoP("png-milne"),
+    langkah: [PAPUA_INGGRIS(), PAPUA_AUSTRALIA(), ...PASCA_PERANG()],
+  },
+  {
+    id: "png-tinggi-papua", daerah: "Dataran Tinggi Selatan", bentuk: geoP("png-tinggi-papua"),
+    langkah: [pedalamanNugini("Dataran tinggi Papua", "Lembah-lembah padat penduduk di pegunungan tengah belum dikenal orang luar. Patroli Jack Hides dan Jim O'Malley pada 1935 adalah rombongan pertama yang melintasinya."),
+      L([1935, 5], "australia", { nama: "Dataran tinggi Papua (patroli Australia)", p: 0.35, catatan: "Sejak patroli Hides–O'Malley 1935 petugas Australia mulai menjelajahi dataran tinggi selatan, tetapi pos pemerintahan baru dibuka sesudah perang." }),
+      ...PASCA_PERANG()],
+  },
+  // Nugini (utara) — Nugini Jerman, lalu mandat Australia
+  {
+    id: "png-tinggi-nugini", daerah: "Dataran Tinggi Timur", bentuk: geoP("png-tinggi-nugini"),
+    langkah: [pedalamanNugini("Dataran tinggi Nugini", "Sekitar sejuta orang tinggal di lembah-lembah dataran tinggi yang belum diketahui dunia luar. Peta kolonial menggambarnya sebagai pegunungan kosong.", [-5.9, 144.9]),
+      L([1933, 4], "australia", { nama: "Dataran tinggi Nugini (patroli Australia)", p: 0.4, catatan: "Pencari emas Michael dan Dan Leahy bersama petugas Jim Taylor mencapai Lembah Wahgi dan Gunung Hagen pada 1933. Pos pemerintahan dan misi menyusul, tetapi sebagian besar wilayah baru diawasi sesudah perang.", kabar: "Leahy bersaudara dan Jim Taylor tiba di Lembah Wahgi, dataran tinggi Nugini" }),
+      ...PASCA_PERANG()],
+  },
+  {
+    id: "png-morobe", daerah: "Morobe (Lae, Salamaua, Wau)", bentuk: geoP("png-morobe"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 11]), MANDAT(),
+      JP_NUGINI([1942, 3, 8], { sel: ["Lae", "Salamaua", "Finschhafen"], kabar: "Jepang mendarat di Lae dan Salamaua" }),
+      SEKUTU_NUGINI([1943, 9, 11], { sel: ["Salamaua"] }),
+      SEKUTU_NUGINI([1943, 9, 16], { sel: ["Lae"], kabar: "Lae direbut Divisi 7 dan 9 Australia" }),
+      SEKUTU_NUGINI([1943, 10, 2], { sel: ["Finschhafen"] }),
+      ...PASCA_PERANG()],
+  },
+  {
+    id: "png-madang", daerah: "Madang", bentuk: geoP("png-madang"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 9, 24]), MANDAT(), JP_NUGINI([1942, 12, 31]), SEKUTU_NUGINI([1944, 4, 24], { kabar: "Australia memasuki Madang" }), ...PASCA_PERANG()],
+  },
+  {
+    id: "png-sepik-timur", daerah: "Sepik Timur (Wewak)", bentuk: geoP("png-sepik-timur"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 12]), MANDAT(), JP_NUGINI([1942, 12, 31]),
+      SEKUTU_NUGINI([1945, 5, 11], { kabar: "Divisi 6 Australia merebut Wewak", catatan: "Divisi 6 Australia merebut Wewak pada Mei 1945. Sisa Tentara ke-18 Jepang di Pegunungan Prince Alexander baru menyerah pada 13 September 1945." }),
+      ...PASCA_PERANG()],
+  },
+  {
+    id: "png-sepik-barat", daerah: "Sepik Barat (Aitape)", bentuk: geoP("png-sepik-barat"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 12]), MANDAT(), JP_NUGINI([1943, 1, 31]), SEKUTU_NUGINI([1944, 6, 15]), ...PASCA_PERANG()],
+  },
+  {
+    id: "png-britania-timur", daerah: "Britania Baru Timur (Rabaul)", bentuk: geoP("png-britania-timur"),
+    langkah: [NUGINI_JERMAN({ label: [-4.9, 151.8], catatan: "Rabaul (sebelumnya Herbertshöhe) adalah ibu kota Nugini Jerman, dengan perkebunan kopra di Semenanjung Gazelle." }),
+      DUDUK_AUSTRALIA([1914, 9, 21], { label: [-4.9, 151.8], kabar: "Pasukan Australia merebut Rabaul setelah pertempuran Bita Paka" }),
+      MANDAT([-4.9, 151.8]),
+      JP_NUGINI([1942, 1, 23], { kabar: "Detasemen Laut Selatan merebut Rabaul; Lark Force tercerai-berai" }),
+      SEKUTU_NUGINI([1945, 9, 6], { kabar: "Jenderal Imamura menyerahkan Rabaul di atas HMS Glory", catatan: "Sekitar 100.000 tentara Jepang di Rabaul tidak pernah diserbu; Sekutu memilih mengepung dan membiarkannya. Mereka menyerah pada 6 September 1945." }),
+      ...PASCA_PERANG([-4.9, 151.8])],
+  },
+  {
+    id: "png-britania-barat", daerah: "Britania Baru Barat", bentuk: geoP("png-britania-barat"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 10]), MANDAT(), JP_NUGINI([1942, 2, 28]),
+      SEKUTU_NUGINI([1944, 4, 30], { catatan: "Divisi Marinir 1 AS mendarat di Tanjung Gloucester pada 26 Desember 1943. Jepang mundur ke arah Rabaul sampai April 1944." }), ...PASCA_PERANG()],
+  },
+  {
+    id: "png-irlandia", daerah: "Irlandia Baru (Kavieng)", bentuk: geoP("png-irlandia"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 10, 17]), MANDAT(), JP_NUGINI([1942, 1, 23]), SEKUTU_NUGINI([1945, 9, 19]), ...PASCA_PERANG()],
+  },
+  {
+    id: "png-manus", daerah: "Kepulauan Admiralty (Manus)", bentuk: geoP("png-manus"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 11]), MANDAT(), JP_NUGINI([1942, 4, 8]),
+      SEKUTU_NUGINI([1944, 3, 25], { kabar: "Kepulauan Admiralty direbut; Manus menjadi pangkalan armada Sekutu" }), ...PASCA_PERANG()],
+  },
+  {
+    id: "png-bougainville", daerah: "Bougainville", bentuk: geoP("png-bougainville"),
+    langkah: [NUGINI_JERMAN(), DUDUK_AUSTRALIA([1914, 12, 9]), MANDAT(),
+      JP_NUGINI([1942, 7, 31], { kabar: "Jepang menduduki Bougainville" }),
+      SEKUTU_NUGINI([1943, 11, 1], { sel: ["Torokina"], kabar: "Divisi Marinir 3 AS mendarat di Tanjung Torokina" }),
+      SEKUTU_NUGINI([1945, 9, 8], { kecuali: ["Torokina"], catatan: "Korps II Australia mengambil alih Bougainville dari Amerika pada akhir 1944 dan bertempur sampai perang berakhir. Jepang di Bougainville menyerah pada 8 September 1945." }),
+      ...PASCA_PERANG()],
+  },
+];
+
+const SEL: Sel[] = [...[...ZONA, ...ZONA_PASIFIK].map(lengkapi).flatMap((z) => (BENIH_ZONA[z.id] ? pecahZona(z, BENIH_ZONA[z.id]!) : [selUtuh(z)])), ...selPapua()];
 // kantong kota digambar paling atas
 SEL.sort((a, b) => Number(a.id.startsWith("kota-") || a.id === "morotai") - Number(b.id.startsWith("kota-") || b.id === "morotai"));
 

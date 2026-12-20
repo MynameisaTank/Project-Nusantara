@@ -132,11 +132,16 @@ const BENDERA_SATUAN: Record<BenderaSatuan, string> = {
   nii: `<rect width="30" height="20" fill="#c8102e"/><circle cx="13" cy="10" r="5" fill="#fff"/><circle cx="14.6" cy="10" r="4" fill="#c8102e"/>${BINTANG_TUJUH(20.5, 10, 2.4)}`,
   // Fretilin 1975: merah, segitiga kuning dan hitam di sisi tiang, bintang putih
   fretilin: `<rect width="30" height="20" fill="#dc241f"/><path d="M0 0L16 10L0 20Z" fill="#ffc726"/><path d="M0 0L10.5 10L0 20Z" fill="#000"/>${BINTANG_LIMA(3.8, 10, 2.6)}`,
+  // Filipina: biru di atas, merah di bawah, segitiga putih dengan matahari dan tiga bintang
+  filipina: `<rect width="30" height="20" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0L17.3 10L0 20Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.4" fill="#fcd116"/>${BINTANG_LIMA(1.8, 3, 1, "#fcd116")}${BINTANG_LIMA(1.8, 17, 1, "#fcd116")}${BINTANG_LIMA(14.3, 10, 1, "#fcd116")}`,
+  // Bendera dagang Kekaisaran Jerman: hitam-putih-merah
+  jerman: `<rect width="30" height="20" fill="#c8102e"/><rect width="30" height="13.3" fill="#fff"/><rect width="30" height="6.7" fill="#111"/>`,
   tanpa: "",
   portugal: `<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe000"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/>`,
 };
 const BENDERA_PIHAK: Partial<Record<PihakPasukan, BenderaSatuan>> = {
   jepang: "jepang-ad", belanda: "belanda", indonesia: "indonesia", inggris: "inggris", amerika: "amerika-48", australia: "australia", malaysia: "malaysia", pbb: "pbb", pemberontak: "tanpa",
+  revfil: "filipina", filipina: "filipina", moro: "tanpa", huk: "tanpa", jerman: "jerman",
 };
 
 // ——— Simbol satuan (kotak 28×18, gaya APP-6/NATO yang disederhanakan) ———

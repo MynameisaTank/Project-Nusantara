@@ -12,6 +12,7 @@
 import type { Bentrok, Pasukan } from "../types";
 import { bln, tgl } from "../lib/waktu";
 import { BENTROK_UDARA, PASUKAN_UDARA } from "./udaraMerdeka";
+import { BENTROK_PASIFIK, PASUKAN_PASIFIK } from "./pasukanPasifik";
 
 export const PASUKAN_MERDEKA: Pasukan[] = [
   // ——— Perang kolonial awal abad ke-20 ———
@@ -61,10 +62,13 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "jp-kawaguchi", nama: "Detasemen Kawaguchi (Brigade 35)", satuan: "Det. Kawaguchi", pihak: "jepang", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
     [tgl(1941, 12, 14), 6.6, 113.2, 4500], [tgl(1941, 12, 16), 4.4, 114.0, 4500], [tgl(1941, 12, 22), 2.6, 111.3, 4400], [tgl(1941, 12, 24), 1.55, 110.35, 4300],
     [tgl(1942, 1, 27), 0.91, 108.98, 4100], [tgl(1942, 1, 29), 0.03, 109.33, 4000], [tgl(1942, 2, 20), 0.03, 109.33, 4000], [tgl(1942, 3, 15), 1.55, 110.35, 4000],
-    [tgl(1942, 3, 28), 4.4, 114.0, 4000], [tgl(1942, 4, 6), 8.5, 119.0, 4000]] },
+    [tgl(1942, 3, 28), 4.4, 114.0, 4000], [tgl(1942, 4, 9), 9.8, 123.6, 4000], [tgl(1942, 4, 10), 10.3, 123.9, 4000],
+    [tgl(1942, 4, 16), 10.7, 122.56, 3900], [tgl(1942, 4, 29), 7.36, 124.25, 3900], [tgl(1942, 5, 10), 8.0, 124.6, 3800], [tgl(1942, 6, 1), 7.2, 125.5, 3800],
+    [tgl(1942, 6, 20), 7.3, 134.5, 3800]] },
   { id: "nl-kalbar", nama: "KNIL Kalimantan Barat", satuan: "KNIL Kalbar", pihak: "belanda", jenis: "infanteri", eselon: "batalion", akhir: "menyerah", titik: [
     [tgl(1941, 12, 20), 1.05, 109.6], [tgl(1941, 12, 31), 0.5, 110.5], [tgl(1942, 2, 15), -1.0, 111.5], [tgl(1942, 3, 8), -2.4, 111.6]] },
   { id: "jp-sakaguchi", nama: "Detasemen Sakaguchi (Kelompok Infanteri 56)", satuan: "Det. Sakaguchi", pihak: "jepang", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+    [tgl(1941, 12, 18), 8.5, 127.0, 5500], [tgl(1941, 12, 20), 7.07, 125.61, 5500], [tgl(1941, 12, 25), 6.4, 124.0, 5500],
     [tgl(1942, 1, 7), 6.5, 125.0, 5500], [tgl(1942, 1, 10), 3.8, 118.6, 5500], [tgl(1942, 1, 11), 3.3, 117.6, 5500], [tgl(1942, 1, 18), 3.0, 118.9, 5400],
     [tgl(1942, 1, 21), 0.0, 118.6, 5400], [tgl(1942, 1, 23), -1.1, 117.2, 5300], [tgl(1942, 1, 24), -1.27, 116.83, 5300], [tgl(1942, 2, 18), -1.27, 116.83, 5000],
     [tgl(1942, 2, 24), -4.0, 115.0, 5000], [tgl(1942, 2, 28), -6.2, 111.7, 5000], [tgl(1942, 3, 1), -6.66, 111.45, 5000], [tgl(1942, 3, 2), -6.97, 111.42, 5000],
@@ -148,7 +152,9 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1942, 3, 16), -6.9, 107.61, 2850], [tgl(1942, 9, 25), -6.9, 107.61, 2800], [tgl(1942, 10, 1), -6.1, 106.88, 2800], [tgl(1942, 10, 10), -4.5, 120.0, 2800],
     [tgl(1942, 10, 20), -3.0, 150.0, 2800]] },
   { id: "jp-div48", nama: "Divisi 48 Jepang (Tsuchihashi)", satuan: "Divisi 48", pihak: "jepang", jenis: "infanteri", eselon: "divisi", akhir: "menyerah", titik: [
-    [tgl(1942, 2, 26), -5.4, 112.0, 20000], [tgl(1942, 2, 28), -6.3, 111.6, 20000], [tgl(1942, 3, 1), -6.66, 111.5, 20000], [tgl(1942, 3, 2), -7.15, 111.59, 20000],
+    [tgl(1941, 12, 21), 16.6, 120.1, 20000], [tgl(1941, 12, 22), 16.1, 120.33, 20000], [tgl(1941, 12, 28), 15.5, 120.6, 19800],
+    [tgl(1942, 1, 2), 14.65, 121.0, 19500], [tgl(1942, 1, 25), 14.6, 120.98, 19500], [tgl(1942, 2, 1), 12.0, 121.5, 19500], [tgl(1942, 2, 8), 6.05, 121.0, 19500],
+    [tgl(1942, 2, 18), -1.0, 117.5, 20000], [tgl(1942, 2, 26), -5.4, 112.0, 20000], [tgl(1942, 2, 28), -6.3, 111.6, 20000], [tgl(1942, 3, 1), -6.66, 111.5, 20000], [tgl(1942, 3, 2), -7.15, 111.59, 20000],
     [tgl(1942, 3, 3), -7.15, 111.88, 19900], [tgl(1942, 3, 5), -7.11, 112.17, 19800], [tgl(1942, 3, 6), -7.12, 112.42, 19700], [tgl(1942, 3, 7), -7.16, 112.65, 19600],
     [tgl(1942, 3, 8), -7.25, 112.75, 19600], [tgl(1942, 3, 16), -7.25, 112.75, 19600], [tgl(1942, 11, 20), -7.25, 112.75, 19000], [tgl(1942, 11, 28), -8.6, 118.5, 19000],
     [tgl(1942, 12, 5), -10.17, 123.6, 19000], [tgl(1945, 9, 11), -10.17, 123.6, 15000]] },
@@ -175,57 +181,78 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1942, 3, 12), -7.2, 107.88, 530]] },
 
   // ——— Papua dan Morotai, April – September 1944 ———
-  { id: "us-div24", nama: "Divisi 24 AS di Teluk Tanahmerah", satuan: "Divisi 24 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
+  { id: "us-div24", nama: "Divisi 24 AS: Hollandia, Leyte, dan Mindanao", satuan: "Divisi 24 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
     [tgl(1944, 4, 19), -1.6, 141.4, 15000], [tgl(1944, 4, 22), -2.47, 140.3, 15000], [tgl(1944, 4, 26), -2.57, 140.45, 14800], [tgl(1944, 5, 31), -2.57, 140.48, 14800],
-    [bln(1944, 9), -2.57, 140.48, 14500], [tgl(1944, 10, 10), 1.5, 134.5, 14500], [tgl(1944, 10, 15), 6.5, 131.0, 14500]] },
+    [bln(1944, 9), -2.57, 140.48, 14500], [tgl(1944, 10, 14), 2.0, 130.5, 14500], [tgl(1944, 10, 20), 11.18, 125.0, 14500],
+    [tgl(1944, 11, 5), 11.2, 124.65, 13500], [tgl(1944, 12, 15), 11.25, 124.6, 13000], [tgl(1945, 3, 1), 11.2, 125.0, 13000], [tgl(1945, 4, 22), 7.36, 124.25, 13000],
+    [tgl(1945, 5, 3), 7.07, 125.61, 12500], [tgl(1945, 6, 10), 7.15, 125.45, 12000], [tgl(1945, 8, 15), 7.15, 125.45, 12000]] },
   { id: "us-div41", nama: "Divisi 41 AS (Fuller); di Biak dipecah per resimen", satuan: "Divisi 41 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
     [tgl(1944, 4, 19), -2.0, 141.6, 15000], [tgl(1944, 4, 22), -2.6, 140.75, 15000], [tgl(1944, 4, 26), -2.57, 140.56, 14900], [tgl(1944, 5, 22), -1.6, 138.0, 12500],
     [tgl(1944, 5, 26), -1.3, 136.42, 12000]] },
   { id: "jp-hollandia", nama: "Garnisun Jepang Hollandia (kebanyakan pasukan pendukung)", satuan: "Garnisun Hollandia", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "hancur", titik: [
     [tgl(1944, 4, 1), -2.57, 140.55, 11000], [tgl(1944, 4, 22), -2.57, 140.55, 11000], [tgl(1944, 4, 26), -2.45, 140.1, 9000], [tgl(1944, 5, 20), -2.05, 139.2, 5000],
     [tgl(1944, 6, 15), -1.95, 138.7, 1000], [tgl(1944, 6, 20), -1.95, 138.7, 1000]] },
-  { id: "us-163", nama: "Tim Tempur Resimen 163 AS (Wakde)", satuan: "RCT 163 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
+  { id: "us-163", nama: "Tim Tempur Resimen 163 AS: Sanananda, Aitape, Wakde, Biak, dan Jolo", satuan: "RCT 163 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1942, 12, 30), -8.75, 148.3], [tgl(1943, 1, 22), -8.7, 148.32], [tgl(1943, 2, 15), -8.7, 148.32], [tgl(1943, 3, 1), -17.9, 146.0],
+    [tgl(1944, 4, 10), -17.9, 146.0], [tgl(1944, 4, 22), -3.15, 142.35], [tgl(1944, 5, 10), -3.15, 142.35],
     [tgl(1944, 5, 14), -1.5, 140.0], [tgl(1944, 5, 17), -1.95, 139.0], [tgl(1944, 5, 18), -1.93, 139.02], [tgl(1944, 6, 15), -1.93, 139.0],
-    [tgl(1944, 6, 18), -1.15, 136.2], [tgl(1944, 7, 22), -1.13, 136.03], [tgl(1944, 12, 20), -1.17, 136.05], [tgl(1945, 1, 2), 5.0, 132.0]] },
-  { id: "us-div6", nama: "Divisi 6 AS (Lone Tree Hill, lalu Sansapor)", satuan: "Divisi 6 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
+    [tgl(1944, 6, 18), -1.15, 136.2], [tgl(1944, 7, 22), -1.13, 136.03], [tgl(1944, 12, 20), -1.17, 136.05], [tgl(1945, 3, 8), 6.0, 122.5], [tgl(1945, 3, 10), 6.9, 122.08],
+    [tgl(1945, 4, 9), 6.05, 121.0], [tgl(1945, 6, 15), 6.05, 121.0]] },
+  { id: "us-div6", nama: "Divisi 6 AS: Lone Tree Hill, Sansapor, lalu Luzon", satuan: "Divisi 6 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
     [tgl(1944, 6, 14), -1.93, 139.05], [tgl(1944, 6, 20), -1.92, 138.85], [tgl(1944, 7, 20), -1.92, 138.85], [tgl(1944, 7, 27), -0.8, 134.0],
     [tgl(1944, 7, 30), -0.5, 132.05], [tgl(1944, 8, 31), -0.5, 132.05], [tgl(1944, 12, 20), -0.5, 132.05], [tgl(1944, 12, 27), 3.0, 131.0],
-    [tgl(1945, 1, 2), 7.0, 128.0]] },
+    [tgl(1945, 1, 9), 16.05, 120.38], [tgl(1945, 2, 1), 15.71, 120.9], [tgl(1945, 2, 20), 15.5, 121.0], [tgl(1945, 3, 15), 14.72, 121.2],
+    [tgl(1945, 6, 1), 14.8, 121.3], [tgl(1945, 7, 15), 16.5, 121.1]] },
   { id: "jp-div36", nama: "Divisi 36 Jepang (Tagami) di Sarmi", satuan: "Divisi 36", pihak: "jepang", jenis: "infanteri", eselon: "divisi", akhir: "menyerah", titik: [
     [tgl(1944, 4, 1), -1.9, 138.75], [tgl(1944, 5, 17), -1.92, 138.85], [tgl(1944, 7, 1), -2.0, 138.6], [tgl(1944, 9, 30), -2.0, 138.6],
     [tgl(1945, 9, 15), -2.0, 138.6]] },
   { id: "jp-biak", nama: "Resimen 222 Jepang (Kuzume) di Biak", satuan: "Resimen 222", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "hancur", titik: [
     [tgl(1944, 4, 1), -1.17, 136.1, 11000], [tgl(1944, 5, 27), -1.17, 136.1, 11000], [tgl(1944, 6, 7), -1.16, 136.08, 8000], [tgl(1944, 7, 22), -1.13, 136.03, 2000],
     [tgl(1944, 8, 20), -1.12, 136.0, 400]] },
-  { id: "us-158", nama: "Tim Tempur Resimen 158 AS (Noemfoor)", satuan: "RCT 158 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
+  { id: "us-158", nama: "Tim Tempur Resimen 158 AS: Noemfoor, Luzon, dan Bicol", satuan: "RCT 158 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
     [tgl(1944, 6, 29), -1.3, 135.6], [tgl(1944, 7, 2), -1.0, 134.85], [tgl(1944, 7, 31), -1.05, 134.9], [tgl(1944, 8, 31), -1.05, 134.9],
-    [tgl(1944, 12, 20), -1.05, 134.9], [tgl(1945, 1, 2), 7.0, 128.0]] },
-  { id: "us-503", nama: "Resimen Infanteri Payung 503 AS", satuan: "Payung 503 AS", pihak: "amerika", jenis: "lintas-udara", eselon: "resimen", akhir: "keluar", titik: [
+    [tgl(1944, 12, 20), -1.05, 134.9], [tgl(1945, 1, 11), 16.0, 120.25], [tgl(1945, 1, 30), 15.9, 120.3],
+    [tgl(1945, 3, 10), 13.5, 121.0], [tgl(1945, 4, 1), 13.14, 123.75], [tgl(1945, 6, 15), 12.9, 123.9]] },
+  { id: "us-503", nama: "Resimen Infanteri Payung 503 AS", satuan: "Payung 503 AS", pihak: "amerika", jenis: "lintas-udara", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1943, 9, 4), -9.44, 147.18, 1700], [tgl(1943, 9, 5), -6.57, 146.73, 1700], [tgl(1943, 9, 20), -6.57, 146.73, 1700],
+    [tgl(1943, 10, 5), -17.1, 145.8, 1700], [tgl(1944, 6, 20), -17.1, 145.8, 1500], [tgl(1944, 6, 28), -2.57, 140.5, 1450],
     [tgl(1944, 7, 3), -1.0, 134.86, 1400], [tgl(1944, 7, 31), -1.02, 134.88, 1300], [tgl(1944, 8, 15), -1.02, 134.88, 1300], [tgl(1944, 11, 10), -1.02, 134.88, 1300],
-    [tgl(1944, 11, 18), 6.0, 130.0, 1300]] },
-  { id: "us-morotai", nama: "Satuan Tugas Tradewind (Divisi 31 AS) ke Morotai", satuan: "Divisi 31 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
+    [tgl(1944, 12, 15), 12.35, 121.07, 2000], [tgl(1945, 2, 10), 12.35, 121.07, 2000],
+    [tgl(1945, 2, 16), 14.385, 120.575, 2000], [tgl(1945, 3, 2), 14.385, 120.575, 1800], [tgl(1945, 4, 7), 10.4, 123.0, 1800], [tgl(1945, 7, 15), 10.4, 123.0, 1700]] },
+  { id: "us-morotai", nama: "Satuan Tugas Tradewind (Divisi 31 AS): Morotai, lalu Mindanao", satuan: "Divisi 31 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
     [tgl(1944, 9, 12), -0.5, 130.5, 40000], [tgl(1944, 9, 15), 2.0, 128.3, 40000], [tgl(1944, 9, 30), 2.05, 128.3, 40000], [bln(1944, 12), 2.05, 128.3, 40000],
-    [tgl(1945, 4, 15), 2.05, 128.3, 40000], [tgl(1945, 4, 20), 6.5, 126.5, 40000]] },
+    [tgl(1945, 4, 12), 2.05, 128.3, 40000], [tgl(1945, 4, 15), 2.05, 128.3, 15000],
+    [tgl(1945, 4, 22), 7.36, 124.25, 15000], [tgl(1945, 5, 10), 7.6, 124.95, 14500], [tgl(1945, 6, 15), 8.0, 125.1, 14000]] },
   { id: "jp-div32", nama: "Divisi 32 Jepang di Halmahera", satuan: "Divisi 32", pihak: "jepang", jenis: "infanteri", eselon: "divisi", akhir: "menyerah", titik: [
     [tgl(1944, 9, 1), 1.2, 127.9, 37000], [tgl(1944, 9, 30), 1.2, 127.9, 37000], [bln(1944, 12), 1.2, 127.9, 36000], [tgl(1945, 9, 9), 1.2, 127.9, 33000]] },
 
   // ——— Kalimantan, Mei – Juli 1945 ———
-  { id: "au-tarakan", nama: "Brigade 26 Australia (Operasi Oboe 1)", satuan: "Brigade 26 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+  { id: "au-tarakan", nama: "Brigade 26 Australia (Divisi 9): Lae, Sattelberg, lalu Tarakan (Oboe 1)", satuan: "Brigade 26 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+    [tgl(1943, 9, 4), -6.7, 147.18, 3000], [tgl(1943, 9, 16), -6.73, 147.0, 3000], [tgl(1943, 11, 17), -6.5, 147.75, 2900],
+    [tgl(1943, 11, 25), -6.48, 147.72, 2800], [tgl(1944, 1, 15), -6.2, 147.5, 2800], [tgl(1944, 2, 20), -17.3, 145.5, 2800], [tgl(1945, 4, 10), -17.3, 145.5, 12000],
     [tgl(1945, 4, 26), 2.35, 128.45, 12000], [tgl(1945, 4, 30), 3.0, 118.2, 12000], [tgl(1945, 5, 1), 3.29, 117.59, 12000], [tgl(1945, 5, 6), 3.33, 117.57, 11950],
     [tgl(1945, 6, 24), 3.4, 117.55, 11800], [tgl(1945, 7, 15), 3.4, 117.55, 11800], [tgl(1945, 12, 1), 3.4, 117.55, 11500], [tgl(1945, 12, 10), 0.0, 122.0, 11500],
     [tgl(1945, 12, 20), -12.5, 130.0, 11500]] },
   { id: "jp-tarakan", nama: "Batalion Infanteri Mandiri 455 dan AL Jepang di Tarakan", satuan: "Btl. 455 Tarakan", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "hancur", titik: [
     [tgl(1945, 4, 25), 3.35, 117.55, 2200], [tgl(1945, 5, 1), 3.35, 117.55, 2200], [tgl(1945, 5, 20), 3.38, 117.52, 1200], [tgl(1945, 6, 24), 3.42, 117.5, 250],
     [tgl(1945, 7, 1), 3.42, 117.5, 250]] },
-  { id: "au-b18", nama: "Brigade 18 Australia (Divisi 7)", satuan: "Brigade 18 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
-    [tgl(1945, 6, 27), -1.8, 117.4, 3500], [tgl(1945, 7, 1), -1.27, 116.83, 3500], [tgl(1945, 7, 3), -1.24, 116.86, 3450], [tgl(1945, 7, 10), -1.22, 116.82, 3400],
+  { id: "au-b18", nama: "Brigade 18 Australia (Divisi 7): Teluk Milne, Buna, Shaggy Ridge, Balikpapan", satuan: "Brigade 18 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+    [tgl(1942, 12, 15), -8.65, 148.45, 2000], [tgl(1943, 1, 2), -8.66, 148.4, 1600], [tgl(1943, 1, 22), -8.7, 148.32, 1000],
+    [tgl(1943, 2, 10), -17.3, 145.5, 1000], [tgl(1943, 12, 30), -17.3, 145.5, 2800], [tgl(1944, 1, 8), -5.9, 145.85, 2800], [tgl(1944, 1, 22), -5.95, 145.75, 2700],
+    [tgl(1944, 2, 10), -5.9, 145.85, 2700], [tgl(1944, 3, 15), -17.3, 145.5, 2700], [tgl(1945, 5, 20), -17.3, 145.5, 3500], [tgl(1945, 6, 27), -1.8, 117.4, 3500], [tgl(1945, 7, 1), -1.27, 116.83, 3500], [tgl(1945, 7, 3), -1.24, 116.86, 3450], [tgl(1945, 7, 10), -1.22, 116.82, 3400],
     [tgl(1945, 7, 31), -1.22, 116.82, 3400], [tgl(1945, 12, 15), -1.22, 116.82, 3300], [tgl(1946, 1, 5), -12.0, 125.0, 3300]] },
-  { id: "au-b21", nama: "Brigade 21 Australia (Divisi 7)", satuan: "Brigade 21 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
-    [tgl(1945, 6, 27), -1.8, 117.5, 3500], [tgl(1945, 7, 1), -1.27, 116.9, 3500], [tgl(1945, 7, 4), -1.26, 116.9, 3450], [tgl(1945, 7, 9), -1.21, 116.97, 3400],
+  { id: "au-b21", nama: "Brigade 21 Australia (Divisi 7): Kokoda, Gona, Lae, Balikpapan", satuan: "Brigade 21 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+    [tgl(1942, 8, 16), -9.44, 147.18, 1500], [tgl(1942, 8, 26), -8.98, 147.72, 1500], [tgl(1942, 9, 8), -9.12, 147.65, 1000],
+    [tgl(1942, 9, 16), -9.3, 147.43, 700], [tgl(1942, 9, 25), -9.44, 147.18, 700], [tgl(1942, 11, 28), -8.62, 148.25, 1000], [tgl(1942, 12, 9), -8.62, 148.25, 700],
+    [tgl(1943, 1, 15), -9.44, 147.18, 700], [tgl(1943, 9, 5), -6.57, 146.73, 2500], [tgl(1943, 10, 10), -5.95, 145.95, 2500], [tgl(1943, 12, 27), -5.95, 145.75, 2400],
+    [tgl(1944, 1, 20), -17.3, 145.5, 2400], [tgl(1945, 5, 20), -17.3, 145.5, 3500], [tgl(1945, 6, 27), -1.8, 117.5, 3500], [tgl(1945, 7, 1), -1.27, 116.9, 3500], [tgl(1945, 7, 4), -1.26, 116.9, 3450], [tgl(1945, 7, 9), -1.21, 116.97, 3400],
     [tgl(1945, 7, 31), -1.21, 116.97, 3400], [tgl(1945, 9, 15), -1.21, 116.97, 3400], [tgl(1945, 9, 22), -5.14, 119.42, 3400], [tgl(1946, 1, 20), -5.14, 119.42, 3300],
     [tgl(1946, 2, 1), -12.5, 125.0, 3300]] },
-  { id: "au-b25", nama: "Brigade 25 Australia (Divisi 7)", satuan: "Brigade 25 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
-    [tgl(1945, 6, 28), -1.8, 117.3, 3500], [tgl(1945, 7, 2), -1.27, 116.85, 3500], [tgl(1945, 7, 7), -1.15, 116.88, 3450], [tgl(1945, 7, 21), -1.05, 116.9, 3350],
+  { id: "au-b25", nama: "Brigade 25 Australia (Divisi 7): Kokoda, Gona, Lae, Balikpapan", satuan: "Brigade 25 Australia", pihak: "australia", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
+    [tgl(1942, 9, 14), -9.44, 147.18, 1800], [tgl(1942, 9, 20), -9.33, 147.42, 1800], [tgl(1942, 10, 15), -9.1, 147.6, 1700],
+    [tgl(1942, 11, 2), -8.88, 147.74, 1600], [tgl(1942, 11, 11), -8.87, 148.0, 1400], [tgl(1942, 11, 25), -8.62, 148.25, 900], [tgl(1942, 12, 9), -8.62, 148.25, 700],
+    [tgl(1943, 1, 15), -17.3, 145.5, 700], [tgl(1943, 9, 7), -6.57, 146.73, 2800], [tgl(1943, 9, 16), -6.73, 147.0, 2800], [tgl(1943, 10, 5), -6.0, 146.0, 2700],
+    [tgl(1944, 1, 10), -17.3, 145.5, 2700], [tgl(1945, 5, 20), -17.3, 145.5, 3500], [tgl(1945, 6, 28), -1.8, 117.3, 3500], [tgl(1945, 7, 2), -1.27, 116.85, 3500], [tgl(1945, 7, 7), -1.15, 116.88, 3450], [tgl(1945, 7, 21), -1.05, 116.9, 3350],
     [tgl(1945, 7, 31), -1.05, 116.9, 3350], [tgl(1945, 9, 20), -0.5, 117.15, 3300], [tgl(1946, 1, 10), -0.5, 117.15, 3300], [tgl(1946, 1, 25), -12.0, 125.0, 3300]] },
   { id: "jp-balikpapan", nama: "Pasukan Pangkalan Khusus 22 dan AD Jepang di Balikpapan", satuan: "Garnisun Balikpapan", pihak: "jepang", jenis: "marinir", eselon: "resimen", akhir: "menyerah", bendera: "jepang-al", titik: [
     [tgl(1945, 6, 20), -1.22, 116.86, 3900], [tgl(1945, 7, 1), -1.22, 116.86, 3900], [tgl(1945, 7, 10), -1.12, 116.88, 2200], [tgl(1945, 7, 21), -1.0, 116.9, 1000],
@@ -477,7 +504,9 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "us-armada7", nama: "Armada Ketujuh AS (Laksamana Madya Kinkaid): gugus pendaratan amfibi", satuan: "Armada Ketujuh AS", pihak: "amerika", jenis: "kapal-angkut", akhir: "keluar", titik: [
     [tgl(1944, 4, 20), -2.4, 141.8, 60], [tgl(1944, 4, 22), -2.45, 140.78, 60], [tgl(1944, 5, 15), -2.45, 140.78, 50], [tgl(1944, 5, 17), -1.85, 139.0, 50],
     [tgl(1944, 5, 27), -1.25, 136.15, 50], [tgl(1944, 6, 30), -1.2, 136.1, 45], [tgl(1944, 7, 2), -0.95, 134.85, 45], [tgl(1944, 7, 30), -0.4, 132.05, 45],
-    [tgl(1944, 8, 25), -0.9, 134.5, 45], [tgl(1944, 9, 15), 2.0, 128.4, 60], [tgl(1944, 10, 12), 5.5, 129.5, 60]] },
+    [tgl(1944, 8, 25), -0.9, 134.5, 45], [tgl(1944, 9, 15), 2.0, 128.4, 60], [tgl(1944, 10, 12), 5.5, 129.5, 60], [tgl(1944, 10, 17), 9.5, 126.5, 700],
+    [tgl(1944, 10, 20), 11.05, 125.2, 700], [tgl(1944, 10, 28), 11.0, 125.3, 500], [tgl(1944, 12, 15), 12.3, 121.3, 120], [tgl(1945, 1, 9), 16.15, 120.3, 850],
+    [tgl(1945, 1, 20), 16.15, 120.3, 400], [tgl(1945, 3, 10), 6.9, 122.1, 80], [tgl(1945, 4, 17), 7.4, 124.1, 80], [tgl(1945, 5, 1), 9.0, 127.5, 60]] },
   { id: "jp-kon", nama: "Operasi Kon: kapal perusak Jepang membawa bala bantuan ke Biak", satuan: "Kapal perusak Jepang", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
     [tgl(1944, 6, 7), -0.85, 131.2, 6], [tgl(1944, 6, 8.9), -0.75, 135.3, 6], [tgl(1944, 6, 10), -0.9, 131.4, 5], [tgl(1944, 6, 15), 3.0, 128.6, 5]] },
   { id: "uk-meridian", nama: "Armada Pasifik Inggris (Operasi Meridian): empat kapal induk", satuan: "Armada Pasifik Inggris", pihak: "inggris", jenis: "kapal-induk", akhir: "keluar", titik: [
@@ -515,14 +544,18 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [bln(1963, 10), 0.92, 104.45, 8], [tgl(1966, 8, 11), 0.92, 104.45, 8], [bln(1966, 10), 0.92, 104.45, 8]] },
 
   // ——— Biak, Mei – Agustus 1944, per resimen ———
-  { id: "us-162", nama: "Resimen Infanteri 162 AS (Divisi 41): jalan pantai Bosnek – Parai – Ibdi", satuan: "Resimen 162 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
+  { id: "us-162", nama: "Resimen Infanteri 162 AS (Divisi 41): Salamaua, Biak, Zamboanga", satuan: "Resimen 162 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
+    [tgl(1943, 6, 30), -7.33, 147.13, 4000], [tgl(1943, 8, 15), -7.1, 147.05, 3800], [tgl(1943, 9, 11), -7.05, 147.05, 3700],
+    [tgl(1943, 10, 1), -17.9, 146.0, 3700], [tgl(1944, 4, 12), -17.9, 146.0, 4000], [tgl(1944, 4, 22), -2.6, 140.75, 4000], [tgl(1944, 5, 20), -2.6, 140.75, 4000],
     [tgl(1944, 5, 26), -1.3, 136.45, 4000], [tgl(1944, 5, 27), -1.15, 136.25, 4000], [tgl(1944, 5, 29), -1.18, 136.16, 3800], [tgl(1944, 6, 1), -1.16, 136.21, 3700],
     [tgl(1944, 6, 10), -1.18, 136.15, 3600], [tgl(1944, 7, 22), -1.17, 136.18, 3300], [tgl(1944, 8, 20), -1.17, 136.15, 3300], [tgl(1945, 1, 25), -1.17, 136.15, 3300],
-    [tgl(1945, 2, 3), 3.0, 132.0, 3300], [tgl(1945, 2, 8), 7.0, 128.0, 3300]] },
-  { id: "us-186", nama: "Resimen Infanteri 186 AS (Divisi 41): jalur dataran tinggi ke Mokmer dan Gua Barat", satuan: "Resimen 186 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
+    [tgl(1945, 3, 8), 6.0, 122.5, 3300], [tgl(1945, 3, 10), 6.9, 122.08, 3300], [tgl(1945, 4, 30), 6.95, 122.1, 3200],
+    [tgl(1945, 6, 15), 6.95, 122.1, 3200]] },
+  { id: "us-186", nama: "Resimen Infanteri 186 AS (Divisi 41): Biak, Palawan, Davao", satuan: "Resimen 186 AS", pihak: "amerika", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
     [tgl(1944, 5, 26), -1.3, 136.4, 4000], [tgl(1944, 5, 27), -1.15, 136.24, 4000], [tgl(1944, 6, 2), -1.15, 136.15, 3900], [tgl(1944, 6, 7), -1.19, 136.11, 3800],
     [tgl(1944, 6, 22), -1.165, 136.075, 3600], [tgl(1944, 6, 28), -1.17, 136.02, 3550], [tgl(1944, 7, 22), -1.17, 136.03, 3500], [tgl(1945, 1, 25), -1.17, 136.05, 3500],
-    [tgl(1945, 2, 3), 3.2, 132.2, 3500], [tgl(1945, 2, 8), 7.2, 128.2, 3500]] },
+    [tgl(1945, 2, 26), 8.0, 118.0, 3500], [tgl(1945, 2, 28), 9.74, 118.73, 3500], [tgl(1945, 4, 23), 9.74, 118.73, 3450],
+    [tgl(1945, 5, 3), 7.07, 125.61, 3400], [tgl(1945, 7, 1), 7.1, 125.5, 3300]] },
   { id: "jp-biak-tank", nama: "Kompi tank Resimen 222 Jepang (tank ringan Tipe 95)", satuan: "Tank Jepang Biak", pihak: "jepang", jenis: "lapis-baja", eselon: "kompi", akhir: "hancur", titik: [
     [tgl(1944, 5, 20), -1.17, 136.1, 9], [tgl(1944, 5, 27), -1.17, 136.1, 9], [tgl(1944, 5, 29), -1.18, 136.16, 2]] },
   { id: "jp-ibdi", nama: "Kantong pertahanan Jepang di Ibdi", satuan: "Kantong Ibdi", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "hancur", titik: [
@@ -630,6 +663,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1948, 12, 19), -6.99, 110.42], [tgl(1948, 12, 20), -7.33, 110.5], [tgl(1948, 12, 20.6), -7.53, 110.6], [tgl(1948, 12, 21), -7.57, 110.82], [tgl(1949, 8, 7), -7.57, 110.82], [tgl(1949, 8, 11), -7.57, 110.82], [tgl(1949, 12, 12), -7.57, 110.82], [tgl(1949, 12, 15), -6.99, 110.42],
     [bln(1950, 2), -6.99, 110.42], [tgl(1950, 2, 15), -5.0, 108.0], [tgl(1950, 3, 1), -3.0, 95.0]] },
   ...PASUKAN_UDARA,
+  ...PASUKAN_PASIFIK,
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -802,4 +836,5 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   { id: "b-solo49", waktu: tgl(1949, 8, 7), lat: -7.57, lng: 110.82, nama: "Serangan Umum Empat Hari di Surakarta", lama: 4 / 372 },
   { id: "b-solo-gencatan", waktu: tgl(1949, 8, 11), lat: -7.57, lng: 110.82, nama: "Gencatan senjata berlaku di Surakarta" },
   ...BENTROK_UDARA,
+  ...BENTROK_PASIFIK,
 ];

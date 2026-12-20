@@ -92,7 +92,7 @@ export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen
 /** Bendera yang dikibarkan satuan (bendera militer atau negara pada masanya). */
 export type BenderaSatuan =
   | "jepang-ad" | "jepang-al" | "belanda" | "indonesia" | "inggris" | "india" | "amerika-48" | "amerika-50"
-  | "australia" | "selandia-baru" | "malaysia" | "pbb" | "portugal" | "rms" | "nii" | "fretilin" | "tanpa";
+  | "australia" | "selandia-baru" | "malaysia" | "pbb" | "portugal" | "rms" | "nii" | "fretilin" | "filipina" | "jerman" | "tanpa";
 /** Cara satuan meninggalkan peta: keluar dari wilayah peta, menyerah, hancur, pemimpinnya ditangkap, melebur ke satuan lain, atau mundur untuk bergerilya. */
 export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "ditangkap" | "bergabung" | "gerilya";
 
@@ -101,7 +101,9 @@ export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "austr
   // era-era lama (sebelum 1900): kerajaan dan kekuatan pada masanya
   | "jawa" | "champa" | "sriwijaya" | "chola" | "yuan" | "majapahit" | "kediri" | "sunda" | "portugis" | "melaka" | "demak"
   | "singhasari" | "voc" | "mataram" | "gowa" | "bone" | "johor" | "trunajaya" | "diponegoro" | "aceh" | "lombok" | "padri"
-  | "brunei" | "spanyol" | "siam" | "kedah" | "patani" | "naning" | "perak" | "iban" | "pahang" | "eic" | "sarawak" | "kompeni-bu" | "matsalleh";
+  | "brunei" | "spanyol" | "siam" | "kedah" | "patani" | "naning" | "perak" | "iban" | "pahang" | "eic" | "sarawak" | "kompeni-bu" | "matsalleh"
+  // Filipina dan Nugini timur, 1900–1954
+  | "revfil" | "filipina" | "moro" | "huk" | "jerman";
 
 /** Pasukan yang bergerak di peta; tiap titik: [waktu, lat, lng, jumlah?]. Jumlah adalah perkiraan. */
 export interface Pasukan {

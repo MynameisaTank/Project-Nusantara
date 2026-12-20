@@ -1,4 +1,5 @@
 import type { Pertempuran } from "./profilSatuan";
+import { PERTEMPURAN_PASIFIK } from "./profilPasifik";
 
 /**
  * Pertempuran era kemerdekaan: bentrok-bentrok di peta dikelompokkan per pertempuran/kampanye.
@@ -488,4 +489,5 @@ export const PERTEMPURAN_MERDEKA: Pertempuran[] = [
       { nama: "Indonesia", pihak: "indonesia", satuan: [], korban: {} },
       { nama: "Malaysia", pihak: "malaysia", satuan: [], korban: {} },
     ] },
+  ...PERTEMPURAN_PASIFIK,
 ];

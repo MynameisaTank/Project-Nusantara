@@ -333,7 +333,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       zoomControl: false,
       minZoom: 4,
       maxZoom: 14,
-      maxBounds: L.latLngBounds([[-18, 88], [14, 150]]),
+      maxBounds: L.latLngBounds([[-18, 88], [22, 158]]),
       maxBoundsViscosity: 0.72,
       scrollWheelZoom: true,
       preferCanvas: true,

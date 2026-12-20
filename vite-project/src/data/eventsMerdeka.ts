@@ -11,6 +11,10 @@ import { EVENTS_MERDEKA_G } from "./eventsMerdekaG";
 import { EVENTS_MERDEKA_H } from "./eventsMerdekaH";
 import { EVENTS_MERDEKA_I } from "./eventsMerdekaI";
 import { EVENTS_MELAYU_MERDEKA } from "./eventsMelayuD";
+import { EVENTS_PASIFIK_A } from "./eventsPasifikA";
+import { EVENTS_PASIFIK_B } from "./eventsPasifikB";
+import { EVENTS_PASIFIK_C } from "./eventsPasifikC";
+import { EVENTS_PASIFIK_D } from "./eventsPasifikD";
 
 export const ERA_MERDEKA: Era = {
   id: "era-merdeka",
@@ -21,11 +25,16 @@ export const ERA_MERDEKA: Era = {
   satuan: "bulan",
   // Kalender maju per hari selama pertempuran besar; di luar itu per bulan.
   harian: [
+    [bln(1901, 3), bln(1901, 4)], // penangkapan Aguinaldo di Palanan
+    [bln(1901, 9), bln(1901, 10)], // serangan Balangiga
+    [bln(1906, 3), bln(1906, 4)], // Bud Dajo
+    [bln(1913, 6), bln(1913, 7)], // Bud Bagsak
+    [bln(1914, 9), bln(1914, 10)], // Bita Paka: Australia merebut Nugini Jerman
     [bln(1933, 2), bln(1933, 3)], // pemberontakan kapal De Zeven Provinciën
-    [bln(1941, 12), bln(1942, 5)], // serbuan Jepang: Kota Bharu sampai Sumatra Utara dan pesisir Papua
-    [bln(1944, 4), bln(1944, 10)], // Hollandia, Biak, Noemfoor, Sansapor, Morotai
-    [bln(1945, 5), bln(1946, 1)], // Tarakan, Balikpapan, proklamasi, Semarang, Surabaya, Ambarawa
-    [bln(1945, 1), bln(1945, 2)], // Operasi Meridian: serangan kapal induk ke Palembang
+    [bln(1941, 12), bln(1942, 6)], // serbuan Jepang: Malaya, Filipina, Hindia Belanda, Rabaul, Corregidor, Laut Karang
+    [bln(1942, 7), bln(1943, 2)], // Jalur Kokoda, Teluk Milne, Buna-Gona, Wau
+    [bln(1943, 3), bln(1943, 5)], // Laut Bismarck dan Yamamoto
+    [bln(1943, 9), bln(1946, 1)], // Lae sampai Hollandia, Biak, Morotai, Leyte, Luzon, Tarakan, Balikpapan, proklamasi, Surabaya, Ambarawa
     [bln(1946, 3), bln(1946, 5)], // Bandung Lautan Api, Pertempuran Laut Selat Bali
     [bln(1946, 7), bln(1946, 8)], // ledakan gudang mesiu Dayeuhkolot
     [bln(1946, 11), bln(1946, 12)], // Puputan Margarana
@@ -35,8 +44,7 @@ export const ERA_MERDEKA: Era = {
     [bln(1948, 12), bln(1949, 4)], // Agresi Militer II dan Serangan Umum 1 Maret
     [bln(1949, 8), bln(1949, 9)], // Serangan Umum Empat Hari di Surakarta
     [bln(1950, 1), bln(1950, 5)], // APRA, Andi Azis, proklamasi RMS
-    [bln(1950, 7), bln(1950, 8)], // Operasi Senopati: pendaratan di Buru
-    [bln(1950, 9), bln(1950, 12)], // Operasi Senopati ke Ambon
+    [bln(1950, 7), bln(1950, 12)], // Operasi Senopati ke Buru dan Ambon; serangan Huk di Luzon Tengah
     [bln(1958, 2), bln(1958, 8)], // PRRI dan Permesta: Operasi Tegas, 17 Agustus, Sapta Marga, Merdeka
     [bln(1962, 1), bln(1962, 9)], // Trikora: Laut Aru, penerjunan, Operasi Jayawijaya
     [bln(1962, 12), bln(1963, 1)], // pemberontakan Brunei
@@ -49,4 +57,5 @@ export const EVENTS_MERDEKA: SejarahEvent[] = [
   ...EVENTS_MERDEKA_A, ...EVENTS_MERDEKA_B, ...EVENTS_MERDEKA_C,
   ...EVENTS_MERDEKA_D, ...EVENTS_MERDEKA_E, ...EVENTS_MERDEKA_F, ...EVENTS_MERDEKA_G, ...EVENTS_MERDEKA_H, ...EVENTS_MERDEKA_I,
   ...EVENTS_MELAYU_MERDEKA,
+  ...EVENTS_PASIFIK_A, ...EVENTS_PASIFIK_B, ...EVENTS_PASIFIK_C, ...EVENTS_PASIFIK_D,
 ].sort((a, b) => a.mulai - b.mulai);

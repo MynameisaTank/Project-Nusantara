@@ -1,5 +1,6 @@
 import type { PihakPasukan } from "../types";
 import { TOKOH_LAMA } from "./tokohLama";
+import { TOKOH_PASIFIK } from "./tokohPasifik";
 
 /** Komandan dan pemimpin militer era kemerdekaan. `wiki` = "bahasa:Judul artikel" untuk mencari foto berlisensi bebas. */
 export interface TokohMiliter {
@@ -307,4 +308,5 @@ export const TOKOH_MILITER: Record<string, TokohMiliter> = {
   "nicolau-lobato": { nama: "Nicolau Lobato", pangkat: "Perdana Menteri Fretilin, kemudian Presiden dan panglima perlawanan", pihak: "pemberontak", hidup: "1946–1978", wiki: "en:Nicolau dos Reis Lobato",
     tentang: "Pemimpin Fretilin yang tetap di Timor ketika Indonesia menyerbu dan memimpin perlawanan dari pegunungan. Ia gugur dalam pertempuran dengan pasukan Indonesia di pegunungan selatan Dili pada 31 Desember 1978; Timor-Leste kini memperingati tanggal itu sebagai Hari Pahlawan Nasional." },
   ...TOKOH_LAMA,
+  ...TOKOH_PASIFIK,
 };
