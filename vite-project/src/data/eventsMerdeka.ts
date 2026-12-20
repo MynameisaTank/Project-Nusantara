@@ -1,6 +1,6 @@
 /* Era khusus "Jalan Menuju Kemerdekaan" (1900–1966): kalender maju per bulan, per hari saat pertempuran besar. */
 import type { Era, SejarahEvent } from "../types";
-import { bln } from "../lib/waktu";
+import { bln, tgl } from "../lib/waktu";
 import { EVENTS_MERDEKA_A } from "./eventsMerdekaA";
 import { EVENTS_MERDEKA_B } from "./eventsMerdekaB";
 import { EVENTS_MERDEKA_C } from "./eventsMerdekaC";
@@ -15,6 +15,7 @@ import { EVENTS_PASIFIK_A } from "./eventsPasifikA";
 import { EVENTS_PASIFIK_B } from "./eventsPasifikB";
 import { EVENTS_PASIFIK_C } from "./eventsPasifikC";
 import { EVENTS_PASIFIK_D } from "./eventsPasifikD";
+import { EVENTS_TP_MERDEKA } from "./eventsTimorPapuaB";
 
 export const ERA_MERDEKA: Era = {
   id: "era-merdeka",
@@ -51,6 +52,8 @@ export const ERA_MERDEKA: Era = {
     [bln(1964, 8), bln(1964, 10)], // pendaratan di Pontian dan Labis
     [bln(1965, 3), bln(1965, 7)], // Plaman Mapu dan operasi Claret
   ],
+  // Serbuan Jepang ke Nusantara (Kota Bharu sampai Kalijati dan Sumatra utara) diputar 2,5 kali lebih pelan.
+  lambat: [[tgl(1941, 12, 8), bln(1942, 4), 2.5]],
 };
 
 export const EVENTS_MERDEKA: SejarahEvent[] = [
@@ -58,4 +61,5 @@ export const EVENTS_MERDEKA: SejarahEvent[] = [
   ...EVENTS_MERDEKA_D, ...EVENTS_MERDEKA_E, ...EVENTS_MERDEKA_F, ...EVENTS_MERDEKA_G, ...EVENTS_MERDEKA_H, ...EVENTS_MERDEKA_I,
   ...EVENTS_MELAYU_MERDEKA,
   ...EVENTS_PASIFIK_A, ...EVENTS_PASIFIK_B, ...EVENTS_PASIFIK_C, ...EVENTS_PASIFIK_D,
+  ...EVENTS_TP_MERDEKA,
 ].sort((a, b) => a.mulai - b.mulai);

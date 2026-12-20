@@ -462,14 +462,18 @@ const ZONA: Zona[] = [
   },
   {
     id: "ntt", daerah: "Nusa Tenggara Timur", bentuk: geo("ntt"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 3, 1], "jepang"), L([1945, 9], "sekutu"), L([1946, 3], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Timor)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang"), L([1945, 9], "sekutu"), L([1946, 3], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Timor)" }), RIS],
   },
   {
     id: "timor", daerah: "Timor Portugis", bentuk: geo("timor"),
     langkah: [
       L([1900, 1], "portugis", { label: [-8.8, 125.9] }),
-      L([1942, 3, 1], "jepang", { catatan: "Jepang mendarat di Dili pada Februari 1942. Pasukan komando Australia bergerilya di pegunungan Timor sampai awal 1943." }),
+      L([1911, 12], "portugis", { label: [-8.8, 125.9], kabar: "Perang Manufahi: Dom Boaventura memimpin perlawanan terhadap pajak Portugal", catatan: "Pemberontakan dari Manufahi meluas ke kerajaan-kerajaan di selatan dan tengah sampai benteng terakhir di pegunungan jatuh pada Agustus 1912." }),
+      L([1912, 9], "portugis", { label: [-8.8, 125.9] }),
+      L([1914, 6], "portugis", { label: [-8.8, 125.9], kabar: "Arbitrase Den Haag menetapkan perbatasan Timor; Maucatar menjadi milik Belanda" }),
+      L([1942, 2, 20], "jepang", { catatan: "Jepang mendarat di Dili pada 20 Februari 1942. Pasukan komando Australia bergerilya di pegunungan Timor sampai awal 1943." }),
       L([1945, 9], "portugis", { label: [-8.8, 125.9] }),
+      L([1959, 6], "portugis", { label: [-8.8, 125.9], kabar: "Pemberontakan Viqueque ditumpas; para tahanan dibuang ke Afrika" }),
     ],
   },
 
@@ -688,7 +692,7 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "sulut@1942-1-16": [T.manado!, 5], "gorontalo@1942-2-26": [[0.54, 123.06], 4], "sultra@1942-2-5": [T.kendari!, 12],
   "sulsel@1942-2-20": [T.makassar!, 11], "sulbar@1942-2-28": [[-3.5, 119.0], 16], "sulteng@1942-3-20": [[0.0, 121.5], 38],
   "maluku@1942-2-20": [T.ambon!, 21], "malut@1942-4-15": [[0.79, 127.38], 14],
-  "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-3-1": [T.kupang!, 9], "timor@1942-3-1": [T.dili!, 9], "ntb@1942-5": [[-8.58, 116.1], 62],
+  "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-2-20": [T.kupang!, 9], "timor@1942-2-20": [T.dili!, 9], "ntb@1942-5": [[-8.58, 116.1], 62],
   "sumsel@1942-2-20": [T.palembang!, 6], "babel@1942-2-20": [T.muntok!, 5], "kepri@1942-2-20": [[1.1, 104.0], 10],
   "banten@1942-3-3": [T.merak!, 2], "jakarta@1942-3-5": [[-6.1, 106.4], 2], "jabar@1942-3-8": [T.eretan!, 7],
   "jateng-barat@1942-3-9": [[-7.71, 110.0], 3], "jateng-pesisir@1942-3-6": [T.kragan!, 5], "jateng-tengah@1942-3-7": [T.blora!, 5],

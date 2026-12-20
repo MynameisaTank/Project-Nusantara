@@ -51,7 +51,7 @@ const DATA_KOSONG: DataEra = { era: ERA, events: [], wilayah: TANPA_WILAYAH };
 import { useAutoplay } from "./hooks/useAutoplay";
 import { useProgress } from "./hooks/useProgress";
 import { isActive } from "./lib/events";
-import { aturRentangHarian, bulatkanWaktu, jedaLangkahMs, labelWaktu, majuWaktu } from "./lib/waktu";
+import { aturRentangHarian, bulatkanWaktu, faktorLambat, jedaLangkahMs, labelWaktu, majuWaktu } from "./lib/waktu";
 
 export default function App() {
   const { screen, goTo, cut, curtainPhase, curtainVariant } = useScreenTransition("menu");
@@ -230,7 +230,9 @@ export default function App() {
   // era bulanan: 1 bulan per 0,7 detik pada 1x
   // rentang harian: 1 hari per 0,26 detik, jadi sebulan pertempuran berjalan sekitar 8 detik
   const majuPutar = useCallback((y: number) => majuWaktu(y, bulanan), [bulanan]);
-  useAutoplay(playing, year, era.akhir, setYear, stop, jedaLangkahMs(year, bulanan) / speed, majuPutar);
+  // masa yang diperlambat (mis. serbuan Jepang) tetap normal di 8x supaya ada cara melewatinya dengan cepat
+  const lambat = speed < 8 ? faktorLambat(year, era.lambat) : 1;
+  useAutoplay(playing, year, era.akhir, setYear, stop, (jedaLangkahMs(year, bulanan) * lambat) / speed, majuPutar);
 
   const changeYear = (y: number) => {
     setPlaying(false);

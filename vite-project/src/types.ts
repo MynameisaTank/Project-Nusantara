@@ -13,6 +13,8 @@ export interface Era {
   satuan?: "bulan";
   /** rentang [mulai, akhir) yang kalendernya maju per hari (hanya era bulanan) */
   harian?: [number, number][];
+  /** rentang [mulai, akhir, kali]: autoplay diperlambat sekian kali, kecuali di kecepatan tertinggi */
+  lambat?: [number, number, number][];
 }
 
 export interface Kategori {

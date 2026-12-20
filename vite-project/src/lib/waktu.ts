@@ -116,6 +116,12 @@ export function jedaLangkahMs(t: number, bulanan: boolean): number {
   return diHarian(t) ? 260 : 700;
 }
 
+/** Faktor perlambatan autoplay di waktu t (1 = normal). */
+export function faktorLambat(t: number, lambat: [number, number, number][] | undefined): number {
+  const r = lambat?.find(([a, b]) => t >= a - 1e-9 && t < b - 1e-9);
+  return r ? r[2] : 1;
+}
+
 /** Langkah waktu satu putaran: sebulan atau setahun. */
 export function langkahWaktu(bulanan: boolean): number {
   return bulanan ? 1 / 12 : 1;
