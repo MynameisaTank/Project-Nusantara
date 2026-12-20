@@ -214,6 +214,8 @@ const DI_ACEH = ["Sigli", "Bireuen", "Lhokseumawe", "Takengon", "Calang", "Meula
 const DI_SULSEL = ["Enrekang", "Makale", "Palopo", "Masamba", "Malili", "Sengkang", "Watansoppeng", "Watampone", "Sinjai", "Malino", "Rappang", "Bulukumba"];
 const PRRI_SUMBAR_PEDALAMAN = ["Lubuk Sikaping", "Simpang Empat", "Sijunjung", "Muara Labuh"];
 const RMS_SEL = ["Ambon", "Piru", "Masohi", "Bula", "Namlea", "Banda"];
+/** Kei, Aru, Tanimbar, dan pulau-pulau barat daya baru diduduki Jepang akhir Juli 1942 (pasukanPapua42.ts). */
+const MALUKU_SELATAN = ["Tual", "Dobo", "Saumlaki", "Kisar", "Wetar"];
 /** Timor Portugis: Manufahi dan sekutunya, lalu kerajaan yang ikut bangkit (perkiraan). */
 const MANUFAHI_1911 = ["Same", "Alas", "Ainaro", "Turiscai", "Maubisse"];
 const MANUFAHI_MELUAS = ["Suai", "Laclubar", "Barique"];
@@ -597,7 +599,10 @@ const ZONA: Zona[] = [
   // Maluku dan Papua
   {
     id: "maluku", daerah: "Maluku", bentuk: geo("maluku"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang"), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Selatan)" }), RIS,
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang", { kecuali: MALUKU_SELATAN }),
+      L([1942, 8, 1], "jepang", { sel: MALUKU_SELATAN, kabar: "Jepang menduduki Kepulauan Kei, Aru, dan Tanimbar",
+        catatan: "Pasukan Pangkalan Khusus ke-24 dari Ambon mendarat di Kei, Aru, Tanimbar, dan Babar sekitar 30 Juli 1942; detasemen kecil KNIL hanya melawan sebentar. Tanggal untuk Kisar dan Wetar adalah perkiraan." }),
+      L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Selatan)" }), RIS,
       L([1950, 4, 25], "rms", { sel: RMS_SEL, label: [-3.2, 129.0], kabar: "Republik Maluku Selatan diproklamasikan di Ambon" }),
       L([1950, 7, 15], "ri", { sel: ["Namlea"] }),
       L(NKRI, "ri", { kecuali: RMS_SEL }),
@@ -708,7 +713,7 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "kaltim@1942-1-25": [T.tarakan!, 14], "kalsel@1942-2-10": [T.balikpapan!, 14], "kalteng@1942-3-8": [[-3.3, 114.6], 24], "kalbar@1942-2-15": [T.kuching!, 22],
   "sulut@1942-1-16": [T.manado!, 5], "gorontalo@1942-2-26": [[0.54, 123.06], 4], "sultra@1942-2-5": [T.kendari!, 12],
   "sulsel@1942-2-20": [T.makassar!, 11], "sulbar@1942-2-28": [[-3.5, 119.0], 16], "sulteng@1942-3-20": [[0.0, 121.5], 38],
-  "maluku@1942-2-20": [T.ambon!, 21], "malut@1942-4-20": [[0.79, 127.38], 13],
+  "maluku@1942-2-20": [T.ambon!, 21], "maluku@1942-8-1": [[-6.6, 131.6], 2], "malut@1942-4-20": [[0.79, 127.38], 13],
   "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-2-23": [T.kupang!, 3], "timor@1942-2-22": [T.dili!, 2], "timor@1942-8-31": [T.dili!, 22], "ntb@1942-5": [[-8.58, 116.1], 62],
   "sumsel@1942-2-20": [T.palembang!, 6], "babel@1942-2-20": [T.muntok!, 5], "kepri@1942-2-20": [[1.1, 104.0], 10],
   "banten@1942-3-3": [T.merak!, 2], "jakarta@1942-3-5": [[-6.1, 106.4], 2], "jabar@1942-3-8": [T.eretan!, 7],
@@ -760,6 +765,10 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "png-morobe@1943-9-16": [[-6.73, 147.0], 5], "png-madang@1944-4-24": [[-5.8, 146.2], 110], "png-britania-barat@1944-4-30": [[-5.45, 148.43], 125],
   "png-manus@1944-3-25": [[-2.03, 147.4], 25], "png-sepik-barat@1944-6-15": [[-3.15, 142.35], 54], "png-sepik-timur@1945-5-11": [[-3.2, 143.0], 180],
   "png-bougainville@1943-11-1": [[-6.23, 155.05], 2],
+  // Kepulauan Solomon
+  "slb-tengah@1942-5-3": [[-9.1, 160.15], 2], "slb-guadalcanal@1942-7-6": [[-9.43, 160.06], 4], "slb-guadalcanal@1942-8-8": [[-9.42, 160.05], 1],
+  "slb-barat@1942-7-31": [[-7.05, 155.85], 30], "slb-barat@1942-11-15": [[-8.33, 157.26], 30], "slb-barat@1943-6-30": [[-8.45, 157.3], 9],
+  "slb-choiseul@1942-10-1": [[-7.1, 157.0], 30], "slb-isabel@1942-8-15": [[-7.95, 158.6], 30],
 };
 
 // ——— Papua: sel buatan tangan ———
@@ -1162,6 +1171,17 @@ const PEMERINTAHAN_SEMENTARA = L([1945, 10, 30], "australia", { nama: "Pemerinta
 const TPNG = (label?: Titik) => L([1949, 7, 1], "australia", { nama: "Teritori Papua dan Nugini", p: 0.65, label, kabar: label ? "Undang-Undang Papua dan Nugini menyatukan kedua wilayah di bawah Australia" : undefined, catatan: "Undang-Undang Papua dan Nugini 1949 menyatukan Teritori Papua dan wilayah perwalian PBB Nugini dalam satu pemerintahan yang beribu kota di Port Moresby." });
 const PASCA_PERANG = (label?: Titik) => [PEMERINTAHAN_SEMENTARA, TPNG(label)];
 
+// Kepulauan Solomon: protektorat Inggris, Jepang 1942, Sekutu 1942–1943
+const NAMA_SOLOMON = "Protektorat Kepulauan Solomon (Inggris)";
+const SOLOMON_INGGRIS = (lain: Omit<Langkah, "dari" | "pihak"> = {}) => L([1900, 1], "inggris", { nama: NAMA_SOLOMON, grup: "solomon-inggris", p: 0.55,
+  catatan: "Inggris menjadikan Kepulauan Solomon selatan protektorat pada 1893; Choiseul, Isabel, dan Kepulauan Shortland diserahkan Jerman pada 1899–1900. Ibu kotanya Tulagi.", ...lain });
+const JP_SOLOMON = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "jepang", {
+  catatan: "Dikuasai Armada ke-8 dan Tentara ke-17 Jepang dari Rabaul. Pangkalan di sini dimaksudkan untuk memutus jalur laut Amerika–Australia.", ...lain });
+const SEKUTU_SOLOMON = (dari: Tanggal, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "sekutu", {
+  catatan: "Direbut pasukan Amerika dan Selandia Baru. Pemerintahan protektorat bekerja lagi di belakang garis depan, dan ribuan orang Solomon bekerja sebagai buruh dan pengintai.", ...lain });
+const SOLOMON_PULIH = L([1945, 9, 2], "inggris", { nama: NAMA_SOLOMON, grup: "solomon-inggris", p: 0.55,
+  catatan: "Setelah perang ibu kota dipindah dari Tulagi yang hancur ke Honiara, di dekat bekas Lapangan Henderson." });
+
 const ZONA_PASIFIK: Zona[] = [
   // Luzon
   {
@@ -1350,6 +1370,56 @@ const ZONA_PASIFIK: Zona[] = [
       SEKUTU_NUGINI([1943, 11, 1], { sel: ["Torokina"], kabar: "Divisi Marinir 3 AS mendarat di Tanjung Torokina" }),
       SEKUTU_NUGINI([1945, 9, 8], { kecuali: ["Torokina"], catatan: "Korps II Australia mengambil alih Bougainville dari Amerika pada akhir 1944 dan bertempur sampai perang berakhir. Jepang di Bougainville menyerah pada 8 September 1945." }),
       ...PASCA_PERANG()],
+  },
+  {
+    id: "slb-tengah", daerah: "Tulagi dan Kepulauan Nggela", bentuk: geoP("slb-tengah"),
+    langkah: [SOLOMON_INGGRIS(), JP_SOLOMON([1942, 5, 3], { kabar: "Jepang menduduki Tulagi, ibu kota Protektorat Solomon" }),
+      SEKUTU_SOLOMON([1942, 8, 8], { sel: ["Tulagi", "Savo"], kabar: "Marinir AS merebut Tulagi, Gavutu, dan Tanambogo" }),
+      SEKUTU_SOLOMON([1943, 2, 21], { sel: ["Russell"], catatan: "Pasukan AS mendarat di Kepulauan Russell tanpa perlawanan dua minggu setelah Jepang meninggalkan Guadalkanal." }),
+      SOLOMON_PULIH],
+  },
+  {
+    id: "slb-guadalcanal", daerah: "Guadalkanal", bentuk: geoP("slb-guadalcanal"),
+    langkah: [SOLOMON_INGGRIS({ label: [-9.62, 160.15] }),
+      JP_SOLOMON([1942, 7, 6], { sel: ["Lunga", "Koli", "Kokumbona"], kabar: "Jepang mulai membangun lapangan terbang di Lunga, Guadalkanal" }),
+      SEKUTU_SOLOMON([1942, 8, 8], { sel: ["Lunga"], kabar: "Marinir AS merebut lapangan terbang Lunga dan menamainya Lapangan Henderson" }),
+      JP_SOLOMON([1942, 8, 31], { sel: ["Esperance"], catatan: "Bala bantuan Jepang diturunkan malam hari oleh kapal perusak di pantai barat dan timur Guadalkanal." }),
+      SEKUTU_SOLOMON([1942, 11, 5], { sel: ["Aola"], catatan: "Batalion Raider 2 Marinir (Carlson) mendarat di Teluk Aola pada 4 November 1942 lalu berpatroli sebulan di belakang garis Jepang." }),
+      SEKUTU_SOLOMON([1942, 11, 12], { sel: ["Koli"], catatan: "Pasukan Jepang yang mendarat di Tanjung Koli dihalau pada 3–12 November 1942." }),
+      SEKUTU_SOLOMON([1943, 1, 23], { sel: ["Kokumbona"], kabar: "Pasukan AS merebut Kokumbona, markas Tentara ke-17 Jepang" }),
+      SEKUTU_SOLOMON([1943, 2, 9], { sel: ["Esperance"], kabar: "Guadalkanal dinyatakan aman; Jepang diam-diam mengungsikan sekitar 10.600 prajurit" }),
+      SOLOMON_PULIH],
+  },
+  {
+    id: "slb-barat", daerah: "Georgia Baru dan Solomon barat", bentuk: geoP("slb-barat"),
+    langkah: [SOLOMON_INGGRIS(),
+      JP_SOLOMON([1942, 7, 31], { sel: ["Shortland", "Mono"], catatan: "Kepulauan Shortland menjadi pangkalan kapal perusak dan pesawat amfibi Jepang. Tanggal pendudukan adalah perkiraan." }),
+      JP_SOLOMON([1942, 11, 15], { kecuali: ["Shortland", "Mono"], kabar: "Jepang diam-diam membangun lapangan terbang di Munda, Georgia Baru" }),
+      SEKUTU_SOLOMON([1943, 6, 30], { sel: ["Rendova", "Segi"], kabar: "Pasukan AS mendarat di Rendova dan Georgia Baru" }),
+      SEKUTU_SOLOMON([1943, 8, 5], { sel: ["Munda"], kabar: "Lapangan terbang Munda jatuh ke tangan Amerika" }),
+      SEKUTU_SOLOMON([1943, 10, 7], { sel: ["Vella Lavella", "Kolombangara", "Gizo"], catatan: "Pasukan AS dan Selandia Baru merebut Vella Lavella sejak 15 Agustus 1943. Jepang mengungsikan Kolombangara dan Vella Lavella pada awal Oktober." }),
+      SEKUTU_SOLOMON([1943, 10, 27], { sel: ["Mono"], kabar: "Brigade 8 Selandia Baru merebut Kepulauan Treasury" }),
+      SOLOMON_PULIH],
+  },
+  {
+    id: "slb-choiseul", daerah: "Choiseul", bentuk: geoP("slb-choiseul"),
+    langkah: [SOLOMON_INGGRIS(), JP_SOLOMON([1942, 10, 1], { p: 0.45, catatan: "Jepang menempatkan pos dan tempat singgah tongkang di pesisir Choiseul. Tanggal adalah perkiraan." }),
+      L([1944, 3, 1], "inggris", { nama: NAMA_SOLOMON, grup: "solomon-inggris", p: 0.5, catatan: "Jepang meninggalkan Choiseul pada awal 1944 (perkiraan). Sekutu tidak mendudukinya; serbuan Batalion Payung 2 Marinir pada akhir Oktober 1943 hanya pengalih perhatian." }),
+      SOLOMON_PULIH],
+  },
+  {
+    id: "slb-isabel", daerah: "Santa Isabel", bentuk: geoP("slb-isabel"),
+    langkah: [SOLOMON_INGGRIS(), JP_SOLOMON([1942, 8, 15], { p: 0.45, catatan: "Pangkalan pesawat amfibi Jepang di Teluk Rekata. Tanggal adalah perkiraan." }),
+      L([1944, 1, 1], "inggris", { nama: NAMA_SOLOMON, grup: "solomon-inggris", p: 0.5, catatan: "Jepang meninggalkan Teluk Rekata menjelang akhir 1943 (perkiraan)." }),
+      SOLOMON_PULIH],
+  },
+  {
+    id: "slb-malaita", daerah: "Malaita", bentuk: geoP("slb-malaita"),
+    langkah: [SOLOMON_INGGRIS({ catatan: "Tidak diduduki Jepang. Pejabat protektorat dan pengamat pantai bertahan di sini, dan banyak orang Malaita bekerja di Korps Buruh Solomon. Setelah perang gerakan Maasina Rule tumbuh di pulau ini." })],
+  },
+  {
+    id: "slb-selatan", daerah: "Makira dan Rennell", bentuk: geoP("slb-selatan"),
+    langkah: [SOLOMON_INGGRIS({ catatan: "Tidak diduduki Jepang. Pertempuran Pulau Rennell (29–30 Januari 1943) terjadi di laut di sebelah utaranya." })],
   },
 ];
 

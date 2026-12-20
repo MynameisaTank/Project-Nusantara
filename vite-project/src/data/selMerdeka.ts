@@ -238,4 +238,15 @@ export const BENIH_ZONA: Record<string, Benih[]> = {
   "png-bougainville": b([
     ["Buka", -5.43, 154.67], ["Kieta", -6.22, 155.63], ["Torokina", -6.23, 155.05], ["Buin", -6.75, 155.68], ["Numa Numa", -5.9, 155.17],
   ]),
+
+  // ——— Kepulauan Solomon ———
+  "slb-guadalcanal": b([
+    ["Lunga", -9.43, 160.06], ["Koli", -9.41, 160.22], ["Kokumbona", -9.39, 159.88], ["Esperance", -9.27, 159.72],
+    ["Aola", -9.53, 160.48], ["Marau", -9.8, 160.8], ["Pantai Cuaca", -9.78, 160.1],
+  ]),
+  "slb-tengah": b([["Tulagi", -9.1, 160.15], ["Savo", -9.13, 159.81], ["Russell", -9.07, 159.15]]),
+  "slb-barat": b([
+    ["Munda", -8.33, 157.26], ["Rendova", -8.55, 157.32], ["Segi", -8.6, 157.9], ["Kolombangara", -7.98, 157.08],
+    ["Vella Lavella", -7.75, 156.65], ["Gizo", -8.1, 156.84], ["Shortland", -7.05, 155.85], ["Mono", -7.4, 155.56],
+  ]),
 };

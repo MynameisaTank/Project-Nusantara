@@ -159,7 +159,8 @@ export const PASUKAN_PASIFIK: Pasukan[] = [
     [tgl(1943, 10, 30), -7.2, 156.5, 14000], [tgl(1943, 11, 1), ...TOROKINA, 14000], [tgl(1943, 11, 20), -6.15, 155.1, 13500], [tgl(1943, 12, 28), -6.15, 155.1, 13000],
     [tgl(1944, 1, 10), -7.5, 157.9, 13000]] },
   { id: "us-div37", nama: "Divisi 37 AS (Beightler)", satuan: "Divisi 37 AS", pihak: "amerika", jenis: "infanteri", eselon: "divisi", akhir: "bergabung", titik: [
-    [tgl(1943, 11, 8), -6.6, 156.0, 14000], [tgl(1943, 11, 10), ...TOROKINA, 14000], [tgl(1944, 3, 8), -6.15, 155.08, 14000], [tgl(1944, 3, 25), -6.15, 155.08, 13800],
+    [tgl(1943, 7, 20), -8.4, 157.31, 14000], [tgl(1943, 7, 23), -8.36, 157.3, 14000], [tgl(1943, 8, 5), -8.33, 157.26, 13500], [tgl(1943, 9, 5), -9.42, 160.05, 13500],
+    [tgl(1943, 11, 1), -9.42, 160.05, 14000], [tgl(1943, 11, 8), -6.6, 156.0, 14000], [tgl(1943, 11, 10), ...TOROKINA, 14000], [tgl(1944, 3, 8), -6.15, 155.08, 14000], [tgl(1944, 3, 25), -6.15, 155.08, 13800],
     [tgl(1944, 12, 15), ...TOROKINA, 14000], [tgl(1945, 1, 9), ...LINGAYEN, 14000], [tgl(1945, 1, 23), 15.18, 120.55, 14000], [tgl(1945, 2, 4), 14.62, 120.98, 13800],
     [tgl(1945, 2, 23), 14.59, 120.975, 13000], [tgl(1945, 3, 3), ...MANILA, 12500], [tgl(1945, 4, 26), 16.41, 120.6, 12000], [tgl(1945, 6, 26), 17.6, 121.72, 11500],
     [tgl(1945, 8, 15), 17.6, 121.72, 11500]] },
@@ -192,10 +193,12 @@ export const PASUKAN_PASIFIK: Pasukan[] = [
 
   // ——— Leyte, Oktober – Desember 1944 ———
   { id: "jp-kurita44", nama: "Pasukan Serang Pertama Jepang (Kurita): Yamato, Musashi, dan 37 kapal", satuan: "Pasukan Kurita", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
-    [tgl(1944, 10, 22), 4.95, 114.9, 39], [tgl(1944, 10, 23), 9.5, 117.5, 36], [tgl(1944, 10, 24), 12.8, 122.5, 33], [tgl(1944, 10, 25), 11.8, 126.0, 30],
+    [tgl(1944, 10, 18), -0.15, 104.6, 39], [tgl(1944, 10, 20.5), 4.95, 114.9, 39], [tgl(1944, 10, 22), 4.95, 114.9, 39], [tgl(1944, 10, 23), 9.5, 117.5, 36], [tgl(1944, 10, 24), 12.8, 122.5, 33], [tgl(1944, 10, 25), 11.8, 126.0, 30],
     [tgl(1944, 10, 26), 12.55, 124.25, 26], [tgl(1944, 10, 28), 4.95, 114.9, 26]] },
   { id: "jp-nishimura", nama: "Pasukan Nishimura: kapal tempur Yamashiro dan Fuso", satuan: "Pasukan Nishimura", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "hancur", titik: [
-    [tgl(1944, 10, 22), 4.95, 114.9, 7], [tgl(1944, 10, 24), 9.0, 122.5, 7], [tgl(1944, 10, 25), 10.2, 125.4, 1]] },
+    [tgl(1944, 10, 18), -0.15, 104.6, 7], [tgl(1944, 10, 20.5), 4.95, 114.9, 7], [tgl(1944, 10, 22), 4.95, 114.9, 7], [tgl(1944, 10, 24), 9.0, 122.5, 7], [tgl(1944, 10, 25), 10.2, 125.4, 1]] },
+  { id: "jp-shima", nama: "Pasukan Serang Kedua Jepang (Laksamana Madya Shima): dua kapal penjelajah berat dan kapal perusak", satuan: "Pasukan Shima", pihak: "jepang", jenis: "kapal", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1944, 10, 21), 21.8, 119.8, 7], [tgl(1944, 10, 24), 11.9, 120.2, 7], [tgl(1944, 10, 25.1), 10.1, 125.3, 7], [tgl(1944, 10, 25.3), 9.5, 124.8, 6], [tgl(1944, 10, 28), 11.9, 120.2, 6]] },
   { id: "jp-ozawa44", nama: "Pasukan Utara Jepang (Ozawa): umpan empat kapal induk", satuan: "Pasukan Ozawa", pihak: "jepang", jenis: "kapal-induk", bendera: "jepang-al", akhir: "keluar", titik: [
     [tgl(1944, 10, 22), 21.9, 128.5, 17], [tgl(1944, 10, 24), 20.0, 126.8, 17], [tgl(1944, 10, 25), 19.3, 126.2, 10], [tgl(1944, 10, 27), 21.9, 127.0, 10]] },
   { id: "us-tf38", nama: "Gugus Tugas 38 AS: kapal induk cepat Armada Ketiga (Halsey)", satuan: "Gugus Tugas 38", pihak: "amerika", jenis: "kapal-induk", akhir: "keluar", titik: [

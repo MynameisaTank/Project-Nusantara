@@ -976,4 +976,11 @@ export const RELASI: Relasi[] = [
   { dari: "evt3-079", ke: "tp-k10", label: "Presiden yang baru dilantik berjanji mengusut penembakan Paniai" },
   { dari: "tp-k10", ke: "tp-k11", label: "Kasus-kasus yang tak tuntas menambah ketidakpercayaan yang meledak pada 2019 (tafsiran)" },
   { dari: "tp-k11", ke: "tp-k4", label: "Setelah protes 2019, pemerintah mempercepat revisi otonomi khusus dan pemekaran" },
+  { dari: "ng-08", ke: "sol-01", label: "Setelah serbuan ke Port Moresby lewat laut tertahan, Sekutu menyerang balik di Kepulauan Solomon" },
+  { dari: "sol-01", ke: "sol-02", label: "Perebutan pulau memaksa kedua armada bertempur untuk mengirim pasukan dan perbekalan" },
+  { dari: "sol-03", ke: "sol-01", label: "Peringatan pengawas pantai dan pengintai setempat membantu Marinir mempertahankan Henderson Field" },
+  { dari: "sol-01", ke: "ng-09", label: "Jepang mengalihkan kekuatan ke Guadalkanal dan menghentikan gerak maju di jalur Kokoda" },
+  { dari: "sol-01", ke: "ng-13", label: "Pesawat P-38 yang mencegat Yamamoto terbang dari lapangan terbang di Guadalkanal" },
+  { dari: "sol-01", ke: "sol-04", label: "Dari Guadalkanal, Sekutu bergerak ke barat menuju Munda" },
+  { dari: "sol-04", ke: "ng-15", label: "Lapangan terbang di Munda dan Vella Lavella membuka jalan ke Bougainville" },
 ];

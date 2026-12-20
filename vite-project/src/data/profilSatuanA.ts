@@ -46,7 +46,7 @@ export const PROFIL_SATUAN_A: Record<string, ProfilSatuan> = {
 
   // ——— Kalimantan, Sulawesi, Maluku, Timor ———
   "jp-kawaguchi": { komandan: "kawaguchi", atasan: "yamashita",
-    tentang: "Detasemen yang merebut ladang minyak Miri dan Seria lalu Kuching pada akhir 1941. Bagian detasemen kemudian bergerak ke selatan menuju Pontianak. Setelah Kalimantan, detasemen ini merebut Cebu, Panay, dan Mindanao pada April–Mei 1942, lalu dikirim ke Guadalcanal.",
+    tentang: "Detasemen yang merebut ladang minyak Miri dan Seria lalu Kuching pada akhir 1941. Bagian detasemen kemudian bergerak ke selatan menuju Pontianak. Setelah Kalimantan, detasemen ini merebut Cebu, Panay, dan Mindanao pada April–Mei 1942, lalu dikirim ke Guadalkanal.",
     komposisi: ["Resimen Infanteri 124", "Satuan zeni dan pasukan pendarat AL"] },
   "nl-kalbar": { atasan: "ter-poorten",
     tentang: "Pasukan KNIL kecil yang menjaga lapangan terbang Singkawang II dan Kalimantan Barat. Pasukan ini mundur ke pedalaman lalu menyerah setelah Hindia Belanda menyerah.",

@@ -190,10 +190,62 @@ function makeEventIcon(categoryId: string, color: string, kind: "utama" | "sampi
         <svg class="atlas-pin" viewBox="0 0 38 48" aria-hidden="true"><path class="atlas-pin__badan" d="M19 46C19 46 3 29 3 18a16 16 0 0 1 32 0c0 11-16 28-16 28Z"/>${utama ? `<circle class="atlas-pin__cincin" cx="19" cy="18" r="12"/>` : ""}<path class="atlas-pin__kilap" d="M9 11a12 12 0 0 1 8-5"/></svg>
         <span class="atlas-marker-symbol">${symbol}</span>
       </span>
+      <span class="atlas-pin-tali" style="--marker-color:${color}" aria-hidden="true"></span>
     `,
     iconSize: L.point(w, h),
     iconAnchor: L.point(w / 2, h * 46 / 48)
   });
+}
+
+/** Jarak layar (px) di bawah ini dianggap bertumpuk. */
+const JARAK_TUMPUK = 30;
+
+/**
+ * Pin yang bertumpuk di layar disebar melingkar di sekitar titik pusat kelompoknya.
+ * Lokasi aslinya tetap ditandai titik kecil dan tali ke ujung pin. Dipanggil ulang setiap zoom
+ * dan setiap kali daftar penanda berubah, jadi saat peta diperbesar kelompoknya bubar sendiri.
+ */
+function rapikanPin(map: L.Map, layer: L.LayerGroup) {
+  const daftar: { el: HTMLElement; p: L.Point }[] = [];
+  layer.eachLayer((l) => {
+    const el = l instanceof L.Marker ? l.getElement() : undefined;
+    if (el) daftar.push({ el, p: map.latLngToLayerPoint((l as L.Marker).getLatLng()) });
+  });
+  const induk = daftar.map((_, i) => i);
+  const akar = (i: number): number => (induk[i] === i ? i : (induk[i] = akar(induk[i]!)));
+  for (let i = 0; i < daftar.length; i++) {
+    for (let j = i + 1; j < daftar.length; j++) {
+      if (daftar[i]!.p.distanceTo(daftar[j]!.p) < JARAK_TUMPUK) induk[akar(i)] = akar(j);
+    }
+  }
+  const kelompok = new Map<number, number[]>();
+  daftar.forEach((_, i) => {
+    const k = akar(i);
+    kelompok.set(k, [...(kelompok.get(k) ?? []), i]);
+  });
+  for (const anggota of kelompok.values()) {
+    const n = anggota.length;
+    const pusat = anggota.reduce((a, i) => a.add(daftar[i]!.p), L.point(0, 0)).divideBy(n);
+    // tali busur antar-pin minimal 40 px, sedikit lebih lebar dari pin utama (38 px)
+    const jari = n === 1 ? 0 : Math.max(26, 40 / (2 * Math.sin(Math.PI / n)));
+    // Urutkan menurut sudut dari pusat supaya tiap pin bergeser ke arah yang paling dekat.
+    const urut = [...anggota].sort((a, b) => {
+      const pa = daftar[a]!.p.subtract(pusat), pb = daftar[b]!.p.subtract(pusat);
+      return Math.atan2(pa.y, pa.x) - Math.atan2(pb.y, pb.x);
+    });
+    urut.forEach((i, k) => {
+      const { el, p } = daftar[i]!;
+      const sudut = n === 2 ? Math.PI * k : -Math.PI / 2 + (2 * Math.PI * k) / n;
+      const tujuan = n === 1 ? p : pusat.add(L.point(Math.cos(sudut) * jari, Math.sin(sudut) * jari));
+      const dx = Math.round(tujuan.x - p.x), dy = Math.round(tujuan.y - p.y);
+      const geser = dx !== 0 || dy !== 0;
+      el.classList.toggle("is-geser", geser);
+      el.style.setProperty("--geser-x", `${dx}px`);
+      el.style.setProperty("--geser-y", `${dy}px`);
+      el.style.setProperty("--tali-panjang", `${Math.hypot(dx, dy)}px`);
+      el.style.setProperty("--tali-sudut", `${Math.atan2(dy, dx)}rad`);
+    });
+  }
 }
 
 /**
@@ -338,7 +390,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       zoomControl: false,
       minZoom: 4,
       maxZoom: 14,
-      maxBounds: L.latLngBounds([[-18, 88], [22, 158]]),
+      maxBounds: L.latLngBounds([[-18, 88], [22, 168]]),
       maxBoundsViscosity: 0.72,
       scrollWheelZoom: true,
       preferCanvas: true,
@@ -410,6 +462,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
 
     layerRef.current = layer;
     markersRef.current = markers;
+    map.on("zoomend", () => rapikanPin(map, layer));
 
     const resize = () => map.invalidateSize({ pan: false });
     const timer = window.setTimeout(resize, 150);
@@ -486,6 +539,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
         visual.classList.toggle("is-complete", !!done[event.id]);
         visual.classList.toggle("is-selected", selectedId === event.id);
       }
+      const map = mapRef.current;
+      if (map) rapikanPin(map, layer);
     });
     return () => cancelAnimationFrame(bingkai);
   }, [active, events, year, done, selectedId]);

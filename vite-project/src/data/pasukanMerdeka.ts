@@ -15,6 +15,7 @@ import { BENTROK_UDARA, PASUKAN_UDARA } from "./udaraMerdeka";
 import { BENTROK_PASIFIK, PASUKAN_PASIFIK } from "./pasukanPasifik";
 import { BENTROK_TIMOR, PASUKAN_TIMOR } from "./pasukanTimor";
 import { BENTROK_PAPUA42, PASUKAN_PAPUA42 } from "./pasukanPapua42";
+import { AUSTEN, BENTROK_SOLOMON, BUKIT_EDSON, ESPERANCE, KOKUMBONA, KOLI, MATANIKAU, PASUKAN_SOLOMON, RABAUL, SHORTLAND, TAIVU, TASSAFARONGA, TRUK } from "./pasukanSolomon";
 
 export const PASUKAN_MERDEKA: Pasukan[] = [
   // ——— Perang kolonial awal abad ke-20 ———
@@ -66,7 +67,11 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1942, 1, 27), 0.91, 108.98, 4100], [tgl(1942, 1, 29), 0.03, 109.33, 4000], [tgl(1942, 2, 20), 0.03, 109.33, 4000], [tgl(1942, 3, 15), 1.55, 110.35, 4000],
     [tgl(1942, 3, 28), 4.4, 114.0, 4000], [tgl(1942, 4, 9), 9.8, 123.6, 4000], [tgl(1942, 4, 10), 10.3, 123.9, 4000],
     [tgl(1942, 4, 16), 10.7, 122.56, 3900], [tgl(1942, 4, 29), 7.36, 124.25, 3900], [tgl(1942, 5, 10), 8.0, 124.6, 3800], [tgl(1942, 6, 1), 7.2, 125.5, 3800],
-    [tgl(1942, 6, 20), 7.3, 134.5, 3800]] },
+    [tgl(1942, 6, 20), 7.3, 134.5, 3800],
+    // ke Guadalkanal (diturunkan Ekspres Tokyo di Taivu dan Kamimbo)
+    [tgl(1942, 8, 15), 7.3, 134.5, 3800], [tgl(1942, 8, 22), ...TRUK, 3800], [tgl(1942, 8, 28), ...SHORTLAND, 3800], [tgl(1942, 8, 31), ...TAIVU, 3800],
+    [tgl(1942, 9, 12), ...BUKIT_EDSON, 3500], [tgl(1942, 9, 14), ...BUKIT_EDSON, 2800], [tgl(1942, 9, 25), ...KOKUMBONA, 2500], [tgl(1942, 10, 24), -9.49, 160.07, 2300],
+    [tgl(1942, 10, 26), -9.47, 160.03, 1800], [tgl(1943, 1, 15), -9.36, 159.84, 1000], [tgl(1943, 2, 7), ...ESPERANCE, 800], [tgl(1943, 2, 9), -6.9, 155.75, 800]] },
   { id: "nl-kalbar", nama: "KNIL Kalimantan Barat", satuan: "KNIL Kalbar", pihak: "belanda", jenis: "infanteri", eselon: "batalion", akhir: "menyerah", titik: [
     [tgl(1941, 12, 20), 1.05, 109.6], [tgl(1941, 12, 31), 0.5, 110.5], [tgl(1942, 2, 15), -1.0, 111.5], [tgl(1942, 3, 8), -2.4, 111.6]] },
   { id: "jp-sakaguchi", nama: "Detasemen Sakaguchi (Kelompok Infanteri 56)", satuan: "Det. Sakaguchi", pihak: "jepang", jenis: "infanteri", eselon: "brigade", akhir: "keluar", titik: [
@@ -99,7 +104,10 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "jp-ito", nama: "Detasemen Ito (Resimen 228, Divisi 38)", satuan: "Det. Ito", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
     [tgl(1942, 1, 27), -1.0, 127.9, 5300], [tgl(1942, 1, 30), -3.6, 128.1, 5300], [tgl(1942, 2, 3), -3.7, 128.17, 5100], [tgl(1942, 2, 17), -7.5, 126.0, 5000],
     [tgl(1942, 2, 20), -10.25, 123.72, 5000], [tgl(1942, 2, 23), -10.05, 123.85, 4900], [tgl(1942, 3, 1), -10.17, 123.6, 4900], [tgl(1942, 3, 15), -10.17, 123.6, 4900],
-    [bln(1942, 9), -10.17, 123.6, 4800], [tgl(1942, 10, 3), -3.7, 128.17, 4800], [tgl(1942, 10, 15), -3.0, 150.0, 4800]] },
+    [bln(1942, 9), -10.17, 123.6, 4800], [tgl(1942, 10, 3), -3.7, 128.17, 4800], [tgl(1942, 10, 18), ...RABAUL, 4800],
+    // Resimen 228 di Guadalkanal: Matanikau dan Bukit Austen
+    [tgl(1942, 11, 1), ...SHORTLAND, 4700], [tgl(1942, 11, 7), ...TASSAFARONGA, 4500], [tgl(1942, 11, 25), ...MATANIKAU, 3800], [tgl(1942, 12, 25), ...AUSTEN, 2500],
+    [tgl(1943, 1, 20), -9.4, 159.88, 1500], [tgl(1943, 2, 7), ...ESPERANCE, 1100], [tgl(1943, 2, 9), -6.9, 155.75, 1100]] },
   { id: "jp-dili", nama: "Batalion Resimen 228 ke Dili", satuan: "Resimen 228 (Dili)", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
     [tgl(1942, 2, 17), -7.6, 125.9], [tgl(1942, 2, 20), -8.55, 125.58], [tgl(1942, 3, 1), -8.6, 125.55], [tgl(1942, 3, 31), -8.6, 125.55],
     [bln(1942, 9), -8.55, 125.58], [tgl(1942, 9, 28), -10.17, 123.6]] },
@@ -126,7 +134,9 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   { id: "jp-div38", nama: "Divisi 38 Jepang (Sano) ke Bangka dan Palembang", satuan: "Divisi 38", pihak: "jepang", jenis: "infanteri", eselon: "divisi", akhir: "keluar", titik: [
     [tgl(1942, 2, 12), -0.8, 105.6], [tgl(1942, 2, 15), -2.3, 104.95], [tgl(1942, 2, 16), -2.99, 104.76], [tgl(1942, 3, 4), -1.6, 103.6],
     [tgl(1942, 3, 15), -1.6, 103.6], [tgl(1942, 4, 10), -2.99, 104.76], [tgl(1942, 10, 1), -2.99, 104.76], [tgl(1942, 10, 8), -5.5, 112.0],
-    [tgl(1942, 10, 20), -3.0, 150.0]] },
+    [tgl(1942, 10, 20), ...RABAUL], [tgl(1942, 11, 8), ...SHORTLAND],
+    // sisa konvoi Tanaka yang sampai di Tassafaronga, 15 November 1942
+    [tgl(1942, 11, 15), ...TASSAFARONGA, 2000], [tgl(1943, 1, 20), ...KOKUMBONA, 1500], [tgl(1943, 2, 7), ...ESPERANCE, 1200], [tgl(1943, 2, 9), -6.9, 155.75, 1200]] },
   { id: "jp-div38-lampung", nama: "Kolone Divisi 38 ke Lampung", satuan: "Divisi 38 (Lampung)", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
     [tgl(1942, 2, 20), -2.99, 104.76], [tgl(1942, 2, 26), -4.13, 104.17], [tgl(1942, 3, 3), -4.83, 104.9], [tgl(1942, 3, 10), -5.43, 105.26],
     [tgl(1942, 3, 20), -5.43, 105.26], [tgl(1942, 4, 5), -2.99, 104.76]] },
@@ -144,15 +154,22 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1942, 2, 26), -4.6, 105.9, 25000], [tgl(1942, 2, 28), -5.8, 106.05, 25000], [tgl(1942, 3, 1), -6.0, 106.12, 25000], [tgl(1942, 3, 2), -6.12, 106.15, 25000],
     [tgl(1942, 3, 3), -6.36, 106.25, 24900], [tgl(1942, 3, 4), -6.48, 106.45, 24700], [tgl(1942, 3, 5), -6.6, 106.63, 24500], [tgl(1942, 3, 6), -6.6, 106.8, 24400],
     [tgl(1942, 3, 7), -6.82, 107.14, 24300], [tgl(1942, 3, 8), -6.84, 107.45, 24300], [tgl(1942, 3, 10), -6.91, 107.55, 24300], [tgl(1942, 3, 16), -6.91, 107.55, 24300],
-    [tgl(1942, 4, 15), -6.2, 106.85, 24000], [tgl(1942, 9, 1), -6.1, 106.88, 24000], [tgl(1942, 9, 10), -5.0, 118.0, 24000], [tgl(1942, 9, 22), -3.0, 150.0, 24000]] },
+    [tgl(1942, 4, 15), -6.2, 106.85, 24000], [tgl(1942, 9, 1), -6.1, 106.88, 24000], [tgl(1942, 9, 10), -5.0, 118.0, 24000], [tgl(1942, 9, 22), ...RABAUL, 24000],
+    // ke Guadalkanal: serangan ke Lapangan Henderson 24–26 Oktober 1942, lalu diungsikan Februari 1943
+    [tgl(1942, 10, 1), ...SHORTLAND, 12000], [tgl(1942, 10, 10), ...KOKUMBONA, 10000], [tgl(1942, 10, 20), -9.5, 160.0, 9500], [tgl(1942, 10, 25), -9.48, 160.04, 9000],
+    [tgl(1942, 10, 27), ...AUSTEN, 7000], [tgl(1942, 11, 10), ...KOKUMBONA, 6000], [tgl(1943, 1, 20), -9.35, 159.82, 3500], [tgl(1943, 2, 7), ...ESPERANCE, 2500],
+    [tgl(1943, 2, 9), -6.9, 155.75, 2500]] },
   { id: "jp-div2-batavia", nama: "Kolone Divisi 2 ke Batavia", satuan: "Divisi 2 (Batavia)", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "bergabung", titik: [
     [tgl(1942, 3, 1), -6.02, 106.18], [tgl(1942, 3, 2), -6.12, 106.17], [tgl(1942, 3, 3), -6.2, 106.45], [tgl(1942, 3, 4), -6.18, 106.63],
     [tgl(1942, 3, 5), -6.17, 106.83], [tgl(1942, 3, 12), -6.17, 106.83], [tgl(1942, 4, 15), -6.2, 106.85]] },
   { id: "jp-shoji", nama: "Detasemen Shoji (Resimen 230, Divisi 38)", satuan: "Det. Shoji", pihak: "jepang", jenis: "infanteri", eselon: "resimen", akhir: "keluar", titik: [
     [tgl(1942, 2, 27), -5.3, 108.0, 3000], [tgl(1942, 3, 1), -6.31, 108.04, 3000], [tgl(1942, 3, 1.5), -6.57, 107.76, 3000], [tgl(1942, 3, 2), -6.53, 107.66, 3000],
     [tgl(1942, 3, 3), -6.56, 107.72, 2950], [tgl(1942, 3, 5), -6.65, 107.68, 2900], [tgl(1942, 3, 7), -6.81, 107.62, 2850], [tgl(1942, 3, 9), -6.9, 107.61, 2850],
-    [tgl(1942, 3, 16), -6.9, 107.61, 2850], [tgl(1942, 9, 25), -6.9, 107.61, 2800], [tgl(1942, 10, 1), -6.1, 106.88, 2800], [tgl(1942, 10, 10), -4.5, 120.0, 2800],
-    [tgl(1942, 10, 20), -3.0, 150.0, 2800]] },
+    [tgl(1942, 3, 16), -6.9, 107.61, 2850], [tgl(1942, 9, 25), -6.9, 107.61, 2800], [tgl(1942, 10, 1), -6.1, 106.88, 2800], [tgl(1942, 10, 6), -5.0, 120.0, 2800],
+    // ke Guadalkanal: sayap kanan serangan Oktober, Tanjung Koli, dikejar Raider 2, lalu Bukit Austen
+    [tgl(1942, 10, 12), ...SHORTLAND, 2800], [tgl(1942, 10, 15), ...TASSAFARONGA, 2700], [tgl(1942, 10, 25), -9.48, 160.08, 2500], [tgl(1942, 11, 3), ...KOLI, 2000],
+    [tgl(1942, 11, 20), -9.5, 160.15, 1300], [tgl(1942, 12, 10), ...AUSTEN, 700], [tgl(1943, 1, 25), ...KOKUMBONA, 500], [tgl(1943, 2, 7), ...ESPERANCE, 400],
+    [tgl(1943, 2, 9), -6.9, 155.75, 400]] },
   { id: "jp-div48", nama: "Divisi 48 Jepang (Tsuchihashi)", satuan: "Divisi 48", pihak: "jepang", jenis: "infanteri", eselon: "divisi", akhir: "menyerah", titik: [
     [tgl(1941, 12, 21), 16.6, 120.1, 20000], [tgl(1941, 12, 22), 16.1, 120.33, 20000], [tgl(1941, 12, 28), 15.5, 120.6, 19800],
     [tgl(1942, 1, 2), 14.65, 121.0, 19500], [tgl(1942, 1, 25), 14.6, 120.98, 19500], [tgl(1942, 2, 1), 12.0, 121.5, 19500], [tgl(1942, 2, 8), 6.05, 121.0, 19500],
@@ -668,6 +685,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   ...PASUKAN_PASIFIK,
   ...PASUKAN_TIMOR,
   ...PASUKAN_PAPUA42,
+  ...PASUKAN_SOLOMON,
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -843,4 +861,5 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   ...BENTROK_PASIFIK,
   ...BENTROK_TIMOR,
   ...BENTROK_PAPUA42,
+  ...BENTROK_SOLOMON,
 ];

@@ -19,6 +19,10 @@ const HOLLANDIA = [-2.53, 140.7] as const;
 const TERNATE = [0.79, 127.38] as const;
 const JAILOLO = [1.08, 127.47] as const;
 const KAIMANA = [-3.66, 133.77] as const;
+const TUAL = [-5.63, 132.75] as const;
+const DOBO = [-5.76, 134.22] as const;
+const SAUMLAKI = [-7.98, 131.3] as const;
+const BABAR = [-7.9, 129.75] as const;
 
 export const PASUKAN_PAPUA42: Pasukan[] = [
   { id: "jp-ekspedisi-n", nama: "Armada Ekspedisi N Angkatan Laut Jepang ke pesisir Papua", satuan: "Ekspedisi N", pihak: "jepang", jenis: "kapal-angkut", bendera: "jepang-al", akhir: "keluar", titik: [
@@ -46,17 +50,24 @@ export const PASUKAN_PAPUA42: Pasukan[] = [
     [tgl(1942, 4, 18), ...SARMI], [bln(1942, 12), ...SARMI]] },
   { id: "jp-n-hollandia", nama: "Garnisun Angkatan Laut Jepang di Hollandia", satuan: "Garnisun Hollandia", pihak: "jepang", jenis: "marinir", eselon: "kompi", bendera: "jepang-al", akhir: "bergabung", titik: [
     [tgl(1942, 4, 19), ...HOLLANDIA], [bln(1942, 12), ...HOLLANDIA]] },
+  // ——— Kei, Aru, Tanimbar, akhir Juli 1942 ———
+  { id: "jp-t-keiaru", nama: "Pasukan pendarat Pangkalan Khusus 24 ke Kei dan Aru", satuan: "Pendarat Kei-Aru", pihak: "jepang", jenis: "marinir", eselon: "kompi", bendera: "jepang-al", akhir: "bergabung", titik: [
+    [tgl(1942, 7, 26), ...AMBON], [tgl(1942, 7, 28), -4.6, 131.0], [tgl(1942, 7, 30), ...TUAL], [tgl(1942, 7, 31), ...DOBO], [bln(1942, 12), ...DOBO]] },
+  { id: "jp-t-tanimbar", nama: "Kapal perusak dan kapal angkut Jepang ke Tanimbar dan Babar", satuan: "Pendarat Tanimbar", pihak: "jepang", jenis: "kapal-angkut", bendera: "jepang-al", akhir: "keluar", titik: [
+    [tgl(1942, 7, 26), ...AMBON], [tgl(1942, 7, 28), -5.9, 130.0], [tgl(1942, 7, 30), ...SAUMLAKI], [tgl(1942, 7, 31.5), ...BABAR], [tgl(1942, 8, 4), ...AMBON]] },
 ];
 
 export const BENTROK_PAPUA42: Bentrok[] = [
   { id: "b-fakfak42", waktu: tgl(1942, 4, 1), lat: FAKFAK[0], lng: FAKFAK[1], nama: "Pendaratan Jepang di Fakfak", ket: "Garnisun kecil KNIL menyerah tanpa perlawanan." },
   { id: "b-ternate42", waktu: tgl(1942, 4, 7), lat: TERNATE[0], lng: TERNATE[1], nama: "Pendaratan Jepang di Ternate", ket: "Pos Belanda ditembaki dari laut, lalu menyerah. Esoknya Jailolo diduduki tanpa perlawanan." },
   { id: "b-manokwari42", waktu: tgl(1942, 4, 12), lat: MANOKWARI[0], lng: MANOKWARI[1], nama: "Pendaratan Jepang di Manokwari", ket: "Kota pusat pemerintahan Belanda di Papua diduduki dengan cepat." },
+  { id: "b-kei42", waktu: tgl(1942, 7, 30), lat: TUAL[0], lng: TUAL[1], nama: "Pendaratan Jepang di Kepulauan Kei", ket: "Detasemen kecil KNIL melawan sebentar; Aru diduduki tanpa perlawanan sehari kemudian." },
+  { id: "b-saumlaki42", waktu: tgl(1942, 7, 30), lat: SAUMLAKI[0], lng: SAUMLAKI[1], nama: "Pendaratan Jepang di Saumlaki", ket: "Kapal yang membawa pasukan Australia ke Saumlaki ditembaki dan mundur, tak tahu kota sudah jatuh." },
   { id: "b-hollandia42", waktu: tgl(1942, 4, 19), lat: HOLLANDIA[0], lng: HOLLANDIA[1], nama: "Pendaratan Jepang di Hollandia" },
 ];
 
 export const PROFIL_PAPUA42: Record<string, ProfilSatuan> = {
-  "jp-ekspedisi-n": { atasan: "Pasukan Pangkalan Khusus ke-24 (Ambon)",
+  "jp-ekspedisi-n": {
     tentang: "Gugus kapal Angkatan Laut Jepang yang berangkat dari Ambon pada malam 29/30 Maret 1942. Dalam tiga minggu gugus ini menyusuri pesisir Papua, menurunkan pasukan pendarat di kota-kota pos Belanda, lalu berkumpul di Manokwari pada 21 April dan kembali ke Ambon.",
     komposisi: ["Kapal angkut dan kapal pengawal", "Pasukan pendarat Angkatan Laut (Kapten Shibuya)"],
     catatan: "Laporan Jepang tidak mencatat korban di pihaknya. Rute laut di peta adalah perkiraan, dan tanggal Hollandia berbeda antar-sumber (13, 19, atau 20 April 1942)." },
@@ -68,6 +79,14 @@ export const PROFIL_PAPUA42: Record<string, ProfilSatuan> = {
     tentang: "Pasukan yang ditinggalkan di Fakfak, kota pertama di Papua yang diduduki. Garnisun kecil KNIL di sana menyerah tanpa pertempuran.",
     komposisi: ["Pasukan pendarat Angkatan Laut"],
     catatan: "Gerak ke Kaimana adalah perkiraan; sumber hanya menyebut pesisir selatan diduduki pada pertengahan April." },
+  "jp-t-keiaru": {
+    tentang: "Peleton dan kompi pasukan pendarat Angkatan Laut yang berangkat dari Ambon untuk menduduki Kepulauan Kei dan Aru. Pulau-pulau ini dekat dengan Australia utara, sehingga Jepang ingin mendahului Sekutu yang mulai mengirim detasemen kecil ke sana.",
+    komposisi: ["Pasukan pendarat Angkatan Laut"],
+    catatan: "Tanggal pendaratan di Aru berbeda antar-sumber (27 atau 30–31 Juli 1942)." },
+  "jp-t-tanimbar": {
+    tentang: "Dua kapal perusak dan sebuah kapal angkut kecil yang mendaratkan pasukan di Saumlaki, Tanimbar, pada 30 Juli 1942, lalu di Babar. Rombongan Australia yang datang ke dermaga Saumlaki tanpa tahu kota sudah jatuh terpaksa mundur.",
+    komposisi: ["Kapal perusak", "Kapal angkut", "Pasukan pendarat Angkatan Laut"],
+    catatan: "Komposisi kapal hanya dicatat sebagian; rute laut adalah perkiraan." },
   "jp-n-babo": { tentang: "Pos yang menjaga lapangan terbang dan instalasi minyak Belanda di Babo, Teluk Bintuni.", komposisi: ["Pasukan pendarat Angkatan Laut"] },
   "jp-n-sorong": { tentang: "Garnisun di Sorong, pusat ladang minyak Belanda di Kepala Burung, diduduki 4 April 1942.", komposisi: ["Pasukan pendarat Angkatan Laut"] },
   "jp-n-manokwari": { tentang: "Pasukan pendarat yang menduduki Manokwari pada 12 April 1942. Manokwari kemudian menjadi markas Jepang di Papua bagian barat.", komposisi: ["Pasukan pendarat Angkatan Laut"] },

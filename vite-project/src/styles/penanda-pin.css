@@ -120,3 +120,44 @@ html.ui-dark .leaflet-marker-icon.atlas-marker-shell .atlas-marker.is-selected {
   from { transform: scale(0.6); opacity: 0.7; }
   to { transform: scale(1.8); opacity: 0; }
 }
+
+/* Pin bertumpuk disebar (rapikanPin di MapView); tali dan titik menunjuk lokasi aslinya. */
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker {
+  translate: var(--geser-x, 0) var(--geser-y, 0);
+  transition: translate 0.2s ease, transform 160ms ease;
+}
+
+.atlas-pin-tali {
+  position: absolute;
+  left: 50%;
+  top: 95.8%;
+  width: var(--tali-panjang, 0);
+  height: 1.5px;
+  background: color-mix(in srgb, var(--marker-color, #647b68) 75%, #000);
+  transform-origin: 0 50%;
+  transform: rotate(var(--tali-sudut, 0rad));
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.atlas-pin-tali::before {
+  content: "";
+  position: absolute;
+  left: -3.5px;
+  top: -2.75px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--marker-color, #647b68);
+  box-sizing: border-box;
+}
+
+.atlas-marker-shell.is-geser .atlas-pin-tali {
+  opacity: 0.9;
+}
+
+:root.grafis-ringan .leaflet-marker-icon.atlas-marker-shell .atlas-marker {
+  transition: none;
+}
