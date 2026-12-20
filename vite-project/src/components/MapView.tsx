@@ -16,6 +16,7 @@ import { perjalananDekat } from "../lib/perjalanan";
 import { layarKecil } from "../lib/layar";
 import { ATRIBUSI_AWAN, muatUbinAwan, putihkanAwan, UKURAN_UBIN } from "../lib/awanOwm";
 import "../styles/jenis-event.css";
+import "../styles/penanda-pin.css";
 import "../styles/perjalanan.css";
 import "../styles/wilayah.css";
 
@@ -179,15 +180,19 @@ const EVENT_SYMBOLS: Record<string, string> = {
 function makeEventIcon(categoryId: string, color: string, kind: "utama" | "sampingan") {
   const symbol = EVENT_SYMBOLS[categoryId] ?? EVENT_SYMBOLS.politik;
 
+  const utama = kind === "utama";
+  // Pin peta lama berwarna lilin; ujung pin (bukan tengahnya) menunjuk lokasi.
+  const [w, h] = utama ? [38, 48] : [27, 34];
   return L.divIcon({
     className: "atlas-marker-shell",
     html: `
       <span class="atlas-marker atlas-marker--${categoryId} atlas-marker--${kind}" style="--marker-color:${color}" role="img">
+        <svg class="atlas-pin" viewBox="0 0 38 48" aria-hidden="true"><path class="atlas-pin__badan" d="M19 46C19 46 3 29 3 18a16 16 0 0 1 32 0c0 11-16 28-16 28Z"/>${utama ? `<circle class="atlas-pin__cincin" cx="19" cy="18" r="12"/>` : ""}<path class="atlas-pin__kilap" d="M9 11a12 12 0 0 1 8-5"/></svg>
         <span class="atlas-marker-symbol">${symbol}</span>
       </span>
     `,
-    iconSize: L.point(36, 36),
-    iconAnchor: L.point(18, 18)
+    iconSize: L.point(w, h),
+    iconAnchor: L.point(w / 2, h * 46 / 48)
   });
 }
 

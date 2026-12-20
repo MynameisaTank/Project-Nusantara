@@ -6,6 +6,7 @@ import { PROFIL_KINI } from "./profilKini";
 import { PROFIL_LAMA } from "./profilLama";
 import { PROFIL_PASIFIK } from "./profilPasifik";
 import { PROFIL_TIMOR } from "./profilTimor";
+import { PROFIL_PAPUA42 } from "./pasukanPapua42";
 
 export interface ProfilSatuan {
   /** id TOKOH_MILITER, atau nama bebas bila tokohnya belum punya profil */
@@ -52,4 +53,4 @@ export interface Pertempuran {
   event?: string;
 }
 
-export const PROFIL_SATUAN: Record<string, ProfilSatuan> = { ...PROFIL_SATUAN_A, ...PROFIL_SATUAN_B, ...PROFIL_UDARA, ...PROFIL_KINI, ...PROFIL_LAMA, ...PROFIL_PASIFIK, ...PROFIL_TIMOR };
+export const PROFIL_SATUAN: Record<string, ProfilSatuan> = { ...PROFIL_SATUAN_A, ...PROFIL_SATUAN_B, ...PROFIL_UDARA, ...PROFIL_KINI, ...PROFIL_LAMA, ...PROFIL_PASIFIK, ...PROFIL_TIMOR, ...PROFIL_PAPUA42 };

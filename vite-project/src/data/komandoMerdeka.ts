@@ -175,6 +175,8 @@ export const INDUK_SATUAN: Record<string, string> = {
   "au-blackforce": "k-nl-knil42", "us-131": "au-blackforce", "au-sparrow": "k-nl-knil42", "au-kompi22": "au-sparrow",
   "au-kompi24": "au-sparrow", "nl-vanstraten": "k-nl-knil42", "jp-ofensif42": "jp-ito", "jp-kolonehitam": "jp-ofensif42",
   "mf-boaventura": "k-manufahi", "pt-camara": "k-pt-timor", "pt-patria": "k-pt-timor", "pt-mocambique": "pt-camara", "pt-arraiais": "pt-camara",
+  "jp-ekspedisi-n": "k-jp-armada3", "jp-n-ternate": "jp-ekspedisi-n", "jp-n-fakfak": "jp-ekspedisi-n", "jp-n-babo": "jp-ekspedisi-n", "jp-n-sorong": "jp-ekspedisi-n",
+  "jp-n-manokwari": "jp-ekspedisi-n", "jp-n-nabire": "jp-ekspedisi-n", "jp-n-sarmi": "jp-ekspedisi-n", "jp-n-hollandia": "jp-ekspedisi-n",
   "ml-knil": "k-nl-knil42",
   "nl-doorman": "k-abda-laut", "ab-houston-perth": "k-abda-laut", "uk-exeter": "k-abda-laut", "us-desdiv59": "k-abda-laut", "nl-kxvi": "k-abda-laut",
   "us-19bg": "k-abda-udara",

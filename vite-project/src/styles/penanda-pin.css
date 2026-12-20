@@ -1,0 +1,111 @@
+/*
+ * Penanda event: pin peta lama berwarna lilin (warna kategori, simbol krem).
+ * Selektor diberi awalan .leaflet-marker-icon supaya mengalahkan aturan lingkaran lama di style.css dan jenis-event.css, termasuk mode gelap.
+ */
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker,
+html.ui-dark .leaflet-marker-icon.atlas-marker-shell .atlas-marker {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  outline: none;
+  opacity: 1;
+  color: #f6ecd6;
+  transform-origin: 50% 96%;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 28%)) drop-shadow(0 3px 4px rgb(0 0 0 / 30%));
+}
+
+.atlas-pin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.atlas-pin__badan {
+  fill: var(--marker-color, #647b68);
+  stroke: color-mix(in srgb, var(--marker-color, #647b68) 60%, #000);
+  stroke-width: 1.6;
+}
+
+.atlas-pin__cincin {
+  fill: none;
+  stroke: color-mix(in srgb, var(--marker-color, #647b68) 70%, #fff);
+  stroke-width: 1.6;
+}
+
+.atlas-pin__kilap {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.28;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker-symbol,
+html.ui-dark .leaflet-marker-icon.atlas-marker-shell .atlas-marker-symbol {
+  position: absolute;
+  left: 50%;
+  top: 37.5%;
+  width: 50%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker--sampingan .atlas-marker-symbol {
+  width: 48%;
+}
+
+/* Arahkan kursor / dipilih: pin membesar dari ujungnya, cincin dalam memutih */
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker:hover,
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker.is-selected,
+html.ui-dark .leaflet-marker-icon.atlas-marker-shell .atlas-marker:hover,
+html.ui-dark .leaflet-marker-icon.atlas-marker-shell .atlas-marker.is-selected {
+  transform: scale(1.14);
+  box-shadow: none;
+  outline: none;
+}
+
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker.is-selected {
+  transform: scale(1.22);
+}
+
+.atlas-marker.is-selected .atlas-pin__cincin {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+
+.atlas-marker--sampingan.is-selected .atlas-pin__badan {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+
+/* Sudah selesai: centang kecil di bahu pin */
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker.is-complete::after {
+  top: -3px;
+  right: -5px;
+}
+
+/* Event baru: riak di tanah, tepat di ujung pin */
+.leaflet-marker-icon.atlas-marker-shell .atlas-marker.is-new::before {
+  inset: auto;
+  left: 50%;
+  bottom: -3px;
+  width: 22px;
+  height: 8px;
+  margin-left: -11px;
+  border: 1.5px solid var(--marker-color, #647b68);
+  border-radius: 50%;
+  animation-name: atlas-pin-riak;
+}
+
+@keyframes atlas-pin-riak {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(1.8); opacity: 0; }
+}

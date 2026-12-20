@@ -14,6 +14,7 @@ import { bln, tgl } from "../lib/waktu";
 import { BENTROK_UDARA, PASUKAN_UDARA } from "./udaraMerdeka";
 import { BENTROK_PASIFIK, PASUKAN_PASIFIK } from "./pasukanPasifik";
 import { BENTROK_TIMOR, PASUKAN_TIMOR } from "./pasukanTimor";
+import { BENTROK_PAPUA42, PASUKAN_PAPUA42 } from "./pasukanPapua42";
 
 export const PASUKAN_MERDEKA: Pasukan[] = [
   // ——— Perang kolonial awal abad ke-20 ———
@@ -666,6 +667,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
   ...PASUKAN_UDARA,
   ...PASUKAN_PASIFIK,
   ...PASUKAN_TIMOR,
+  ...PASUKAN_PAPUA42,
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -840,4 +842,5 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   ...BENTROK_UDARA,
   ...BENTROK_PASIFIK,
   ...BENTROK_TIMOR,
+  ...BENTROK_PAPUA42,
 ];

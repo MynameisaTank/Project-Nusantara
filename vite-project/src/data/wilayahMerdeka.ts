@@ -607,7 +607,7 @@ const ZONA: Zona[] = [
   },
   {
     id: "malut", daerah: "Maluku Utara", bentuk: geo("malut"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 4, 15], "jepang", { catatan: "Jepang menduduki Ternate dan Halmahera pada April 1942. Tanggal per pulau dalam animasi adalah perkiraan." }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Utara)" }), RIS, L(NKRI, "ri"),
+    langkah: [L([1900, 1], "belanda"), L([1942, 4, 20], "jepang", { catatan: "Detasemen Ekspedisi N mendarat di Ternate pada 7 April 1942 dan di Jailolo sehari kemudian. Tanggal pulau-pulau lain adalah perkiraan." }), L([1945, 10], "sekutu"), L([1946, 7], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Maluku Utara)" }), RIS, L(NKRI, "ri"),
       L([1958, 4, 10], "permesta", { sel: ["Morotai", "Jailolo"], catatan: "Pasukan Permesta merebut lapangan terbang Morotai dan Jailolo pada April 1958 (tanggal perkiraan)." }),
       L([1958, 5, 20], "ri", { sel: ["Morotai", "Jailolo"] })],
   },
@@ -708,7 +708,7 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "kaltim@1942-1-25": [T.tarakan!, 14], "kalsel@1942-2-10": [T.balikpapan!, 14], "kalteng@1942-3-8": [[-3.3, 114.6], 24], "kalbar@1942-2-15": [T.kuching!, 22],
   "sulut@1942-1-16": [T.manado!, 5], "gorontalo@1942-2-26": [[0.54, 123.06], 4], "sultra@1942-2-5": [T.kendari!, 12],
   "sulsel@1942-2-20": [T.makassar!, 11], "sulbar@1942-2-28": [[-3.5, 119.0], 16], "sulteng@1942-3-20": [[0.0, 121.5], 38],
-  "maluku@1942-2-20": [T.ambon!, 21], "malut@1942-4-15": [[0.79, 127.38], 14],
+  "maluku@1942-2-20": [T.ambon!, 21], "malut@1942-4-20": [[0.79, 127.38], 13],
   "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-2-23": [T.kupang!, 3], "timor@1942-2-22": [T.dili!, 2], "timor@1942-8-31": [T.dili!, 22], "ntb@1942-5": [[-8.58, 116.1], 62],
   "sumsel@1942-2-20": [T.palembang!, 6], "babel@1942-2-20": [T.muntok!, 5], "kepri@1942-2-20": [[1.1, 104.0], 10],
   "banten@1942-3-3": [T.merak!, 2], "jakarta@1942-3-5": [[-6.1, 106.4], 2], "jabar@1942-3-8": [T.eretan!, 7],
@@ -777,12 +777,13 @@ const PAPUA_LANJUT = (pedalaman: boolean, nama: string): Langkah[] => [
 ];
 const PESISIR_1900 = L([1900, 1], "belanda", { p: 0.5, catatan: "Kekuasaan Belanda di Papua hanya berupa pos-pos di pesisir; pedalaman belum dijangkau." });
 const pedalaman = (label?: Titik) => [L([1900, 1], "lokal", { ...PEDALAMAN, label })];
-const dudukJepang = (dari: Tanggal, asal: Titik, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "jepang", { sapu: [asal, 5], ...lain });
+/** Tanggal = pendaratan + 2 hari: warna mulai menyebar saat pasukan Ekspedisi N tiba (pasukanPapua42.ts). */
+const dudukJepang = (dari: Tanggal, asal: Titik, lain: Omit<Langkah, "dari" | "pihak"> = {}) => L(dari, "jepang", { sapu: [asal, 2], ...lain });
 
 const PAPUA: (Benih & { langkah: Langkah[] })[] = [
   // Kepala Burung
   { nama: "Raja Ampat", lat: -0.43, lng: 130.82, langkah: [PESISIR_1900, dudukJepang([1942, 4, 10], [-0.43, 130.82]), NICA_PAPUA] },
-  { nama: "Sorong", lat: -0.88, lng: 131.25, langkah: [PESISIR_1900, dudukJepang([1942, 4, 4], [-0.88, 131.25]), NICA_PAPUA] },
+  { nama: "Sorong", lat: -0.88, lng: 131.25, langkah: [PESISIR_1900, dudukJepang([1942, 4, 6], [-0.88, 131.25]), NICA_PAPUA] },
   { nama: "Teminabuan", lat: -1.44, lng: 132.0, langkah: [PESISIR_1900, dudukJepang([1942, 4, 22], [-0.88, 131.25]), NICA_PAPUA] },
   {
     nama: "Sansapor", lat: -0.5, lng: 132.08, langkah: [
@@ -791,30 +792,30 @@ const PAPUA: (Benih & { langkah: Langkah[] })[] = [
       NICA_PAPUA,
     ],
   },
-  { nama: "Manokwari", lat: -0.86, lng: 134.06, langkah: [PESISIR_1900, dudukJepang([1942, 4, 12], [-0.86, 134.06]), NICA_PAPUA] },
-  { nama: "Bintuni", lat: -2.1, lng: 133.5, langkah: [PESISIR_1900, dudukJepang([1942, 4, 5], [-2.1, 133.5]), NICA_PAPUA] },
+  { nama: "Manokwari", lat: -0.86, lng: 134.06, langkah: [PESISIR_1900, dudukJepang([1942, 4, 14], [-0.86, 134.06]), NICA_PAPUA] },
+  { nama: "Bintuni", lat: -2.1, lng: 133.5, langkah: [PESISIR_1900, dudukJepang([1942, 4, 4], [-2.55, 133.43]), NICA_PAPUA] },
   {
     nama: "Fakfak", lat: -2.92, lng: 132.3, langkah: [
       PESISIR_1900,
-      dudukJepang([1942, 4, 1], [-2.92, 132.3], { kabar: "Jepang menduduki pesisir Papua, dimulai dari Fakfak" }),
+      dudukJepang([1942, 4, 3], [-2.92, 132.3], { kabar: "Jepang menduduki pesisir Papua, dimulai dari Fakfak" }),
       NICA_PAPUA,
     ],
   },
-  { nama: "Kaimana", lat: -3.66, lng: 133.77, langkah: [PESISIR_1900, dudukJepang([1942, 4, 15], [-3.66, 133.77]), NICA_PAPUA] },
+  { nama: "Kaimana", lat: -3.66, lng: 133.77, langkah: [PESISIR_1900, dudukJepang([1942, 4, 17], [-3.66, 133.77]), NICA_PAPUA] },
   { nama: "Wasior", lat: -2.7, lng: 134.5, langkah: [PESISIR_1900, dudukJepang([1942, 4, 26], [-0.86, 134.06]), NICA_PAPUA] },
   // Teluk Cenderawasih dan pesisir utara
   {
     nama: "Biak", lat: -1.18, lng: 136.08, langkah: [
-      PESISIR_1900, dudukJepang([1942, 4, 20], [-1.18, 136.08]),
+      PESISIR_1900, dudukJepang([1942, 4, 22], [-1.18, 136.08]),
       L([1944, 7, 22], "sekutu", { sapu: [[-1.17, 136.23], 56], catatan: "Divisi 41 AS mendarat di Bosnik pada 27 Mei 1944. Perlawanan Resimen 222 di gua-gua Mokmer dan Ibdi baru padam pada akhir Juli. Noemfoor direbut 2–6 Juli 1944." }),
       NICA_PAPUA,
     ],
   },
-  { nama: "Serui", lat: -1.88, lng: 136.24, langkah: [PESISIR_1900, dudukJepang([1942, 4, 22], [-1.88, 136.24]), NICA_PAPUA] },
-  { nama: "Nabire", lat: -3.37, lng: 135.5, langkah: [PESISIR_1900, dudukJepang([1942, 4, 28], [-3.37, 135.5]), NICA_PAPUA] },
+  { nama: "Serui", lat: -1.88, lng: 136.24, langkah: [PESISIR_1900, dudukJepang([1942, 4, 19], [-1.88, 136.24]), NICA_PAPUA] },
+  { nama: "Nabire", lat: -3.37, lng: 135.5, langkah: [PESISIR_1900, dudukJepang([1942, 4, 17], [-3.37, 135.5]), NICA_PAPUA] },
   {
     nama: "Sarmi", lat: -1.86, lng: 138.74, langkah: [
-      PESISIR_1900, dudukJepang([1942, 4, 19], [-1.86, 138.74]),
+      PESISIR_1900, dudukJepang([1942, 4, 20], [-1.86, 138.74]),
       L([1944, 6, 25], "sekutu", { p: 0.6, sapu: [[-1.93, 139.0], 38], catatan: "Pasukan AS mendarat di Toem dan Wakde pada 17–18 Mei 1944 dan merebut Lone Tree Hill pada akhir Juni. Divisi 36 Jepang tetap bertahan di pedalaman Sarmi." }),
       NICA_PAPUA,
     ],
@@ -822,7 +823,7 @@ const PAPUA: (Benih & { langkah: Langkah[] })[] = [
   {
     nama: "Hollandia", lat: -2.53, lng: 140.7, langkah: [
       L([1900, 1], "belanda", { p: 0.5, catatan: "Hollandia (kini Jayapura) didirikan Belanda pada 1910 sebagai pos di Teluk Humboldt." }),
-      dudukJepang([1942, 4, 19], [-2.53, 140.7]),
+      dudukJepang([1942, 4, 21], [-2.53, 140.7]),
       L([1944, 4, 26], "sekutu", { sapu: [[-2.55, 140.5], 4], label: [-2.75, 139.9], nama: "Pasukan Sekutu", catatan: "Pasukan Amerika di bawah Jenderal MacArthur mendarat di Teluk Tanahmerah dan Teluk Humboldt pada 22 April 1944, lalu menjadikan Hollandia pangkalan besar." }),
       NICA_PAPUA,
     ],

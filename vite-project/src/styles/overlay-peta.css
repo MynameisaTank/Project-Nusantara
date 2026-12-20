@@ -24,6 +24,58 @@ html.ui-dark .level-dock__label {
   color: #f1e4c8;
 }
 
+/* Panah berlapis untuk melipat dock, dan pil kecil untuk membukanya lagi. */
+.level-dock__tutup,
+.level-dock__buka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink, #1d2928);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.level-dock__tutup {
+  width: 34px;
+  height: 18px;
+  margin-top: -2px;
+  border-radius: 999px;
+  opacity: 0.8;
+}
+
+.level-dock__tutup:hover,
+.level-dock__tutup:focus-visible {
+  opacity: 1;
+  transform: translateY(2px);
+}
+
+.level-dock__buka {
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 600 11px/1 var(--sans, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: level-dock-muncul 0.18s ease-out;
+}
+
+.level-dock__buka:hover,
+.level-dock__buka:focus-visible {
+  transform: translateY(-2px);
+}
+
+@keyframes level-dock-muncul {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+html.ui-dark :is(.level-dock__tutup, .level-dock__buka) {
+  color: #f1e4c8;
+  background: rgba(28, 19, 12, 0.92);
+}
+
 /* Mode gelap peta (kelas ui-dark), bukan mode gelap sistem yang dipakai varian dark: Tailwind */
 html.ui-dark .level-dock :is(.bg-gray-50, .bg-gray-100) {
   background: #170f09;
