@@ -748,3 +748,35 @@ isiPenguasa("timor-leste", [
 ]);
 const detailTimorLeste = DETAIL_KERAJAAN["timor-leste"];
 if (detailTimorLeste) detailTimorLeste.ringkasan = "Negara merdeka pada 20 Mei 2002 setelah masa pemerintahan transisi PBB (UNTAET). Xanana Gusmão, pemimpin gerilya Falintil, menjadi presiden pertama dan Timor-Leste menjadi anggota PBB pada 2002.";
+
+/* Kesultanan Melayu di Semenanjung (era 1 dan 2). */
+Object.assign(DETAIL_KERAJAAN, {
+  kedah: { tahunDidirikan: "abad ke-12 (menurut hikayat)", ringkasan: "Penerus Kedah kuno di Lembah Bujang. Hikayat Merong Mahawangsa menyebut rajanya memeluk Islam pada abad ke-12. Kedah berulang kali tertekan di antara Siam dan Aceh, lalu menyerahkan Pulau Pinang kepada Inggris pada 1786.", penguasa: [] },
+  patani: { tahunDidirikan: "sekitar abad ke-14", ringkasan: "Pelabuhan dagang di pantai timur Semenanjung, penerus Langkasuka. Pada masa empat ratu (1584–1688) Patani menjadi tempat singgah kapal Jepang, Tiongkok, Belanda, dan Inggris. Siam menaklukkannya pada 1786.", penguasa: [] },
+  kelantan: { ringkasan: "Negeri di lembah Sungai Kelantan yang lama berada di antara pengaruh Patani, Siam, dan Terengganu. Long Yunus menyatukan wilayahnya pada pertengahan abad ke-18.", penguasa: [] },
+  terengganu: { tahunDidirikan: "sekitar 1708 (kesultanan)", ringkasan: "Batu Bersurat Terengganu (sekitar 1303) adalah bukti tertulis Islam tertua berhuruf Jawi di Semenanjung. Kesultanan sekarang didirikan Zainal Abidin I, kerabat raja Johor, pada awal abad ke-18.", penguasa: [] },
+  pahang: { tahunDidirikan: "sekitar 1470", ringkasan: "Kesultanan di lembah Sungai Pahang yang didirikan keturunan raja Melaka. Aceh merebutnya pada 1617, lalu Pahang menyatu dengan Johor sampai abad ke-19.", penguasa: [] },
+  perak: { tahunDidirikan: "sekitar 1528", ringkasan: "Didirikan Muzaffar Syah, putra sultan terakhir Melaka. Kekayaannya berasal dari timah di lembah Kinta dan Larut, sehingga Aceh, VOC, dan kemudian Inggris berebut pengaruh di sini.", penguasa: [] },
+  selangor: { tahunDidirikan: "sekitar 1766", ringkasan: "Kesultanan yang didirikan bangsawan Bugis di muara Sungai Selangor dan Klang. Sultan pertamanya, Salehuddin, adalah putra Daeng Celak, Yang Dipertuan Muda Johor-Riau.", penguasa: [] },
+  "negeri-sembilan": { tahunDidirikan: "sekitar 1773", ringkasan: "Persekutuan luak-luak Minangkabau di pedalaman Melaka. Adat perpatih tetap dipakai, dan pemimpin adat mengundang Raja Melewar dari Pagaruyung sebagai Yang Dipertuan Besar.", penguasa: [] },
+  "penang-inggris": { tahunDidirikan: "1786", ringkasan: "Francis Light mendarat di Pulau Pinang atas nama Kompeni Hindia Timur Inggris setelah berunding dengan Sultan Kedah. Pelabuhan bebasnya, George Town, menjadi pangkalan Inggris pertama di Selat Melaka.", penguasa: [] },
+});
+isiPenguasa("patani", [
+  ["Ratu Hijau", 1584, 1616, true],
+  ["Ratu Biru", 1616, 1624, true],
+  ["Ratu Ungu", 1624, 1635, true],
+  ["Ratu Kuning", 1635, 1688, true],
+]);
+isiPenguasa("kedah", [
+  ["Muhammad Jiwa Zainal Adilin II", 1710, 1778, true],
+  ["Abdullah Mukarram Syah", 1778, 1797, true],
+]);
+isiPenguasa("perak", [["Muzaffar Syah I", 1528, 1549, true]]);
+isiPenguasa("terengganu", [["Zainal Abidin I", 1708, 1733, true]]);
+isiPenguasa("kelantan", [["Long Yunus", 1762, 1794, true]]);
+isiPenguasa("selangor", [
+  ["Salehuddin (Raja Lumu)", 1766, 1782, true],
+  ["Ibrahim", 1782, 1826],
+]);
+isiPenguasa("negeri-sembilan", [["Raja Melewar", 1773, 1795, true]]);
+isiPenguasa("penang-inggris", [["Francis Light (superintenden)", 1786, 1794]]);

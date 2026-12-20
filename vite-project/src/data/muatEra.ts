@@ -38,14 +38,15 @@ const PEMUAT: Record<string, () => Promise<DataEra>> = {
     return { era: ERA0, events: EVENTS0, wilayah: WILAYAH_ERA0, ...militer };
   },
   "era-1": async () => {
-    const [{ ERA }, { EVENTS }, { KERAJAAN_ERA1, KOLONIAL_ERA1 }, { KERAJAAN_BARU }, militer] = await Promise.all([
+    const [{ ERA }, { EVENTS }, { KERAJAAN_ERA1, KOLONIAL_ERA1 }, { KERAJAAN_BARU }, { MELAYU_ERA1 }, militer] = await Promise.all([
       import("./era"),
       import("./events"),
       import("./kerajaan"),
       import("./kerajaanBaru"),
+      import("./kerajaanMelayu"),
       pasukanLama("era-1"),
     ]);
-    return { era: ERA, events: EVENTS, wilayah: [...KERAJAAN_ERA1, ...KOLONIAL_ERA1, ...KERAJAAN_BARU], ...militer };
+    return { era: ERA, events: EVENTS, wilayah: [...MELAYU_ERA1, ...KERAJAAN_ERA1, ...KOLONIAL_ERA1, ...KERAJAAN_BARU], ...militer };
   },
   "era-2": async () => {
     const [{ ERA2, EVENTS2 }, { WILAYAH_ERA2 }, militer] = await Promise.all([import("./events2"), import("./wilayahEra2"), pasukanLama("era-2")]);

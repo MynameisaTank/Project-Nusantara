@@ -8,6 +8,8 @@ export const NAMA_PIHAK: Record<PihakPasukan, string> = {
   kediri: "Kediri (Daha)", sunda: "Sunda", portugis: "Portugis", melaka: "Melaka", demak: "Demak", singhasari: "Tumapel (Singhasari)",
   voc: "VOC", mataram: "Mataram", gowa: "Gowa-Tallo", bone: "Bone", johor: "Johor", trunajaya: "Pasukan Trunajaya",
   diponegoro: "Pasukan Diponegoro", aceh: "Aceh", lombok: "Mataram-Lombok", padri: "Padri",
+  brunei: "Brunei", spanyol: "Spanyol", siam: "Siam", kedah: "Kedah", patani: "Patani", naning: "Naning", perak: "Pembesar Perak",
+  iban: "Iban (Rentap)", pahang: "Pembesar Pahang", eic: "Kompeni Inggris (EIC)", sarawak: "Sarawak (Brooke)", "kompeni-bu": "Kompeni Borneo Utara", matsalleh: "Pengikut Mat Salleh",
 };
 
 export const WARNA_PIHAK: Record<PihakPasukan, string> = {
@@ -17,6 +19,8 @@ export const WARNA_PIHAK: Record<PihakPasukan, string> = {
   kediri: "#4c6a1e", sunda: "#23744a", portugis: "#1c5b8f", melaka: "#7d5c0c", demak: "#2f6b2a", singhasari: "#8c5a14",
   voc: "#c2570c", mataram: "#7b2340", gowa: "#1d5470", bone: "#6a3d8c", johor: "#40507f", trunajaya: "#5d4a1a",
   diponegoro: "#1f6a3b", aceh: "#1d5a3a", lombok: "#8a4a12", padri: "#3f5f22",
+  brunei: "#2f5a7a", spanyol: "#9c2b1e", siam: "#5b2a86", kedah: "#4f7f3a", patani: "#a8642f", naning: "#7a5230", perak: "#8a6a14",
+  iban: "#6b3a1f", pahang: "#6f6a1e", eic: "#7a1f3d", sarawak: "#3a3a3a", "kompeni-bu": "#2a5f6e", matsalleh: "#5a7a2a",
 };
 
 /** Isi pucat untuk token pasukan: warna pihak dicampur putih. */

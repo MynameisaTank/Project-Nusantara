@@ -1,6 +1,7 @@
 import { KERAJAAN_ERA1, KOLONIAL_ERA1, type Kerajaan } from "./kerajaan";
 import { TIMOR_LESTE_RINGS } from "./wilayahGeo";
 import { KERAJAAN_BARU } from "./kerajaanBaru";
+import { MELAYU_ERA2 } from "./kerajaanMelayu";
 
 /* Wilayah era 2 (1600–1800). Bentuknya dipakai ulang dari era 1; hanya perkiraan kasar. */
 type Timeline = [number, number][];
@@ -141,6 +142,7 @@ const BONEKA_BELANDA = ["banten", "cirebon", "mataram", "madura", "bone", "banja
 const WARNA_BONEKA = "#ec9a5c";
 
 export const WILAYAH_ERA2: Kerajaan[] = [
+  ...MELAYU_ERA2,
   ...Object.entries(TIMELINE).flatMap(([id, timeline]) => fromEra1(id, timeline)),
   ...POS_BARU,
   ...KERAJAAN_BARU,

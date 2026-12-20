@@ -4,6 +4,7 @@ import { bln } from "../lib/waktu";
 import { EVENTS_KINI_A } from "./eventsKiniA";
 import { EVENTS_KINI_B } from "./eventsKiniB";
 import { EVENTS_KINI_C } from "./eventsKiniC";
+import { EVENTS_MELAYU_KINI } from "./eventsMelayuD";
 
 export const ERA_KINI: Era = {
   id: "era-kini",
@@ -19,4 +20,4 @@ export const ERA_KINI: Era = {
   ],
 };
 
-export const EVENTS_KINI: SejarahEvent[] = [...EVENTS_KINI_A, ...EVENTS_KINI_B, ...EVENTS_KINI_C].sort((a, b) => a.mulai - b.mulai);
+export const EVENTS_KINI: SejarahEvent[] = [...EVENTS_KINI_A, ...EVENTS_KINI_B, ...EVENTS_KINI_C, ...EVENTS_MELAYU_KINI].sort((a, b) => a.mulai - b.mulai);

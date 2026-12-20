@@ -10,6 +10,7 @@ import { EVENTS_MERDEKA_F } from "./eventsMerdekaF";
 import { EVENTS_MERDEKA_G } from "./eventsMerdekaG";
 import { EVENTS_MERDEKA_H } from "./eventsMerdekaH";
 import { EVENTS_MERDEKA_I } from "./eventsMerdekaI";
+import { EVENTS_MELAYU_MERDEKA } from "./eventsMelayuD";
 
 export const ERA_MERDEKA: Era = {
   id: "era-merdeka",
@@ -47,4 +48,5 @@ export const ERA_MERDEKA: Era = {
 export const EVENTS_MERDEKA: SejarahEvent[] = [
   ...EVENTS_MERDEKA_A, ...EVENTS_MERDEKA_B, ...EVENTS_MERDEKA_C,
   ...EVENTS_MERDEKA_D, ...EVENTS_MERDEKA_E, ...EVENTS_MERDEKA_F, ...EVENTS_MERDEKA_G, ...EVENTS_MERDEKA_H, ...EVENTS_MERDEKA_I,
+  ...EVENTS_MELAYU_MERDEKA,
 ].sort((a, b) => a.mulai - b.mulai);

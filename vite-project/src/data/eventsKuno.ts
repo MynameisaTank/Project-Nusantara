@@ -1,4 +1,5 @@
 import type { Era, SejarahEvent } from "../types";
+import { EVENTS_MELAYU_KUNO } from "./eventsMelayuA";
 
 /* Peristiwa era kuno (400–800), sebelum era awal. Isi belum ditinjau sejarawan; periksa sumber sebelum dipakai mengajar.
    Hampir semua tahun berasal dari bentuk aksara prasasti atau dari catatan Tiongkok, jadi banyak yang hanya perkiraan.
@@ -2056,4 +2057,5 @@ export const EVENTS_KUNO: SejarahEvent[] = [
       hasilHistoris: "Keterangan para utusan dan pedagang tentang Holing dicatat dalam sejarah Tang, termasuk minuman kelapa, para pejabat, dan bayangan matahari."
     }
   },
+  ...EVENTS_MELAYU_KUNO,
 ];

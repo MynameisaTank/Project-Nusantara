@@ -1,6 +1,7 @@
 import type { SejarahEvent } from "../types";
 import { KEPUTUSAN } from "./keputusan";
 import { EVENTS_TEMPUR_1 } from "./eventsTempur";
+import { EVENTS_MELAYU_1 } from "./eventsMelayuA";
 
 /* Peristiwa era 1. Periksa fakta dan sumber sebelum dipakai mengajar.
    mulai/akhir adalah rentang tampil di peta, bisa lebih panjang dari peristiwanya. Lokasi berupa perkiraan. */
@@ -1858,5 +1859,5 @@ export const EVENTS: SejarahEvent[] = [...DATA].sort((a, b) => a.mulai - b.mulai
   return { ...ev, keputusan };
 })
   // peristiwa pertempuran baru membawa keputusannya sendiri
-  .concat(EVENTS_TEMPUR_1)
+  .concat(EVENTS_TEMPUR_1, EVENTS_MELAYU_1)
   .sort((a, b) => a.mulai - b.mulai);

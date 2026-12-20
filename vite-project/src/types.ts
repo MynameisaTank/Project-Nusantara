@@ -100,7 +100,8 @@ export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "ditangkap" | "berg
 export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia" | "malaysia" | "pbb" | "pemberontak"
   // era-era lama (sebelum 1900): kerajaan dan kekuatan pada masanya
   | "jawa" | "champa" | "sriwijaya" | "chola" | "yuan" | "majapahit" | "kediri" | "sunda" | "portugis" | "melaka" | "demak"
-  | "singhasari" | "voc" | "mataram" | "gowa" | "bone" | "johor" | "trunajaya" | "diponegoro" | "aceh" | "lombok" | "padri";
+  | "singhasari" | "voc" | "mataram" | "gowa" | "bone" | "johor" | "trunajaya" | "diponegoro" | "aceh" | "lombok" | "padri"
+  | "brunei" | "spanyol" | "siam" | "kedah" | "patani" | "naning" | "perak" | "iban" | "pahang" | "eic" | "sarawak" | "kompeni-bu" | "matsalleh";
 
 /** Pasukan yang bergerak di peta; tiap titik: [waktu, lat, lng, jumlah?]. Jumlah adalah perkiraan. */
 export interface Pasukan {

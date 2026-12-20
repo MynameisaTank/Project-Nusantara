@@ -1,4 +1,5 @@
 import type { Era, SejarahEvent } from "../types";
+import { EVENTS_MELAYU_0 } from "./eventsMelayuA";
 
 /* Peristiwa era awal (800–1200), sebelum era 1. Isi belum ditinjau sejarawan; periksa sumber sebelum dipakai mengajar.
    Banyak tahun berasal dari pembacaan prasasti yang masih diperdebatkan. mulai/akhir adalah rentang tampil di peta. */
@@ -3314,4 +3315,5 @@ export const EVENTS0: SejarahEvent[] = [
       hasilHistoris: "Nama Sanggramawijaya hilang dari prasasti akhir masa Airlangga, dan tradisi mengenangnya sebagai pertapa Dewi Kili Suci."
     }
   },
+  ...EVENTS_MELAYU_0,
 ];

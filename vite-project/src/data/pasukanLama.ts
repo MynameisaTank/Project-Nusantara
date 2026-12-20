@@ -62,6 +62,25 @@ const LAUT_ACEH: LL = [5.75, 95.05];
 const CAKRANEGARA: LL = [-8.59, 116.14];
 const AMPENAN: LL = [-8.57, 116.07];
 const LAUT_LOMBOK: LL = [-8.5, 115.95];
+// Semenanjung Melayu dan Kalimantan utara
+/** Teluk Manila berada di luar batas peta, jadi titik berangkat digeser ke selatan Luzon. */
+const MANILA: LL = [13.8, 120.6];
+const BRUNEI_KOTA: LL = [4.89, 114.97];
+const LAUT_BRUNEI: LL = [5.05, 114.92];
+const BATU_SAWAR: LL = [1.72, 103.93];
+const KUALA_KEDAH: LL = [6.1, 100.29];
+const ALOR_SETAR: LL = [6.12, 100.37];
+const PATANI: LL = [6.87, 101.25];
+const SONGKHLA: LL = [7.2, 100.6];
+const GEORGE_TOWN: LL = [5.42, 100.34];
+const PRAI: LL = [5.38, 100.39];
+const TABOH: LL = [2.38, 102.2];
+const KUCHING: LL = [1.56, 110.34];
+const BUKIT_SADOK: LL = [1.27, 111.68];
+const PASIR_SALAK: LL = [4.18, 100.98];
+const LUBUK_TERUA: LL = [3.6, 102.25];
+const KUALA_LIPIS: LL = [4.18, 102.05];
+const TAMBUNAN: LL = [5.67, 116.36];
 
 export interface DataPasukanEra {
   pasukan: Pasukan[];
@@ -146,6 +165,21 @@ export const PASUKAN_LAMA: Record<string, DataPasukanEra> = {
         [1512.6, ...JEPARA, 100], [1513, 2.0, 102.05, 100], [1513.35, ...JEPARA]] },
       { id: "e1-portugis-1513", nama: "Armada Portugis Melaka di bawah Fernão Peres de Andrade", satuan: "Armada Portugis", pihak: "portugis", jenis: "kapal", titik: [
         [1512.9, ...LAUT_MELAKA], [1513, 2.05, 102.15], [1513.3, ...LAUT_MELAKA]] },
+      // Perang Kastila, 1578
+      { id: "e1-spanyol-1578", nama: "Armada Spanyol dari Manila di bawah Gubernur Francisco de Sande", satuan: "Armada De Sande", pihak: "spanyol", jenis: "kapal", titik: [
+        [1577.7, ...MANILA], [1577.9, 9.5, 118.4], [1578, ...LAUT_BRUNEI], [1578.45, ...LAUT_BRUNEI], [1578.7, 9.5, 118.4], [1578.9, ...MANILA]] },
+      { id: "e1-brunei-1578", nama: "Pasukan Brunei di bawah Sultan Saiful Rijal dan Pengiran Bendahara Sakam", satuan: "Pasukan Brunei", pihak: "brunei", jenis: "infanteri", titik: [
+        [1577.5, ...BRUNEI_KOTA], [1578, 4.9, 114.95], [1578.3, 4.82, 114.78], [1578.6, ...BRUNEI_KOTA]] },
+      // Johor mengepung Melaka dan Portugis menghancurkan Johor Lama, 1586–1587
+      { id: "e1-johor-1587", nama: "Pasukan Johor di bawah Sultan Ali Jalla Abdul Jalil Syah II", satuan: "Pasukan Johor", pihak: "johor", jenis: "infanteri", titik: [
+        [1585.8, ...JOHOR_LAMA], [1586, 2.24, 102.3], [1586.6, ...JOHOR_LAMA], [1587, ...JOHOR_LAMA], [1587.35, ...BATU_SAWAR]] },
+      { id: "e1-portugis-1587", nama: "Armada Portugis di bawah Paulo de Lima Pereira", satuan: "Armada De Lima", pihak: "portugis", jenis: "kapal", titik: [
+        [1586.7, ...LAUT_MELAKA], [1586.92, 1.3, 104.15], [1587, 1.58, 104.02], [1587.35, ...LAUT_MELAKA]] },
+      // Aceh menghancurkan Batu Sawar, 1613
+      { id: "e1-aceh-1613", nama: "Armada Aceh yang dikirim Sultan Iskandar Muda", satuan: "Armada Aceh", pihak: "aceh", jenis: "kapal", titik: [
+        [1612.6, ...LAUT_ACEH], [1612.85, 3.4, 100.9], [1613, 1.71, 103.94], [1613.35, 3.4, 100.9], [1613.6, ...LAUT_ACEH]] },
+      { id: "e1-johor-1613", nama: "Pasukan Johor di bawah Sultan Alauddin Riayat Syah III", satuan: "Johor 1613", pihak: "johor", jenis: "infanteri", akhir: "ditangkap", titik: [
+        [1612.5, ...BATU_SAWAR], [1612.99, ...BATU_SAWAR]] },
     ],
     bentrok: [
       { id: "b-ganter1222", waktu: 1222, lat: GANTER[0], lng: GANTER[1], nama: "Pertempuran Ganter", ket: "1222" },
@@ -156,6 +190,10 @@ export const PASUKAN_LAMA: Record<string, DataPasukanEra> = {
       { id: "b-jembatan1511", waktu: tahap(1511, 0, 2), lat: 2.196, lng: 102.247, nama: "Serangan pertama ke jembatan Melaka", ket: "25 Juli 1511" },
       { id: "b-melaka1511", waktu: tahap(1511, 1, 2), lat: MELAKA[0], lng: MELAKA[1], nama: "Melaka jatuh ke tangan Portugis", ket: "24 Agustus 1511" },
       { id: "b-melaka1513", waktu: 1513, lat: 2.03, lng: 102.1, nama: "Armada Pati Unus dipukul mundur", ket: "Januari 1513" },
+      { id: "b-brunei1578", waktu: 1578, lat: BRUNEI_KOTA[0], lng: BRUNEI_KOTA[1], nama: "Spanyol merebut ibu kota Brunei", ket: "April–Juni 1578" },
+      { id: "b-melaka1586", waktu: 1586, lat: 2.24, lng: 102.3, nama: "Johor mengepung Melaka", ket: "1586" },
+      { id: "b-johorlama1587", waktu: 1587, lat: JOHOR_LAMA[0], lng: JOHOR_LAMA[1], nama: "Johor Lama jatuh ke Portugis", ket: "15 Agustus 1587" },
+      { id: "b-batusawar1613", waktu: 1613, lat: BATU_SAWAR[0], lng: BATU_SAWAR[1], nama: "Aceh merebut Batu Sawar", ket: "Pertengahan 1613" },
     ],
   },
 
@@ -196,6 +234,21 @@ export const PASUKAN_LAMA: Record<string, DataPasukanEra> = {
         [1677.9, ...JEPARA], [1678, -7.84, 112.0], [1678.5, -7.84, 112.0], [1679, -7.89, 112.35], [1679.3, -7.25, 112.73]] },
       { id: "e2-amangkurat2", nama: "Pasukan Amangkurat II", satuan: "Amangkurat II", pihak: "mataram", jenis: "infanteri", titik: [
         [1677.9, -6.62, 110.7], [1678, -7.81, 111.98], [1678.6, -7.81, 111.98], [1679.3, -7.45, 110.7]] },
+      // Aceh merebut Kedah, 1619
+      { id: "e2-aceh-1619", nama: "Armada Aceh yang dikirim Sultan Iskandar Muda ke Kedah", satuan: "Armada Aceh", pihak: "aceh", jenis: "kapal", titik: [
+        [1618.7, ...LAUT_ACEH], [1619, 6.08, 100.27], [1619.4, ...LAUT_ACEH]] },
+      { id: "e2-kedah-1619", nama: "Pasukan Kedah yang mempertahankan Kuala Kedah", satuan: "Kedah 1619", pihak: "kedah", jenis: "infanteri", akhir: "ditangkap", titik: [
+        [1618.5, ...ALOR_SETAR], [1618.99, ...KUALA_KEDAH]] },
+      // Siam menaklukkan Patani, 1785–1786
+      { id: "e2-siam-1786", nama: "Pasukan Siam di bawah Pangeran Surasinghanat", satuan: "Pasukan Siam", pihak: "siam", jenis: "infanteri", titik: [
+        [1785.6, ...SONGKHLA], [1786, 6.86, 101.24], [1786.4, ...SONGKHLA]] },
+      { id: "e2-patani-1786", nama: "Pasukan Patani di bawah Sultan Muhammad", satuan: "Pasukan Patani", pihak: "patani", jenis: "infanteri", akhir: "hancur", titik: [
+        [1785.5, ...PATANI], [1785.99, ...PATANI]] },
+      // Kedah mencoba merebut kembali Pulau Pinang, 1791
+      { id: "e2-eic-1791", nama: "Pasukan Kompeni Inggris di bawah Francis Light", satuan: "Pasukan Light", pihak: "eic", jenis: "infanteri", titik: [
+        [1790.7, ...GEORGE_TOWN], [1791, 5.39, 100.38], [1791.3, ...GEORGE_TOWN]] },
+      { id: "e2-kedah-1791", nama: "Pasukan Kedah yang berkumpul di Seberang Perai", satuan: "Kedah 1791", pihak: "kedah", jenis: "infanteri", akhir: "keluar", titik: [
+        [1790.6, ...ALOR_SETAR], [1790.9, ...PRAI], [1791, ...PRAI], [1791.3, ...ALOR_SETAR]] },
     ],
     bentrok: [
       { id: "b-batavia1628", waktu: 1628, lat: BATAVIA[0], lng: BATAVIA[1], nama: "Mataram menyerang Batavia", ket: "Agustus–Desember 1628" },
@@ -208,6 +261,9 @@ export const PASUKAN_LAMA: Record<string, DataPasukanEra> = {
       { id: "b-plered1677", waktu: 1677, lat: PLERED[0], lng: PLERED[1], nama: "Istana Plered direbut", ket: "Pertengahan 1677" },
       { id: "b-kediri1678", waktu: 1678, lat: KEDIRI[0], lng: KEDIRI[1], nama: "Kediri direbut VOC dan Mataram", ket: "November 1678" },
       { id: "b-ngantang1679", waktu: 1679, lat: NGANTANG[0], lng: NGANTANG[1], nama: "Trunajaya menyerah", ket: "Desember 1679" },
+      { id: "b-kedah1619", waktu: 1619, lat: KUALA_KEDAH[0], lng: KUALA_KEDAH[1], nama: "Aceh merebut Kedah", ket: "1619" },
+      { id: "b-patani1786", waktu: 1786, lat: PATANI[0], lng: PATANI[1], nama: "Siam merebut Patani", ket: "Akhir 1785–awal 1786" },
+      { id: "b-prai1791", waktu: 1791, lat: PRAI[0], lng: PRAI[1], nama: "Light menyerang kubu Kedah di Prai", ket: "April 1791" },
     ],
   },
 
@@ -238,6 +294,43 @@ export const PASUKAN_LAMA: Record<string, DataPasukanEra> = {
         [1893.9, ...LAUT_LOMBOK], [1893.97, ...AMPENAN], [1894, -8.585, 116.125], [1894.5, ...AMPENAN]] },
       { id: "e3-lombok", nama: "Pasukan Kerajaan Mataram-Lombok (wangsa Karangasem)", satuan: "Pasukan Cakranegara", pihak: "lombok", jenis: "infanteri", titik: [
         [1893.5, ...CAKRANEGARA], [1894, -8.592, 116.15]] },
+      // Siam menyerbu Kedah, 1821
+      { id: "e3-siam-1821", nama: "Pasukan Siam dari Ligor (Nakhon Si Thammarat)", satuan: "Pasukan Ligor", pihak: "siam", jenis: "infanteri", titik: [
+        [1820.7, ...SONGKHLA], [1821, 6.1, 100.3], [1821.5, ...ALOR_SETAR]] },
+      { id: "e3-kedah-1821", nama: "Pasukan Kedah di bawah Sultan Ahmad Tajuddin Halim Syah II", satuan: "Kedah 1821", pihak: "kedah", jenis: "infanteri", akhir: "keluar", titik: [
+        [1820.5, ...ALOR_SETAR], [1821, ...KUALA_KEDAH], [1821.3, ...PRAI]] },
+      // Perang Naning, 1831–1832
+      { id: "e3-eic-naning1831", nama: "Ekspedisi pertama Kompeni Inggris ke Naning", satuan: "Ekspedisi 1831", pihak: "eic", jenis: "infanteri", titik: [
+        [1830.8, ...MELAKA, 150], [1831, 2.35, 102.21, 150], [1831.3, ...MELAKA]] },
+      { id: "e3-eic-naning1832", nama: "Ekspedisi kedua Kompeni Inggris ke Naning", satuan: "Ekspedisi 1832", pihak: "eic", jenis: "infanteri", titik: [
+        [1831.8, ...MELAKA], [1832, 2.37, 102.2], [1832.4, ...MELAKA]] },
+      { id: "e3-naning", nama: "Pengikut Dol Said, penghulu Naning", satuan: "Naning", pihak: "naning", jenis: "infanteri", akhir: "gerilya", titik: [
+        [1830.5, ...TABOH], [1831, 2.36, 102.2], [1831.5, ...TABOH], [1832, ...TABOH], [1832.3, 2.48, 102.27]] },
+      // Inggris menggempur Brunei, 1846
+      { id: "e3-inggris-brunei1846", nama: "Skuadron Angkatan Laut Inggris di bawah Laksamana Thomas Cochrane", satuan: "Skuadron Cochrane", pihak: "inggris", jenis: "kapal", titik: [
+        [1845.8, 3.0, 111.0], [1846, 4.9, 114.95], [1846.4, ...LAUT_BRUNEI], [1846.7, 3.0, 111.0]] },
+      { id: "e3-brunei-1846", nama: "Pasukan Brunei di kubu-kubu Sungai Brunei", satuan: "Brunei 1846", pihak: "brunei", jenis: "infanteri", titik: [
+        [1845.5, ...BRUNEI_KOTA], [1846, 4.89, 114.94], [1846.3, 4.75, 114.88], [1846.8, ...BRUNEI_KOTA]] },
+      // Bukit Sadok, 1861
+      { id: "e3-sarawak-sadok1861", nama: "Pasukan Sarawak di bawah Charles Brooke", satuan: "Pasukan Brooke", pihak: "sarawak", jenis: "infanteri", titik: [
+        [1860.7, ...KUCHING], [1861, 1.28, 111.67], [1861.4, ...KUCHING]] },
+      { id: "e3-rentap", nama: "Pengikut Rentap di benteng Bukit Sadok", satuan: "Rentap", pihak: "iban", jenis: "infanteri", akhir: "gerilya", titik: [
+        [1860.5, ...BUKIT_SADOK], [1861, ...BUKIT_SADOK], [1861.3, 1.45, 111.95]] },
+      // Perang Perak, 1875
+      { id: "e3-inggris-perak1875", nama: "Pasukan Inggris dari Pulau Pinang, Singapura, India, dan Hong Kong", satuan: "Pasukan Perak", pihak: "inggris", jenis: "infanteri", titik: [
+        [1874.85, ...GEORGE_TOWN], [1875, 4.17, 100.97], [1875.5, 4.4, 100.95], [1876, 4.77, 100.94]] },
+      { id: "e3-perak-lela", nama: "Pengikut Maharaja Lela di Pasir Salak", satuan: "Maharaja Lela", pihak: "perak", jenis: "infanteri", akhir: "gerilya", titik: [
+        [1874.7, ...PASIR_SALAK], [1875, ...PASIR_SALAK], [1875.4, 4.5, 101.1]] },
+      // Perlawanan Pahang, 1891
+      { id: "e3-pahang-bahaman", nama: "Pengikut Dato' Bahaman, Tok Gajah, dan Mat Kilau", satuan: "Bahaman", pihak: "pahang", jenis: "infanteri", akhir: "gerilya", titik: [
+        [1890.7, 3.45, 102.4], [1891, ...LUBUK_TERUA], [1891.5, 4.3, 102.2], [1892, 4.6, 102.4]] },
+      { id: "e3-inggris-pahang1891", nama: "Polisi Sikh dan Melayu di bawah pejabat Residen Pahang", satuan: "Polisi Pahang", pihak: "inggris", jenis: "infanteri", titik: [
+        [1890.8, ...KUALA_LIPIS], [1891, 3.62, 102.23], [1891.5, ...KUALA_LIPIS]] },
+      // Mat Salleh di Tambunan, 1900
+      { id: "e3-kompeni-tambunan", nama: "Pasukan polisi Kompeni Borneo Utara", satuan: "Polisi Kompeni", pihak: "kompeni-bu", jenis: "infanteri", titik: [
+        [1899.6, 5.98, 116.07], [1899.8, 5.82, 116.22], [1900, 5.66, 116.35]] },
+      { id: "e3-matsalleh", nama: "Pengikut Mat Salleh di benteng Tambunan", satuan: "Mat Salleh", pihak: "matsalleh", jenis: "infanteri", akhir: "hancur", titik: [
+        [1899.5, 5.75, 116.45], [1899.99, ...TAMBUNAN]] },
     ],
     bentrok: [
       { id: "b-tegalrejo1825", waktu: 1825, lat: TEGALREJO[0], lng: TEGALREJO[1], nama: "Belanda menyerbu Tegalrejo", ket: "20 Juli 1825" },
@@ -248,6 +341,15 @@ export const PASUKAN_LAMA: Record<string, DataPasukanEra> = {
       { id: "b-dalam1874", waktu: 1874, lat: 5.548, lng: 95.318, nama: "Belanda merebut Dalam (istana)", ket: "24 Januari 1874" },
       { id: "b-cakranegara-malam1894", waktu: tahap(1894, 0, 2), lat: CAKRANEGARA[0], lng: CAKRANEGARA[1], nama: "Serangan malam di Cakranegara", ket: "25–26 Agustus 1894" },
       { id: "b-cakranegara1894", waktu: tahap(1894, 1, 2), lat: -8.595, lng: 116.135, nama: "Cakranegara direbut", ket: "November 1894" },
+      { id: "b-kualakedah1821", waktu: 1821, lat: KUALA_KEDAH[0], lng: KUALA_KEDAH[1], nama: "Siam merebut Kuala Kedah", ket: "November 1821" },
+      { id: "b-naning1831", waktu: 1831, lat: 2.35, lng: 102.21, nama: "Ekspedisi pertama ke Naning dipukul mundur", ket: "Agustus 1831" },
+      { id: "b-taboh1832", waktu: 1832, lat: TABOH[0], lng: TABOH[1], nama: "Taboh direbut", ket: "1832" },
+      { id: "b-brunei1846", waktu: 1846, lat: BRUNEI_KOTA[0], lng: BRUNEI_KOTA[1], nama: "Kapal perang Inggris menggempur Brunei", ket: "Juli 1846" },
+      { id: "b-sadok1861", waktu: 1861, lat: BUKIT_SADOK[0], lng: BUKIT_SADOK[1], nama: "Benteng Bukit Sadok jatuh", ket: "1861" },
+      { id: "b-birch1875", waktu: tahap(1875, 0, 2), lat: PASIR_SALAK[0], lng: PASIR_SALAK[1], nama: "Birch dibunuh di Pasir Salak", ket: "2 November 1875" },
+      { id: "b-pasirsalak1875", waktu: tahap(1875, 1, 2), lat: 4.175, lng: 100.985, nama: "Pasukan Inggris membakar Pasir Salak", ket: "November 1875" },
+      { id: "b-lubukterua1891", waktu: 1891, lat: LUBUK_TERUA[0], lng: LUBUK_TERUA[1], nama: "Bahaman menyerang pos polisi Lubuk Terua", ket: "Desember 1891" },
+      { id: "b-tambunan1900", waktu: 1900, lat: TAMBUNAN[0], lng: TAMBUNAN[1], nama: "Mat Salleh gugur di Tambunan", ket: "31 Januari 1900" },
     ],
   },
 };

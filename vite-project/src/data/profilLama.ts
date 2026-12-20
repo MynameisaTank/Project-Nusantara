@@ -258,6 +258,34 @@ export const PROFIL_LAMA: Record<string, ProfilSatuan> = {
     tentang: "Pasukan Kerajaan Mataram-Lombok yang dipimpin wangsa Karangasem dari Bali. Mereka memukul Belanda dalam serangan malam di Cakranegara, tetapi kalah setelah bala bantuan Belanda tiba. Pertahanan terakhir berakhir dengan puputan, dan harta istana dirampas.",
     komposisi: ["Prajurit Bali di Lombok barat"],
   },
+  // ——— Semenanjung Melayu dan Kalimantan utara ———
+  "e1-spanyol-1578": { komandan: "Francisco de Sande", tentang: "Armada yang dikirim gubernur Spanyol di Manila untuk menundukkan Brunei. Selain prajurit Spanyol, sebagian besar awaknya adalah prajurit dan pendayung dari Filipina.", komposisi: ["Puluhan kapal dan perahu", "Ratusan prajurit Spanyol dan ribuan prajurit Filipina menurut laporan Spanyol"], catatan: "Jumlah kapal dan prajurit hanya tercatat dalam laporan De Sande." },
+  "e1-brunei-1578": { komandan: "Sultan Saiful Rijal", tentang: "Pasukan Brunei yang mempertahankan ibu kota, lalu mundur ke Jerudong dan pedalaman. Tradisi Brunei menonjolkan Pengiran Bendahara Sakam sebagai pemimpin perlawanan.", komposisi: ["Prajurit istana dan pengikut para pengiran", "Perahu perang dan meriam perunggu"] },
+  "e1-johor-1587": { komandan: "Sultan Ali Jalla Abdul Jalil Syah II", tentang: "Pasukan Johor yang mengepung Melaka pada 1586, lalu mempertahankan Johor Lama ketika Portugis menyerang balik.", komposisi: ["Prajurit Johor dan orang laut", "Kubu tanah dan pagar kayu dengan banyak meriam"] },
+  "e1-portugis-1587": { komandan: "Paulo de Lima Pereira", tentang: "Armada bantuan dari Goa yang dikirim untuk mematahkan pengepungan Melaka dan menghukum Johor.", komposisi: ["Kapal-kapal Portugis dan prajurit dari Melaka dan Goa"], catatan: "Rincian jumlah pasukan dan meriam yang dirampas berasal dari kronik Portugis." },
+  "e1-aceh-1613": { komandan: "Sultan Iskandar Muda (tidak ikut berlayar)", tentang: "Armada besar Aceh yang mengepung Batu Sawar selama hampir sebulan dan membawa sultan Johor beserta kerabatnya ke Aceh.", komposisi: ["Ratusan perahu dan galai menurut sumber Eropa"], catatan: "Jumlah kapal Aceh berbeda jauh antar sumber." },
+  "e1-johor-1613": { komandan: "Sultan Alauddin Riayat Syah III", tentang: "Pembela Batu Sawar. Setelah kota jatuh, sultan, adiknya Raja Bongsu, dan para pembesar dibawa ke Aceh.", komposisi: ["Prajurit istana Johor dan penduduk kota"] },
+  "e2-aceh-1619": { komandan: "Sultan Iskandar Muda (tidak ikut berlayar)", tentang: "Armada Aceh yang merebut Kedah, menangkap sultannya, dan memusnahkan kebun lada.", komposisi: ["Armada dan pasukan pendarat Aceh"] },
+  "e2-kedah-1619": { tentang: "Pasukan Kedah yang tidak mampu menahan serangan Aceh. Sultan dan banyak penduduk dibawa ke Aceh.", komposisi: ["Prajurit Kedah di Kuala Kedah"] },
+  "e2-siam-1786": { komandan: "Pangeran Surasinghanat", tentang: "Pasukan Siam yang bergerak ke selatan setelah memukul mundur Burma pada 1785, lalu merebut Patani.", komposisi: ["Pasukan darat dan armada Siam dari Songkhla"] },
+  "e2-patani-1786": { komandan: "Sultan Muhammad", tentang: "Pembela Patani. Sultan terbunuh, kota dijarah, dan ribuan orang dibawa ke Bangkok.", komposisi: ["Prajurit Patani dan meriam besar Seri Patani"] },
+  "e2-eic-1791": { komandan: "Francis Light", tentang: "Pasukan kecil Kompeni Inggris di Pulau Pinang yang menyerang lebih dulu sebelum pasukan Kedah siap.", komposisi: ["Sepoi India dan beberapa perwira Eropa"] },
+  "e2-kedah-1791": { komandan: "Sultan Abdullah Mukarram Syah", tentang: "Pasukan Kedah yang dikumpulkan di Seberang Perai untuk menekan Inggris agar menepati janji perlindungan.", komposisi: ["Prajurit Kedah dan perahu perang"] },
+  "e3-siam-1821": { komandan: "Gubernur Ligor (Chao Phraya Nakhon Noi)", tentang: "Pasukan Siam dari Ligor yang dikirim Raja Rama II untuk menghukum Kedah. Kedah diduduki sampai 1842.", komposisi: ["Pasukan darat dan perahu dari Ligor dan Songkhla"], catatan: "Nama dan gelar gubernur Ligor ditulis berbeda dalam sumber Melayu, Siam, dan Inggris." },
+  "e3-kedah-1821": { komandan: "Sultan Ahmad Tajuddin Halim Syah II", tentang: "Pembela Kuala Kedah. Setelah kota jatuh, sultan dan ribuan penduduk mengungsi ke Seberang Perai dan Pulau Pinang.", komposisi: ["Prajurit Kedah di kota benteng Kuala Kedah"] },
+  "e3-eic-naning1831": { tentang: "Ekspedisi kecil dari Melaka yang dihadang di hutan Naning dan mundur dengan kehilangan meriam dan perbekalan.", komposisi: ["Sekitar 150 sepoi dan perwira Inggris"] },
+  "e3-eic-naning1832": { tentang: "Ekspedisi kedua yang jauh lebih besar, didukung pemimpin Rembau, yang membuka jalan di hutan dan merebut Taboh.", komposisi: ["Sepoi India, prajurit Eropa, dan pembantu dari Rembau"] },
+  "e3-naning": { komandan: "Dol Said", tentang: "Pengikut penghulu Naning yang menolak pajak Inggris. Mereka merintangi jalan dan menyerang dari balik semak. Dol Said menyerah pada 1834.", komposisi: ["Orang Naning bersenjata tombak, keris, dan senapan lantak"] },
+  "e3-inggris-brunei1846": { komandan: "Laksamana Thomas Cochrane", tentang: "Skuadron Angkatan Laut Inggris yang menghancurkan kubu-kubu di Sungai Brunei setelah Pengiran Muda Hashim dibunuh.", komposisi: ["Kapal perang uap dan layar", "Marinir dan pelaut pendarat"] },
+  "e3-brunei-1846": { komandan: "Sultan Omar Ali Saifuddin II", tentang: "Pembela kubu-kubu Brunei. Sultan menyingkir ke hulu, lalu kembali dan menyerahkan Labuan pada Desember 1846.", komposisi: ["Kubu tanah dan meriam di tepi Sungai Brunei"] },
+  "e3-sarawak-sadok1861": { komandan: "Charles Brooke", tentang: "Pasukan Sarawak, sebagian besar prajurit Iban dan Melayu yang bersekutu dengan Brooke, yang mengangkut meriam Bujang Sadok ke puncak bukit.", komposisi: ["Prajurit Iban dan Melayu sekutu Brooke", "Meriam besar Bujang Sadok"] },
+  "e3-rentap": { komandan: "Rentap", tentang: "Pengikut Rentap yang bertahan di benteng kayu di puncak Bukit Sadok dan mematahkan dua serangan sebelumnya pada 1857 dan 1858.", komposisi: ["Prajurit Iban dari Skrang dan Saribas"] },
+  "e3-inggris-perak1875": { tentang: "Pasukan yang didatangkan setelah Birch dibunuh. Mereka membakar kampung-kampung di tepi Sungai Perak dan mengejar para pembesar.", komposisi: ["Prajurit Inggris dari Negeri-Negeri Selat", "Bala bantuan dari India dan Hong Kong"] },
+  "e3-perak-lela": { komandan: "Maharaja Lela", tentang: "Pengikut Maharaja Lela yang membunuh Residen Birch, lalu bertahan di kubu Pasir Salak. Maharaja Lela ditangkap dan dihukum gantung pada 1877.", komposisi: ["Pengikut pembesar Perak bersenjata tombak, keris, dan senapan"] },
+  "e3-pahang-bahaman": { komandan: "Dato' Bahaman", tentang: "Pengikut Orang Kaya Semantan, Tok Gajah, dan Mat Kilau yang berperang di hutan dan sungai Pahang sampai 1895.", komposisi: ["Pengikut para pembesar Pahang", "Kubu kayu di tepi sungai"] },
+  "e3-inggris-pahang1891": { tentang: "Polisi Sikh dan Melayu yang dipimpin pejabat Inggris untuk mengejar para pejuang Pahang.", komposisi: ["Polisi Sikh dan Melayu", "Pejabat seperti Hugh Clifford"] },
+  "e3-kompeni-tambunan": { tentang: "Pasukan polisi Kompeni Borneo Utara yang mengepung benteng Mat Salleh di Tambunan.", komposisi: ["Polisi Sikh, Dayak, dan Melayu", "Meriam kecil dan senapan Maxim"], catatan: "Komposisi pasukan disusun dari laporan kompeni." },
+  "e3-matsalleh": { komandan: "Mat Salleh", tentang: "Pengikut Mat Salleh yang bertahan di benteng batu dan kayu di Tambunan. Mat Salleh gugur pada 31 Januari 1900.", komposisi: ["Pengikut dari Sugut, Tambunan, dan pantai timur"] },
 };
 
 export const PERTEMPURAN_LAMA: Pertempuran[] = [
@@ -492,5 +520,123 @@ export const PERTEMPURAN_LAMA: Pertempuran[] = [
       { nama: "Mataram-Lombok", pihak: "lombok", satuan: ["e3-lombok"], korban: {} },
     ],
     catatan: "Jenderal van Ham gugur dalam serangan malam Agustus 1894. Angka korban kedua pihak berbeda-beda menurut sumber.",
+  },
+  {
+    id: "p-brunei1578", nama: "Perang Kastila (1578)", bentrok: ["b-brunei1578"], event: "my-105",
+    tentang: "Armada Spanyol dari Manila menyerang Brunei setelah sultan menolak menghentikan dakwah Islam di Filipina.",
+    hasil: "Ibu kota diduduki dan masjid dibakar, tetapi wabah dan perlawanan Brunei memaksa Spanyol pulang setelah sekitar tujuh puluh hari.",
+    sisi: [
+      { nama: "Spanyol", pihak: "spanyol", satuan: ["e1-spanyol-1578"], korban: {} },
+      { nama: "Brunei", pihak: "brunei", satuan: ["e1-brunei-1578"], korban: {} },
+    ],
+    catatan: "Sumber Spanyol menyebut mundur karena penyakit, tradisi Brunei menyebut Spanyol diusir.",
+  },
+  {
+    id: "p-johorlama1587", nama: "Melaka dan Johor Lama (1586–1587)", bentrok: ["b-melaka1586", "b-johorlama1587"], event: "my-107",
+    tentang: "Johor mengepung Melaka pada 1586. Armada bantuan Portugis menyerang balik ke Sungai Johor.",
+    hasil: "Johor Lama jatuh dan dibakar pada Agustus 1587. Sultan menyingkir dan membangun ibu kota baru di Batu Sawar.",
+    sisi: [
+      { nama: "Portugis", pihak: "portugis", satuan: ["e1-portugis-1587"], korban: {} },
+      { nama: "Johor", pihak: "johor", satuan: ["e1-johor-1587"], korban: {} },
+    ],
+  },
+  {
+    id: "p-batusawar1613", nama: "Jatuhnya Batu Sawar (1613)", bentrok: ["b-batusawar1613"], event: "my-108",
+    tentang: "Armada Aceh mengepung ibu kota Johor selama hampir sebulan.",
+    hasil: "Batu Sawar dibakar. Sultan Alauddin Riayat Syah III, Raja Bongsu, dan para pedagang VOC dibawa ke Aceh.",
+    sisi: [
+      { nama: "Aceh", pihak: "aceh", satuan: ["e1-aceh-1613"], korban: {} },
+      { nama: "Johor", pihak: "johor", satuan: ["e1-johor-1613"], korban: {} },
+    ],
+  },
+  {
+    id: "p-kedah1619", nama: "Aceh merebut Kedah (1619)", bentrok: ["b-kedah1619"], event: "my-201",
+    tentang: "Bagian dari kampanye Iskandar Muda di Semenanjung, setelah Pahang (1617) dan sebelum Perak (1620).",
+    hasil: "Kedah jatuh, sultan dibawa ke Aceh, dan kebun lada dimusnahkan.",
+    sisi: [
+      { nama: "Aceh", pihak: "aceh", satuan: ["e2-aceh-1619"], korban: {} },
+      { nama: "Kedah", pihak: "kedah", satuan: ["e2-kedah-1619"], korban: {} },
+    ],
+  },
+  {
+    id: "p-patani1786", nama: "Siam menaklukkan Patani (1785–1786)", bentrok: ["b-patani1786"], event: "my-208",
+    tentang: "Setelah memukul mundur Burma, pasukan Siam bergerak ke Patani yang tidak lagi mengirim bunga emas.",
+    hasil: "Patani jatuh, Sultan Muhammad terbunuh, dan meriam Seri Patani dibawa ke Bangkok.",
+    sisi: [
+      { nama: "Siam", pihak: "siam", satuan: ["e2-siam-1786"], korban: {} },
+      { nama: "Patani", pihak: "patani", satuan: ["e2-patani-1786"], korban: {} },
+    ],
+  },
+  {
+    id: "p-prai1791", nama: "Pertempuran Prai (1791)", bentrok: ["b-prai1791"], event: "my-207",
+    tentang: "Sultan Kedah mengumpulkan pasukan di Seberang Perai untuk menekan Inggris. Francis Light menyerang lebih dulu.",
+    hasil: "Pasukan Kedah dikalahkan. Perjanjian baru hanya memberi Kedah uang enam ribu dolar setahun.",
+    sisi: [
+      { nama: "Kompeni Inggris", pihak: "eic", satuan: ["e2-eic-1791"], korban: {} },
+      { nama: "Kedah", pihak: "kedah", satuan: ["e2-kedah-1791"], korban: {} },
+    ],
+  },
+  {
+    id: "p-kedah1821", nama: "Siam menyerbu Kedah (1821)", bentrok: ["b-kualakedah1821"], event: "my-301",
+    tentang: "Pasukan Ligor merebut kota benteng Kuala Kedah atas perintah Raja Rama II.",
+    hasil: "Sultan mengungsi ke Pulau Pinang dan Kedah diduduki Siam sampai 1842.",
+    sisi: [
+      { nama: "Siam", pihak: "siam", satuan: ["e3-siam-1821"], korban: {} },
+      { nama: "Kedah", pihak: "kedah", satuan: ["e3-kedah-1821"], korban: {} },
+    ],
+  },
+  {
+    id: "p-naning1832", nama: "Perang Naning (1831–1832)", bentrok: ["b-naning1831", "b-taboh1832"], event: "my-303",
+    tentang: "Dua ekspedisi Kompeni Inggris dari Melaka untuk memaksa Naning membayar pajak.",
+    hasil: "Ekspedisi pertama gagal pada 1831. Ekspedisi kedua merebut Taboh pada 1832, dan Dol Said menyerah pada 1834.",
+    sisi: [
+      { nama: "Kompeni Inggris", pihak: "eic", satuan: ["e3-eic-naning1831", "e3-eic-naning1832"], korban: {} },
+      { nama: "Naning", pihak: "naning", satuan: ["e3-naning"], korban: {} },
+    ],
+  },
+  {
+    id: "p-brunei1846", nama: "Penggempuran Brunei (1846)", bentrok: ["b-brunei1846"], event: "my-305",
+    tentang: "Skuadron Inggris menyerang Brunei setelah Pengiran Muda Hashim dan kerabatnya dibunuh.",
+    hasil: "Kubu-kubu Brunei hancur dan ibu kota diduduki. Pada Desember 1846 sultan menyerahkan Labuan.",
+    sisi: [
+      { nama: "Inggris", pihak: "inggris", satuan: ["e3-inggris-brunei1846"], korban: {} },
+      { nama: "Brunei", pihak: "brunei", satuan: ["e3-brunei-1846"], korban: {} },
+    ],
+  },
+  {
+    id: "p-sadok1861", nama: "Bukit Sadok (1861)", bentrok: ["b-sadok1861"], event: "my-306",
+    tentang: "Serangan ketiga Brooke ke benteng Rentap, kali ini dengan meriam besar yang diangkut ke puncak.",
+    hasil: "Benteng jatuh. Rentap mundur ke hulu dan tidak pernah menyerah.",
+    sisi: [
+      { nama: "Sarawak", pihak: "sarawak", satuan: ["e3-sarawak-sadok1861"], korban: {} },
+      { nama: "Rentap", pihak: "iban", satuan: ["e3-rentap"], korban: {} },
+    ],
+  },
+  {
+    id: "p-pasirsalak1875", nama: "Pasir Salak dan Perang Perak (1875)", bentrok: ["b-birch1875", "b-pasirsalak1875"], event: "my-309",
+    tentang: "Residen Birch dibunuh saat memasang maklumat di Pasir Salak. Inggris membalas dengan pasukan dari beberapa koloni.",
+    hasil: "Pasir Salak dibakar. Maharaja Lela digantung pada 1877 dan Sultan Abdullah dibuang ke Seychelles.",
+    sisi: [
+      { nama: "Inggris", pihak: "inggris", satuan: ["e3-inggris-perak1875"], korban: {} },
+      { nama: "Pembesar Perak", pihak: "perak", satuan: ["e3-perak-lela"], korban: {} },
+    ],
+  },
+  {
+    id: "p-pahang1891", nama: "Perlawanan Pahang (1891–1895)", bentrok: ["b-lubukterua1891"], event: "my-312",
+    tentang: "Dato' Bahaman menyerang pos polisi di Lubuk Terua dan memulai perlawanan empat tahun.",
+    hasil: "Perlawanan dipatahkan pada 1895; para pemimpinnya menyingkir ke wilayah Siam.",
+    sisi: [
+      { nama: "Inggris", pihak: "inggris", satuan: ["e3-inggris-pahang1891"], korban: {} },
+      { nama: "Pembesar Pahang", pihak: "pahang", satuan: ["e3-pahang-bahaman"], korban: {} },
+    ],
+  },
+  {
+    id: "p-tambunan1900", nama: "Benteng Tambunan (1900)", bentrok: ["b-tambunan1900"], event: "my-313",
+    tentang: "Pasukan Kompeni Borneo Utara mengepung benteng terakhir Mat Salleh.",
+    hasil: "Mat Salleh tertembak dan gugur pada 31 Januari 1900. Pengikutnya melanjutkan perlawanan beberapa tahun lagi.",
+    sisi: [
+      { nama: "Kompeni Borneo Utara", pihak: "kompeni-bu", satuan: ["e3-kompeni-tambunan"], korban: {} },
+      { nama: "Mat Salleh", pihak: "matsalleh", satuan: ["e3-matsalleh"], korban: {} },
+    ],
   },
 ];
