@@ -551,4 +551,8 @@ export const GAMBAR_NODE: Record<string, GambarNode> = {
   "kini-03": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/C9421_Blitar_-_Monumen_Trisula.jpg/500px-C9421_Blitar_-_Monumen_Trisula.jpg", judul: "Monumen Trisula, Blitar" },
   "kini-04": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Padi_di_Lhoksukon_2.jpg/500px-Padi_di_Lhoksukon_2.jpg", judul: "Sawah di Lhoksukon, Aceh Utara" },
   "kini-05": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Taman_Nasional_Lorentz.jpg/500px-Taman_Nasional_Lorentz.jpg", judul: "Taman Nasional Lorentz" },
+  "tempur-01": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Candi_Singosari_07_20251124.jpg/500px-Candi_Singosari_07_20251124.jpg", judul: "Candi Singosari, Malang" },
+  "tempur-02": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Lawana_Lanto.jpg/500px-Lawana_Lanto.jpg", judul: "Gerbang Lanto, Benteng Keraton Buton" },
+  "tempur-03": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Vorst_Mangkoe_Rat_II_doorsteekt_met_zijn_kris%2C_genaamd_%22de_eerwaarde_Blabor%22%2C_den_opstandeling_Troenadjaja.jpg/500px-Vorst_Mangkoe_Rat_II_doorsteekt_met_zijn_kris%2C_genaamd_%22de_eerwaarde_Blabor%22%2C_den_opstandeling_Troenadjaja.jpg", judul: "Akhir Trunajaya dalam gambar abad ke-19" },
+  "tempur-04": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Stamp_of_Indonesia_-_1961_-_Colnect_260761_-_Pangeran_Diponegoro_1775-1835.jpeg/500px-Stamp_of_Indonesia_-_1961_-_Colnect_260761_-_Pangeran_Diponegoro_1775-1835.jpeg", judul: "Prangko Pangeran Diponegoro, 1961" },
 };

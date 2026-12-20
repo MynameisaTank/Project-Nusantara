@@ -1,5 +1,6 @@
 import type { SejarahEvent, Era } from "../types";
 import { EVENTS3B } from "./events3b";
+import { EVENTS_TEMPUR_3 } from "./eventsTempur";
 
 /* Peristiwa era 3 (1800–1900). Peristiwa sesudah 1900 ada di era Jalan Menuju Kemerdekaan dan era Orde Baru sampai Kini. Belum ditinjau sejarawan; fakta yang diperdebatkan diberi catatan. */
 export const ERA3: Era = { id: "era-3", nama: "Kolonialisme Abad ke-19", mulai: 1800, akhir: 1900, tahunAwal: 1800 };
@@ -609,4 +610,5 @@ export const EVENTS3: SejarahEvent[] = [
   },
 
   ...EVENTS3B,
+  ...EVENTS_TEMPUR_3,
 ];

@@ -22,27 +22,34 @@ function wilayahDalam(wilayah: Kerajaan[], mulai: number, akhir: number): Keraja
   }));
 }
 
+/** Pasukan dan pertempuran era tahunan (sebelum 1900), dimuat bersama data eranya. */
+async function pasukanLama(id: string): Promise<Pick<DataEra, "pasukan" | "bentrok">> {
+  const { PASUKAN_LAMA } = await import("./pasukanLama");
+  return PASUKAN_LAMA[id] ?? {};
+}
+
 const PEMUAT: Record<string, () => Promise<DataEra>> = {
   "era-kuno": async () => {
-    const [{ ERA_KUNO, EVENTS_KUNO }, { WILAYAH_ERA_KUNO }] = await Promise.all([import("./eventsKuno"), import("./wilayahEraKuno")]);
-    return { era: ERA_KUNO, events: EVENTS_KUNO, wilayah: WILAYAH_ERA_KUNO };
+    const [{ ERA_KUNO, EVENTS_KUNO }, { WILAYAH_ERA_KUNO }, militer] = await Promise.all([import("./eventsKuno"), import("./wilayahEraKuno"), pasukanLama("era-kuno")]);
+    return { era: ERA_KUNO, events: EVENTS_KUNO, wilayah: WILAYAH_ERA_KUNO, ...militer };
   },
   "era-0": async () => {
-    const [{ ERA0, EVENTS0 }, { WILAYAH_ERA0 }] = await Promise.all([import("./events0"), import("./wilayahEra0")]);
-    return { era: ERA0, events: EVENTS0, wilayah: WILAYAH_ERA0 };
+    const [{ ERA0, EVENTS0 }, { WILAYAH_ERA0 }, militer] = await Promise.all([import("./events0"), import("./wilayahEra0"), pasukanLama("era-0")]);
+    return { era: ERA0, events: EVENTS0, wilayah: WILAYAH_ERA0, ...militer };
   },
   "era-1": async () => {
-    const [{ ERA }, { EVENTS }, { KERAJAAN_ERA1, KOLONIAL_ERA1 }, { KERAJAAN_BARU }] = await Promise.all([
+    const [{ ERA }, { EVENTS }, { KERAJAAN_ERA1, KOLONIAL_ERA1 }, { KERAJAAN_BARU }, militer] = await Promise.all([
       import("./era"),
       import("./events"),
       import("./kerajaan"),
       import("./kerajaanBaru"),
+      pasukanLama("era-1"),
     ]);
-    return { era: ERA, events: EVENTS, wilayah: [...KERAJAAN_ERA1, ...KOLONIAL_ERA1, ...KERAJAAN_BARU] };
+    return { era: ERA, events: EVENTS, wilayah: [...KERAJAAN_ERA1, ...KOLONIAL_ERA1, ...KERAJAAN_BARU], ...militer };
   },
   "era-2": async () => {
-    const [{ ERA2, EVENTS2 }, { WILAYAH_ERA2 }] = await Promise.all([import("./events2"), import("./wilayahEra2")]);
-    return { era: ERA2, events: EVENTS2, wilayah: WILAYAH_ERA2 };
+    const [{ ERA2, EVENTS2 }, { WILAYAH_ERA2 }, militer] = await Promise.all([import("./events2"), import("./wilayahEra2"), pasukanLama("era-2")]);
+    return { era: ERA2, events: EVENTS2, wilayah: WILAYAH_ERA2, ...militer };
   },
   "era-merdeka": async () => {
     const [{ ERA_MERDEKA, EVENTS_MERDEKA }, { WILAYAH_MERDEKA, GARIS_MERDEKA, SAPUAN_MERDEKA }, { PASUKAN_MERDEKA, BENTROK_MERDEKA }] = await Promise.all([
@@ -53,8 +60,8 @@ const PEMUAT: Record<string, () => Promise<DataEra>> = {
     return { era: ERA_MERDEKA, events: EVENTS_MERDEKA, wilayah: WILAYAH_MERDEKA, garis: GARIS_MERDEKA, sapuan: SAPUAN_MERDEKA, pasukan: PASUKAN_MERDEKA, bentrok: BENTROK_MERDEKA };
   },
   "era-3": async () => {
-    const [{ ERA3, EVENTS3 }, { WILAYAH_ERA3 }] = await Promise.all([import("./events3"), import("./wilayahEra3")]);
-    return { era: ERA3, events: EVENTS3, wilayah: wilayahDalam(WILAYAH_ERA3, ERA3.mulai, ERA3.akhir) };
+    const [{ ERA3, EVENTS3 }, { WILAYAH_ERA3 }, militer] = await Promise.all([import("./events3"), import("./wilayahEra3"), pasukanLama("era-3")]);
+    return { era: ERA3, events: EVENTS3, wilayah: wilayahDalam(WILAYAH_ERA3, ERA3.mulai, ERA3.akhir), ...militer };
   },
   "era-kini": async () => {
     const [{ ERA_KINI, EVENTS_KINI }, { WILAYAH_ERA3 }, { PASUKAN_KINI, BENTROK_KINI }] = await Promise.all([

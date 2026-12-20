@@ -3,8 +3,10 @@ import type { Bentrok, Pasukan, PihakPasukan } from "../types";
 import { PROFIL_SATUAN, type AngkaKorban, type KorbanSisi, type Pertempuran } from "../data/profilSatuan";
 import { PERTEMPURAN_MERDEKA } from "../data/pertempuranMerdeka";
 import { PERTEMPURAN_KINI } from "../data/profilKini";
+import { PERTEMPURAN_LAMA } from "../data/profilLama";
+import { NAMA_PIHAK, WARNA_PIHAK } from "../data/pihak";
 
-const SEMUA_PERTEMPURAN = [...PERTEMPURAN_MERDEKA, ...PERTEMPURAN_KINI];
+const SEMUA_PERTEMPURAN = [...PERTEMPURAN_MERDEKA, ...PERTEMPURAN_KINI, ...PERTEMPURAN_LAMA];
 import { TOKOH_MILITER } from "../data/tokohMiliter";
 import { INDUK_SATUAN, KOMANDO_MERDEKA } from "../data/komandoMerdeka";
 import { FOTO_TOKOH } from "../data/fotoTokoh";
@@ -30,16 +32,12 @@ interface Props {
   onPilih: (p: PilihanMiliter) => void;
   /** zoom peta ke pertempuran; waktu diisi bila peta perlu melompat ke tanggal pertempuran */
   onZoom: (batas: [[number, number], [number, number]], waktu?: number) => void;
+  /** era bulanan (label tanggal); era tahunan memakai label tahun dan nama jenis pasukan tradisional */
+  bulanan: boolean;
+  /** buka cerita event yang terkait dengan pertempuran */
+  onBukaEvent?: (id: string) => void;
 }
 
-const NAMA_PIHAK: Record<PihakPasukan, string> = {
-  jepang: "Jepang", belanda: "Belanda", inggris: "Inggris dan Persemakmuran", amerika: "Amerika Serikat", australia: "Australia",
-  indonesia: "Indonesia", malaysia: "Malaysia", pbb: "PBB", pemberontak: "Gerakan bersenjata",
-};
-const WARNA_PIHAK: Record<PihakPasukan, string> = {
-  jepang: "#8f1d2c", belanda: "#a4520f", indonesia: "#b3121f", inggris: "#47398a", amerika: "#1f4479",
-  australia: "#2c6537", malaysia: "#1b2a78", pbb: "#2c6fb5", pemberontak: "#5a4a2a",
-};
 const NAMA_ESELON: Record<string, string> = {
   tentara: "Tentara", korps: "Korps", divisi: "Divisi", brigade: "Brigade", resimen: "Resimen", batalion: "Batalion", kompi: "Kompi", peleton: "Peleton",
 };
@@ -49,11 +47,21 @@ const NAMA_JENIS: Record<string, string> = {
   "kapal-selam": "Kapal selam", "kapal-angkut": "Kapal angkut dan pendarat",
   "pesawat-pemburu": "Pesawat pemburu", "pesawat-pembom": "Pesawat pembom", "pesawat-angkut": "Pesawat angkut", "pesawat-intai": "Pesawat intai",
 };
+/** Nama jenis pasukan di era tahunan (tanpa istilah satuan militer modern). */
+const NAMA_JENIS_LAMA: Record<string, string> = {
+  infanteri: "Pasukan darat", laskar: "Pasukan rakyat", kavaleri: "Pasukan berkuda", artileri: "Pasukan meriam", kapal: "Armada", "kapal-angkut": "Armada pengangkut",
+};
 const NAMA_AKHIR: Record<string, string> = {
-  keluar: "Meninggalkan wilayah peta", menyerah: "Menyerah", hancur: "Hancur", bergabung: "Melebur ke satuan lain", gerilya: "Mundur ke pegunungan untuk bergerilya",
+  keluar: "Meninggalkan wilayah peta", menyerah: "Menyerah", hancur: "Hancur", ditangkap: "Pemimpinnya ditangkap", bergabung: "Melebur ke satuan lain", gerilya: "Mundur ke pegunungan untuk bergerilya",
 };
 
 const angka = new Intl.NumberFormat("id-ID");
+/** Era tahunan: tahun-tahun (bulat) saat satuan tampil di peta; satuan yang ditandai menyerah/hancur masih tampil setahun lagi. */
+function rentangTahun(awal: number, akhir: number, ujung?: string): string {
+  const a = Math.ceil(awal - 1e-6);
+  const z = Math.max(a, Math.floor(akhir + (ujung === "menyerah" || ujung === "hancur" || ujung === "ditangkap" ? 0.999 : 0) + 1e-6));
+  return a === z ? String(a) : `${a} – ${z}`;
+}
 const teksKorban = (n?: AngkaKorban) => (n === undefined ? "–" : typeof n === "number" ? angka.format(n) : `${angka.format(n[0])}–${angka.format(n[1])}`);
 function totalKorban(k: KorbanSisi): AngkaKorban | undefined {
   const isi = [k.tewas, k.hilang, k.tertawan].filter((n): n is AngkaKorban => n !== undefined);
@@ -76,7 +84,7 @@ function batasPertempuran(bs: Bentrok[]): [[number, number], [number, number]] |
   return [[s - pad - tl, w - pad - tb], [n + pad + tl, e + pad + tb]];
 }
 
-export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPilih, onZoom }: Props) {
+export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPilih, onZoom, bulanan, onBukaEvent }: Props) {
   const [tokoh, setTokoh] = useState<string | null>(null);
   useEffect(() => setTokoh(null), [pilihan.jenis, pilihan.id]);
 
@@ -120,7 +128,7 @@ export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPili
   }
   if (bentrokGrup.length) {
     const a = bentrokGrup[0]!.waktu, z = bentrokGrup[bentrokGrup.length - 1]!.waktu;
-    if (!satuan) meta = labelWaktu(a, true, true) + (z - a > 1 / 372 ? ` – ${labelWaktu(z, true, true)}` : "");
+    if (!satuan) meta = labelWaktu(a, bulanan, true) + (z - a > (bulanan ? 1 / 372 : 0.5) ? ` – ${labelWaktu(z, bulanan, true)}` : "");
   }
 
   return (
@@ -138,9 +146,9 @@ export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPili
           {tokoh ? (
             <TokohView id={tokoh} onKembali={() => setTokoh(null)} kembaliKe={judul} />
           ) : satuan ? (
-            <SatuanView p={satuan} year={year} pasukanById={pasukanById} onTokoh={setTokoh} onPilih={onPilih} />
+            <SatuanView p={satuan} year={year} bulanan={bulanan} pasukanById={pasukanById} onTokoh={setTokoh} onPilih={onPilih} />
           ) : pertempuran || bentrokTunggal ? (
-            <PertempuranView g={pertempuran} bentrok={bentrokGrup} pasukanById={pasukanById} onPilih={onPilih} onZoom={() => zoomKe(bentrokGrup, false)} />
+            <PertempuranView g={pertempuran} bentrok={bentrokGrup} bulanan={bulanan} pasukanById={pasukanById} onPilih={onPilih} onZoom={() => zoomKe(bentrokGrup, false)} onBukaEvent={onBukaEvent} />
           ) : (
             <p className="kingdom-ringkas">Data belum tersedia.</p>
           )}
@@ -175,8 +183,8 @@ function KartuTokoh({ kunci, peran, onTokoh }: { kunci: string; peran: string; o
   );
 }
 
-function SatuanView({ p, year, pasukanById, onTokoh, onPilih }: {
-  p: Pasukan; year: number; pasukanById: Map<string, Pasukan>; onTokoh: (id: string) => void; onPilih: (x: PilihanMiliter) => void;
+function SatuanView({ p, year, bulanan, pasukanById, onTokoh, onPilih }: {
+  p: Pasukan; year: number; bulanan: boolean; pasukanById: Map<string, Pasukan>; onTokoh: (id: string) => void; onPilih: (x: PilihanMiliter) => void;
 }) {
   const prof = PROFIL_SATUAN[p.id];
   const k = keadaanPasukan(p, year);
@@ -184,7 +192,9 @@ function SatuanView({ p, year, pasukanById, onTokoh, onPilih }: {
   const laut = p.jenis?.startsWith("kapal");
   const udara = p.jenis?.startsWith("pesawat");
   const daftar = SEMUA_PERTEMPURAN.filter((g) => g.sisi.some((s) => s.satuan.includes(p.id)));
-  const jenis = [p.eselon ? NAMA_ESELON[p.eselon] : laut ? "Gugus kapal" : udara ? (Math.max(0, ...p.titik.map((x) => x[3] ?? 0)) > 1 ? "Kelompok pesawat" : "") : "", NAMA_JENIS[p.jenis ?? "infanteri"]].filter(Boolean).join(" · ");
+  const jenis = !bulanan
+    ? NAMA_JENIS_LAMA[p.jenis ?? "infanteri"] ?? NAMA_JENIS[p.jenis ?? "infanteri"]
+    : [p.eselon ? NAMA_ESELON[p.eselon] : laut ? "Gugus kapal" : udara ? (Math.max(0, ...p.titik.map((x) => x[3] ?? 0)) > 1 ? "Kelompok pesawat" : "") : "", NAMA_JENIS[p.jenis ?? "infanteri"]].filter(Boolean).join(" · ");
   return (
     <>
       <section>
@@ -193,7 +203,7 @@ function SatuanView({ p, year, pasukanById, onTokoh, onPilih }: {
           <p className="kingdom-stat"><span>Kekuatan sekarang</span><strong>± {angka.format(Math.round(k.jumlah))}{laut ? " kapal" : udara ? " pesawat" : " orang"}</strong></p>
         )}
         {awal !== undefined && akhir !== undefined && (
-          <p className="kingdom-stat"><span>Di peta</span><strong>{labelWaktu(awal, true)} – {labelWaktu(akhir, true)}</strong></p>
+          <p className="kingdom-stat"><span>Di peta</span><strong>{bulanan ? `${labelWaktu(awal, true)} – ${labelWaktu(akhir, true)}` : rentangTahun(awal, akhir, p.akhir)}</strong></p>
         )}
         {p.akhir && <p className="kingdom-stat"><span>Akhir</span><strong>{laut && p.akhir === "hancur" ? "Tenggelam" : udara && p.akhir === "hancur" && Math.max(0, ...p.titik.map((x) => x[3] ?? 0)) <= 1 ? "Ditembak jatuh" : NAMA_AKHIR[p.akhir]}</strong></p>}
       </section>
@@ -301,13 +311,17 @@ function RantaiKomando({ id, pasukanById, onTokoh, onPilih }: {
   );
 }
 
-function PertempuranView({ g, bentrok, pasukanById, onPilih, onZoom }: {
-  g?: Pertempuran; bentrok: Bentrok[]; pasukanById: Map<string, Pasukan>; onPilih: (x: PilihanMiliter) => void; onZoom: () => void;
+function PertempuranView({ g, bentrok, bulanan, pasukanById, onPilih, onZoom, onBukaEvent }: {
+  g?: Pertempuran; bentrok: Bentrok[]; bulanan: boolean; pasukanById: Map<string, Pasukan>; onPilih: (x: PilihanMiliter) => void; onZoom: () => void;
+  onBukaEvent?: (id: string) => void;
 }) {
   const baris: [string, keyof KorbanSisi | "total"][] = [["Gugur/tewas (KIA)", "tewas"], ["Hilang (MIA)", "hilang"], ["Tertawan", "tertawan"], ["Total", "total"]];
   return (
     <>
       <button type="button" className="militer-zoom" onClick={onZoom}>Dekatkan peta ke pertempuran</button>
+      {g?.event && onBukaEvent && (
+        <button type="button" className="militer-zoom militer-cerita" onClick={() => onBukaEvent(g.event!)}>Baca ceritanya</button>
+      )}
       {g && (
         <>
           <section className="step militer-step-awal">
@@ -369,7 +383,7 @@ function PertempuranView({ g, bentrok, pasukanById, onPilih, onZoom }: {
           <h3>Rangkaian peristiwa</h3>
           <ol className="militer-rangkaian">
             {bentrok.map((b) => (
-              <li key={b.id}><time>{labelWaktu(b.waktu, true)}</time>{b.nama}</li>
+              <li key={b.id}><time>{b.ket ?? labelWaktu(b.waktu, bulanan)}</time>{b.nama}</li>
             ))}
           </ol>
         </section>

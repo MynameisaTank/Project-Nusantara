@@ -788,4 +788,11 @@ export const RELASI: Relasi[] = [
   { dari: "evt3-139", ke: "kini-04", label: "Kebangkitan GAM yang diproklamasikan pada 1976 dijawab dengan operasi militer besar" },
   { dari: "evt3-054", ke: "kini-04", label: "Jatuhnya Soeharto membuka jalan bagi pencabutan DOM pada Agustus 1998" },
   { dari: "kini-04", ke: "evt3-107", label: "Luka masa DOM memperbesar dukungan bagi GAM sampai darurat militer 2003 (tafsiran)" },
+  // ——— Pertempuran baru era-era lama ———
+  { dari: "evt0-023", ke: "tempur-01", label: "Perselisihan Kertajaya dengan para pendeta mendorong mereka mendukung Ken Arok" },
+  { dari: "tempur-01", ke: "evt-001", label: "Kemenangan di Ganter menjadikan Ken Arok raja dan mendirikan wangsa Rajasa" },
+  { dari: "tempur-02", ke: "evt2-006", label: "Kemenangan di Buton membuka jalan serangan ke Makassar dan Perjanjian Bongaya" },
+  { dari: "evt2-008", ke: "tempur-03", label: "Pemberontakan Trunajaya memaksa Mataram mengirim pasukan besar ke pesisir timur" },
+  { dari: "tempur-03", ke: "evt2-009", label: "Kekalahan di Gegodog membuat Mataram bergantung pada bantuan VOC" },
+  { dari: "evt3-010", ke: "tempur-04", label: "Masa kejayaan awal Perang Jawa mendorong Diponegoro mengincar Surakarta" },
 ];

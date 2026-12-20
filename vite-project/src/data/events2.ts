@@ -1,4 +1,5 @@
 import type { SejarahEvent, Era } from "../types";
+import { EVENTS_TEMPUR_2 } from "./eventsTempur";
 
 export const ERA2: Era = { id: "era-2", nama: "Perdagangan dan Kekuasaan Kolonial", mulai: 1600, akhir: 1800, tahunAwal: 1600 };
 
@@ -1326,5 +1327,6 @@ export const EVENTS2: SejarahEvent[] = [
       ],
       hasilHistoris: "Menurut sumber umum, Karangasem menaklukkan Selaparang sekitar 1740 dan membagi Lombok dengan penguasa setempat. Tahun dan rincian penaklukan masih diperdebatkan."
     }
-  }
+  },
+  ...EVENTS_TEMPUR_2
 ];

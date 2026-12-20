@@ -513,6 +513,8 @@ export default function App() {
               onClose={() => setMiliter(null)}
               onPilih={pilihMiliter}
               onZoom={zoomPertempuran}
+              bulanan={bulanan}
+              onBukaEvent={pickEvent}
             />
           </Suspense>
         )}

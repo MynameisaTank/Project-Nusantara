@@ -1,4 +1,5 @@
 import type { PihakPasukan } from "../types";
+import { INDUK_LAMA, KOMANDO_LAMA } from "./komandoLama";
 
 /** Komando tingkat atas yang tidak digambar di peta, tetapi membawahi satuan di peta. */
 export interface Komando {
@@ -100,6 +101,7 @@ export const KOMANDO_MERDEKA: Record<string, Komando> = {
   "k-flamboyan": { nama: "Operasi Flamboyan", pihak: "indonesia", komandan: "dading-kalbuadi", induk: "k-hankam75" },
   "k-falintil": { nama: "Falintil", pihak: "pemberontak", komandan: "rogerio-lobato",
     catatan: "Rogério Lobato berangkat ke luar negeri pada 4 Desember 1975. Perlawanan di dalam negeri kemudian dipimpin Nicolau Lobato dan para komandan sektor." },
+  ...KOMANDO_LAMA,
 };
 
 /** Satuan di peta → induknya (id satuan lain di peta atau id KOMANDO_MERDEKA). Satuan tanpa induk tidak dimuat. */
@@ -173,4 +175,5 @@ export const INDUK_SATUAN: Record<string, string> = {
   "seroja-flamboyan": "k-flamboyan",
   "seroja-armada": "k-seroja", "seroja-marinir": "k-seroja", "seroja-payung": "k-seroja", "seroja-hercules": "k-seroja", "seroja-baucau": "k-seroja",
   "falintil-balibo": "k-falintil", "falintil-dili": "k-falintil", "falintil-baucau": "k-falintil",
+  ...INDUK_LAMA,
 };

@@ -1,4 +1,5 @@
 import type { PihakPasukan } from "../types";
+import { TOKOH_LAMA } from "./tokohLama";
 
 /** Komandan dan pemimpin militer era kemerdekaan. `wiki` = "bahasa:Judul artikel" untuk mencari foto berlisensi bebas. */
 export interface TokohMiliter {
@@ -305,4 +306,5 @@ export const TOKOH_MILITER: Record<string, TokohMiliter> = {
     tentang: "Bekas bintara tentara kolonial Portugal yang menjadi panglima pertama Falintil setelah perang saudara Agustus 1975. Pada 4 Desember 1975, tiga hari sebelum serbuan, ia berangkat ke luar negeri bersama Mari Alkatiri dan José Ramos-Horta untuk mencari dukungan, lalu menghabiskan masa pendudukan di pengasingan. Setelah Timor-Leste merdeka ia menjadi Menteri Dalam Negeri." },
   "nicolau-lobato": { nama: "Nicolau Lobato", pangkat: "Perdana Menteri Fretilin, kemudian Presiden dan panglima perlawanan", pihak: "pemberontak", hidup: "1946–1978", wiki: "en:Nicolau dos Reis Lobato",
     tentang: "Pemimpin Fretilin yang tetap di Timor ketika Indonesia menyerbu dan memimpin perlawanan dari pegunungan. Ia gugur dalam pertempuran dengan pasukan Indonesia di pegunungan selatan Dili pada 31 Desember 1978; Timor-Leste kini memperingati tanggal itu sebagai Hari Pahlawan Nasional." },
+  ...TOKOH_LAMA,
 };

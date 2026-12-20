@@ -692,8 +692,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     const map = mapRef.current;
     if (!map || (!sapuan?.length && !pasukan?.length)) return;
     const gerak = buatLapisanGerak(map, sapuan ?? [], pasukan ?? [], bentrok ?? [], (waktu, nama) =>
-      tampilkanKabar(map.getContainer(), `${labelWaktu(waktu, true)} · ${nama}`),
-      (jenis, id) => onPilihMiliterRef.current?.(jenis, id)
+      tampilkanKabar(map.getContainer(), `${labelWaktu(waktu, bulananRef.current)} · ${nama}`),
+      (jenis, id) => onPilihMiliterRef.current?.(jenis, id),
+      !bulananRef.current
     );
     gerakRef.current = gerak;
     gerak.gambar(waktuVisualRef.current);
@@ -711,7 +712,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     map.flyToBounds(fokus.batas, {
       maxZoom: 11,
       duration: gerakDikurangi() ? 0 : 1.1,
-      paddingTopLeft: L.point(40, 90),
+      // indeks waktu di kiri layar desktop menutupi sekitar 350 px
+      paddingTopLeft: L.point(desktop ? 380 : 40, 90),
       paddingBottomRight: L.point(desktop ? 460 : 40, desktop ? 140 : window.innerHeight * 0.45),
     });
   }, [fokus]);
@@ -724,7 +726,8 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     const dari = waktuVisualRef.current;
     const beda = year - dari;
     const gerak = gerakRef.current;
-    if (!gerak || !bulanan || Math.abs(beda) > 0.26 || beda === 0 || gerakDikurangi()) {
+    // era tahunan: langkah setahun dianimasikan supaya pasukan terlihat berbaris menuju medan tempur
+    if (!gerak || Math.abs(beda) > (bulanan ? 0.26 : 1.01) || beda === 0 || gerakDikurangi()) {
       waktuVisualRef.current = year;
       gerak?.gambar(year);
       setTahunWilayah(year);
@@ -732,7 +735,9 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
     }
     const mulai = performance.now();
     // langkah harian lebih pendek supaya putaran otomatis tetap mengalir tanpa tersendat
-    const DURASI = Math.abs(beda) < 2 / KISI_HARI ? 240 : 650;
+    const DURASI = !bulanan ? 1300 : Math.abs(beda) < 2 / KISI_HARI ? 240 : 650;
+    // wilayah era tahunan langsung berganti; gerak pasukan saja yang dianimasikan
+    if (!bulanan) setTahunWilayah(year);
     let bingkai = 0;
     const langkah = (kini: number) => {
       // stempel waktu bingkai bisa sedikit sebelum "mulai"; jangan biarkan waktu visual mundur
@@ -740,7 +745,7 @@ export function MapView({ active, events, year, done, selectedId, onSelect, wila
       waktuVisualRef.current = f < 1 ? dari + beda * f : year;
       gerak.gambar(waktuVisualRef.current);
       // hari penuh yang sudah dilewati (mundur langsung berganti; maju menunggu tiba)
-      const lewat = f < 1 ? Math.floor(waktuVisualRef.current * KISI_HARI + 1e-6) / KISI_HARI : year;
+      const lewat = f < 1 && bulanan ? Math.floor(waktuVisualRef.current * KISI_HARI + 1e-6) / KISI_HARI : year;
       setTahunWilayah((kini) => (Math.abs(kini - lewat) < 1e-6 ? kini : lewat));
       if (f < 1) bingkai = requestAnimationFrame(langkah);
     };

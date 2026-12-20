@@ -177,3 +177,16 @@ html.grafis-ringan .bentrok__ikon { animation: none; }
 
 /* angkatan udara: bayangan jatuh lebih jauh supaya tampak melayang */
 .pasukan--udara .pasukan__simbol { filter: drop-shadow(3px 6px 2px rgba(0, 0, 0, .32)); }
+
+/* Era lama: token bundar berwarna pihak, tanpa simbol militer */
+.pasukan--klasik { left: -12px; top: -12px; width: 24px; height: 24px; }
+.pasukan__token { display: block; width: 24px; height: 24px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+.pasukan__token .bingkai { fill: var(--isi); stroke: var(--garis); stroke-width: 2; }
+.pasukan__token .gambar { fill: none; stroke: var(--garis); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pasukan__token .gambar .isi { fill: var(--garis); stroke: none; }
+.pasukan--klasik .pasukan__nama { background: var(--garis); }
+.pasukan--klasik b { color: var(--garis); }
+.pasukan--klik .pasukan__token { pointer-events: auto; cursor: pointer; }
+.pasukan--klik:hover .pasukan__token { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 1px 3px rgba(0, 0, 0, .6)); }
+.pasukan--usai .pasukan__token { filter: grayscale(1); opacity: .6; }
+#map.map-dark .pasukan--klasik .pasukan__nama { background: var(--isi); color: var(--garis); }

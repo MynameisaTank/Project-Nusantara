@@ -93,11 +93,14 @@ export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen
 export type BenderaSatuan =
   | "jepang-ad" | "jepang-al" | "belanda" | "indonesia" | "inggris" | "india" | "amerika-48" | "amerika-50"
   | "australia" | "selandia-baru" | "malaysia" | "pbb" | "portugal" | "rms" | "nii" | "fretilin" | "tanpa";
-/** Cara satuan meninggalkan peta: keluar dari wilayah peta, menyerah, hancur, melebur ke satuan lain, atau mundur untuk bergerilya. */
-export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "bergabung" | "gerilya";
+/** Cara satuan meninggalkan peta: keluar dari wilayah peta, menyerah, hancur, pemimpinnya ditangkap, melebur ke satuan lain, atau mundur untuk bergerilya. */
+export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "ditangkap" | "bergabung" | "gerilya";
 
 /** "pemberontak": gerakan bersenjata melawan pemerintah RI (APRA, RMS, DI/TII, PRRI, Permesta, TNKU) */
-export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia" | "malaysia" | "pbb" | "pemberontak";
+export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia" | "malaysia" | "pbb" | "pemberontak"
+  // era-era lama (sebelum 1900): kerajaan dan kekuatan pada masanya
+  | "jawa" | "champa" | "sriwijaya" | "chola" | "yuan" | "majapahit" | "kediri" | "sunda" | "portugis" | "melaka" | "demak"
+  | "singhasari" | "voc" | "mataram" | "gowa" | "bone" | "johor" | "trunajaya" | "diponegoro" | "aceh" | "lombok" | "padri";
 
 /** Pasukan yang bergerak di peta; tiap titik: [waktu, lat, lng, jumlah?]. Jumlah adalah perkiraan. */
 export interface Pasukan {
@@ -124,8 +127,10 @@ export interface Bentrok {
   lat: number;
   lng: number;
   nama: string;
-  /** lama penanda tampil (tahun); bawaan 3 hari */
+  /** lama penanda tampil (tahun); bawaan 3 hari (era tahunan: setahun) */
   lama?: number;
+  /** tanggal yang ditampilkan di rangkaian peristiwa bila lebih rinci dari waktu peta, mis. "24 Agustus 1511" */
+  ket?: string;
 }
 
 export interface SejarahEvent {

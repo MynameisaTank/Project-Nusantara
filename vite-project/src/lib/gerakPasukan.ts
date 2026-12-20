@@ -8,6 +8,7 @@ import L from "leaflet";
 import type { BenderaSatuan, Bentrok, EselonSatuan, JenisSatuan, Pasukan, PihakPasukan, Sapuan } from "../types";
 import { warnaCerah } from "./warnaCerah";
 import { keadaanPasukan } from "./posisiPasukan";
+import { WARNA_PIHAK, isiPucat } from "../data/pihak";
 
 type XY = [number, number];
 
@@ -134,7 +135,7 @@ const BENDERA_SATUAN: Record<BenderaSatuan, string> = {
   tanpa: "",
   portugal: `<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe000"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/>`,
 };
-const BENDERA_PIHAK: Record<PihakPasukan, BenderaSatuan> = {
+const BENDERA_PIHAK: Partial<Record<PihakPasukan, BenderaSatuan>> = {
   jepang: "jepang-ad", belanda: "belanda", indonesia: "indonesia", inggris: "inggris", amerika: "amerika-48", australia: "australia", malaysia: "malaysia", pbb: "pbb", pemberontak: "tanpa",
 };
 
@@ -174,6 +175,20 @@ const bingkaiSatuan = (jenis: JenisSatuan) =>
 const simbolSatuan = (jenis: JenisSatuan = "infanteri") =>
   `<svg class="pasukan__simbol" viewBox="0 0 28 18" aria-hidden="true">${bingkaiSatuan(jenis)}${ISI_SIMBOL[jenis]}</svg>`;
 
+// ——— Token era lama: lingkaran berwarna pihak dengan gambar sederhana jenis pasukannya (bukan simbol militer) ———
+const TOMBAK = `<path d="M7.5 18.5L16.5 5.5"/><path class="isi" d="M15.2 4.6l3.4-1.6-.7 3.7z"/><circle cx="9.2" cy="13.8" r="3.3"/>`;
+const PERAHU = `<path d="M4.5 14.5h15l-2.6 3.8H7.1z"/><path d="M12 4.5v10"/><path class="isi" d="M12.6 5.4l5.2 7.6h-5.2z"/>`;
+const GAMBAR_TOKEN: Partial<Record<JenisSatuan, string>> = {
+  infanteri: TOMBAK,
+  laskar: TOMBAK,
+  kavaleri: `<path d="M8 18.5l1.2-5.2c-1.6-.8-2.4-2.4-1.7-4.2L10.6 5l1.3 1.6 1.6-.8.2 2.1 3.7 3.6-1.5 1.6-2.7-1.2-.9 6.6"/>`,
+  artileri: `<circle cx="8.5" cy="15.5" r="3"/><path d="M9.5 13.8L19 8.5" stroke-width="3.2"/>`,
+  kapal: PERAHU,
+  "kapal-angkut": PERAHU,
+};
+const tokenSatuan = (jenis: JenisSatuan = "infanteri") =>
+  `<svg class="pasukan__token" viewBox="0 0 24 24" aria-hidden="true"><circle class="bingkai" cx="12" cy="12" r="11"/><g class="gambar">${GAMBAR_TOKEN[jenis] ?? TOMBAK}</g></svg>`;
+
 const formatAngka = new Intl.NumberFormat("id-ID");
 
 interface PasukanSiap {
@@ -190,10 +205,7 @@ interface PasukanSiap {
 }
 
 /** Warna jejak terbang (peta digambar di kanvas, jadi warnanya diatur langsung, bukan lewat CSS). */
-const WARNA_JEJAK: Record<PihakPasukan, string> = {
-  jepang: "#8f1d2c", belanda: "#a4520f", indonesia: "#b3121f", inggris: "#47398a", amerika: "#1f4479",
-  australia: "#2c6537", malaysia: "#1b2a78", pbb: "#2c6fb5", pemberontak: "#5a4a2a",
-};
+const WARNA_JEJAK = WARNA_PIHAK;
 
 /**
  * Titik lepas landas ruas yang sedang atau baru saja ditempuh pesawat (ruas yang berakhir tepat pada t ikut dihitung,
@@ -208,20 +220,21 @@ function ruasTerbang(p: Pasukan, t: number): [number, number] | null {
   return null;
 }
 
-/** Lama penanda satuan yang menyerah atau hancur tetap tampil (tahun). */
-const LAMA_AKHIR = 5 / 372;
-const KATA_AKHIR = { menyerah: "menyerah", hancur: "hancur" } as const;
+/** Lama penanda satuan yang menyerah atau hancur tetap tampil (tahun); era tahunan: hampir setahun. */
+const LAMA_AKHIR_HARI = 5 / 372;
+const LAMA_TAHUNAN = 0.999;
+const KATA_AKHIR = { menyerah: "menyerah", hancur: "hancur", ditangkap: "ditangkap" } as const;
 /** Kapal: jumlahnya jumlah kapal, dan kapal yang hancur disebut tenggelam. */
 export const satuanLaut = (p: Pasukan) => p.jenis?.startsWith("kapal") ?? false;
 /** Pesawat: jumlahnya jumlah pesawat; pesawat tunggal yang hancur disebut ditembak jatuh. */
 export const satuanUdara = (p: Pasukan) => p.jenis?.startsWith("pesawat") ?? false;
 const jumlahMaks = (p: Pasukan) => Math.max(0, ...p.titik.map((x) => x[3] ?? 0));
-const kataAkhir = (p: Pasukan & { akhir: "menyerah" | "hancur" }) =>
+const kataAkhir = (p: Pasukan & { akhir: "menyerah" | "hancur" | "ditangkap" }) =>
   p.akhir === "hancur" && satuanLaut(p) ? "tenggelam"
   : p.akhir === "hancur" && satuanUdara(p) && jumlahMaks(p) <= 1 ? "ditembak jatuh"
   : KATA_AKHIR[p.akhir];
 const teksAngka = (p: Pasukan, n: number) => formatAngka.format(n) + (satuanLaut(p) ? " kpl" : satuanUdara(p) ? " pswt" : "");
-const akhirDitandai = (p: Pasukan): p is Pasukan & { akhir: "menyerah" | "hancur" } => p.akhir === "menyerah" || p.akhir === "hancur";
+const akhirDitandai = (p: Pasukan): p is Pasukan & { akhir: "menyerah" | "hancur" | "ditangkap" } => p.akhir === "menyerah" || p.akhir === "hancur" || p.akhir === "ditangkap";
 
 type Kotak = [number, number, number, number]; // x1, y1, x2, y2 (piksel kontainer)
 const tabrak = (a: Kotak, b: Kotak) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -233,9 +246,10 @@ export interface LapisanGerak {
 }
 
 const SAMA = (teks: string) => teks.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const LAMA_BENTROK = 3 / 372;
+const LAMA_BENTROK_HARI = 3 / 372;
 /** Lompatan waktu terbesar yang masih dianggap "berjalan" (kabar pertempuran ikut muncul). */
-const LOMPAT_MAKS = 0.3;
+const LOMPAT_MAKS_BULANAN = 0.3;
+const LOMPAT_MAKS_TAHUNAN = 1.01;
 
 const IKON_BENTROK = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m8 5 3 1 13 17-2 3L6 9l2-4Zm16 0-3 1L8 23l2 3L26 9l-2-4Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 
@@ -252,8 +266,16 @@ export function buatLapisanGerak(
   bentrok: Bentrok[] = [],
   onBentrok?: (waktu: number, nama: string) => void,
   /** klik penanda satuan atau pertempuran; tanpa ini penanda tidak bisa diklik */
-  onPilih?: (jenis: "satuan" | "bentrok", id: string) => void
+  onPilih?: (jenis: "satuan" | "bentrok", id: string) => void,
+  /**
+   * Era tahunan (sebelum 1900): penanda berupa token berwarna tanpa simbol militer, pertempuran tampil
+   * sepanjang tahunnya, dan langkah setahun masih dianggap berjalan sehingga kabarnya muncul.
+   */
+  tahunan = false
 ): LapisanGerak {
+  const LAMA_AKHIR = tahunan ? LAMA_TAHUNAN : LAMA_AKHIR_HARI;
+  const LAMA_BENTROK = tahunan ? LAMA_TAHUNAN : LAMA_BENTROK_HARI;
+  const LOMPAT_MAKS = tahunan ? LOMPAT_MAKS_TAHUNAN : LOMPAT_MAKS_BULANAN;
   const grup = L.layerGroup();
   const daftarSapuan = sapuan.map(siapkanSapuan);
   const daftarPasukan: PasukanSiap[] = pasukan.map((p) => ({ p, m: null, angka: null, tampilAngka: -1, sembunyi: false, usai: false, jejak: null }));
@@ -350,11 +372,19 @@ export function buatLapisanGerak(
         continue;
       }
       if (!d.m) {
-        const bendera = BENDERA_SATUAN[d.p.bendera ?? BENDERA_PIHAK[d.p.pihak]];
+        // era tahunan: bendera hanya bila memang ditetapkan, tanpa tanda eselon dan simbol militer
+        const kodeBendera = tahunan ? d.p.bendera : d.p.bendera ?? BENDERA_PIHAK[d.p.pihak];
+        const bendera = kodeBendera ? BENDERA_SATUAN[kodeBendera] : "";
+        const warna = WARNA_PIHAK[d.p.pihak];
         d.m = L.marker([k.lat, k.lng], {
           icon: L.divIcon({
             className: "pasukan-shell",
-            html:
+            html: tahunan
+              ? `<span class="pasukan pasukan--klasik${onPilih ? " pasukan--klik" : ""}" style="--garis:${warna};--isi:${isiPucat(warna)}" title="${SAMA(d.p.nama)}">` +
+                `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
+                `${bendera ? `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${bendera}</svg>` : ""}</span>` +
+                `${tokenSatuan(d.p.jenis)}<b></b>${akhirDitandai(d.p) ? `<s class="pasukan__akhir">${kataAkhir(d.p)}</s>` : ""}</span>`
+              :
               `<span class="pasukan pasukan--${d.p.pihak}${udara ? " pasukan--udara" : ""}${onPilih ? " pasukan--klik" : ""}" title="${SAMA(d.p.nama)}">` +
               `<span class="pasukan__atas">${d.p.satuan ? `<i class="pasukan__nama">${SAMA(d.p.satuan)}</i>` : ""}` +
               `${bendera ? `<svg class="pasukan__bendera" viewBox="0 0 30 20" aria-hidden="true">${bendera}</svg>` : ""}` +
