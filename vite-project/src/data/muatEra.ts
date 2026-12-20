@@ -57,8 +57,12 @@ const PEMUAT: Record<string, () => Promise<DataEra>> = {
     return { era: ERA3, events: EVENTS3, wilayah: wilayahDalam(WILAYAH_ERA3, ERA3.mulai, ERA3.akhir) };
   },
   "era-kini": async () => {
-    const [{ ERA_KINI, EVENTS_KINI }, { WILAYAH_ERA3 }] = await Promise.all([import("./eventsKini"), import("./wilayahEra3")]);
-    return { era: ERA_KINI, events: EVENTS_KINI, wilayah: wilayahDalam(WILAYAH_ERA3, ERA_KINI.mulai, ERA_KINI.akhir) };
+    const [{ ERA_KINI, EVENTS_KINI }, { WILAYAH_ERA3 }, { PASUKAN_KINI, BENTROK_KINI }] = await Promise.all([
+      import("./eventsKini"),
+      import("./wilayahEra3"),
+      import("./pasukanKini"),
+    ]);
+    return { era: ERA_KINI, events: EVENTS_KINI, wilayah: wilayahDalam(WILAYAH_ERA3, ERA_KINI.mulai, ERA_KINI.akhir), pasukan: PASUKAN_KINI, bentrok: BENTROK_KINI };
   },
 };
 

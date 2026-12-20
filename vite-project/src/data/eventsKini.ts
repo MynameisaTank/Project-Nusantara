@@ -3,6 +3,7 @@ import type { Era, SejarahEvent } from "../types";
 import { bln } from "../lib/waktu";
 import { EVENTS_KINI_A } from "./eventsKiniA";
 import { EVENTS_KINI_B } from "./eventsKiniB";
+import { EVENTS_KINI_C } from "./eventsKiniC";
 
 export const ERA_KINI: Era = {
   id: "era-kini",
@@ -11,7 +12,11 @@ export const ERA_KINI: Era = {
   akhir: bln(2026, 12),
   tahunAwal: 1967,
   satuan: "bulan",
-  harian: [],
+  // Kalender maju per hari selama operasi militer; di luar itu per bulan.
+  harian: [
+    [bln(1975, 10), bln(1975, 11)], // Operasi Flamboyan: Batugade dan Balibo
+    [bln(1975, 12), bln(1976, 1)], // Operasi Seroja: Dili dan Baucau
+  ],
 };
 
-export const EVENTS_KINI: SejarahEvent[] = [...EVENTS_KINI_A, ...EVENTS_KINI_B].sort((a, b) => a.mulai - b.mulai);
+export const EVENTS_KINI: SejarahEvent[] = [...EVENTS_KINI_A, ...EVENTS_KINI_B, ...EVENTS_KINI_C].sort((a, b) => a.mulai - b.mulai);

@@ -247,8 +247,8 @@ export const TOKOH_MILITER: Record<string, TokohMiliter> = {
     tentang: "Pada 1958 ia memimpin operasi gabungan merebut Sulawesi Utara dari Permesta." },
   "yos-sudarso": { nama: "Yos Sudarso", pangkat: "Komodor, Deputi KSAL", pihak: "indonesia", hidup: "1925–1962", wiki: "en:Yos Sudarso",
     tentang: "Gugur di atas RI Macan Tutul dalam Pertempuran Laut Aru pada 15 Januari 1962. Pesan terakhirnya yang dikenang: 'Kobarkan semangat pertempuran!'" },
-  "moerdani": { nama: "L.B. Moerdani", pangkat: "Mayor, komandan Operasi Naga", pihak: "indonesia", hidup: "1932–2004", wiki: "en:Leonardus Benjamin Moerdani",
-    tentang: "Diterjunkan bersama pasukan RPKAD dan PGT di dekat Merauke pada Juni 1962 dan bergerilya di rawa-rawa sampai gencatan senjata. Ia kemudian menjadi Panglima ABRI." },
+  "moerdani": { nama: "L.B. Moerdani", pangkat: "Mayor, komandan Operasi Naga (1962); Brigadir Jenderal, perencana Operasi Seroja (1975)", pihak: "indonesia", hidup: "1932–2004", wiki: "en:Leonardus Benjamin Moerdani",
+    tentang: "Diterjunkan bersama pasukan RPKAD dan PGT di dekat Merauke pada Juni 1962 dan bergerilya di rawa-rawa sampai gencatan senjata. Pada 1975, sebagai perwira intelijen Departemen Hankam, ia menyusun penyusupan Operasi Flamboyan dan serangan terbuka Operasi Seroja ke Timor Timur. Ia kemudian menjadi Panglima ABRI (1983–1988)." },
   "sudomo": { nama: "Sudomo", pangkat: "Laksamana Muda, Panglima Angkatan Laut Mandala", pihak: "indonesia", hidup: "1926–2012", wiki: "en:Sudomo",
     tentang: "Menyiapkan armada pendaratan Operasi Jayawijaya, operasi amfibi terbesar Indonesia yang dibatalkan setelah Persetujuan New York." },
   "omar-dani": { nama: "Omar Dani", pangkat: "Laksamana Madya Udara, Panglima Komando Mandala Siaga", pihak: "indonesia", hidup: "1924–2009", wiki: "en:Omar Dhani",
@@ -298,4 +298,11 @@ export const TOKOH_MILITER: Record<string, TokohMiliter> = {
     tentang: "Memimpin pesawat-pesawat pembom AL Jepang dari Indocina yang menenggelamkan Prince of Wales dan Repulse di lepas Kuantan." },
   "van-oyen": { nama: "L.H. van Oyen", pangkat: "Mayor Jenderal, Panglima ML-KNIL", pihak: "belanda", hidup: "1889–1953", wiki: "en:Ludolph Hendrik van Oyen",
     tentang: "Memimpin angkatan udara KNIL yang kalah jumlah dan kalah mutu pesawat dari Jepang. Ia lolos ke Australia sebelum Jawa menyerah." },
+  // ——— Timor Timur 1975 ———
+  "dading-kalbuadi": { nama: "Dading Kalbuadi", pangkat: "Kolonel, komandan Operasi Flamboyan dan pasukan gabungan Seroja", pihak: "indonesia", wiki: "id:Dading Kalbuadi",
+    tentang: "Perwira RPKAD yang memimpin penyusupan ke perbatasan Timor Portugis pada Oktober 1975 dan pendaratan di Dili serta Baucau pada Desember 1975." },
+  "rogerio-lobato": { nama: "Rogério Lobato", pangkat: "Panglima Falintil dan Menteri Pertahanan Fretilin (1975)", pihak: "pemberontak", wiki: "en:Rogério Lobato",
+    tentang: "Bekas bintara tentara kolonial Portugal yang menjadi panglima pertama Falintil setelah perang saudara Agustus 1975. Pada 4 Desember 1975, tiga hari sebelum serbuan, ia berangkat ke luar negeri bersama Mari Alkatiri dan José Ramos-Horta untuk mencari dukungan, lalu menghabiskan masa pendudukan di pengasingan. Setelah Timor-Leste merdeka ia menjadi Menteri Dalam Negeri." },
+  "nicolau-lobato": { nama: "Nicolau Lobato", pangkat: "Perdana Menteri Fretilin, kemudian Presiden dan panglima perlawanan", pihak: "pemberontak", hidup: "1946–1978", wiki: "en:Nicolau dos Reis Lobato",
+    tentang: "Pemimpin Fretilin yang tetap di Timor ketika Indonesia menyerbu dan memimpin perlawanan dari pegunungan. Ia gugur dalam pertempuran dengan pasukan Indonesia di pegunungan selatan Dili pada 31 Desember 1978; Timor-Leste kini memperingati tanggal itu sebagai Hari Pahlawan Nasional." },
 };

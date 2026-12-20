@@ -101,6 +101,16 @@ const BINTANG_TUJUH = (x: number, y: number, r: number, warna = "#fff") => {
   return `<path d="M${p.join("L")}Z" fill="${warna}"/>`;
 };
 
+const BINTANG_LIMA = (x: number, y: number, r: number, warna = "#fff") => {
+  const p: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (i * Math.PI) / 5 - Math.PI / 2;
+    const rr = i % 2 ? r * 0.4 : r;
+    p.push(`${(x + rr * Math.cos(a)).toFixed(2)} ${(y + rr * Math.sin(a)).toFixed(2)}`);
+  }
+  return `<path d="M${p.join("L")}Z" fill="${warna}"/>`;
+};
+
 const BENDERA_SATUAN: Record<BenderaSatuan, string> = {
   // Bendera perang Angkatan Darat Kekaisaran (sinar di tengah) dan panji Angkatan Laut (cakram ke arah tiang)
   "jepang-ad": matahariTerbit(15),
@@ -119,6 +129,8 @@ const BENDERA_SATUAN: Record<BenderaSatuan, string> = {
   // RMS: pita merah di sisi tiang, biru-putih-hijau mendatar; NII: bulan sabit dan bintang putih di atas merah (gambar disederhanakan)
   rms: `<rect width="30" height="20" fill="#2a8a3e"/><rect width="30" height="13.3" fill="#fff"/><rect width="30" height="6.7" fill="#1f4fa3"/><rect width="7" height="20" fill="#c8102e"/>`,
   nii: `<rect width="30" height="20" fill="#c8102e"/><circle cx="13" cy="10" r="5" fill="#fff"/><circle cx="14.6" cy="10" r="4" fill="#c8102e"/>${BINTANG_TUJUH(20.5, 10, 2.4)}`,
+  // Fretilin 1975: merah, segitiga kuning dan hitam di sisi tiang, bintang putih
+  fretilin: `<rect width="30" height="20" fill="#dc241f"/><path d="M0 0L16 10L0 20Z" fill="#ffc726"/><path d="M0 0L10.5 10L0 20Z" fill="#000"/>${BINTANG_LIMA(3.8, 10, 2.6)}`,
   tanpa: "",
   portugal: `<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe000"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/>`,
 };

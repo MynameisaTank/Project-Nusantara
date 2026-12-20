@@ -92,9 +92,9 @@ export type EselonSatuan = "tentara" | "korps" | "divisi" | "brigade" | "resimen
 /** Bendera yang dikibarkan satuan (bendera militer atau negara pada masanya). */
 export type BenderaSatuan =
   | "jepang-ad" | "jepang-al" | "belanda" | "indonesia" | "inggris" | "india" | "amerika-48" | "amerika-50"
-  | "australia" | "selandia-baru" | "malaysia" | "pbb" | "portugal" | "rms" | "nii" | "tanpa";
-/** Cara satuan meninggalkan peta: keluar dari wilayah peta, menyerah, hancur, atau melebur ke satuan lain. */
-export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "bergabung";
+  | "australia" | "selandia-baru" | "malaysia" | "pbb" | "portugal" | "rms" | "nii" | "fretilin" | "tanpa";
+/** Cara satuan meninggalkan peta: keluar dari wilayah peta, menyerah, hancur, melebur ke satuan lain, atau mundur untuk bergerilya. */
+export type AkhirSatuan = "keluar" | "menyerah" | "hancur" | "bergabung" | "gerilya";
 
 /** "pemberontak": gerakan bersenjata melawan pemerintah RI (APRA, RMS, DI/TII, PRRI, Permesta, TNKU) */
 export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "australia" | "indonesia" | "malaysia" | "pbb" | "pemberontak";

@@ -365,12 +365,12 @@ const FASE: Fase[] = [
   // ——— Timor ———
   {
     id: "e3-timor-portugis", nama: "Timor Portugis", warna: WARNA.portugis, geo: "timor", grup: "timor-portugis", chip: CHIP.kolonial, labelPoint: [-8.8, 125.9],
-    segmen: [[1800, 1941, 0.55], [1945, 1975.84, 0.55]], // sampai November 1975
+    segmen: [[1800, 1941, 0.55], [1945, 1975.9302, 0.55]], // sampai 6 Desember 1975 (kisi harian: 1975 + 341/372)
     catatan: "Portugal mempertahankan Timor bagian timur dengan pusat di Dili. Batas dengan Timor milik Belanda ditetapkan lewat perjanjian 1859 dan putusan arbitrase 1914.",
   },
   {
     id: "e3-timor-timur", nama: "Timor Timur (Indonesia)", warna: WARNA.republik, geo: "timor", grup: "indonesia", chip: CHIP.negara, labelPoint: [-8.8, 125.9],
-    segmen: [[1975.91, 1999.82, 0.7]], // Desember 1975 – Oktober 1999
+    segmen: [[1975.9327, 1999.82, 0.7]], // 7 Desember 1975 (1975 + 347/372) – Oktober 1999
     catatan: "Indonesia menyerbu pada Desember 1975 dan menjadikan Timor Timur provinsi ke-27 pada 1976. PBB tidak pernah mengakui penggabungan ini.",
   },
   {

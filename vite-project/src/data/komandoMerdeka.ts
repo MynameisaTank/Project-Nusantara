@@ -92,6 +92,14 @@ export const KOMANDO_MERDEKA: Record<string, Komando> = {
     catatan: "Satuan Inggris, Gurkha, Australia, Selandia Baru, dan Malaysia di Kalimantan Utara berada di bawah komando operasi Walker sampai 1965." },
   "k-id-kolaga": { nama: "Komando Mandala Siaga (Kolaga)", pihak: "indonesia", komandan: "omar-dani",
     catatan: "Susunan komando berubah: Koga dibentuk pada 1964 dan menjadi Kolaga pada 1965. Serangan lintas batas 1963 terjadi sebelum komando ini ada." },
+
+  // ——— Timor Timur 1975 ———
+  "k-hankam75": { nama: "Departemen Pertahanan dan Keamanan / ABRI", pihak: "indonesia", komandan: "Jenderal Maraden Panggabean",
+    catatan: "Perencanaan penyusupan dan serbuan dipegang Benny Moerdani dari intelijen Hankam; Kolonel Dading Kalbuadi memimpin di lapangan." },
+  "k-seroja": { nama: "Komando Tugas Gabungan Seroja", pihak: "indonesia", komandan: "dading-kalbuadi", induk: "k-hankam75" },
+  "k-flamboyan": { nama: "Operasi Flamboyan", pihak: "indonesia", komandan: "dading-kalbuadi", induk: "k-hankam75" },
+  "k-falintil": { nama: "Falintil", pihak: "pemberontak", komandan: "rogerio-lobato",
+    catatan: "Rogério Lobato berangkat ke luar negeri pada 4 Desember 1975. Perlawanan di dalam negeri kemudian dipimpin Nicolau Lobato dan para komandan sektor." },
 };
 
 /** Satuan di peta → induknya (id satuan lain di peta atau id KOMANDO_MERDEKA). Satuan tanpa induk tidak dimuat. */
@@ -161,4 +169,8 @@ export const INDUK_SATUAN: Record<string, string> = {
   "id-kolaga-kalbar": "k-id-kolaga", "inf-plamanmapu": "id-kolaga-kalbar", "inf-tebedu": "k-id-kolaga", "inf-longjawi": "k-id-kolaga",
   "inf-kalabakan": "k-id-kolaga", "id-kko-sebatik": "k-id-kolaga", "inf-pontian": "k-id-kolaga", "inf-labis": "k-id-kolaga",
   "auri-labis": "k-id-kolaga", "alri-riau": "k-id-kolaga",
+
+  "seroja-flamboyan": "k-flamboyan",
+  "seroja-armada": "k-seroja", "seroja-marinir": "k-seroja", "seroja-payung": "k-seroja", "seroja-hercules": "k-seroja", "seroja-baucau": "k-seroja",
+  "falintil-balibo": "k-falintil", "falintil-dili": "k-falintil", "falintil-baucau": "k-falintil",
 };

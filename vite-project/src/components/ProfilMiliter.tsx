@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import type { Bentrok, Pasukan, PihakPasukan } from "../types";
 import { PROFIL_SATUAN, type AngkaKorban, type KorbanSisi, type Pertempuran } from "../data/profilSatuan";
 import { PERTEMPURAN_MERDEKA } from "../data/pertempuranMerdeka";
+import { PERTEMPURAN_KINI } from "../data/profilKini";
+
+const SEMUA_PERTEMPURAN = [...PERTEMPURAN_MERDEKA, ...PERTEMPURAN_KINI];
 import { TOKOH_MILITER } from "../data/tokohMiliter";
 import { INDUK_SATUAN, KOMANDO_MERDEKA } from "../data/komandoMerdeka";
 import { FOTO_TOKOH } from "../data/fotoTokoh";
@@ -47,7 +50,7 @@ const NAMA_JENIS: Record<string, string> = {
   "pesawat-pemburu": "Pesawat pemburu", "pesawat-pembom": "Pesawat pembom", "pesawat-angkut": "Pesawat angkut", "pesawat-intai": "Pesawat intai",
 };
 const NAMA_AKHIR: Record<string, string> = {
-  keluar: "Meninggalkan wilayah peta", menyerah: "Menyerah", hancur: "Hancur", bergabung: "Melebur ke satuan lain",
+  keluar: "Meninggalkan wilayah peta", menyerah: "Menyerah", hancur: "Hancur", bergabung: "Melebur ke satuan lain", gerilya: "Mundur ke pegunungan untuk bergerilya",
 };
 
 const angka = new Intl.NumberFormat("id-ID");
@@ -61,7 +64,7 @@ function totalKorban(k: KorbanSisi): AngkaKorban | undefined {
 }
 
 const pertempuranBentrok = new Map<string, Pertempuran>();
-for (const g of PERTEMPURAN_MERDEKA) for (const b of g.bentrok) pertempuranBentrok.set(b, g);
+for (const g of SEMUA_PERTEMPURAN) for (const b of g.bentrok) pertempuranBentrok.set(b, g);
 
 /** Kotak batas pertempuran dengan jarak minimum supaya zoom tidak terlalu dekat. */
 function batasPertempuran(bs: Bentrok[]): [[number, number], [number, number]] | null {
@@ -83,7 +86,7 @@ export function ProfilMiliter({ pilihan, year, pasukan, bentrok, onClose, onPili
   const satuan = pilihan.jenis === "satuan" ? pasukanById.get(pilihan.id) : undefined;
   const pertempuran =
     pilihan.jenis === "bentrok" ? pertempuranBentrok.get(pilihan.id)
-    : pilihan.jenis === "pertempuran" ? PERTEMPURAN_MERDEKA.find((g) => g.id === pilihan.id)
+    : pilihan.jenis === "pertempuran" ? SEMUA_PERTEMPURAN.find((g) => g.id === pilihan.id)
     : undefined;
   const bentrokTunggal = pilihan.jenis === "bentrok" && !pertempuran ? bentrokById.get(pilihan.id) : undefined;
 
@@ -180,7 +183,7 @@ function SatuanView({ p, year, pasukanById, onTokoh, onPilih }: {
   const awal = p.titik[0]?.[0], akhir = p.titik[p.titik.length - 1]?.[0];
   const laut = p.jenis?.startsWith("kapal");
   const udara = p.jenis?.startsWith("pesawat");
-  const daftar = PERTEMPURAN_MERDEKA.filter((g) => g.sisi.some((s) => s.satuan.includes(p.id)));
+  const daftar = SEMUA_PERTEMPURAN.filter((g) => g.sisi.some((s) => s.satuan.includes(p.id)));
   const jenis = [p.eselon ? NAMA_ESELON[p.eselon] : laut ? "Gugus kapal" : udara ? (Math.max(0, ...p.titik.map((x) => x[3] ?? 0)) > 1 ? "Kelompok pesawat" : "") : "", NAMA_JENIS[p.jenis ?? "infanteri"]].filter(Boolean).join(" · ");
   return (
     <>

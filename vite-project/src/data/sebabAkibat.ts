@@ -779,4 +779,13 @@ export const RELASI: Relasi[] = [
   { dari: "evt0-043", ke: "evt0-099", label: "Geografi Arab tentang Zabaj dihimpun kembali oleh al-Idrisi" },
   { dari: "evt0-007", ke: "evt0-100", label: "Airlangga mempersiapkan putrinya sebagai pewaris" },
   { dari: "evt0-100", ke: "evt0-019", label: "Mundurnya putri mahkota mendorong pembagian kerajaan Airlangga (tafsiran)" },
+  // Orde Baru sampai Kini: Pepera dan operasi militer
+  { dari: "mrd-112", ke: "kini-01", label: "Persetujuan New York mewajibkan penentuan pendapat rakyat sebelum akhir 1969" },
+  { dari: "evt3-170", ke: "kini-01", label: "Kepentingan tambang Freeport ikut membuat negara-negara Barat enggan mempersoalkan cara Pepera (diperdebatkan)" },
+  { dari: "kini-01", ke: "kini-05", label: "Penolakan sebagian orang Papua atas Pepera menjadi alasan perlawanan OPM yang terus berlanjut (tafsiran)" },
+  { dari: "mrd-120", ke: "kini-03", label: "Sisa pimpinan PKI yang lolos dari penumpasan 1965 mencoba membangun basis di Blitar Selatan" },
+  { dari: "kini-02", ke: "evt3-051", label: "Penyusupan perbatasan Oktober 1975 menjadi pembuka serbuan terbuka pada Desember" },
+  { dari: "evt3-139", ke: "kini-04", label: "Kebangkitan GAM yang diproklamasikan pada 1976 dijawab dengan operasi militer besar" },
+  { dari: "evt3-054", ke: "kini-04", label: "Jatuhnya Soeharto membuka jalan bagi pencabutan DOM pada Agustus 1998" },
+  { dari: "kini-04", ke: "evt3-107", label: "Luka masa DOM memperbesar dukungan bagi GAM sampai darurat militer 2003 (tafsiran)" },
 ];

@@ -1,5 +1,5 @@
 import type { SejarahEvent } from "../types";
-import { bln } from "../lib/waktu";
+import { bln, tgl } from "../lib/waktu";
 
 /* Peristiwa 1966–2017, dipindah dari era 3. Belum ditinjau sejarawan; fakta yang diperdebatkan diberi catatan. */
 export const EVENTS_KINI_A: SejarahEvent[] = [
@@ -95,7 +95,7 @@ export const EVENTS_KINI_A: SejarahEvent[] = [
   },
   {
     id: "evt3-051", judul: "Invasi dan integrasi Timor Timur", tahun: "1975–1976",
-    mulai: bln(1975,12), akhir: bln(1976,12), lokasi: { nama: "Dili, Timor Timur", lat: -8.556, lng: 125.578, presisi: "kota" },
+    mulai: tgl(1975, 12, 7), akhir: bln(1976,12), lokasi: { nama: "Dili, Timor Timur", lat: -8.556, lng: 125.578, presisi: "kota" },
     kategori: "perang", penting: false, moda: "pesawat",
     gambar: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Timor_-_Indonesian_Invasion.png/500px-Timor_-_Indonesian_Invasion.png", alt: "Invasi Indonesia ke Timor Timur", sumber: "J. Patrick Fischer and Borysk5 via Wikimedia Commons · CC BY-SA 3.0" },
     ringkas: "Setelah Portugal meninggalkan koloninya, Indonesia menyerbu Timor Timur dan menjadikannya provinsi ke-27, langkah yang tidak diakui PBB.",
