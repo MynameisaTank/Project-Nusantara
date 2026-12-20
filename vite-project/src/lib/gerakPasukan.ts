@@ -141,7 +141,7 @@ const BENDERA_SATUAN: Record<BenderaSatuan, string> = {
 };
 const BENDERA_PIHAK: Partial<Record<PihakPasukan, BenderaSatuan>> = {
   jepang: "jepang-ad", belanda: "belanda", indonesia: "indonesia", inggris: "inggris", amerika: "amerika-48", australia: "australia", malaysia: "malaysia", pbb: "pbb", pemberontak: "tanpa",
-  revfil: "filipina", filipina: "filipina", moro: "tanpa", huk: "tanpa", jerman: "jerman",
+  revfil: "filipina", filipina: "filipina", moro: "tanpa", huk: "tanpa", jerman: "jerman", manufahi: "tanpa",
 };
 
 // ——— Simbol satuan (kotak 28×18, gaya APP-6/NATO yang disederhanakan) ———

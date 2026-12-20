@@ -964,4 +964,16 @@ export const RELASI: Relasi[] = [
   { dari: "tp-k3", ke: "tp-k4", label: "Revisi UU Otonomi Khusus 2021 membuka jalan bagi pemekaran tanpa persetujuan MRP" },
   { dari: "kini-05", ke: "tp-k5", label: "Nduga kembali menjadi tempat penyanderaan dua puluh tujuh tahun setelah Mapenduma" },
   { dari: "tp-07", ke: "kini-01", label: "Frans Kaisiepo menjadi gubernur Irian Barat pada masa Pepera" },
+  // ——— Papua masa kini ———
+  { dari: "tp-k1", ke: "tp-k7", label: "Gerakan bersenjata menyebar ke Pegunungan Tengah pada masa Pemilu 1977" },
+  { dari: "evt3-170", ke: "tp-k7", label: "Pipa tambang Freeport ikut menjadi sasaran pada 1977" },
+  { dari: "tp-k7", ke: "kini-05", label: "Konflik di Pegunungan Tengah berlanjut sampai penyanderaan Mapenduma" },
+  { dari: "tp-k1", ke: "tp-k8", label: "Upaya pemberontakan OPM di Jayapura pada 1984 memicu penangkapan dan pengungsian" },
+  { dari: "tp-k8", ke: "tp-k9", label: "Kebangkitan budaya Papua sejak Mambesak menjadi latar tuntutan terbuka pada 1998 (tafsiran)" },
+  { dari: "evt3-054", ke: "tp-k9", label: "Jatuhnya Soeharto membuka ruang bagi pengibaran Bintang Kejora" },
+  { dari: "tp-09", ke: "tp-k9", label: "Bendera yang pertama dikibarkan pada 1961 kembali naik di Biak" },
+  { dari: "tp-k9", ke: "tp-k3", label: "Pengibaran bendera 1998 mendahului Kongres Papua dan Presidium Dewan Papua" },
+  { dari: "evt3-079", ke: "tp-k10", label: "Presiden yang baru dilantik berjanji mengusut penembakan Paniai" },
+  { dari: "tp-k10", ke: "tp-k11", label: "Kasus-kasus yang tak tuntas menambah ketidakpercayaan yang meledak pada 2019 (tafsiran)" },
+  { dari: "tp-k11", ke: "tp-k4", label: "Setelah protes 2019, pemerintah mempercepat revisi otonomi khusus dan pemekaran" },
 ];

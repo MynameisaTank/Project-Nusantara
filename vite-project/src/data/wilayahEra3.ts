@@ -66,6 +66,11 @@ function hindiaBelanda(daerah: string, namaDaerah: string, segmen: Segmen[], cat
   };
 }
 
+/** Perkiraan kasar basis-basis Fretilin 1975–1978 dan daerah gerilya Falintil sesudahnya. */
+const FRETILIN_TENGAH: [number, number][][] = [[[-8.68, 125.45], [-8.66, 125.95], [-8.95, 126.1], [-9.12, 125.85], [-9.08, 125.45], [-8.85, 125.38], [-8.68, 125.45]]];
+const FRETILIN_TIMUR: [number, number][][] = [[[-8.5, 126.3], [-8.48, 126.75], [-8.62, 126.95], [-8.85, 126.8], [-8.9, 126.4], [-8.7, 126.25], [-8.5, 126.3]]];
+const FALINTIL: [number, number][][] = [[[-8.55, 126.5], [-8.55, 126.9], [-8.75, 126.95], [-8.8, 126.6], [-8.55, 126.5]]];
+
 /** Kotak kasar di sekitar Solo, karena provinsinya juga mencakup pesisir milik Belanda. */
 const SURAKARTA: [number, number][][] = [[[-7.78, 110.62], [-7.78, 111.12], [-7.38, 111.12], [-7.38, 110.62], [-7.78, 110.62]]];
 
@@ -372,6 +377,22 @@ const FASE: Fase[] = [
     id: "e3-timor-timur", nama: "Timor Timur (Indonesia)", warna: WARNA.republik, geo: "timor", grup: "indonesia", chip: CHIP.negara, labelPoint: [-8.8, 125.9],
     segmen: [[1975.9327, 1999.82, 0.7]], // 7 Desember 1975 (1975 + 347/372) – Oktober 1999
     catatan: "Indonesia menyerbu pada Desember 1975 dan menjadikan Timor Timur provinsi ke-27 pada 1976. PBB tidak pernah mengakui penggabungan ini.",
+  },
+  // Basis perlawanan di pedalaman: digambar di atas Timor Timur (Indonesia). Bentuknya perkiraan kasar.
+  {
+    id: "e3-fretilin-tengah", nama: "Basis perlawanan Fretilin (tengah)", warna: "#b8432f", geo: FRETILIN_TENGAH, grup: "fretilin", chip: "Perang gerilya", labelPoint: [-8.88, 125.75],
+    segmen: [[1975.94, 1977.7, 0.5], [1977.71, 1978.7, 0.5, 0.2]],
+    catatan: "Setelah Indonesia merebut Dili dan Baucau, Fretilin memindahkan rakyat ke basis-basis di pegunungan tengah. Operasi pengepungan sejak akhir 1977 menghancurkan basis-basis ini pada 1978, dan ribuan orang menyerah atau meninggal karena kelaparan.",
+  },
+  {
+    id: "e3-fretilin-timur", nama: "Basis perlawanan Fretilin (Matebian)", warna: "#b8432f", geo: FRETILIN_TIMUR, grup: "fretilin", chip: "Perang gerilya", tanpaLabel: true,
+    segmen: [[1975.94, 1977.7, 0.5], [1977.71, 1978.89, 0.5, 0.2]],
+    catatan: "Gunung Matebian menjadi basis terakhir Fretilin. Puluhan ribu orang yang berlindung di sana menyerah setelah pengeboman dan pengepungan pada November 1978.",
+  },
+  {
+    id: "e3-falintil", nama: "Gerilya Falintil", warna: "#9c3a2a", geo: FALINTIL, grup: "falintil", chip: "Perang gerilya", labelPoint: [-8.68, 126.72],
+    segmen: [[1979, 1999.6, 0.22]],
+    catatan: "Setelah basis-basis jatuh, sisa Falintil di bawah Xanana Gusmão bergerilya dalam kelompok kecil di pegunungan timur dan tengah sampai referendum 1999. Wilayah gerilya berpindah-pindah; bentuk di peta hanya perkiraan.",
   },
   {
     id: "e3-untaet", nama: "UNTAET (PBB)", warna: WARNA.pbb, geo: "timor", grup: "untaet", chip: CHIP.pbb, labelPoint: [-8.8, 125.9],

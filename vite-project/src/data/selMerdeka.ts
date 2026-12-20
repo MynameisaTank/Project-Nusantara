@@ -124,9 +124,13 @@ export const BENIH_ZONA: Record<string, Benih[]> = {
     ["Labuan Bajo", -8.49, 119.89], ["Ruteng", -8.61, 120.46], ["Bajawa", -8.79, 120.98], ["Ende", -8.84, 121.66], ["Maumere", -8.62, 122.21],
     ["Larantuka", -8.34, 122.98], ["Lembata", -8.38, 123.43], ["Alor", -8.22, 124.52], ["Waikabubak", -9.64, 119.41], ["Waingapu", -9.65, 120.26],
   ]),
+  /** Pos-pos dan kerajaan utama Timor Portugis; dipakai untuk Perang Manufahi 1912 dan gerilya 1942. */
   timor: b([
-    ["Dili", -8.55, 125.58], ["Baucau", -8.47, 126.45], ["Lospalos", -8.52, 127.0], ["Viqueque", -8.86, 126.37], ["Same", -9.0, 125.65],
-    ["Suai", -9.31, 125.26], ["Maliana", -8.99, 125.22], ["Oecusse", -9.2, 124.35],
+    ["Dili", -8.55, 125.58], ["Liquiçá", -8.59, 125.34], ["Maubara", -8.61, 125.21], ["Batugade", -8.95, 125.07], ["Maliana", -8.99, 125.22],
+    ["Bobonaro", -9.03, 125.32], ["Atsabe", -8.93, 125.4], ["Ermera", -8.75, 125.4], ["Aileu", -8.73, 125.57], ["Maubisse", -8.84, 125.6],
+    ["Ainaro", -8.99, 125.51], ["Suai", -9.31, 125.26], ["Same", -9.0, 125.65], ["Alas", -9.02, 125.78], ["Turiscai", -8.81, 125.72],
+    ["Manatuto", -8.51, 126.01], ["Laclubar", -8.75, 125.91], ["Barique", -8.97, 126.05], ["Baucau", -8.47, 126.45], ["Venilale", -8.64, 126.38],
+    ["Viqueque", -8.86, 126.37], ["Uato-Lari", -8.83, 126.6], ["Lospalos", -8.52, 127.0], ["Tutuala", -8.4, 127.25], ["Oecusse", -9.2, 124.35],
   ]),
 
   // ——— Kalimantan ———

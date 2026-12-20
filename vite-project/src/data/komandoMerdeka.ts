@@ -101,6 +101,11 @@ export const KOMANDO_MERDEKA: Record<string, Komando> = {
   "k-flamboyan": { nama: "Operasi Flamboyan", pihak: "indonesia", komandan: "dading-kalbuadi", induk: "k-hankam75" },
   "k-falintil": { nama: "Falintil", pihak: "pemberontak", komandan: "rogerio-lobato",
     catatan: "Rogério Lobato berangkat ke luar negeri pada 4 Desember 1975. Perlawanan di dalam negeri kemudian dipimpin Nicolau Lobato dan para komandan sektor." },
+  // ——— Timor Portugis 1911–1912 ———
+  "k-pt-timor": { nama: "Pemerintah Timor Portugis", pihak: "portugis", komandan: "filomeno-camara",
+    catatan: "Gubernur Filomeno da Câmara memimpin kampanye 1912 bersama perwira-perwira dari Dili; para liurai sekutu memimpin prajurit mereka sendiri." },
+  "k-manufahi": { nama: "Persekutuan kerajaan-kerajaan Manufahi", pihak: "manufahi", komandan: "boaventura",
+    catatan: "Perlawanan dipimpin Dom Boaventura bersama para liurai sekutu; tiap kerajaan membawa pejuangnya sendiri." },
   // ——— Filipina 1900–1913 ———
   "k-us-ph1900": { nama: "Divisi Filipina, Angkatan Darat AS", pihak: "amerika", komandan: "Mayor Jenderal Arthur MacArthur Jr.",
     catatan: "Arthur MacArthur memimpin sampai Juli 1901, lalu digantikan Mayor Jenderal Adna Chaffee." },
@@ -168,6 +173,8 @@ export const INDUK_SATUAN: Record<string, string> = {
   "nl-ambon": "k-nl-knil42", "au-gull": "nl-ambon", "nl-palembang": "k-nl-knil42", "nl-sumut": "k-nl-knil42",
   "nl-div1": "k-nl-knil42", "nl-div2": "k-nl-knil42", "nl-div3": "k-nl-knil42", "nl-bandung": "k-nl-knil42",
   "au-blackforce": "k-nl-knil42", "us-131": "au-blackforce", "au-sparrow": "k-nl-knil42", "au-kompi22": "au-sparrow",
+  "au-kompi24": "au-sparrow", "nl-vanstraten": "k-nl-knil42", "jp-ofensif42": "jp-ito", "jp-kolonehitam": "jp-ofensif42",
+  "mf-boaventura": "k-manufahi", "pt-camara": "k-pt-timor", "pt-patria": "k-pt-timor", "pt-mocambique": "pt-camara", "pt-arraiais": "pt-camara",
   "ml-knil": "k-nl-knil42",
   "nl-doorman": "k-abda-laut", "ab-houston-perth": "k-abda-laut", "uk-exeter": "k-abda-laut", "us-desdiv59": "k-abda-laut", "nl-kxvi": "k-abda-laut",
   "us-19bg": "k-abda-udara",

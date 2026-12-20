@@ -1,6 +1,7 @@
 import type { PihakPasukan } from "../types";
 import { TOKOH_LAMA } from "./tokohLama";
 import { TOKOH_PASIFIK } from "./tokohPasifik";
+import { TOKOH_TIMOR } from "./tokohTimor";
 
 /** Komandan dan pemimpin militer era kemerdekaan. `wiki` = "bahasa:Judul artikel" untuk mencari foto berlisensi bebas. */
 export interface TokohMiliter {
@@ -309,4 +310,5 @@ export const TOKOH_MILITER: Record<string, TokohMiliter> = {
     tentang: "Pemimpin Fretilin yang tetap di Timor ketika Indonesia menyerbu dan memimpin perlawanan dari pegunungan. Ia gugur dalam pertempuran dengan pasukan Indonesia di pegunungan selatan Dili pada 31 Desember 1978; Timor-Leste kini memperingati tanggal itu sebagai Hari Pahlawan Nasional." },
   ...TOKOH_LAMA,
   ...TOKOH_PASIFIK,
+  ...TOKOH_TIMOR,
 };

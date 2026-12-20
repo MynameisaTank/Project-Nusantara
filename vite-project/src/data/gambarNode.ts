@@ -674,4 +674,9 @@ export const GAMBAR_NODE: Record<string, GambarNode> = {
   "tp-304": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Timor_revolution1.png/500px-Timor_revolution1.png", judul: "Peta pemberontakan di Timor Portugis 1860–1893" },
   "tp-03": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/2019-08-19_Parque_Dom_Boaventura_Luak.jpg/500px-2019-08-19_Parque_Dom_Boaventura_Luak.jpg", judul: "Taman Dom Boaventura" },
   "mrd-81": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Australian_commando_in_Timor_1942.jpg/500px-Australian_commando_in_Timor_1942.jpg", judul: "Komando Australia di Timor, 1942" },
+  "tp-k7": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/20170903_Papouasie_Baliem_valley_15.jpg/500px-20170903_Papouasie_Baliem_valley_15.jpg", judul: "Lembah Baliem" },
+  "tp-k8": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/UnivCenderawasihEntrance.jpg/500px-UnivCenderawasihEntrance.jpg", judul: "Universitas Cenderawasih, tempat Arnold Ap bekerja" },
+  "tp-k9": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Lokasi_Papua_Kabupaten_Biak_Numfor.svg/500px-Lokasi_Papua_Kabupaten_Biak_Numfor.svg.png", judul: "Peta Kabupaten Biak Numfor" },
+  "tp-k10": { url: "https://upload.wikimedia.org/wikipedia/commons/4/45/Lambang_Kabupaten_Paniai.jpg", judul: "Lambang Kabupaten Paniai" },
+  "tp-k11": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Wamena%2C_Papua%2C_Indonesia_2019_06.jpg/500px-Wamena%2C_Papua%2C_Indonesia_2019_06.jpg", judul: "Kota Wamena pada 2019" },
 };

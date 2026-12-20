@@ -13,6 +13,7 @@ import type { Bentrok, Pasukan } from "../types";
 import { bln, tgl } from "../lib/waktu";
 import { BENTROK_UDARA, PASUKAN_UDARA } from "./udaraMerdeka";
 import { BENTROK_PASIFIK, PASUKAN_PASIFIK } from "./pasukanPasifik";
+import { BENTROK_TIMOR, PASUKAN_TIMOR } from "./pasukanTimor";
 
 export const PASUKAN_MERDEKA: Pasukan[] = [
   // ——— Perang kolonial awal abad ke-20 ———
@@ -99,7 +100,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [tgl(1942, 2, 20), -10.25, 123.72, 5000], [tgl(1942, 2, 23), -10.05, 123.85, 4900], [tgl(1942, 3, 1), -10.17, 123.6, 4900], [tgl(1942, 3, 15), -10.17, 123.6, 4900],
     [bln(1942, 9), -10.17, 123.6, 4800], [tgl(1942, 10, 3), -3.7, 128.17, 4800], [tgl(1942, 10, 15), -3.0, 150.0, 4800]] },
   { id: "jp-dili", nama: "Batalion Resimen 228 ke Dili", satuan: "Resimen 228 (Dili)", pihak: "jepang", jenis: "infanteri", eselon: "batalion", akhir: "bergabung", titik: [
-    [tgl(1942, 2, 17), -7.6, 125.9], [tgl(1942, 2, 20), -8.55, 125.58], [tgl(1942, 3, 1), -8.75, 125.7], [tgl(1942, 3, 31), -8.75, 125.7],
+    [tgl(1942, 2, 17), -7.6, 125.9], [tgl(1942, 2, 20), -8.55, 125.58], [tgl(1942, 3, 1), -8.6, 125.55], [tgl(1942, 3, 31), -8.6, 125.55],
     [bln(1942, 9), -8.55, 125.58], [tgl(1942, 9, 28), -10.17, 123.6]] },
   { id: "au-gull", nama: "Gull Force (Batalion 2/21 Australia) di Laha", satuan: "Gull Force", pihak: "australia", jenis: "infanteri", eselon: "batalion", akhir: "menyerah", titik: [
     [tgl(1942, 1, 25), -3.71, 128.09, 1100], [tgl(1942, 1, 30), -3.71, 128.09, 1100], [tgl(1942, 2, 3), -3.72, 128.1, 1100]] },
@@ -664,6 +665,7 @@ export const PASUKAN_MERDEKA: Pasukan[] = [
     [bln(1950, 2), -6.99, 110.42], [tgl(1950, 2, 15), -5.0, 108.0], [tgl(1950, 3, 1), -3.0, 95.0]] },
   ...PASUKAN_UDARA,
   ...PASUKAN_PASIFIK,
+  ...PASUKAN_TIMOR,
 ];
 
 /** Pertempuran dan pendaratan: kabar dan penanda muncul saat pasukannya tiba di titik itu. */
@@ -837,4 +839,5 @@ export const BENTROK_MERDEKA: Bentrok[] = [
   { id: "b-solo-gencatan", waktu: tgl(1949, 8, 11), lat: -7.57, lng: 110.82, nama: "Gencatan senjata berlaku di Surakarta" },
   ...BENTROK_UDARA,
   ...BENTROK_PASIFIK,
+  ...BENTROK_TIMOR,
 ];

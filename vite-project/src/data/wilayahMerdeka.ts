@@ -88,6 +88,8 @@ const malayaTengah = belah(malayaUtara.sana, [2.7, 99], [2.7, 105], [3.5, 101.5]
 type Pihak =
   | "belanda" | "jepang" | "sekutu" | "republik" | "gerilya" | "nica" | "federal" | "ris" | "inggris" | "portugis" | "lokal"
   | "ri" | "rms" | "di" | "prri" | "permesta" | "nng" | "untea" | "malaya" | "malaysia" | "singapura" | "tnku"
+  // Timor Portugis
+  | "manufahi" | "gerilya-timor"
   // Filipina dan Nugini timur
   | "as" | "revfil" | "persemakmuran" | "filipina" | "gerfil" | "huk" | "jerman" | "australia";
 
@@ -120,6 +122,8 @@ const PIHAK: Record<Exclude<Pihak, "lokal">, { nama: string; warna: string; grup
   jerman: { nama: "Nugini Jerman", warna: "#9c8a5a", grup: "jerman", chip: "Wilayah kolonial", p: 0.55, catatan: "Deutsch-Neuguinea diperintah dari Rabaul. Kekuasaan Jerman hanya berupa pos pesisir dan perkebunan kopra; pedalaman belum dijangkau." },
   australia: { nama: "Australia", warna: "#4f9a5c", grup: "australia", chip: "Wilayah kolonial", p: 0.7, catatan: "Diperintah Australia: Teritori Papua sejak 1906, dan bekas Nugini Jerman sebagai wilayah mandat Liga Bangsa-Bangsa sejak 1921." },
   tnku: { nama: "TNKU (pemberontakan Brunei)", warna: "#6d8f3a", grup: "tnku", chip: "Pemberontakan", p: 0.55, catatan: "Tentara Nasional Kalimantan Utara di bawah Partai Rakyat Brunei (A.M. Azahari) bangkit pada 8 Desember 1962 menentang rencana Malaysia. Pasukan Inggris dan Gurkha memadamkannya dalam beberapa hari." },
+  manufahi: { nama: "Perlawanan Manufahi", warna: "#9a6a3a", grup: "manufahi", chip: "Perlawanan bersenjata", p: 0.6, catatan: "Kerajaan-kerajaan di selatan dan tengah Timor yang bangkit di bawah Dom Boaventura, liurai Manufahi, melawan pajak kepala dan kerja paksa Portugal. Luas daerah yang memberontak adalah perkiraan." },
+  "gerilya-timor": { nama: "Daerah gerilya Sekutu di Timor", warna: "#5f8f5a", grup: "gerilya-timor", chip: "Perang gerilya", p: 0.5, catatan: "Jepang memegang Dili dan pesisir utara. Di pegunungan, komando Australia dan sisa KNIL bergerilya dengan bantuan orang Timor (criados) dan sebagian pejabat Portugis. Portugal sendiri tetap netral dan pemerintahannya masih berjalan di banyak pos." },
   portugis: { nama: "Timor Portugis", warna: "#4a90c8", grup: "timor-portugis", chip: "Wilayah kolonial", p: 0.75, catatan: "Bagian timur Pulau Timor tetap koloni Portugal." },
 };
 
@@ -210,6 +214,12 @@ const DI_ACEH = ["Sigli", "Bireuen", "Lhokseumawe", "Takengon", "Calang", "Meula
 const DI_SULSEL = ["Enrekang", "Makale", "Palopo", "Masamba", "Malili", "Sengkang", "Watansoppeng", "Watampone", "Sinjai", "Malino", "Rappang", "Bulukumba"];
 const PRRI_SUMBAR_PEDALAMAN = ["Lubuk Sikaping", "Simpang Empat", "Sijunjung", "Muara Labuh"];
 const RMS_SEL = ["Ambon", "Piru", "Masohi", "Bula", "Namlea", "Banda"];
+/** Timor Portugis: Manufahi dan sekutunya, lalu kerajaan yang ikut bangkit (perkiraan). */
+const MANUFAHI_1911 = ["Same", "Alas", "Ainaro", "Turiscai", "Maubisse"];
+const MANUFAHI_MELUAS = ["Suai", "Laclubar", "Barique"];
+/** Daerah gerilya Kompi 2/2 dan KNIL sejak Februari 1942, dan yang direbut Jepang dalam serangan Agustus. */
+const GERILYA_TIMOR = ["Aileu", "Ermera", "Atsabe", "Bobonaro", "Maliana", "Maubisse", "Ainaro", "Same", "Alas", "Turiscai", "Suai"];
+const SERANGAN_AGUSTUS = ["Aileu", "Ermera", "Atsabe", "Bobonaro", "Maliana", "Maubisse", "Ainaro", "Same"];
 /** RIS dibubarkan: semua negara bagian kembali ke negara kesatuan. */
 const NKRI: Tanggal = [1950, 8, 17];
 /** Zona yang langkah terakhirnya RIS otomatis mendapat langkah negara kesatuan (lihat lengkapi()). */
@@ -462,16 +472,23 @@ const ZONA: Zona[] = [
   },
   {
     id: "ntt", daerah: "Nusa Tenggara Timur", bentuk: geo("ntt"),
-    langkah: [L([1900, 1], "belanda"), L([1942, 2, 20], "jepang"), L([1945, 9], "sekutu"), L([1946, 3], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Timor)" }), RIS],
+    langkah: [L([1900, 1], "belanda"), L([1942, 2, 23], "jepang"), L([1945, 9], "sekutu"), L([1946, 3], "nica"), L([1946, 12], "federal", { nama: "Negara Indonesia Timur (Timor)" }), RIS],
   },
   {
     id: "timor", daerah: "Timor Portugis", bentuk: geo("timor"),
     langkah: [
       L([1900, 1], "portugis", { label: [-8.8, 125.9] }),
-      L([1911, 12], "portugis", { label: [-8.8, 125.9], kabar: "Perang Manufahi: Dom Boaventura memimpin perlawanan terhadap pajak Portugal", catatan: "Pemberontakan dari Manufahi meluas ke kerajaan-kerajaan di selatan dan tengah sampai benteng terakhir di pegunungan jatuh pada Agustus 1912." }),
-      L([1912, 9], "portugis", { label: [-8.8, 125.9] }),
+      L([1911, 12], "manufahi", { sel: MANUFAHI_1911, label: [-8.95, 125.65], kabar: "Perang Manufahi: Dom Boaventura memimpin perlawanan terhadap pajak Portugal" }),
+      L([1912, 2], "manufahi", { sel: MANUFAHI_MELUAS }),
+      L([1912, 6], "portugis", { sel: MANUFAHI_MELUAS }),
+      L([1912, 8, 20], "portugis", { sel: MANUFAHI_1911, kabar: "Benteng terakhir Manufahi jatuh; Dom Boaventura ditangkap", catatan: "Setelah perang, Portugal menata ulang kerajaan-kerajaan di selatan dan memperluas perkebunan kopi di daerah yang memberontak." }),
       L([1914, 6], "portugis", { label: [-8.8, 125.9], kabar: "Arbitrase Den Haag menetapkan perbatasan Timor; Maucatar menjadi milik Belanda" }),
-      L([1942, 2, 20], "jepang", { catatan: "Jepang mendarat di Dili pada 20 Februari 1942. Pasukan komando Australia bergerilya di pegunungan Timor sampai awal 1943." }),
+      L([1942, 2, 22], "jepang", { sel: ["Dili", "Liquiçá", "Maubara"], catatan: "Jepang mendarat di Dili pada 20 Februari 1942. Pasukan komando Australia bergerilya di pegunungan Timor sampai awal 1943." }),
+      L([1942, 2, 23], "gerilya-timor", { sel: GERILYA_TIMOR, label: [-8.95, 125.5] }),
+      L([1942, 3, 15], "jepang", { sel: ["Oecusse", "Batugade"] }),
+      L([1942, 8, 31], "jepang", { sel: SERANGAN_AGUSTUS, kabar: "Serangan Jepang Agustus 1942: gerilyawan terdesak ke selatan dan timur" }),
+      L([1942, 10, 15], "gerilya-timor", { sel: ["Laclubar", "Barique"] }),
+      L([1943, 1, 10], "jepang", { kabar: "Kompi 2/4 dievakuasi; seluruh Timor dikuasai Jepang" }),
       L([1945, 9], "portugis", { label: [-8.8, 125.9] }),
       L([1959, 6], "portugis", { label: [-8.8, 125.9], kabar: "Pemberontakan Viqueque ditumpas; para tahanan dibuang ke Afrika" }),
     ],
@@ -692,7 +709,7 @@ const SAPU: Record<string, Titik | [Titik, number]> = {
   "sulut@1942-1-16": [T.manado!, 5], "gorontalo@1942-2-26": [[0.54, 123.06], 4], "sultra@1942-2-5": [T.kendari!, 12],
   "sulsel@1942-2-20": [T.makassar!, 11], "sulbar@1942-2-28": [[-3.5, 119.0], 16], "sulteng@1942-3-20": [[0.0, 121.5], 38],
   "maluku@1942-2-20": [T.ambon!, 21], "malut@1942-4-15": [[0.79, 127.38], 14],
-  "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-2-20": [T.kupang!, 9], "timor@1942-2-20": [T.dili!, 9], "ntb@1942-5": [[-8.58, 116.1], 62],
+  "bali@1942-2-22": [T.sanur!, 3], "ntt@1942-2-23": [T.kupang!, 3], "timor@1942-2-22": [T.dili!, 2], "timor@1942-8-31": [T.dili!, 22], "ntb@1942-5": [[-8.58, 116.1], 62],
   "sumsel@1942-2-20": [T.palembang!, 6], "babel@1942-2-20": [T.muntok!, 5], "kepri@1942-2-20": [[1.1, 104.0], 10],
   "banten@1942-3-3": [T.merak!, 2], "jakarta@1942-3-5": [[-6.1, 106.4], 2], "jabar@1942-3-8": [T.eretan!, 7],
   "jateng-barat@1942-3-9": [[-7.71, 110.0], 3], "jateng-pesisir@1942-3-6": [T.kragan!, 5], "jateng-tengah@1942-3-7": [T.blora!, 5],

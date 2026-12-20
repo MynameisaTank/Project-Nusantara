@@ -29,6 +29,8 @@ export const ERA_MERDEKA: Era = {
     [bln(1901, 3), bln(1901, 4)], // penangkapan Aguinaldo di Palanan
     [bln(1901, 9), bln(1901, 10)], // serangan Balangiga
     [bln(1906, 3), bln(1906, 4)], // Bud Dajo
+    [bln(1911, 12), bln(1912, 1)], // Manufahi: serangan malam Natal di Same
+    [bln(1912, 8), bln(1912, 9)], // Manufahi: pengepungan Riac dan Leolaco
     [bln(1913, 6), bln(1913, 7)], // Bud Bagsak
     [bln(1914, 9), bln(1914, 10)], // Bita Paka: Australia merebut Nugini Jerman
     [bln(1933, 2), bln(1933, 3)], // pemberontakan kapal De Zeven Provinciën

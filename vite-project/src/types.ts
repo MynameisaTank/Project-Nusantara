@@ -105,7 +105,9 @@ export type PihakPasukan = "jepang" | "belanda" | "inggris" | "amerika" | "austr
   | "singhasari" | "voc" | "mataram" | "gowa" | "bone" | "johor" | "trunajaya" | "diponegoro" | "aceh" | "lombok" | "padri"
   | "brunei" | "spanyol" | "siam" | "kedah" | "patani" | "naning" | "perak" | "iban" | "pahang" | "eic" | "sarawak" | "kompeni-bu" | "matsalleh"
   // Filipina dan Nugini timur, 1900–1954
-  | "revfil" | "filipina" | "moro" | "huk" | "jerman";
+  | "revfil" | "filipina" | "moro" | "huk" | "jerman"
+  // Timor Portugis: perlawanan Manufahi 1911–1912
+  | "manufahi";
 
 /** Pasukan yang bergerak di peta; tiap titik: [waktu, lat, lng, jumlah?]. Jumlah adalah perkiraan. */
 export interface Pasukan {
